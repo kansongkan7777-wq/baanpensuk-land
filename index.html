@@ -110,8 +110,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .foot{display:flex;justify-content:center;gap:8px;color:var(--mut);font-size:14px;padding:6px 10px 18px;text-align:center}
 .foot svg{width:18px;height:18px;flex:none;margin-top:2px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;font-weight:700;border-radius:12px;line-height:1.2}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:12px;font-weight:700;border-radius:12px;line-height:1.2}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--g);background:var(--soft)}
 .list{display:grid;gap:10px}
@@ -122,6 +122,19 @@ nav button.on{color:var(--g);background:var(--soft)}
 .item .acts button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-weight:700;color:var(--g)}
 .item .acts button.del{color:var(--red);background:none}
 .empty{color:var(--mut);text-align:center;padding:16px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.opts button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;color:var(--ink);font-size:15px}
+.opts button.on{background:var(--g);border-color:var(--g);color:#fff}
+.exl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+.exl label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:46px;font-weight:600;font-size:15px}
+.exl input{width:22px;height:22px;accent-color:var(--g);flex:none}
+.exl .xdel{margin-left:auto;border:0;background:none;color:var(--red);font-size:18px;min-width:32px;min-height:32px}
+.phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.phs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}
+.phs img{width:100%;height:100%;object-fit:cover;display:block}
+.phs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:1}
+.sub{font-size:16px;margin:16px 0 6px;color:var(--g)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dbox{position:relative;overflow:auto;max-height:70vh;border-radius:14px;border:1px solid var(--line);background:#222;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .dbox canvas{display:block}
 .dsides{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -400,7 +413,7 @@ label.btn{cursor:pointer}
     <div class="row"><label class="lbl" for="iCNote" data-t="custNote"></label><div class="fld"><textarea id="iCNote" data-s="cust.note" rows="2"></textarea></div></div>
     <div class="cbtns">
       <button class="btn alt sm" id="custCall"><span>📞</span><span data-t="call"></span></button>
-      <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="wa"></span></button>
+      <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="waBtn"></span></button>
     </div>
     <p class="hint" data-t="waHint"></p>
     <button class="btn" id="custSave"></button>
@@ -409,11 +422,82 @@ label.btn{cursor:pointer}
   </div>
 </section>
 
+
+<!-- CHECK VIEW -->
+<section class="view" id="v-chk">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="chkTitle"></h2></div>
+    <p class="cedit hide" id="chkEditing"></p>
+    <div class="row"><label class="lbl" for="iCkAgent" data-t="ckAgent"></label><div class="fld"><input id="iCkAgent" data-s="chk.agent" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iCkOwner" data-t="ckOwner"></label><div class="fld"><input id="iCkOwner" data-s="chk.owner" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iCkPhone" data-t="ckPhone"></label><div class="fld"><input id="iCkPhone" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <button class="btn alt sm" id="ckCall"><span>📞</span><span data-t="call"></span></button>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkDeed" data-t="ckDeedNo"></label><div class="fld"><input id="iCkDeed" data-s="chk.deedNo" autocomplete="off"></div></div>
+    <label class="lbl" data-t="ckDeedPh"></label>
+    <div class="phs" id="ckDeedPhs"></div>
+    <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="deedPh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="deedPh" hidden></label></div>
+    <label class="lbl" style="margin-top:12px" data-t="ckLoc"></label>
+    <div class="area-out" id="ckGps"></div>
+    <div class="btns"><button class="btn alt sm" id="ckGpsBtn"><span>📍</span><span data-t="ckGetLoc"></span></button><button class="btn alt sm" id="ckGpsMap"><span data-t="openMap"></span></button></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></div><h2 data-t="ckProp"></h2></div>
+    <div class="seg" id="ckTypeSeg"><button data-v="land" data-t="ckLand"></button><button data-v="house" data-t="ckHouse"></button></div>
+    <h3 class="sub" data-t="ckLandSec"></h3>
+    <div class="g2 row"><div><label class="lbl" for="iCkAD" data-t="ckAreaDoc"></label><div class="fld"><input id="iCkAD" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m²</span></div></div><div><label class="lbl" for="iCkAR" data-t="ckAreaReal"></label><div class="fld"><input id="iCkAR" data-s="chk.areaReal" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m²</span></div></div></div>
+    <div class="area-out" id="ckAreaConv"></div>
+    <button class="btn alt sm" id="ckUseMeas"><span>📐</span><span data-t="ckUseMeas"></span></button>
+    <div class="g2 row" style="margin-top:12px"><div><label class="lbl" for="iCkW" data-t="width"></label><div class="fld"><input id="iCkW" data-s="chk.w" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkD" data-t="depth"></label><div class="fld"><input id="iCkD" data-s="chk.d" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div></div>
+    <label class="lbl" data-t="ckRoad"></label><div class="opts"><button data-chk="road" data-v="rdPaved" data-t="rdPaved"></button><button data-chk="road" data-v="rdGravel" data-t="rdGravel"></button><button data-chk="road" data-v="rdDirt" data-t="rdDirt"></button><button data-chk="road" data-v="rdNone" data-t="rdNone"></button></div>
+    <label class="lbl" data-t="ckPower"></label><div class="opts"><button data-chk="power" data-v="yes" data-t="yes"></button><button data-chk="power" data-v="no" data-t="no"></button></div>
+    <label class="lbl" data-t="ckWater"></label><div class="opts"><button data-chk="water" data-v="wtTap" data-t="wtTap"></button><button data-chk="water" data-v="wtWell" data-t="wtWell"></button><button data-chk="water" data-v="wtNone" data-t="wtNone"></button></div>
+    <label class="lbl" data-t="ckFlood"></label><div class="opts"><button data-chk="flood" data-v="flNo" data-t="flNo"></button><button data-chk="flood" data-v="flSome" data-t="flSome"></button><button data-chk="flood" data-v="flYes" data-t="flYes"></button></div>
+    <div id="ckHouseBox">
+      <h3 class="sub" data-t="ckHouseSec"></h3>
+      <div class="g3 row"><div><label class="lbl" for="iCkHW" data-t="width"></label><div class="fld"><input id="iCkHW" data-s="chk.hw" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkHL" data-t="length"></label><div class="fld"><input id="iCkHL" data-s="chk.hl" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkFl" data-t="floors"></label><div class="fld"><input id="iCkFl" data-s="chk.fl" inputmode="decimal" autocomplete="off" placeholder="1"></div></div></div>
+      <div class="area-out" id="ckHArea"></div>
+      <div class="g3 row"><div><label class="lbl" for="iCkRm" data-t="ckRooms"></label><div class="fld"><input id="iCkRm" data-s="chk.rooms" inputmode="decimal" autocomplete="off" placeholder=""></div></div><div><label class="lbl" for="iCkBd" data-t="ckBed"></label><div class="fld"><input id="iCkBd" data-s="chk.bed" inputmode="decimal" autocomplete="off" placeholder=""></div></div><div><label class="lbl" for="iCkBt" data-t="ckBath"></label><div class="fld"><input id="iCkBt" data-s="chk.bath" inputmode="decimal" autocomplete="off" placeholder=""></div></div></div>
+      <div class="row"><label class="lbl" for="iCkAge" data-t="ckAge"></label><div class="fld"><input id="iCkAge" data-s="chk.age" inputmode="decimal" autocomplete="off" placeholder=""></div></div>
+      <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
+      <label class="lbl" data-t="ckHousePh"></label>
+      <div class="phs" id="ckHousePhs"></div>
+      <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="housePh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="housePh" hidden></label></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></div><h2 data-t="ckExtras"></h2></div>
+    <div class="exl" id="ckExList"></div>
+    <div class="g2 row" style="grid-template-columns:1fr auto"><div class="fld"><input id="iCkExNew" autocomplete="off"></div><button class="btn alt sm" style="margin-top:0;min-width:96px" id="ckExAdd"><span>＋</span><span data-t="ckExAdd"></span></button></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg></div><h2 data-t="ckPrice"></h2></div>
+    <div class="row"><label class="lbl" for="iCkAsk" data-t="ckAsk"></label><div class="fld"><input id="iCkAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
+    <div class="row"><label class="lbl" for="iCkEst" data-t="ckEst"></label><div class="fld"><input id="iCkEst" data-s="chk.est" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
+    <button class="btn alt sm" id="ckEstBtn"><span>🧮</span><span data-t="ckEstFrom"></span></button>
+    <label class="lbl" style="margin-top:12px" data-t="ckCom"></label>
+    <div class="seg" id="ckComSeg" style="margin-bottom:8px"><button data-v="%">%</button><button data-v="amt" data-t="amount"></button></div>
+    <div class="fld"><input id="iCkCom" data-s="chk.com" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="ckComU"></span></div>
+    <div class="area-out" id="ckComOut"></div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkNote" data-t="custNote"></label><div class="fld"><textarea id="iCkNote" data-s="chk.note" rows="2"></textarea></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h2 data-t="ckSummary"></h2><button class="chip" id="ckLangBtn" style="margin-left:auto"></button></div>
+    <div class="msg" id="ckMsg"></div>
+    <div class="btns"><button class="btn" id="ckCopy"><span data-t="copy"></span></button><button class="btn alt" id="ckShare"><span data-t="ckShare"></span></button></div>
+    <button class="btn" id="ckSave"></button>
+    <div class="btns"><button class="btn alt sm" id="ckToCalc"><span>🧮</span><span data-t="ckToCalc"></span></button><button class="btn alt sm" id="ckNew"><span>＋</span><span data-t="ckNew"></span></button></div>
+    <p class="hint" data-t="ckPhNote"></p>
+  </div>
+</section>
 <!-- SAVED VIEW -->
 <section class="view" id="v-saved">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h2 data-t="saved"></h2></div>
     <div class="list" id="savedList"></div>
+  </div>
+  <div class="card" id="chkListCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="ckList"></h2></div>
+    <div class="list" id="chkList"></div>
   </div>
   <div class="card" id="custListCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-4.8-5-5.3"/></svg></div><h2 data-t="custList"></h2></div>
@@ -432,6 +516,7 @@ label.btn{cursor:pointer}
   <button data-v="land" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-t="nLand"></span></button>
   <button data-v="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="nLoc"></span></button>
   <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
+  <button data-v="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg><span data-t="nChk"></span></button>
   <button data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
 </nav>
 
@@ -506,6 +591,110 @@ label.btn{cursor:pointer}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
+nChk:["ກວດຊັບ","ตรวจทรัพย์","Check"],
+chkTitle:["ກວດຊັບກ່ອນຮັບຂາຍ","ตรวจสอบทรัพย์ก่อนรับขาย","Property check before listing"],
+ckAgent:["ຊື່ຄົນຮັບ","ชื่อคนรับ","Taken by"],
+ckOwner:["ຊື່ເຈົ້າຂອງ","ชื่อเจ้าของ","Owner's name"],
+ckPhone:["ເບີໂທເຈົ້າຂອງ","เบอร์โทรเจ้าของ","Owner's phone"],
+ckDeedNo:["ເລກໃບຕາດິນ","เลขโฉนด","Title deed number"],
+ckDeedPh:["ຮູບໃບຕາດິນ","รูปโฉนด","Title deed photos"],
+ckCam:["ຖ່າຍຮູບ","ถ่ายรูป","Take photo"],
+ckGal:["ເລືອກຈາກຄັງຮູບ","เลือกจากแกลเลอรี","From gallery"],
+ckLoc:["ຕຳແໜ່ງຊັບ","ตำแหน่งทรัพย์","Property location"],
+ckGetLoc:["ເອົາຕຳແໜ່ງຕອນນີ້","ใช้ตำแหน่งตอนนี้","Use my position"],
+ckNoLoc:["ຍັງບໍ່ມີຕຳແໜ່ງ. ຢືນຢູ່ທີ່ດິນ ແລ້ວກົດປຸ່ມ.","ยังไม่มีตำแหน่ง ยืนที่ทรัพย์แล้วกดปุ่ม","No position yet. Stand at the property and tap the button."],
+ckProp:["ລາຍລະອຽດດິນ ແລະ ເຮືອນ","รายละเอียดที่ดินและบ้าน","Land and house details"],
+ckLand:["ດິນເປົ່າ","ที่ดินเปล่า","Land only"],
+ckHouse:["ດິນ + ເຮືອນ","ที่ดินพร้อมบ้าน","Land with house"],
+ckLandSec:["ດິນ","ที่ดิน","Land"],
+ckHouseSec:["ເຮືອນ","บ้าน","House"],
+ckAreaDoc:["ເນື້ອທີ່ຕາມໃບຕາດິນ","เนื้อที่ตามโฉนด","Area on the deed"],
+ckAreaReal:["ເນື້ອທີ່ວັດຈິງ","เนื้อที่วัดจริง","Measured area"],
+ckUseMeas:["ໃຊ້ຄ່າທີ່ວັດໄວ້ (ຍ່າງວັດ / ຮູບໃບຕາດິນ)","ใช้ค่าที่วัดไว้ (เดินวัด / รูปโฉนด)","Use my measurement (walk / deed photo)"],
+ckNoMeas:["ຍັງບໍ່ມີຄ່າທີ່ວັດ. ວັດໄດ້ຢູ່ໜ້າທີ່ຕັ້ງ.","ยังไม่มีค่าที่วัด วัดได้ที่หน้าตำแหน่ง","Nothing measured yet. Measure on the Location page."],
+length:["ຍາວ","ยาว","Length"],
+flU:["ຊັ້ນ","ชั้น","floors"],
+ckRoad:["ທາງເຂົ້າ","ทางเข้า","Access road"],
+rdPaved:["ທາງປູຢາງ/ຄອນກຣີດ","ถนนลาดยาง/คอนกรีต","Paved"],
+rdGravel:["ທາງລູກຮັງ","ถนนลูกรัง","Gravel"],
+rdDirt:["ທາງດິນ","ทางดิน","Dirt"],
+rdNone:["ບໍ່ມີທາງ","ไม่มีทางเข้า","No access"],
+ckPower:["ໄຟຟ້າ","ไฟฟ้า","Electricity"],
+yes:["ມີ","มี","Yes"],
+no:["ບໍ່ມີ","ไม่มี","No"],
+ckWater:["ນ້ຳ","น้ำ","Water"],
+wtTap:["ນ້ຳປະປາ","น้ำประปา","Mains water"],
+wtWell:["ນ້ຳບໍ່","น้ำบ่อ","Well"],
+wtNone:["ບໍ່ມີ","ไม่มี","None"],
+ckFlood:["ນ້ຳຖ້ວມ","น้ำท่วม","Flooding"],
+flNo:["ບໍ່ຖ້ວມ","ไม่ท่วม","Never"],
+flSome:["ຖ້ວມບາງປີ","ท่วมบางปี","Some years"],
+flYes:["ຖ້ວມທຸກປີ","ท่วมทุกปี","Every year"],
+ckRooms:["ຫ້ອງທັງໝົດ","ห้องทั้งหมด","Total rooms"],
+ckBed:["ຫ້ອງນອນ","ห้องนอน","Bedrooms"],
+ckBath:["ຫ້ອງນ້ຳ","ห้องน้ำ","Bathrooms"],
+ckAge:["ອາຍຸເຮືອນ (ປີ)","อายุบ้าน (ปี)","House age (years)"],
+ckCond:["ສະພາບເຮືອນ","สภาพบ้าน","Condition"],
+cdGood:["ດີ","ดี","Good"],
+cdOk:["ພໍໃຊ້","พอใช้","Fair"],
+cdFix:["ຕ້ອງສ້ອມ","ต้องซ่อม","Needs repair"],
+ckHousePh:["ຮູບເຮືອນ","รูปบ้าน","House photos"],
+ckExtras:["ຂອງແຖມ","ของแถม","Extras included"],
+ckExAdd:["ເພີ່ມ","เพิ่ม","Add"],
+ckExPh:["ພິມຂອງແຖມອື່ນ ແລ້ວກົດເພີ່ມ","พิมพ์ของแถมอื่น แล้วกดเพิ่ม","Type another extra, then tap Add"],
+exFurn:["ເຟີນິເຈີ","เฟอร์นิเจอร์","Furniture"],
+exAir:["ແອ","แอร์","Air conditioner"],
+exHeater:["ເຄື່ອງເຮັດນ້ຳອຸ່ນ","เครื่องทำน้ำอุ่น","Water heater"],
+exTank:["ຖັງນ້ຳ","ถังเก็บน้ำ","Water tank"],
+exPump:["ປໍ້ານ້ຳ","ปั๊มน้ำ","Water pump"],
+exFridge:["ຕູ້ເຢັນ","ตู้เย็น","Fridge"],
+exWasher:["ເຄື່ອງຊັກຜ້າ","เครื่องซักผ้า","Washing machine"],
+exTV:["ໂທລະທັດ","ทีวี","TV"],
+exBed:["ຕຽງ","เตียง","Bed"],
+exSofa:["ໂຊຟາ","โซฟา","Sofa"],
+exCurtain:["ຜ້າມ່ານ","ผ้าม่าน","Curtains"],
+exKitchen:["ຊຸດຄົວ","ชุดครัว","Kitchen set"],
+ckPrice:["ລາຄາ","ราคา","Price"],
+ckAsk:["ລາຄາທີ່ເຈົ້າຂອງຕ້ອງການ","ราคาที่เจ้าของต้องการ","Owner's asking price"],
+ckEst:["ລາຄາປະເມີນ","ราคาประเมิน","Estimated price"],
+ckEstFrom:["ເອົາລາຄາຈາກໜ້າຄຳນວນ","ดึงราคาจากหน้าคำนวณ","Take the price from Calculate"],
+ckNoEst:["ໜ້າຄຳນວນຍັງບໍ່ມີລາຄາ","หน้าคำนวณยังไม่มีราคา","Calculate has no price yet"],
+ckCom:["ຄ່ານາຍໜ້າ","ค่านายหน้า","Commission"],
+ckComIs:["ຄ່ານາຍໜ້າ ≈ {p}","ค่านายหน้า ≈ {p}","Commission ≈ {p}"],
+ckSummary:["ຂໍ້ຄວາມສະຫຼຸບ","ข้อความสรุป","Summary"],
+ckShare:["ແບ່ງປັນພ້ອມຮູບ","แชร์พร้อมรูป","Share with photos"],
+ckSaveBtn:["💾 ບັນທຶກການກວດ","💾 บันทึกการตรวจ","💾 Save check"],
+ckUpdBtn:["💾 ບັນທຶກການແກ້ໄຂ","💾 บันทึกการแก้ไข","💾 Save changes"],
+ckEditing:["ກຳລັງແກ້ໄຂ: {n}","กำลังแก้ไข: {n}","Editing: {n}"],
+ckToCalc:["ສົ່ງໄປໜ້າຄຳນວນ","ส่งไปหน้าคำนวณ","Send to Calculate"],
+ckNew:["ເລີ່ມໃໝ່","เริ่มใหม่","New check"],
+ckAskNew:["ລ້າງຟອມເພື່ອເລີ່ມໃໝ່ບໍ? (ລາຍການທີ່ບັນທຶກແລ້ວບໍ່ຫາຍ)","ล้างฟอร์มเพื่อเริ่มใหม่ไหม (รายการที่บันทึกแล้วไม่หาย)","Clear the form to start over? (Saved checks stay.)"],
+ckNeed:["ໃສ່ຊື່ເຈົ້າຂອງ ຫຼື ເບີໂທກ່ອນ","ใส่ชื่อหรือเบอร์โทรเจ้าของก่อน","Enter the owner's name or phone first"],
+ckPhNote:["ຮູບເກັບໄວ້ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ. ປຸ່ມ ແບ່ງປັນພ້ອມຮູບ ສົ່ງຂໍ້ຄວາມ ແລະ ຮູບໄປແອັບອື່ນໄດ້.","รูปเก็บไว้ในมือถือเครื่องนี้เท่านั้น ปุ่ม แชร์พร้อมรูป ส่งข้อความและรูปไปแอปอื่นได้","Photos stay on this phone. Share with photos sends the text and photos to another app."],
+ckList:["ຊັບທີ່ກວດແລ້ວ","ทรัพย์ที่ตรวจแล้ว","Checked properties"],
+ckNone:["ຍັງບໍ່ມີ. ບັນທຶກໄດ້ຢູ່ໜ້າ ກວດຊັບ.","ยังไม่มี บันทึกได้ที่หน้าตรวจทรัพย์","None yet. Save one on the Check page."],
+ckAskDel:["ລຶບການກວດນີ້ ແລະ ຮູບຂອງມັນບໍ?","ลบรายการตรวจนี้และรูปของมันไหม","Delete this check and its photos?"],
+ckSent:["ສົ່ງໄປໜ້າຄຳນວນແລ້ວ","ส่งไปหน้าคำนวณแล้ว","Sent to Calculate"],
+ckPhFull:["ບັນທຶກຮູບບໍ່ໄດ້ (ບ່ອນເກັບເຕັມ?)","บันทึกรูปไม่ได้ (ที่เก็บเต็ม?)","Couldn't keep the photo (storage full?)"],
+sHead:["📋 ກວດຊັບກ່ອນຮັບຂາຍ · {d}","📋 ตรวจสอบทรัพย์ก่อนรับขาย · {d}","📋 Property check · {d}"],
+sAgent:["ຄົນຮັບ: {v}","ผู้รับ: {v}","Taken by: {v}"],
+sOwner:["ເຈົ້າຂອງ: {v}","เจ้าของ: {v}","Owner: {v}"],
+sPhone:["ໂທ: {v}","โทร: {v}","Phone: {v}"],
+sDeed:["ເລກໃບຕາດິນ: {v}","เลขโฉนด: {v}","Deed no.: {v}"],
+sLoc:["📍 ຕຳແໜ່ງ: {v}","📍 ตำแหน่ง: {v}","📍 Location: {v}"],
+sType:["ປະເພດ: {v}","ประเภท: {v}","Type: {v}"],
+sAreaDoc:["ເນື້ອທີ່ຕາມໃບຕາດິນ: {v}","เนื้อที่ตามโฉนด: {v}","Area on deed: {v}"],
+sAreaReal:["ເນື້ອທີ່ວັດຈິງ: {v}","เนื้อที่วัดจริง: {v}","Measured area: {v}"],
+sDim:["ກວ້າງ × ເລິກ: {v}","กว้าง × ลึก: {v}","Width × depth: {v}"],
+sHouse:["🏠 ເຮືອນ: {v}","🏠 บ้าน: {v}","🏠 House: {v}"],
+sRooms:["ຫ້ອງທັງໝົດ {r} · ຫ້ອງນອນ {b} · ຫ້ອງນ້ຳ {t}","ห้องทั้งหมด {r} · ห้องนอน {b} · ห้องน้ำ {t}","{r} rooms · {b} bedrooms · {t} bathrooms"],
+sAge:["ອາຍຸເຮືອນ {v} ປີ","อายุบ้าน {v} ปี","{v} years old"],
+sExtras:["🎁 ຂອງແຖມ: {v}","🎁 ของแถม: {v}","🎁 Extras: {v}"],
+sAsk:["💰 ລາຄາເຈົ້າຂອງຕ້ອງການ: {v}","💰 ราคาที่เจ้าของต้องการ: {v}","💰 Asking price: {v}"],
+sEst:["ລາຄາປະເມີນ: {v}","ราคาประเมิน: {v}","Estimated price: {v}"],
+sCom:["ຄ່ານາຍໜ້າ: {v}","ค่านายหน้า: {v}","Commission: {v}"],
+sNote:["ໝາຍເຫດ: {v}","หมายเหตุ: {v}","Notes: {v}"],
+sPhotos:["📷 ຮູບໃບຕາດິນ {a} · ຮູບເຮືອນ {b}","📷 รูปโฉนด {a} · รูปบ้าน {b}","📷 Deed photos {a} · House photos {b}"],
 deedTitle:["ວັດຈາກຮູບໃບຕາດິນ","วัดจากรูปโฉนด","Measure from a title deed photo"],
 deedHow:["ຖ່າຍຮູບແຜນຜັງດິນໃນໃບຕາດິນໃຫ້ຕັ້ງຊື່ ບໍ່ອຽງ, ແຕະມຸມຂອງດິນໃນຮູບ, ແລ້ວໃສ່ຄວາມຍາວຈິງຂອງດ້ານໃດໜຶ່ງ. ຮູບຢູ່ໃນໂທລະສັບເທົ່ານັ້ນ ແລະ ໃຊ້ໄດ້ໂດຍບໍ່ມີເນັດ.","ถ่ายรูปผังแปลงในโฉนดให้ตรง ไม่เอียง แตะมุมแปลงบนรูป แล้วใส่ความยาวจริงของด้านใดด้านหนึ่ง รูปอยู่ในมือถือเท่านั้นและใช้ได้แม้ไม่มีเน็ต","Take a straight, flat photo of the plot drawing on the deed, tap the plot's corners on the picture, then enter the real length of any one side. The photo stays on your phone and this works offline."],
 deedPick:["📷 ເລືອກຮູບ ຫຼື ຖ່າຍຮູບໃບຕາດິນ","เลือกรูปหรือถ่ายรูปโฉนด","Choose or take a deed photo"],
@@ -555,7 +744,7 @@ custCopyAll:["ຄັດລອກເປັນຕາຕະລາງ","คัดล
 custEditBtn:["ແກ້ໄຂ","แก้ไข","Edit"],
 custAskDel:["ລຶບລູກຄ້າ {c} ບໍ?","ลบลูกค้า {c} ไหม","Delete customer {c}?"],
 call:["ໂທ","โทร","Call"],
-wa:["WhatsApp","WhatsApp","WhatsApp"],
+waBtn:["WhatsApp","WhatsApp","WhatsApp"],
 waHint:["WhatsApp ຈະເປີດພ້ອມຂໍ້ຄວາມສະຫຼຸບການຜ່ອນ, ທ່ານກົດສົ່ງເອງ.","WhatsApp จะเปิดพร้อมข้อความสรุปการผ่อน คุณกดส่งเอง","WhatsApp opens with the installment summary ready. You press send yourself."],
 monthsU:["ເດືອນ","เดือน","months"],
 waHello:["ສະບາຍດີ {n}","สวัสดี คุณ{n}","Hello {n}"],
@@ -746,14 +935,14 @@ const CUR={LAK:{s:"₭",d:0},THB:{s:"฿",d:2},USD:{s:"$",d:2}};
 const PLACE=["ບ້ານໜອງແຕ່ງເໜືອ, ເມືອງສີໂຄດຕະບອງ, ນະຄອນຫຼວງວຽງຈັນ","บ้านหนองแต่งเหนือ เมืองสีโคดตะบอง นครหลวงเวียงจันทน์","Ban Nong Taeng Neua, Sikhottabong District, Vientiane Capital"];
 const BRAND=["ບ້ານເປັນສຸກ","บ้านเป็นสุข","Baan Pen Suk"];
 const KEY="baanpensuk.landcalc.v1";
-const MSGK=["msgHello","msgStart","msgArea","msgDim","msgPrice","msgLand","msgHouse","msgExtra","msgTotal","msgSplit","msgPay","msgPayRate","msgMap","msgCall","waHello","waCode","waPlot","waPrice","waDown","waTerm","waRate","waMonthly","waAll"];
+const MSGK=["msgHello","msgStart","msgArea","msgDim","msgPrice","msgLand","msgHouse","msgExtra","msgTotal","msgSplit","msgPay","msgPayRate","msgMap","msgCall","waHello","waCode","waPlot","waPrice","waDown","waTerm","waRate","waMonthly","waAll","sHead","sAgent","sOwner","sPhone","sDeed","sLoc","sType","sAreaDoc","sAreaReal","sDim","sHouse","sRooms","sAge","sExtras","sAsk","sEst","sCom","sNote","sPhotos"];
 
 const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  cfg:{rTHB:"",rUSD:"",brand:"",place:"",start:"1,700",phone:"",cc:"856"},
  land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1"},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
- gps:null,walk:[],rec:[],deed:{pts:[],len:{},zoom:1},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],rec:[],chk:null,chks:[],deed:{pts:[],len:{},zoom:1},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
@@ -879,7 +1068,7 @@ function render(){
  const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
- renderPay(c);renderCust(c);renderLoc();renderDeed(true);if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
+ renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
  const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
  document.documentElement.dataset.theme=S.theme==="auto"?"":S.theme;if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
  save();
@@ -984,6 +1173,89 @@ $("dCan").addEventListener("pointerdown",e=>{dDown={x:e.clientX,y:e.clientY,t:Da
 $("dCan").addEventListener("pointercancel",()=>{dDown=null});
 $("dCan").addEventListener("pointerup",e=>{const d=dDown;dDown=null;if(!d||S.editMode)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Date.now()-d.t>800)return;const r=$("dCan").getBoundingClientRect();deedTap(e.clientX-r.left,e.clientY-r.top)});
 
+/* ---------- property check ---------- */
+const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
+if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k]}
+const EXK=["exFurn","exAir","exHeater","exTank","exPump","exFridge","exWasher","exTV","exBed","exSofa","exCurtain","exKitchen"];
+/* photos in IndexedDB */
+let phDB=null;function phOpen(){if(phDB)return phDB;phDB=new Promise((ok,no)=>{try{const r=indexedDB.open("baanpensuk-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return phDB}
+async function phPut(id,blob){const db=await phOpen();return new Promise((ok,no)=>{const tx=db.transaction("p","readwrite");tx.objectStore("p").put(blob,id);tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error)})}
+async function phGet(id){const db=await phOpen();return new Promise(ok=>{const rq=db.transaction("p").objectStore("p").get(id);rq.onsuccess=()=>ok(rq.result||null);rq.onerror=()=>ok(null)})}
+async function phDel(id){try{const db=await phOpen();db.transaction("p","readwrite").objectStore("p").delete(id)}catch(e){}}
+const phURL={};async function phSrc(id){if(phURL[id])return phURL[id];const b=await phGet(id);if(!b)return"";phURL[id]=URL.createObjectURL(b);return phURL[id]}
+function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*r);cv.height=Math.round(im.naturalHeight*r);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):no(),"image/jpeg",.8)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+async function addPhotos(field,files){for(const f of files){try{const b=await shrink(f,1600);const id="ph"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await phPut(id,b);S.chk[field].push(id)}catch(e){toast(t("ckPhFull"))}}save();renderChk()}
+const inRec=id=>S.chks.some(r=>(r.deedPh||[]).concat(r.housePh||[]).includes(id));
+function drawPhs(el,field){const ids=S.chk[field]||[];const key=ids.join(",");if(el.dataset.k===key)return;el.dataset.k=key;
+ el.innerHTML=ids.map(id=>`<div><img data-phid="${id}" alt=""><button data-phdel="${field}" data-id="${id}">×</button></div>`).join("");
+ qa("img[data-phid]",el).forEach(im=>phSrc(im.dataset.phid).then(u=>{if(u)im.src=u}))}
+const ckMoney=(v,cur,ml)=>{const x=num(v);if(!(x>0))return"";const c=CUR[cur||S.cur];const d=c.d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(cur||S.cur,ml)};
+function ckCom(C){const base=num(C.ask)>0?num(C.ask):num(C.est);const v=num(C.com);if(!(v>0))return 0;return C.comMode==="%"?base*v/100:v}
+function ckSummary(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];const a=v=>{const x=num(v);return x>0?fmt(x,2)+" "+T("m2")+" ("+thaiUnitsL(x,ml)+")":""};
+ o.push(fill(T("sHead"),{d:new Date(C.at||Date.now()).toLocaleDateString(ml==="en"?"en-GB":ml==="lo"?"lo-LA":"th-TH")}));
+ if(C.agent)o.push(fill(T("sAgent"),{v:C.agent}));
+ if(C.owner)o.push(fill(T("sOwner"),{v:C.owner}));
+ if(C.phone)o.push(fill(T("sPhone"),{v:C.phone}));
+ if(C.deedNo)o.push(fill(T("sDeed"),{v:C.deedNo}));
+ if(C.gps)o.push(fill(T("sLoc"),{v:mapUrl(C.gps.lat,C.gps.lon)}));
+ o.push(fill(T("sType"),{v:T(C.type==="house"?"ckHouse":"ckLand")}));
+ if(a(C.areaDoc))o.push(fill(T("sAreaDoc"),{v:a(C.areaDoc)}));
+ if(a(C.areaReal))o.push(fill(T("sAreaReal"),{v:a(C.areaReal)}));
+ if(num(C.w)>0&&num(C.d)>0)o.push(fill(T("sDim"),{v:fmt(num(C.w),2)+" × "+fmt(num(C.d),2)+" "+T("m")}));
+ const lf=[["ckRoad",C.road],["ckPower",C.power],["ckWater",C.water],["ckFlood",C.flood]].filter(x=>x[1]).map(x=>T(x[0])+": "+T(x[1]));if(lf.length)o.push(lf.join(" · "));
+ if(C.type==="house"){const h=[];if(num(C.hw)>0&&num(C.hl)>0){const fl=Math.max(1,Math.round(num(C.fl))||1);h.push(fmt(num(C.hw),2)+"×"+fmt(num(C.hl),2)+" "+T("m")+", "+fl+" "+T("flU")+" ("+fmt(num(C.hw)*num(C.hl)*fl,2)+" "+T("m2")+")")}
+  if(C.cond)h.push(T("ckCond")+": "+T(C.cond));if(h.length)o.push(fill(T("sHouse"),{v:h.join(" · ")}));
+  if(has(C.rooms)||has(C.bed)||has(C.bath))o.push(fill(T("sRooms"),{r:has(C.rooms)?fmt(num(C.rooms),0):"–",b:has(C.bed)?fmt(num(C.bed),0):"–",t:has(C.bath)?fmt(num(C.bath),0):"–"}));
+  if(has(C.age))o.push(fill(T("sAge"),{v:fmt(num(C.age),0)}))}
+ const ex=EXK.filter(k=>C.ex[k]).map(k=>T(k)).concat((C.exC||[]).filter(x=>x.on&&x.n).map(x=>x.n));if(ex.length)o.push(fill(T("sExtras"),{v:ex.join(", ")}));
+ if(num(C.ask)>0)o.push(fill(T("sAsk"),{v:ckMoney(C.ask,C.cur,ml)}));
+ if(num(C.est)>0)o.push(fill(T("sEst"),{v:ckMoney(C.est,C.cur,ml)}));
+ const cm=ckCom(C);if(cm>0)o.push(fill(T("sCom"),{v:(C.comMode==="%"?fmt(num(C.com))+"% = ":"")+ckMoney(cm,C.cur,ml)}));
+ if(C.note)o.push(fill(T("sNote"),{v:C.note}));
+ const pa=(C.deedPh||[]).length,pb=(C.housePh||[]).length;if(pa||pb)o.push(fill(T("sPhotos"),{a:pa,b:pb}));
+ return o.join("\n")}
+function thaiUnitsL(a,ml){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai",ml)} ${ngan} ${t("ngan",ml)} ${fmt(wa,1)} ${t("wa",ml)}`}
+function renderChk(){const C=S.chk;if(!$("v-chk"))return;
+ qa("#ckTypeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===C.type));
+ qa("#ckComSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===C.comMode));
+ qa("[data-chk]").forEach(b=>b.classList.toggle("on",C[b.dataset.chk]===b.dataset.v));
+ $("ckHouseBox").classList.toggle("hide",C.type!=="house");
+ qa(".cku").forEach(e=>e.textContent=curName(C.cur||S.cur));$("ckComU").textContent=C.comMode==="%"?"%":curName(C.cur||S.cur);
+ const g=C.gps;$("ckGps").innerHTML=g?`<b>${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}</b>${g.acc?` <span style="color:var(--mut)">±${fmt(g.acc,0)} ${esc(t("m"))}</span>`:""}`:`<span style="color:var(--mut)">${esc(t("ckNoLoc"))}</span>`;
+ const ar=num(C.areaReal)>0?num(C.areaReal):num(C.areaDoc);$("ckAreaConv").innerHTML=ar>0?`${esc(thaiUnits(ar))}`:"";$("ckAreaConv").classList.toggle("hide",!(ar>0));
+ const ha=num(C.hw)*num(C.hl)*(Math.max(1,Math.round(num(C.fl))||1));$("ckHArea").textContent=ha>0?fmt(ha,2)+" "+t("m2"):"";$("ckHArea").classList.toggle("hide",!(ha>0));
+ const cm=ckCom(C);$("ckComOut").textContent=cm>0?fill(t("ckComIs"),{p:ckMoney(cm,C.cur)}):"";$("ckComOut").classList.toggle("hide",!(cm>0));
+ const xl=$("ckExList");if(!xl.contains(document.activeElement))xl.innerHTML=EXK.map(k=>`<label><input type="checkbox" data-ex="${k}"${C.ex[k]?" checked":""}><span>${esc(t(k))}</span></label>`).join("")+(C.exC||[]).map((x,i)=>`<label><input type="checkbox" data-exc="${i}"${x.on?" checked":""}><span>${esc(x.n)}</span><button class="xdel" data-exdel="${i}" aria-label="del">×</button></label>`).join("");
+ $("iCkExNew").placeholder=t("ckExPh");
+ drawPhs($("ckDeedPhs"),"deedPh");drawPhs($("ckHousePhs"),"housePh");
+ $("ckLangBtn").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[S.msgLang];
+ $("ckMsg").textContent=ckSummary(C);
+ $("ckSave").textContent=t(C.id?"ckUpdBtn":"ckSaveBtn");
+ const ce=$("chkEditing");ce.classList.toggle("hide",!C.id);ce.textContent=C.id?fill(t("ckEditing"),{n:C.owner||C.deedNo||""}):"";
+}
+function renderChkList(){const el=$("chkList");if(!el)return;if(!S.chks.length){el.innerHTML=`<div class="empty">${esc(t("ckNone"))}</div>`;return}
+ el.innerHTML=S.chks.map(r=>{const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p><div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}).join("")}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function saveChk(){const C=S.chk;if(!C.owner.trim()&&!C.phone.trim()){toast(t("ckNeed"));return}
+ if(C.agent)S.cfg.agent=C.agent;const now=Date.now();
+ if(C.id){const i=S.chks.findIndex(r=>r.id===C.id);const r=clone(C);if(i>=0){r.at=S.chks[i].at;S.chks[i]=r}else S.chks.unshift(r)}
+ else{C.id="k"+now.toString(36);C.at=now;S.chks.unshift(clone(C))}
+ try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}
+ toast(t("savedOk"));render()}
+async function shareChk(C){const text=ckSummary(C);const ids=(C.deedPh||[]).concat(C.housePh||[]);
+ try{if(ids.length&&navigator.canShare){const files=[];for(const [i,id] of ids.entries()){const b=await phGet(id);if(b)files.push(new File([b],"photo-"+(i+1)+".jpg",{type:"image/jpeg"}))}if(files.length&&navigator.canShare({files})){await navigator.share({text,files});return}}
+  if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ copyText(text)}
+function chkToCalc(C){const ar=num(C.areaReal)>0?C.areaReal:C.areaDoc;if(num(ar)>0){S.land.mode="doc";S.land.area=fmt(num(ar),2)}
+ if(num(C.w)>0&&num(C.d)>0&&!(num(ar)>0)){S.land.mode="rect";S.land.w=C.w;S.land.d=C.d}
+ if(C.type==="house"&&num(C.hw)>0&&num(C.hl)>0){S.house.on=true;S.house.w=C.hw;S.house.l=C.hl;S.house.fl=C.fl||"1";if(has(C.age))S.house.age=C.age}else if(C.type==="land")S.house.on=false;
+ S.view="land";syncInputs();render();scrollTop();toast(t("ckSent"))}
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.dataset&&el.dataset.ph){const f=[...(el.files||[])];el.value="";if(f.length)addPhotos(el.dataset.ph,f);return}
+ if(el.dataset&&el.dataset.ex){S.chk.ex[el.dataset.ex]=el.checked;save();renderChk();return}
+ if(el.dataset&&el.dataset.exc!=null){const x=S.chk.exC[+el.dataset.exc];if(x){x.on=el.checked;save();renderChk()}return}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="iCkExNew"){e.preventDefault();$("ckExAdd").click()}});
+
 /* ---------- customers ---------- */
 const custCodeOf=n=>"BPS-"+String(n).padStart(3,"0");
 function nextCustCode(){let n=Math.max(1,S.custSeq|0);const used=new Set(S.custs.map(r=>r.code));while(used.has(custCodeOf(n)))n++;return custCodeOf(n)}
@@ -1020,7 +1292,7 @@ function renderCustList(){
  if(!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("custNone"))}</div>`;$("custCopyAll").classList.add("hide");return}
  $("custCopyAll").classList.remove("hide");
  const mo=(r,x)=>{const d=CUR[r.cur].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(r.cur)};
- el.innerHTML=S.custs.filter(r=>custMatch(r,q)).map(r=>`<div class="item"><h4><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}</h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("wa"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button><button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`).join("")||`<div class="empty">—</div>`;
+ el.innerHTML=S.custs.filter(r=>custMatch(r,q)).map(r=>`<div class="item"><h4><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}</h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("waBtn"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button><button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`).join("")||`<div class="empty">—</div>`;
 }
 const CUST_COLS=["code","date","name","phone","plot","price","down","months","rate","monthly","total","cur","note"];
 function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custPhone"),t("custPlot"),t("payAmt"),t("downAmt"),t("months"),t("rate"),t("monthly"),t("paidAll"),"Currency",t("custNote")];
@@ -1158,9 +1430,22 @@ document.addEventListener("click",e=>{
  if(seg==="themeSeg"){S.theme=b.dataset.v;syncInputs();render();return}
  if(seg==="downSeg"){S.pay.dmode=b.dataset.v;syncInputs();render();return}
  if(seg==="curSeg"){const to=b.dataset.v,from=S.cur;if(to===from)return;const f=conv(1,from,to);
-  if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base)}else toast(t("noRate"));
+  if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base);if(S.chk.cur===from){S.chk.ask=cv(S.chk.ask);S.chk.est=cv(S.chk.est);if(S.chk.comMode==="amt")S.chk.com=cv(S.chk.com);S.chk.cur=to}}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
+ if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();return}
+ if(b.dataset.phdel){const f=b.dataset.phdel,id=b.dataset.id;S.chk[f]=S.chk[f].filter(x=>x!==id);if(!inRec(id))phDel(id);render();return}
+ if(b.dataset.exdel!=null){S.chk.exC.splice(+b.dataset.exdel,1);render();return}
+ if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
+ if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
+ const ka=b.dataset.kact;
+ if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
+  if(ka==="open"){S.chk=clone(r);const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];S.view="chk";syncInputs();render();scrollTop()}
+  if(ka==="copy")copyText(ckSummary(r));
+  if(ka==="call")custCall({phone:r.phone,cc:S.cfg.cc});
+  if(ka==="nav")openUrl(`https://www.google.com/maps/dir/?api=1&destination=${r.gps.lat},${r.gps.lon}`);
+  if(ka==="del")ask(t("ckAskDel"),()=>{S.chks=S.chks.filter(x=>x.id!==r.id);(r.deedPh||[]).concat(r.housePh||[]).forEach(id=>{if(!inRec(id)&&!S.chk.deedPh.concat(S.chk.housePh).includes(id))phDel(id)});if(S.chk.id===r.id)S.chk.id=null;render()});
+  return}
  const ca=b.dataset.cact;
  if(ca){const r=S.custs.find(x=>x.code===b.dataset.code);if(!r)return;
   if(ca==="call")custCall(r);
@@ -1210,6 +1495,18 @@ document.addEventListener("click",e=>{
   case"useWalk":{const info=polyInfo(S.walk);if(!info||S.walk.length<3){toast(t("needCorners"));break}S.land.mode="doc";S.land.area=fmt(info.area,2);S.view="land";syncInputs();render();scrollTop();break}
   case"searchBtn":{const q=$("iSearch").value.trim();if(q)openUrl("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q));break}
   case"custSave":saveCust();break;
+  case"ckCall":custCall({phone:S.chk.phone,cc:S.cfg.cc});break;
+  case"ckGpsBtn":b.disabled=true;getPos(p=>{b.disabled=false;if(p){S.chk.gps=p;render()}});break;
+  case"ckGpsMap":if(S.chk.gps)openUrl(mapUrl(S.chk.gps.lat,S.chk.gps.lon));else toast(t("ckNoLoc"));break;
+  case"ckUseMeas":{let a=0;try{const di=deedInfo();if(deedImg&&S.deed.pts.length>=3&&di.k)a=di.area}catch(e){}if(!a&&S.walk.length>=3){const pi=polyInfo(S.walk);if(pi)a=pi.area}if(a>0){S.chk.areaReal=fmt(a,2);syncInputs();render()}else toast(t("ckNoMeas"));break}
+  case"ckEstBtn":{const c=calc();if(c.total>0){S.chk.est=fmtInput(String(Math.round(c.total*100)/100));S.chk.cur=S.cur;syncInputs();render()}else toast(t("ckNoEst"));break}
+  case"ckExAdd":{const v=$("iCkExNew").value.trim();if(v){S.chk.exC.push({n:v,on:true});$("iCkExNew").value="";render()}break}
+  case"ckLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
+  case"ckCopy":copyText(ckSummary(S.chk));break;
+  case"ckShare":shareChk(S.chk);break;
+  case"ckSave":saveChk();break;
+  case"ckToCalc":chkToCalc(S.chk);break;
+  case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
   case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save()}break;
@@ -1238,7 +1535,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.12-7";
+const APP_VER="2026.12.12-8";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
