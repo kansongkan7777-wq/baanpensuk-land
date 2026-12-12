@@ -328,6 +328,7 @@ nav button.on{color:var(--g);background:var(--soft)}
 <section class="view" id="v-pay">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h2 data-t="payTitle"></h2></div>
+    <div class="row"><label class="lbl" for="iPayBase" data-t="payAmt"></label><div class="fld"><input id="iPayBase" data-s="pay.base" data-money="1" inputmode="decimal" autocomplete="off"><span class="u" id="payBaseU"></span></div></div>
     <div class="area-out" id="payBase"></div>
     <div class="row" style="margin-top:14px">
       <label class="lbl" for="iDown" data-t="down"></label>
@@ -522,6 +523,9 @@ searchPh:["ຊື່ບ້ານ, ເມືອງ ຫຼື ສະຖານທ�
 searchMap:["ຄົ້ນຫາໃນ Google Maps","ค้นหาใน Google Maps","Search in Google Maps"],
 needNet:["ຕ້ອງມີເນັດ","ต้องมีเน็ต","Needs internet"],
 payTitle:["ຄິດເງິນຜ່ອນ","คำนวณผ่อนชำระ","Installment plan"],
+payAmt:["ລາຄາທີ່ຈະຜ່ອນ","ราคาที่จะผ่อน","Price to pay in installments"],
+payFromCalc:["ປ່ອຍຫວ່າງ = ໃຊ້ຍອດຈາກໜ້າຄຳນວນ","เว้นว่าง = ใช้ยอดจากหน้าคำนวณ","Leave blank to use the total from Calculate"],
+payNeed:["ໃສ່ລາຄາທີ່ຈະຜ່ອນກ່ອນ ຫຼື ຄິດລາຄາໃນໜ້າຄຳນວນ","ใส่ราคาที่จะผ่อนก่อน หรือคิดราคาในหน้าคำนวณ","Enter the price first, or work out a price on Calculate"],
 payBase:["ຍອດທີ່ຄິດ (ຈາກໜ້າຄຳນວນ)","ยอดที่คิด (จากหน้าคำนวณ)","Amount (from Calculate)"],
 down:["ເງິນດາວ","เงินดาวน์","Down payment"],
 amount:["ຈຳນວນເງິນ","จำนวนเงิน","Amount"],
@@ -598,7 +602,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  cfg:{rTHB:"",rUSD:"",brand:"",place:"",start:"1,700",phone:""},
  land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1"},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
- pay:{dmode:"%",down:"",months:"12",rate:"0",inMsg:false},
+ pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
  gps:null,walk:[],rec:[],msgMap:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
@@ -611,8 +615,9 @@ const $=id=>document.getElementById(id);
 const qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const t=(k,lang)=>{lang=lang||S.lang;const cu=S.custom&&S.custom[lang];if(cu&&typeof cu[k]==="string"&&cu[k].trim()!=="")return cu[k];const v=K[k];if(!v)return k;return v[LI[lang]]};
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
-const num=v=>{const x=parseFloat(String(v==null?"":v).replace(/[,\s]/g,""));return isFinite(x)?x:0};
-const has=v=>String(v==null?"":v).replace(/[,\s]/g,"")!=="" && isFinite(parseFloat(String(v).replace(/[,\s]/g,"")));
+const normNum=v=>{let t=String(v==null?"":v).replace(/[\u0ED0-\u0ED9]/g,d=>String(d.charCodeAt(0)-0x0ED0)).replace(/[\u0E50-\u0E59]/g,d=>String(d.charCodeAt(0)-0x0E50)).replace(/[\s\u00a0]/g,"");if(t.indexOf(".")<0&&/^-?\d+,\d{1,2}$/.test(t))t=t.replace(",",".");return t.replace(/,/g,"")};
+const num=v=>{const x=parseFloat(normNum(v));return isFinite(x)?x:0};
+const has=v=>{const t=normNum(v);return t!==""&&isFinite(parseFloat(t))};
 const fmt=(x,d)=>{if(!isFinite(x))return"–";return x.toLocaleString("en-US",{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0})};
 const fmtFix=(x,d)=>x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=(x,cur)=>{cur=cur||S.cur;const c=CUR[cur];const d=c.d&&Math.abs(x)<1e6&&Math.round(x)!==x?2:0;return fmtFix(x,d)+" "+curName(cur)};
@@ -740,7 +745,7 @@ function message(c,ml){
   if(H.on&&c.hArea>0){out.push(fill(t("msgLand",ml),{p:m(c.landTot)}));out.push(fill(t("msgHouse",ml),{w:fmt(num(H.w),2),l:fmt(num(H.l),2),f:Math.max(1,Math.round(num(H.fl))||1),a:fmt(c.hArea,2),p:m(c.hNow)}));if(c.extra)out.push(fill(t("msgExtra",ml),{p:m(c.extra)}))}
   if(c.total>0){const o=["LAK","THB","USD"].filter(x=>x!==cur).map(x=>{const v=conv(c.total,cur,x);return v==null?null:m(v,x)}).filter(Boolean);out.push("💰 "+fill(t("msgTotal",ml),{p:m(c.total)})+(o.length?" ("+o.join(" / ")+")":""))}
   if(c.n>1&&c.total>0)out.push(fill(t("msgSplit",ml),{n:c.n,a:fmt(c.area/c.n,2),p:m(c.total/c.n)}));
-  if(P.inMsg&&c.total>0){const q=payCalc(c.total);out.push(fill(t("msgPay",ml),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(t("msgPayRate",ml),{r:fmt(num(P.rate))}):""))}
+  if(P.inMsg&&payTotal(c)>0){const q=payCalc(payTotal(c));out.push(fill(t("msgPay",ml),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(t("msgPayRate",ml),{r:fmt(num(P.rate))}):""))}
  }else{const sp=num(S.cfg.start);if(sp>0)out.push(fill(t("msgStart",ml),{p:fmt(sp)+" "+cnm}))}
  if(S.gps&&S.msgMap)out.push(fill(t("msgMap",ml),{u:mapUrl(S.gps.lat,S.gps.lon)}));
  if(S.cfg.phone)out.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
@@ -780,10 +785,13 @@ window.addEventListener("pointerup",()=>{drag=false});
 (function wave(){let g="";for(let i=0;i<26;i++){const k=i*7;g+=`<path d="M${60+k} 0C${100+k} 60 ${20+k} 120 ${200} ${130+k*.6}"/>`}$("waveG").innerHTML=g})();
 
 /* ---------- pay ---------- */
+function payTotal(c){return has(S.pay.base)&&num(S.pay.base)>0?num(S.pay.base):c.total}
 function renderPay(c){
- $("payBase").innerHTML=c.total>0?`${esc(t("payBase"))}<br><b>${esc(money(c.total))}</b>`:esc(t("fillHint"));
- if(!(c.total>0)){$("payRes").innerHTML="";return}
- const q=payCalc(c.total);
+ const T=payTotal(c),own=has(S.pay.base)&&num(S.pay.base)>0;
+ $("iPayBase").placeholder=c.total>0?fmt(c.total,CUR[S.cur].d):"0";$("payBaseU").textContent=curName(S.cur);
+ $("payBase").innerHTML=own?`<b>${esc(money(T))}</b>`:(c.total>0?`${esc(t("payBase"))}<br><b>${esc(money(c.total))}</b>`:"")+`<div class="hint" style="font-size:13px;color:var(--mut)">${esc(t("payFromCalc"))}</div>`;
+ if(!(T>0)){$("payRes").innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("payNeed"))}</div>`;return}
+ const q=payCalc(T);
  $("payRes").innerHTML=[[t("downAmt"),money(q.down)],[t("loan"),money(q.loan)],[t("monthly")+" ("+q.n+")",money(q.m)],[t("paidAll"),money(q.all)]].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("");
 }
 
@@ -847,7 +855,7 @@ document.addEventListener("click",e=>{
  if(seg==="themeSeg"){S.theme=b.dataset.v;syncInputs();render();return}
  if(seg==="downSeg"){S.pay.dmode=b.dataset.v;syncInputs();render();return}
  if(seg==="curSeg"){const to=b.dataset.v,from=S.cur;if(to===from)return;const f=conv(1,from,to);
-  if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down)}else toast(t("noRate"));
+  if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base)}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
  const act=b.dataset.act;
