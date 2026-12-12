@@ -37,6 +37,9 @@ header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-are
 .hero h1{position:relative;z-index:1;margin:0;font-size:clamp(26px,7.4vw,40px);line-height:1.15;font-weight:800;max-width:15ch}
 .hero p{position:relative;z-index:1;margin:8px 0 0;display:flex;gap:6px;color:var(--mut);max-width:62%;font-size:15px}
 .hero p svg{flex:none;width:20px;height:20px;color:var(--g);margin-top:2px}
+.hero p{cursor:pointer}
+.pencil{flex:none;border:0;background:var(--card,#fff);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;margin-left:2px;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}
+.pencil svg{width:16px!important;height:16px!important;margin:0!important}
 .hero .scene{position:absolute;right:-10px;bottom:0;width:62%;max-width:420px;height:auto}
 main{max-width:720px;margin:-46px auto 0;padding:0 12px;position:relative;z-index:2}
 .view{display:none}.view.on{display:block}
@@ -162,7 +165,7 @@ nav button.on{color:var(--g);background:var(--soft)}
 
 <section class="hero">
   <h1 id="heroTitle" data-t="title"></h1>
-  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span></p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span><button class="pencil" id="placeEditBtn" aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></p>
   <svg class="scene" viewBox="0 0 420 220" aria-hidden="true">
     <path d="M0 150 60 90l50 30 70-70 80 60 60-40 100 70v80H0z" fill="#b9d8a0" opacity=".8"/>
     <path d="M0 170 90 120l80 30 90-50 160 70v50H0z" fill="#9cc97c"/>
@@ -393,6 +396,12 @@ nav button.on{color:var(--g);background:var(--soft)}
   <div id="helpBody"></div>
 </div></div>
 
+<div class="sheet" id="placeSheet"><div>
+  <h3><span data-t="placeLbl"></span><button class="x" data-close>×</button></h3>
+  <div class="fld"><textarea id="iPlaceEdit" rows="3" style="width:100%;border:0;background:transparent;font:inherit;resize:vertical"></textarea></div>
+  <button class="btn" id="placeOk"><span data-t="save"></span></button>
+  <button class="btn alt sm" id="placeDef"><span data-t="placeReset"></span></button>
+</div></div>
 <div class="sheet" id="nameSheet"><div>
   <h3><span data-t="save"></span><button class="x" data-close>×</button></h3>
   <label class="lbl" for="iName" data-t="nameLbl"></label>
@@ -542,6 +551,7 @@ rates:["ອັດຕາແລກປ່ຽນ (ໃສ່ເອງ)","อัตร
 rateNote:["ໃສ່ອັດຕາແລ້ວ ລາຄາຈະແປງໃຫ້ເມື່ອປ່ຽນສະກຸນເງິນ ແລະ ສະແດງສະກຸນອື່ນນຳ","เมื่อกรอกอัตรา ราคาจะถูกแปลงให้เวลาเปลี่ยนสกุลเงิน และแสดงสกุลอื่นด้วย","With rates filled in, prices convert when you switch currency and other currencies are shown too."],
 brandLbl:["ຊື່ຮ້ານ / ເພຈ","ชื่อร้าน / เพจ","Business / page name"],
 placeLbl:["ທີ່ຕັ້ງໂຄງການ","ที่ตั้งโครงการ","Project location"],
+placeReset:["ໃຊ້ຄ່າເລີ່ມຕົ້ນ","ใช้ค่าเริ่มต้น","Use default"],
 startLbl:["ລາຄາເລີ່ມຕົ້ນ ຕໍ່ ຕາແມັດ","ราคาเริ่มต้นต่อ ตร.ม.","Starting price per m²"],
 phoneLbl:["ເບີໂທຕິດຕໍ່ (ໃສ່ໃນຂໍ້ຄວາມ)","เบอร์ติดต่อ (ใส่ในข้อความ)","Contact phone (added to message)"],
 theme:["ສີໜ້າຈໍ","สีหน้าจอ","Screen"],
@@ -890,8 +900,14 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
+function openPlace(){$("iPlaceEdit").value=S.cfg.place||PLACE[LI[S.lang]];openSheet("placeSheet");setTimeout(()=>{try{$("iPlaceEdit").focus()}catch(e){}},50)}
+document.addEventListener("click",e=>{if(S.editMode)return;const tg=e.target;if(!tg.closest)return;
+ if(tg.closest("#placeOk")){S.cfg.place=$("iPlaceEdit").value.trim();save();closeSheets();syncInputs();render();toast(t("savedOk"));return}
+ if(tg.closest("#placeDef")){S.cfg.place="";save();closeSheets();syncInputs();render();return}
+ if(tg.closest(".hero p")){e.preventDefault();openPlace()}});
 applyLang();syncInputs();render();
 }
+
 </script>
 </body>
 </html>
