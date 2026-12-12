@@ -1,0 +1,17 @@
+{
+  "name": "บ้านเป็นสุข คำนวณที่ดิน",
+  "short_name": "บ้านเป็นสุข",
+  "description": "คำนวณราคาที่ดินและบ้าน ใช้ได้แม้ไม่มีเน็ต",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f3",
+  "theme_color": "#0b5e45",
+  "lang": "th",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

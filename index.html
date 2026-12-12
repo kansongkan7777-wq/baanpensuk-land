@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บ้านเป็นสุข คำนวณที่ดิน</title>
+<meta name="claude:search" content="A mobile land price calculator for selling land plots. Enter the area from the title deed or the width and depth of a rectangular plot, an agreed price per square metre, an optional house on the land and its building cost, and it shows the total price, a plot drawing and a ready-to-copy customer message. It also has GPS location and area measuring by walking the corners, an installment calculator, saved records, three languages and three currencies, in a green Thai-Lao countryside style.">
+<meta name="theme-color" content="#0b5e45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="บ้านเป็นสุข">
+<style>
+:root{color-scheme:light;--bg:#f3f6f3;--card:#fff;--ink:#14302a;--mut:#5f716b;--line:#d5dfdb;--soft:#e6f2ec;--g:#0b5e45;--g2:#0e7a59;--acc:#e9a227;--red:#c4402f;--field:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1714;--card:#15221e;--ink:#e7f0ec;--mut:#9fb2ab;--line:#2a3b35;--soft:#1b3129;--field:#101c18;--g:#13865f;--g2:#16a172}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1714;--card:#15221e;--ink:#e7f0ec;--mut:#9fb2ab;--line:#2a3b35;--soft:#1b3129;--field:#101c18;--g:#13865f;--g2:#16a172}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Thai","Noto Sans Lao","Noto Sans Lao UI","Phetsarath OT","Leelawadee UI","Sukhumvit Set",Thonburi,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+:lang(lo) body,body.lo{font-family:"Noto Sans Lao","Noto Sans Lao UI","Phetsarath OT","Saysettha OT","Lao Sangam MN","Noto Sans Thai",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--card);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;flex:1;font-weight:800;font-size:22px;color:var(--g)}
+.brand svg{width:44px;height:38px;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:700;color:var(--ink)}
+.hbtn svg{width:20px;height:20px}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block}
+.dot.on{background:#2fae6f}.dot.off{background:var(--acc)}
+.hero{position:relative;background:linear-gradient(180deg,#eef6e4,#e6f1dc);overflow:hidden;padding:22px 16px 64px}
+:root[data-theme=dark] .hero{background:linear-gradient(180deg,#183223,#13291d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#183223,#13291d)}}
+.hero h1{position:relative;z-index:1;margin:0;font-size:clamp(26px,7.4vw,40px);line-height:1.15;font-weight:800;max-width:15ch}
+.hero p{position:relative;z-index:1;margin:8px 0 0;display:flex;gap:6px;color:var(--mut);max-width:62%;font-size:15px}
+.hero p svg{flex:none;width:20px;height:20px;color:var(--g);margin-top:2px}
+.hero .scene{position:absolute;right:-10px;bottom:0;width:62%;max-width:420px;height:auto}
+main{max-width:720px;margin:-46px auto 0;padding:0 12px;position:relative;z-index:2}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(10,60,40,.05)}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch h2{flex:1;margin:0;font-size:20px;line-height:1.25;font-weight:800}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--g);flex:none}
+.ic svg{width:24px;height:24px}
+.link{border:0;background:none;color:var(--mut);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:15px}
+.link svg{width:20px;height:20px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;border-radius:12px;min-height:48px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;line-height:1.2}
+.seg button svg{width:20px;height:20px;flex:none}
+.seg button.on{background:var(--g);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.lbl{display:block;font-weight:800;margin:4px 0 8px;font-size:16px}
+.fld{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:var(--field);min-height:56px;padding:0 14px;gap:8px}
+.fld:focus-within{border-color:var(--g)}
+.fld input{flex:1;border:0;background:none;outline:none;font-size:18px;min-height:52px;width:100%}
+.fld input::placeholder{color:#9aaba5}
+.fld .u{color:var(--mut);white-space:nowrap;font-size:15px}
+.fld.big input{font-size:26px;font-weight:800}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px}
+.st>button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:22px;font-weight:800;color:var(--g);line-height:1}
+.st .fld{padding:0 10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row{margin-bottom:14px}
+.hint{display:flex;gap:6px;color:var(--mut);font-size:14px;margin:8px 0 0}
+.hint svg{width:18px;height:18px;flex:none;margin-top:2px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);margin-top:10px;font-size:15px}
+.tag b{color:var(--ink)}
+.tag svg{width:20px;height:20px;color:var(--g)}
+.pill{background:var(--soft);color:var(--g);font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
+.conv{color:var(--mut);font-size:14px;margin-top:8px}
+.area-out{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px}
+.area-out b{font-size:22px}
+.steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:10px}
+.steps button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;min-width:44px;padding:0 8px;font-weight:700}
+.steps button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.total{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b5e45,#0a6e52);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px}
+.total .wave{position:absolute;right:-20px;top:0;width:55%;height:100%;opacity:.35;pointer-events:none}
+.total h3{position:relative;margin:0 0 6px;display:flex;gap:10px;align-items:center;font-size:19px}
+.total h3 svg{width:26px;height:26px}
+.total .num{position:relative;font-size:clamp(30px,9vw,44px);font-weight:800;line-height:1.15;word-break:break-word}
+.total .num small{font-size:20px;font-weight:700;margin-left:6px}
+.total .sub{position:relative;opacity:.92;font-size:15px;margin-top:6px}
+.total .lines{position:relative;margin-top:10px;display:grid;gap:4px;font-size:15px}
+.total .lines div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.18);padding-top:4px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px}
+.sw input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:.2s;margin:0}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked{background:var(--g)}.sw input:checked::after{left:23px}
+.sw span{font-weight:700}
+.hide{display:none!important}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.res div{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mut)}
+.res b{display:block;color:var(--ink);font-size:17px}
+.plot{background-color:var(--soft);background-image:radial-gradient(circle,rgba(11,94,69,.22) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:18px;border:1px solid var(--line);padding:8px;text-align:center}
+.plot svg{width:100%;height:auto;max-height:340px;display:block}
+.plot p{margin:0 0 6px;color:var(--mut);font-size:14px}
+.msg{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px;white-space:pre-wrap;font-size:17px;line-height:1.7;font-family:"Noto Sans Lao","Phetsarath OT","Saysettha OT","Lao Sangam MN","Noto Sans Thai",system-ui,sans-serif;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 12px;color:var(--mut);font-size:14px}
+.chip i{width:22px;height:15px;border-radius:3px;display:inline-block;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;border:0;background:var(--g);color:#fff;font-weight:800;font-size:18px;margin-top:12px}
+.btn svg{width:22px;height:22px}
+.btn.alt{background:var(--soft);color:var(--g)}
+.btn.sm{min-height:46px;font-size:16px;margin-top:8px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.foot{display:flex;justify-content:center;gap:8px;color:var(--mut);font-size:14px;padding:6px 10px 18px;text-align:center}
+.foot svg{width:18px;height:18px;flex:none;margin-top:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;font-weight:700;border-radius:12px;line-height:1.2}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--g);background:var(--soft)}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.item h4{margin:0 0 2px;font-size:17px}
+.item p{margin:0;color:var(--mut);font-size:14px}
+.item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item .acts button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-weight:700;color:var(--g)}
+.item .acts button.del{color:var(--red);background:none}
+.empty{color:var(--mut);text-align:center;padding:16px}
+.pts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.coord{font-size:20px;font-weight:800;word-break:break-all}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,20,15,.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 12px;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet .x{border:0;background:var(--soft);width:44px;height:44px;border-radius:12px;font-size:22px;color:var(--ink)}
+.sheet ol{padding-left:22px;margin:6px 0 12px}.sheet li{margin-bottom:6px}
+.sheet .big svg{width:100%;height:auto;max-height:70vh}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14302a;color:#fff;padding:10px 18px;border-radius:999px;z-index:60;opacity:0;transition:.25s;pointer-events:none;font-weight:700;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--g)}
+.editbar{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:40;background:#e9a227;color:#1d1405;border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.editbar span{flex:1}.editbar button{min-height:44px;border:0;border-radius:12px;background:#14302a;color:#fff;font-weight:800;padding:0 16px}
+[contenteditable=true].ed{outline:2px dashed #e9a227;outline-offset:2px;border-radius:4px}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tpls button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mut);font-size:15px;padding:4px}
+.tpls button svg{width:30px;height:24px;flex:none}
+.tpls button.on{border-color:var(--g);background:var(--soft);color:var(--ink);font-weight:800}
+.link.pen{background:var(--soft);color:var(--g);border-radius:12px;padding:0 12px;font-weight:700}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.tools button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--g);font-weight:700;font-size:14px;padding:2px}
+#bigPlot svg{touch-action:none;max-height:60vh}
+.h{cursor:grab}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:430px){#helpBtn span{display:none}#helpBtn{padding:0 10px}.brand{font-size:19px}.brand svg{width:38px;height:33px}}
+@media (min-width:700px){.hero{padding:30px 24px 70px}.hero h1{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 54" aria-hidden="true"><circle cx="50" cy="12" r="9" fill="#f2b33d"/><path d="M4 44c12-10 34-12 58-6v8c-22-6-42-4-58 6z" fill="#5fae3c"/><path d="M8 50c16-9 34-10 54-5v6H8z" fill="#0b5e45"/><path d="M10 26 32 8l22 18" fill="none" stroke="#0b5e45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 24v16h30V24" fill="none" stroke="#0b5e45" stroke-width="5"/><path d="M32 36c-6-4-8-7-6-10 2-2 4-1 6 1 2-2 4-3 6-1 2 3 0 6-6 10z" fill="#e05a44"/></svg>
+    <span id="brandName">บ้านเป็นสุข</span>
+  </div>
+  <span class="dot" id="netDot" title=""></span>
+  <button class="hbtn" id="setBtn" aria-label="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langShort">TH</span></button>
+  <button class="hbtn" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span data-t="help"></span></button>
+</header>
+
+<section class="hero">
+  <h1 id="heroTitle" data-t="title"></h1>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span></p>
+  <svg class="scene" viewBox="0 0 420 220" aria-hidden="true">
+    <path d="M0 150 60 90l50 30 70-70 80 60 60-40 100 70v80H0z" fill="#b9d8a0" opacity=".8"/>
+    <path d="M0 170 90 120l80 30 90-50 160 70v50H0z" fill="#9cc97c"/>
+    <path d="M0 180c120-30 260-20 420-5v45H0z" fill="#7dbb4f"/>
+    <path d="M150 220c20-30 80-40 120-50 30-8 40-12 50-20" fill="none" stroke="#e8c58a" stroke-width="14" stroke-linecap="round"/>
+    <g fill="#5b9a35" opacity=".9"><path d="M0 200h420v20H0z"/></g>
+    <g transform="translate(250 110)"><path d="M-6 40h96v6H-6z" fill="#7a4a22"/><path d="M4 46v20M80 46v20M42 46v20" stroke="#6b3f1c" stroke-width="4"/><path d="M0 18h84v24H0z" fill="#b46d2c"/><path d="M-16 20 42-10l58 30z" fill="#d07a2b"/><path d="M-16 20 42-10l58 30" fill="none" stroke="#8a4b19" stroke-width="3"/><path d="M14 24h14v14H14zM56 24h14v14H56z" fill="#5a3214"/><path d="M84 42l20 22" stroke="#6b3f1c" stroke-width="4"/></g>
+    <g fill="none" stroke="#5a4a2a" stroke-width="4"><path d="M380 200c-4-50 2-80 10-110M200 200c2-40 0-60-6-90"/></g>
+    <g fill="#3f8a34"><path d="M390 90c-20-10-40-6-50 4 18-4 34-2 50-4zM390 90c10-20 30-26 44-20-18 2-32 10-44 20zM390 90c-14-18-12-36-2-46-2 16 0 30 2 46zM390 90c20-4 34 6 40 20-14-10-26-16-40-20z"/><path d="M194 110c-16-8-32-4-40 4 14-3 28-2 40-4zM194 110c8-16 24-20 36-16-14 2-26 8-36 16zM194 110c-10-14-10-28-2-36-2 12 0 24 2 36z"/></g>
+    <circle cx="60" cy="40" r="2" fill="#7a8f6a"/><circle cx="72" cy="34" r="1.6" fill="#7a8f6a"/>
+  </svg>
+</section>
+
+<main>
+<!-- LAND VIEW -->
+<section class="view on" id="v-land">
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div>
+      <h2 data-t="plotInfo"></h2>
+      <button class="link" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button>
+    </div>
+    <div class="seg" id="modeSeg">
+      <button data-v="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-t="byDoc"></span></button>
+      <button data-v="rect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span data-t="byRect"></span></button>
+    </div>
+
+    <div id="docBox">
+      <div class="row">
+        <label class="lbl" for="iArea" data-t="docArea"></label>
+        <div class="fld"><input id="iArea" data-s="land.area" inputmode="decimal" autocomplete="off" data-tp="enterArea"><span class="u" data-t="m2"></span></div>
+      </div>
+    </div>
+
+    <div class="g2 row">
+      <div>
+        <label class="lbl" for="iW" data-t="width"></label>
+        <div class="st" id="wSt"><button data-step="land.w" data-d="-1" aria-label="-">−</button><div class="fld"><input id="iW" data-s="land.w" inputmode="decimal" autocomplete="off" data-tp="enterW"><span class="u" data-t="m"></span></div><button data-step="land.w" data-d="1" aria-label="+">+</button></div>
+      </div>
+      <div>
+        <label class="lbl" for="iD" data-t="depth"></label>
+        <div class="st"><button data-step="land.d" data-d="-1" aria-label="-">−</button><div class="fld"><input id="iD" data-s="land.d" inputmode="decimal" autocomplete="off" data-tp="enterD"><span class="u" data-t="m"></span></div><button data-step="land.d" data-d="1" aria-label="+">+</button></div>
+      </div>
+    </div>
+    <div class="steps"><span data-t="stepBy"></span><span id="stepBtns"></span></div>
+    <p class="hint" id="docHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="drawOnly"></span></p>
+    <div class="area-out" id="areaOut"></div>
+
+    <div id="splitBox" class="row" style="margin-top:14px">
+      <label class="lbl" for="iSplit" data-t="split"></label>
+      <div class="st" style="max-width:260px"><button data-step="land.split" data-d="-1" data-int="1" aria-label="-">−</button><div class="fld"><input id="iSplit" data-s="land.split" inputmode="numeric" autocomplete="off"><span class="u" data-t="plots"></span></div><button data-step="land.split" data-d="1" data-int="1" aria-label="+">+</button></div>
+    </div>
+
+    <hr>
+    <label class="lbl" for="iPrice" data-t="agreed"></label>
+    <div class="fld big"><input id="iPrice" data-s="land.price" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="pUnit"></span></div>
+    <div class="tag" id="startTag"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+      <h2 data-t="houseCard"></h2>
+    </div>
+    <label class="sw"><input type="checkbox" id="iHouseOn" data-s="house.on"><span data-t="hasHouse"></span></label>
+    <div id="houseBox">
+      <div class="g2 row" style="margin-top:10px">
+        <div><label class="lbl" for="iHW" data-t="hWidth"></label><div class="st"><button data-step="house.w" data-d="-1">−</button><div class="fld"><input id="iHW" data-s="house.w" inputmode="decimal" autocomplete="off"><span class="u" data-t="m"></span></div><button data-step="house.w" data-d="1">+</button></div></div>
+        <div><label class="lbl" for="iHL" data-t="hLen"></label><div class="st"><button data-step="house.l" data-d="-1">−</button><div class="fld"><input id="iHL" data-s="house.l" inputmode="decimal" autocomplete="off"><span class="u" data-t="m"></span></div><button data-step="house.l" data-d="1">+</button></div></div>
+      </div>
+      <div class="g2 row">
+        <div><label class="lbl" for="iFl" data-t="floors"></label><div class="st"><button data-step="house.fl" data-d="-1" data-int="1">−</button><div class="fld"><input id="iFl" data-s="house.fl" inputmode="numeric" autocomplete="off"></div><button data-step="house.fl" data-d="1" data-int="1">+</button></div></div>
+        <div><label class="lbl" for="iHA" data-t="hArea"></label><div class="fld"><input id="iHA" data-s="house.area" inputmode="decimal" autocomplete="off" data-tp="auto"><span class="u" data-t="m2"></span></div></div>
+      </div>
+      <div class="row">
+        <label class="lbl" for="iCost" data-t="cost"></label>
+        <div class="fld"><input id="iCost" data-s="house.cost" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="cUnit"></span></div>
+      </div>
+      <div class="g2 row">
+        <div><label class="lbl" for="iAge" data-t="age"></label><div class="fld"><input id="iAge" data-s="house.age" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="yr"></span></div></div>
+        <div><label class="lbl" for="iDep" data-t="dep"></label><div class="fld"><input id="iDep" data-s="house.dep" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
+      </div>
+      <div class="row">
+        <label class="lbl" for="iExtra" data-t="extra"></label>
+        <div class="fld"><input id="iExtra" data-s="house.extra" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="eUnit"></span></div>
+      </div>
+      <div class="res" id="houseRes"></div>
+    </div>
+  </div>
+
+  <div class="total">
+    <svg class="wave" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#9fe0c1" stroke-width=".6" id="waveG"></g></svg>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg><span data-t="totalPrice"></span></h3>
+    <div class="num" id="totNum"></div>
+    <div class="sub" id="totSub"></div>
+    <div class="lines" id="totLines"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <h2 data-t="sim"></h2>
+      <button class="link pen" id="editBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg><span data-t="editShape"></span></button>
+      <button class="link" id="bigBtn" aria-label="full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div class="tpls" id="tpls"></div>
+    <div class="plot" id="plotBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 10h8M8 14h5"/></svg></div>
+      <h2 data-t="msgFor"></h2>
+      <button class="chip" id="msgLangBtn"><i id="flag"></i><span id="msgLangName"></span></button>
+    </div>
+    <div class="msg" id="msgBox" contenteditable="true" spellcheck="false"></div>
+    <p class="hint" data-t="msgEditHint"></p>
+    <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-t="copy"></span></button>
+    <div class="btns">
+      <button class="btn alt sm" id="shareBtn"><span data-t="share"></span></button>
+      <button class="btn alt sm" id="saveBtn"><span data-t="save"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION VIEW -->
+<section class="view" id="v-loc">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h2 data-t="myLoc"></h2></div>
+    <div id="gpsOut" class="empty" data-t="noGps"></div>
+    <button class="btn" id="gpsBtn"><span data-t="findMe"></span></button>
+    <div class="btns">
+      <button class="btn alt sm" id="gpsCopy"><span data-t="copyCoord"></span></button>
+      <button class="btn alt sm" id="gpsMap"><span data-t="openMap"></span></button>
+    </div>
+    <label class="sw" style="margin-top:10px"><input type="checkbox" data-s="msgMap"><span data-t="mapInMsg"></span></label>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="gpsNote"></span></p>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 8 5l9 3 3 11z"/><circle cx="4" cy="18" r="1.5"/><circle cx="8" cy="5" r="1.5"/><circle cx="17" cy="8" r="1.5"/><circle cx="20" cy="19" r="1.5"/></svg></div><h2 data-t="walk"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="walkHow"></p>
+    <div class="plot" id="walkPlot"></div>
+    <ul class="pts" id="walkPts"></ul>
+    <div class="area-out" id="walkOut"></div>
+    <button class="btn" id="cornerBtn"><span data-t="addCorner"></span></button>
+    <div class="btns">
+      <button class="btn alt sm" id="undoBtn"><span data-t="undo"></span></button>
+      <button class="btn alt sm" id="walkClear"><span data-t="clear"></span></button>
+    </div>
+    <button class="btn alt sm" id="useWalk"><span data-t="useArea"></span></button>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h2 data-t="search"></h2></div>
+    <div class="fld"><input id="iSearch" autocomplete="off" data-tp="searchPh"></div>
+    <button class="btn alt sm" id="searchBtn"><span data-t="searchMap"></span></button>
+    <p class="hint" data-t="needNet"></p>
+  </div>
+</section>
+
+<!-- PAY VIEW -->
+<section class="view" id="v-pay">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h2 data-t="payTitle"></h2></div>
+    <div class="area-out" id="payBase"></div>
+    <div class="row" style="margin-top:14px">
+      <label class="lbl" for="iDown" data-t="down"></label>
+      <div class="seg" id="downSeg" style="margin-bottom:8px"><button data-v="%">%</button><button data-v="amt" id="downAmtBtn"></button></div>
+      <div class="fld"><input id="iDown" data-s="pay.down" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="downU"></span></div>
+    </div>
+    <div class="g2 row">
+      <div><label class="lbl" for="iMon" data-t="months"></label><div class="st"><button data-step="pay.months" data-d="-1" data-int="1">−</button><div class="fld"><input id="iMon" data-s="pay.months" inputmode="numeric" autocomplete="off"></div><button data-step="pay.months" data-d="1" data-int="1">+</button></div></div>
+      <div><label class="lbl" for="iRate" data-t="rate"></label><div class="fld"><input id="iRate" data-s="pay.rate" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
+    </div>
+    <div class="res" id="payRes"></div>
+    <label class="sw" style="margin-top:12px"><input type="checkbox" data-s="pay.inMsg"><span data-t="payInMsg"></span></label>
+  </div>
+</section>
+
+<!-- SAVED VIEW -->
+<section class="view" id="v-saved">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h2 data-t="saved"></h2></div>
+    <div class="list" id="savedList"></div>
+  </div>
+</section>
+
+<p class="foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="foot"></span></p>
+</main>
+
+<nav id="nav">
+  <button data-v="land" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-t="nLand"></span></button>
+  <button data-v="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="nLoc"></span></button>
+  <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
+  <button data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
+</nav>
+
+<div class="sheet" id="setSheet"><div>
+  <h3><span data-t="settings"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" data-t="language"></label>
+  <div class="seg" style="--n:3" id="langSeg"><button data-v="lo">ລາວ</button><button data-v="th">ไทย</button><button data-v="en">English</button></div>
+  <label class="lbl" data-t="currency"></label>
+  <div class="seg" style="--n:3" id="curSeg"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
+  <label class="lbl" data-t="rates"></label>
+  <div class="g2 row">
+    <div><div class="fld"><span class="u">1 ฿ =</span><input data-s="cfg.rTHB" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">₭</span></div></div>
+    <div><div class="fld"><span class="u">1 $ =</span><input data-s="cfg.rUSD" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">₭</span></div></div>
+  </div>
+  <p class="hint" style="margin-top:-6px" data-t="rateNote"></p>
+  <hr>
+  <div class="row"><label class="lbl" for="iBrand" data-t="brandLbl"></label><div class="fld"><input id="iBrand" data-s="cfg.brand" autocomplete="off"></div></div>
+  <div class="row"><label class="lbl" for="iPlace" data-t="placeLbl"></label><div class="fld"><input id="iPlace" data-s="cfg.place" autocomplete="off"></div></div>
+  <div class="row"><label class="lbl" for="iStart" data-t="startLbl"></label><div class="fld"><input id="iStart" data-s="cfg.start" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="sUnit"></span></div></div>
+  <div class="row"><label class="lbl" for="iPhone" data-t="phoneLbl"></label><div class="fld"><input id="iPhone" data-s="cfg.phone" inputmode="tel" autocomplete="off"></div></div>
+  <hr>
+  <label class="sw"><input type="checkbox" id="iEdit"><span data-t="editTexts"></span></label>
+  <label class="lbl" style="margin-top:12px"><span data-t="msgTpl"></span> · <span id="tplLang"></span></label>
+  <p class="hint" style="margin-top:0" data-t="msgTplNote"></p>
+  <div id="tplList"></div>
+  <button class="btn alt sm" id="resetTexts"><span data-t="resetTexts"></span></button>
+  <hr>
+  <label class="lbl" data-t="theme"></label>
+  <div class="seg" style="--n:3" id="themeSeg"><button data-v="auto" data-t="tAuto"></button><button data-v="light" data-t="tLight"></button><button data-v="dark" data-t="tDark"></button></div>
+  <button class="btn" id="installBtn"><span data-t="install"></span></button>
+  <p class="hint" id="offState"></p>
+</div></div>
+
+<div class="sheet" id="helpSheet"><div>
+  <h3><span data-t="help"></span><button class="x" data-close>×</button></h3>
+  <div id="helpBody"></div>
+</div></div>
+
+<div class="sheet" id="nameSheet"><div>
+  <h3><span data-t="save"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" for="iName" data-t="nameLbl"></label>
+  <div class="fld"><input id="iName" autocomplete="off"></div>
+  <label class="sw" style="margin-top:10px"><input type="checkbox" id="iAttach"><span data-t="attachLoc"></span></label>
+  <button class="btn" id="nameOk"><span data-t="save"></span></button>
+</div></div>
+
+<div class="sheet" id="bigSheet"><div>
+  <h3><span id="bigTitle" data-t="sim"></span><button class="x" data-close>×</button></h3>
+  <p class="hint hide" id="edHint" style="margin-top:0" data-t="edHow"></p>
+  <div class="plot big" id="bigPlot"></div>
+  <div class="tools hide" id="edTools"><button id="edAdd">＋ <span data-t="addPt"></span></button><button id="edDel">− <span data-t="delPt"></span></button><button id="edFlip" data-t="flip"></button><button id="edUndo" data-t="undoE"></button></div>
+  <div class="btns hide" id="edBtns"><button class="btn alt" data-close><span data-t="cancel"></span></button><button class="btn" id="edOk"><span data-t="useShape"></span></button></div>
+</div></div>
+
+<div class="sheet" id="askSheet"><div>
+  <h3><span id="askTxt"></span></h3>
+  <div class="btns"><button class="btn alt" data-close><span data-t="cancel"></span></button><button class="btn" id="askOk" style="background:var(--red)"><span data-t="ok"></span></button></div>
+</div></div>
+
+<div class="editbar hide" id="editBar"><span data-t="editOnHint"></span><button id="editDone" data-t="done"></button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- text: [lao, thai, english] ---------- */
+const K={
+editShape:["ແກ້ໄຂຮູບ","แก้ไขรูป","Edit shape"],
+edHow:["ລາກຈຸດມຸມເພື່ອປັບຮູບ. ແຕະຈຸດເພື່ອເລືອກ ແລ້ວ ເພີ່ມມຸມ ຫຼື ລຶບມຸມ.","ลากจุดมุมเพื่อปรับรูป แตะจุดเพื่อเลือก แล้วกด เพิ่มมุม หรือ ลบมุม","Drag the corners to shape it. Tap a corner to select it, then add or remove corners."],
+addPt:["ເພີ່ມມຸມ","เพิ่มมุม","Add corner"],delPt:["ລຶບມຸມ","ลบมุม","Remove corner"],flip:["ກັບດ້ານ","กลับด้าน","Flip"],undoE:["ຍ້ອນກັບ","ย้อนกลับ","Undo"],useShape:["ໃຊ້ຮູບນີ້","ใช้รูปนี้","Use this shape"],
+tRect:["ສີ່ແຈສາກ","ผืนผ้า","Rectangle"],tTrap:["ຄາງໝູ","คางหมู","Trapezoid"],tTri:["ສາມແຈ","สามเหลี่ยม","Triangle"],tL:["ຕົວແອວ","ตัวแอล","L shape"],tCut:["ຕັດມຸມ","ตัดมุม","Cut corner"],tPoly:["ຫຼາຍມຸມ","หลายมุม","Polygon"],
+sketchNote:["ພາບຮ່າງ ຍັງບໍ່ມີມາດຕາສ່ວນ · ໃຊ້ເນື້ອທີ່ຕາມໃບຕາດິນຄິດລາຄາ","ภาพร่างยังไม่มีมาตราส่วน · ใช้พื้นที่ตามเอกสารคิดราคา","Sketch, not to scale · price uses the deed area"],
+editTexts:["ແກ້ໄຂຂໍ້ຄວາມ ແລະ ຊື່ໃນໜ້າຈໍ","แก้ไขข้อความและชื่อบนหน้าจอ","Edit on-screen text and names"],
+editOnHint:["ແຕະຂໍ້ຄວາມໃດກໍໄດ້ເພື່ອແກ້ໄຂ. ແກ້ໄຂແລ້ວກົດ ແລ້ວໆ.","แตะข้อความใดก็ได้เพื่อแก้ไข เสร็จแล้วกด เสร็จ","Tap any text to change it. Tap Done when finished."],
+done:["ແລ້ວໆ","เสร็จ","Done"],
+resetTexts:["ຄືນຂໍ້ຄວາມເດີມທັງໝົດ","คืนข้อความเดิมทั้งหมด","Restore all original text"],
+msgTpl:["ແມ່ແບບຂໍ້ຄວາມລູກຄ້າ","แม่แบบข้อความลูกค้า","Buyer message templates"],
+msgTplNote:["ແກ້ໄຂໄດ້ຕາມໃຈ. {b} ຊື່ເພຈ, {p} ລາຄາ, {a} ເນື້ອທີ່, {w} ກວ້າງ, {d} ເລິກ, {n} ຈຳນວນ, {m} ຕໍ່ເດືອນ, {t} ເບີໂທ. ປ່ອຍຫວ່າງ = ໃຊ້ແບບເດີມ.","แก้ได้ตามต้องการ {b} ชื่อเพจ, {p} ราคา, {a} พื้นที่, {w} กว้าง, {d} ลึก, {n} จำนวน, {m} ต่อเดือน, {t} เบอร์โทร เว้นว่าง = ใช้แบบเดิม","Edit freely. {b} page name, {p} price, {a} area, {w} width, {d} depth, {n} count, {m} per month, {t} phone. Blank = original."],
+msgEditHint:["ແຕະຂໍ້ຄວາມເພື່ອແກ້ໄຂກ່ອນສຳເນົາໄດ້","แตะข้อความเพื่อแก้ไขก่อนคัดลอกได้","Tap the message to edit it before copying"],
+mapInMsg:["ໃສ່ລິ້ງແຜນທີ່ GPS ໃນຂໍ້ຄວາມ","ใส่ลิงก์แผนที่ GPS ในข้อความ","Add GPS map link to the message"],
+title:["ຄຳນວນລາຄາຂາຍທີ່ດິນ","คำนวณราคาขายที่ดิน","Land Price Calculator"],
+help:["ວິທີໃຊ້","วิธีใช้งาน","How to use"],
+plotInfo:["ຂໍ້ມູນຕອນດິນ","ข้อมูลแปลงที่ดิน","Plot details"],
+clear:["ລ້າງຂໍ້ມູນ","ล้างข้อมูล","Clear"],
+byDoc:["ຕາມໃບຕາດິນ","ตามเอกสาร","By title deed"],
+byRect:["ຕອນສີ່ແຈ","แปลงสี่เหลี่ยม","Rectangle"],
+docArea:["ເນື້ອທີ່ຕາມໃບຕາດິນ","พื้นที่ตามเอกสาร","Area on title deed"],
+enterArea:["ໃສ່ເນື້ອທີ່","กรอกพื้นที่","Enter area"],
+m2:["ຕາແມັດ","ตร.ม.","m²"],
+m:["ມ.","ม.","m"],
+width:["ໜ້າກວ້າງ","หน้ากว้าง","Frontage"],
+depth:["ຄວາມເລິກ","ความลึก","Depth"],
+enterW:["ໜ້າກວ້າງ","กรอกหน้ากว้าง","Width"],
+enterD:["ຄວາມເລິກ","กรอกความลึก","Depth"],
+drawOnly:["ສອງຊ່ອງນີ້ໃຊ້ແຕ້ມຮູບເທົ່ານັ້ນ ປ່ອຍຫວ່າງໄດ້","สองช่องนี้ใช้วาดภาพเท่านั้น เว้นว่างได้","These two boxes are only for the drawing. You can leave them blank."],
+stepBy:["ປັບເທື່ອລະ","ปรับครั้งละ","Step"],
+split:["ແບ່ງຂາຍເປັນ","แบ่งขายเป็น","Split into"],
+plots:["ຕອນ","แปลง","plots"],
+agreed:["ລາຄາທີ່ຕົກລົງກັບລູກຄ້າ","ราคาที่ตกลงกับลูกค้า","Price agreed with buyer"],
+startFrom:["ລາຄາເລີ່ມຕົ້ນ","ราคาเริ่มต้น","Starting price"],
+nego:["ຕໍ່ລອງໄດ້","ต่อรองได้","Negotiable"],
+houseCard:["ທີ່ດິນພ້ອມເຮືອນ","ที่ดินพร้อมบ้าน","Land with house"],
+hasHouse:["ມີເຮືອນຢູ່ເທິງທີ່ດິນ","มีบ้านอยู่บนที่ดิน","There is a house on the land"],
+hWidth:["ເຮືອນກວ້າງ","บ้านกว้าง","House width"],
+hLen:["ເຮືອນຍາວ","บ้านยาว","House length"],
+floors:["ຈຳນວນຊັ້ນ","จำนวนชั้น","Floors"],
+hArea:["ເນື້ອທີ່ໃຊ້ສອຍ","พื้นที่ใช้สอย","Floor area"],
+auto:["ຄິດໃຫ້ອັດຕະໂນມັດ","คำนวณให้อัตโนมัติ","Calculated for you"],
+cost:["ຄ່າກໍ່ສ້າງຕໍ່ ຕາແມັດ","ค่าก่อสร้างต่อ ตร.ม.","Building cost per m²"],
+age:["ອາຍຸເຮືອນ","อายุบ้าน","House age"],
+yr:["ປີ","ปี","yr"],
+dep:["ຫັກຄ່າເສື່ອມຕໍ່ປີ","หักค่าเสื่อมต่อปี","Wear per year"],
+extra:["ຄ່າອື່ນໆ (ຮົ້ວ, ປູພື້ນ, ຖົມດິນ...)","ค่าอื่นๆ (รั้ว, ปูพื้น, ถมดิน...)","Other costs (fence, paving, fill...)"],
+newCost:["ຄ່າສ້າງໃໝ່","ค่าสร้างใหม่","Cost to build new"],
+nowVal:["ມູນຄ່າເຮືອນຕອນນີ້","มูลค่าบ้านตอนนี้","House value now"],
+cover:["ເຮືອນກິນເນື້ອທີ່ດິນ","บ้านกินพื้นที่ดิน","House covers"],
+floorArea:["ເນື້ອທີ່ໃຊ້ສອຍ","พื้นที่ใช้สอย","Floor area"],
+totalPrice:["ລາຄາຂາຍລວມ","ราคาขายรวม","Total sale price"],
+fillHint:["ໃສ່ເນື້ອທີ່ ແລະ ລາຄາ ເພື່ອເບິ່ງລາຄາລວມ","กรอกพื้นที่และราคาเพื่อดูราคารวม","Enter the area and price to see the total"],
+landPart:["ທີ່ດິນ","ที่ดิน","Land"],
+housePart:["ເຮືອນ","บ้าน","House"],
+extraPart:["ຄ່າອື່ນໆ","ค่าอื่นๆ","Other"],
+eachPlot:["ຕອນລະ","แปลงละ","Each plot"],
+avgPer:["ສະເລ່ຍຕໍ່ ຕາແມັດ ດິນ","เฉลี่ยต่อ ตร.ม. ที่ดิน","Average per m² of land"],
+sim:["ພາບຈຳລອງຕອນດິນ","ภาพจำลองแปลงที่ดิน","Plot drawing"],
+simHint:["ໃສ່ໜ້າກວ້າງ ແລະ ຄວາມເລິກ ເພື່ອເບິ່ງສັດສ່ວນ","กรอกหน้ากว้างและความลึกเพื่อดูสัดส่วน","Enter width and depth to see the shape"],
+msgFor:["ຂໍ້ຄວາມສຳລັບລູກຄ້າ","ข้อความสำหรับลูกค้า","Message for buyer"],
+copy:["ສຳເນົາຂໍ້ຄວາມ","คัดลอกข้อความ","Copy message"],
+copied:["ສຳເນົາແລ້ວ","คัดลอกแล้ว","Copied"],
+share:["ແບ່ງປັນ","แชร์","Share"],
+save:["ບັນທຶກ","บันทึก","Save"],
+savedOk:["ບັນທຶກແລ້ວ","บันทึกแล้ว","Saved"],
+foot:["ໃຊ້ໄດ້ບໍ່ມີເນັດ · ຄຳນວນໃນເຄື່ອງ · ຂໍ້ມູນເກັບໃນເຄື່ອງນີ້ເທົ່ານັ້ນ","ใช้ได้แม้ไม่มีเน็ต · คำนวณในเครื่อง · ข้อมูลเก็บในเครื่องนี้เท่านั้น","Works offline · calculated on this phone · data stays on this phone"],
+nLand:["ຄຳນວນ","คำนวณ","Calculate"],
+nLoc:["ທີ່ຕັ້ງ","ตำแหน่ง","Location"],
+nPay:["ຜ່ອນ","ผ่อนชำระ","Installments"],
+nSaved:["ບັນທຶກ","รายการบันทึก","Saved"],
+myLoc:["ທີ່ຕັ້ງປັດຈຸບັນ","ตำแหน่งปัจจุบัน","Current location"],
+noGps:["ກົດປຸ່ມລຸ່ມນີ້ ເພື່ອຫາທີ່ຕັ້ງຈາກ GPS","กดปุ่มด้านล่างเพื่อหาตำแหน่งจาก GPS","Tap the button below to get your GPS position"],
+findMe:["ຫາທີ່ຕັ້ງຂອງຂ້ອຍ","หาตำแหน่งของฉัน","Find my location"],
+finding:["ກຳລັງຫາ...","กำลังค้นหา...","Searching..."],
+copyCoord:["ສຳເນົາພິກັດ","คัดลอกพิกัด","Copy coordinates"],
+openMap:["ເປີດແຜນທີ່","เปิดแผนที่","Open map"],
+gpsNote:["GPS ໃຊ້ໄດ້ບໍ່ມີເນັດ. ການເປີດແຜນທີ່ ຕ້ອງມີເນັດ.","GPS ใช้ได้แม้ไม่มีเน็ต ส่วนการเปิดแผนที่ต้องมีเน็ต","GPS works offline. Opening the map needs internet."],
+acc:["ຄາດເຄື່ອນ ±","คลาดเคลื่อน ±","Accuracy ±"],
+gpsErr:["ຫາທີ່ຕັ້ງບໍ່ໄດ້: ໃຫ້ເປີດ GPS ແລະ ອະນຸຍາດທີ່ຕັ້ງ","หาตำแหน่งไม่ได้: เปิด GPS และอนุญาตตำแหน่ง","Could not get location: turn on GPS and allow location"],
+walk:["ວັດເນື້ອທີ່ ໂດຍຍ່າງຮອບຕອນດິນ","วัดพื้นที่โดยเดินรอบแปลง","Measure by walking the corners"],
+walkHow:["ຍ່າງໄປຢືນແຕ່ລະມຸມຂອງດິນ ແລ້ວກົດ ບັນທຶກມຸມນີ້ ໃຫ້ຄົບທຸກມຸມ. ຜົນເປັນຄ່າປະມານ (GPS ຄາດເຄື່ອນໄດ້ 3-10 ມ.), ໃຊ້ໃບຕາດິນເປັນຫຼັກ.","เดินไปยืนที่แต่ละมุมของแปลง แล้วกด บันทึกมุมนี้ ให้ครบทุกมุม ผลเป็นค่าประมาณ (GPS คลาดเคลื่อนได้ 3-10 ม.) ให้ยึดเอกสารเป็นหลัก","Stand at each corner and tap Record this corner. The result is an estimate (GPS can be off by 3-10 m); the title deed is what counts."],
+addCorner:["ບັນທຶກມຸມນີ້","บันทึกมุมนี้","Record this corner"],
+undo:["ລົບມຸມສຸດທ້າຍ","ลบมุมล่าสุด","Remove last corner"],
+useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
+corner:["ມຸມ","มุม","Corner"],
+needCorners:["ຕ້ອງມີຢ່າງໜ້ອຍ 3 ມຸມ","ต้องมีอย่างน้อย 3 มุม","Needs at least 3 corners"],
+perim:["ລວງຮອບ","เส้นรอบรูป","Perimeter"],
+search:["ຄົ້ນຫາສະຖານທີ່","ค้นหาสถานที่","Search a place"],
+searchPh:["ຊື່ບ້ານ, ເມືອງ ຫຼື ສະຖານທີ່","ชื่อบ้าน เมือง หรือสถานที่","Village, district or place"],
+searchMap:["ຄົ້ນຫາໃນ Google Maps","ค้นหาใน Google Maps","Search in Google Maps"],
+needNet:["ຕ້ອງມີເນັດ","ต้องมีเน็ต","Needs internet"],
+payTitle:["ຄິດເງິນຜ່ອນ","คำนวณผ่อนชำระ","Installment plan"],
+payBase:["ຍອດທີ່ຄິດ (ຈາກໜ້າຄຳນວນ)","ยอดที่คิด (จากหน้าคำนวณ)","Amount (from Calculate)"],
+down:["ເງິນດາວ","เงินดาวน์","Down payment"],
+amount:["ຈຳນວນເງິນ","จำนวนเงิน","Amount"],
+months:["ຈຳນວນເດືອນ","จำนวนเดือน","Months"],
+rate:["ດອກເບ້ຍຕໍ່ປີ","ดอกเบี้ยต่อปี","Interest per year"],
+monthly:["ຜ່ອນເດືອນລະ","ผ่อนเดือนละ","Per month"],
+loan:["ຍອດຜ່ອນ","ยอดผ่อน","Amount to pay off"],
+downAmt:["ເງິນດາວ","เงินดาวน์","Down payment"],
+paidAll:["ລວມຈ່າຍທັງໝົດ","รวมจ่ายทั้งหมด","Total paid"],
+payInMsg:["ໃສ່ການຜ່ອນໃນຂໍ້ຄວາມລູກຄ້າ","ใส่การผ่อนในข้อความลูกค้า","Add installments to the buyer message"],
+saved:["ລາຍການທີ່ບັນທຶກ","รายการที่บันทึก","Saved records"],
+noSaved:["ຍັງບໍ່ມີລາຍການ. ກົດ ບັນທຶກ ຢູ່ໜ້າຄຳນວນ.","ยังไม่มีรายการ กด บันทึก ที่หน้าคำนวณ","Nothing saved yet. Tap Save on the Calculate page."],
+open:["ເປີດ","เปิด","Open"],
+nav:["ນຳທາງ","นำทาง","Directions"],
+del:["ລຶບ","ลบ","Delete"],
+askDel:["ລຶບລາຍການນີ້ບໍ?","ลบรายการนี้ไหม","Delete this record?"],
+askClear:["ລ້າງຂໍ້ມູນຕອນດິນ ແລະ ເຮືອນບໍ?","ล้างข้อมูลแปลงและบ้านไหม","Clear the plot and house details?"],
+cancel:["ຍົກເລີກ","ยกเลิก","Cancel"],
+ok:["ຕົກລົງ","ตกลง","OK"],
+nameLbl:["ຊື່ລາຍການ (ເຊັ່ນ ຕອນ 3, ລູກຄ້າ...)","ชื่อรายการ (เช่น แปลง 3, ชื่อลูกค้า)","Name (e.g. plot 3, buyer)"],
+attachLoc:["ແນບທີ່ຕັ້ງ GPS ລ່າສຸດ","แนบตำแหน่ง GPS ล่าสุด","Attach last GPS position"],
+settings:["ຕັ້ງຄ່າ","ตั้งค่า","Settings"],
+language:["ພາສາ","ภาษา","Language"],
+currency:["ສະກຸນເງິນ","สกุลเงิน","Currency"],
+LAK:["ກີບ","กีบ","Kip"],THB:["ບາດ","บาท","Baht"],USD:["ໂດລາ","ดอลลาร์","Dollar"],
+rates:["ອັດຕາແລກປ່ຽນ (ໃສ່ເອງ)","อัตราแลกเปลี่ยน (กรอกเอง)","Exchange rates (enter your own)"],
+rateNote:["ໃສ່ອັດຕາແລ້ວ ລາຄາຈະແປງໃຫ້ເມື່ອປ່ຽນສະກຸນເງິນ ແລະ ສະແດງສະກຸນອື່ນນຳ","เมื่อกรอกอัตรา ราคาจะถูกแปลงให้เวลาเปลี่ยนสกุลเงิน และแสดงสกุลอื่นด้วย","With rates filled in, prices convert when you switch currency and other currencies are shown too."],
+brandLbl:["ຊື່ຮ້ານ / ເພຈ","ชื่อร้าน / เพจ","Business / page name"],
+placeLbl:["ທີ່ຕັ້ງໂຄງການ","ที่ตั้งโครงการ","Project location"],
+startLbl:["ລາຄາເລີ່ມຕົ້ນ ຕໍ່ ຕາແມັດ","ราคาเริ่มต้นต่อ ตร.ม.","Starting price per m²"],
+phoneLbl:["ເບີໂທຕິດຕໍ່ (ໃສ່ໃນຂໍ້ຄວາມ)","เบอร์ติดต่อ (ใส่ในข้อความ)","Contact phone (added to message)"],
+theme:["ສີໜ້າຈໍ","สีหน้าจอ","Screen"],
+tAuto:["ຕາມເຄື່ອງ","ตามเครื่อง","Auto"],tLight:["ແຈ້ງ","สว่าง","Light"],tDark:["ມືດ","มืด","Dark"],
+install:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on phone"],
+offReady:["ພ້ອມໃຊ້ບໍ່ມີເນັດແລ້ວ","พร้อมใช้แบบไม่มีเน็ตแล้ว","Ready to use offline"],
+offFile:["ເປີດຈາກໄຟລ໌ໃນເຄື່ອງ: ໃຊ້ບໍ່ມີເນັດໄດ້ຢູ່ແລ້ວ","เปิดจากไฟล์ในเครื่อง: ใช้แบบไม่มีเน็ตได้อยู่แล้ว","Opened from a file on the phone: works offline already"],
+online:["ມີເນັດ","มีเน็ต","Online"],offline:["ບໍ່ມີເນັດ","ไม่มีเน็ต","Offline"],
+iosInstall:["ໃນ Safari: ກົດປຸ່ມແບ່ງປັນ ແລ້ວເລືອກ ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ","ใน Safari: กดปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม","In Safari: tap Share, then Add to Home Screen"],
+andInstall:["ໃນ Chrome: ກົດ ⋮ ແລ້ວເລືອກ ຕິດຕັ້ງແອັບ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ","ใน Chrome: กด ⋮ แล้วเลือก ติดตั้งแอป หรือ เพิ่มไปยังหน้าจอหลัก","In Chrome: tap ⋮, then Install app or Add to Home screen"],
+noRate:["ຍັງບໍ່ໄດ້ໃສ່ອັດຕາແລກປ່ຽນ: ຕົວເລກຄືເກົ່າ, ປ່ຽນແຕ່ຫົວໜ່ວຍ","ยังไม่ได้กรอกอัตราแลกเปลี่ยน: ตัวเลขเดิม เปลี่ยนแค่หน่วย","No exchange rate yet: numbers stay, only the unit changes"],
+ha:["ເຮັກຕາ","เฮกตาร์","ha"],
+rai:["ໄຮ່","ไร่","rai"],ngan:["ງານ","งาน","ngan"],wa:["ຕາລາງວາ","ตร.วา","sq wa"],
+thaiUnit:["ຫົວໜ່ວຍໄທ","หน่วยไทย","Thai units"],
+per:["ຕໍ່","ต่อ","per"],
+helpSteps:[
+["ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ.","ກົດ − / + ເພື່ອເພີ່ມ ຫຼື ຫຼຸດຂະໜາດ ແລະ ເບິ່ງລາຄາປ່ຽນທັນທີ.","ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ ແລະ ຄ່າກໍ່ສ້າງ.","ສຳເນົາຂໍ້ຄວາມສົ່ງລູກຄ້າ ຫຼື ກົດ ບັນທຶກ ເກັບໄວ້.","ໜ້າ ທີ່ຕັ້ງ: ຫາ GPS ແລະ ວັດເນື້ອທີ່ໂດຍຍ່າງຮອບ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.","ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."],
+["เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก","กด − / + เพื่อเพิ่มหรือลดขนาด แล้วดูราคาเปลี่ยนทันที","กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาดและค่าก่อสร้าง","คัดลอกข้อความส่งลูกค้า หรือกด บันทึก เก็บไว้","หน้า ตำแหน่ง: หาพิกัด GPS และวัดพื้นที่โดยเดินรอบแปลง หน้า ผ่อนชำระ: คิดเงินดาวน์และค่างวด","เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"],
+["Pick By title deed and enter the area, or Rectangle and enter width × depth.","Tap − / + to grow or shrink the plot and watch the price change.","Enter the agreed price per m². For a house, switch on House and enter its size and building cost.","Copy the message for the buyer, or tap Save to keep it.","Location: GPS position and measuring by walking the corners. Installments: down payment and monthly amount.","Change language and currency with the 🌐 button at the top."]],
+installHow:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on your phone"],
+msgHello:["ສະບາຍດີ ຂອບໃຈທີ່ສົນໃຈທີ່ດິນຈາກເພຈ {b} 🌿","สวัสดีครับ ขอบคุณที่สนใจที่ดินจากเพจ {b} 🌿","Hello, thank you for your interest in land from {b} 🌿"],
+msgStart:["ລາຄາເລີ່ມຕົ້ນ {p}/ຕາແມັດ (ຕໍ່ລອງໄດ້)","ราคาเริ่มต้น {p}/ตร.ม. (ต่อรองได้)","Starting price {p}/m² (negotiable)"],
+msgArea:["ເນື້ອທີ່ {a} ຕາແມັດ","เนื้อที่ {a} ตร.ม.","Area {a} m²"],
+msgDim:["ໜ້າກວ້າງ {w} ມ. × ເລິກ {d} ມ.","หน้ากว้าง {w} ม. × ลึก {d} ม.","{w} m wide × {d} m deep"],
+msgPrice:["ລາຄາ {p}/ຕາແມັດ","ราคา {p}/ตร.ม.","Price {p}/m²"],
+msgLand:["ລາຄາທີ່ດິນ {p}","ราคาที่ดิน {p}","Land {p}"],
+msgHouse:["ເຮືອນ {w}×{l} ມ. {f} ຊັ້ນ ({a} ຕາແມັດ) ມູນຄ່າ {p}","บ้าน {w}×{l} ม. {f} ชั้น ({a} ตร.ม.) มูลค่า {p}","House {w}×{l} m, {f} floor(s) ({a} m²), value {p}"],
+msgExtra:["ຄ່າອື່ນໆ {p}","ค่าอื่นๆ {p}","Other {p}"],
+msgTotal:["ລາຄາລວມ {p}","ราคารวม {p}","Total {p}"],
+msgSplit:["ແບ່ງເປັນ {n} ຕອນ, ຕອນລະ {a} ຕາແມັດ, ລາຄາຕອນລະ {p}","แบ่งเป็น {n} แปลง แปลงละ {a} ตร.ม. ราคาแปลงละ {p}","Split into {n} plots of {a} m², {p} each"],
+msgPay:["ຜ່ອນໄດ້: ດາວ {d}, ຜ່ອນ {n} ເດືອນ, ເດືອນລະ {m}","ผ่อนได้: ดาวน์ {d} ผ่อน {n} เดือน เดือนละ {m}","Installments: {d} down, {n} months, {m} per month"],
+msgPayRate:["(ດອກເບ້ຍ {r}% ຕໍ່ປີ)","(ดอกเบี้ย {r}% ต่อปี)","({r}% interest per year)"],
+msgMap:["ແຜນທີ່: {u}","แผนที่: {u}","Map: {u}"],
+msgCall:["ຕິດຕໍ່: {t}","ติดต่อ: {t}","Contact: {t}"]
+};
+const LI={lo:0,th:1,en:2};
+const CUR={LAK:{s:"₭",d:0},THB:{s:"฿",d:2},USD:{s:"$",d:2}};
+const PLACE=["ບ້ານໜອງແຕ່ງເໜືອ, ເມືອງສີໂຄດຕະບອງ, ນະຄອນຫຼວງວຽງຈັນ","บ้านหนองแต่งเหนือ เมืองสีโคดตะบอง นครหลวงเวียงจันทน์","Ban Nong Taeng Neua, Sikhottabong District, Vientiane Capital"];
+const BRAND=["ບ້ານເປັນສຸກ","บ้านเป็นสุข","Baan Pen Suk"];
+const KEY="baanpensuk.landcalc.v1";
+const MSGK=["msgHello","msgStart","msgArea","msgDim","msgPrice","msgLand","msgHouse","msgExtra","msgTotal","msgSplit","msgPay","msgPayRate","msgMap","msgCall"];
+
+const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
+ cfg:{rTHB:"",rUSD:"",brand:"",place:"",start:"1,700",phone:""},
+ land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1"},
+ house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
+ pay:{dmode:"%",down:"",months:"12",rate:"0",inMsg:false},
+ gps:null,walk:[],rec:[],msgMap:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+const D0=def();
+if(!S||typeof S!=="object")S=D0;
+for(const k in D0){if(S[k]===undefined)S[k]=D0[k];else if(D0[k]&&typeof D0[k]==="object"&&!Array.isArray(D0[k])){for(const j in D0[k])if(S[k][j]===undefined)S[k][j]=D0[k][j]}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const t=(k,lang)=>{lang=lang||S.lang;const cu=S.custom&&S.custom[lang];if(cu&&typeof cu[k]==="string"&&cu[k].trim()!=="")return cu[k];const v=K[k];if(!v)return k;return v[LI[lang]]};
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
+const num=v=>{const x=parseFloat(String(v==null?"":v).replace(/[,\s]/g,""));return isFinite(x)?x:0};
+const has=v=>String(v==null?"":v).replace(/[,\s]/g,"")!=="" && isFinite(parseFloat(String(v).replace(/[,\s]/g,"")));
+const fmt=(x,d)=>{if(!isFinite(x))return"–";return x.toLocaleString("en-US",{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0})};
+const fmtFix=(x,d)=>x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=(x,cur)=>{cur=cur||S.cur;const c=CUR[cur];const d=c.d&&Math.abs(x)<1e6&&Math.round(x)!==x?2:0;return fmtFix(x,d)+" "+curName(cur)};
+const curName=(cur,lang)=>t(cur,lang);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getP=p=>p.split(".").reduce((o,k)=>o==null?o:o[k],S);
+const setP=(p,v)=>{const a=p.split(".");let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v};
+
+/* currency */
+function rateToLAK(c){if(c==="LAK")return 1;const r=num(S.cfg["r"+c]);return r>0?r:0}
+function conv(x,from,to){if(from===to)return x;const a=rateToLAK(from),b=rateToLAK(to);if(!a||!b)return null;return x*a/b}
+
+/* ---------- calc ---------- */
+function calc(){
+ const L=S.land,H=S.house;
+ const w=num(L.w),d=num(L.d);
+ let area=L.mode==="rect"?w*d:num(L.area);
+ const price=num(L.price);
+ const landTot=area*price;
+ let hArea=0,hNew=0,hNow=0,cover=0,extra=0;
+ if(H.on){
+  const hw=num(H.w),hl=num(H.l),fl=Math.max(1,Math.round(num(H.fl))||1);
+  hArea=has(H.area)?num(H.area):hw*hl*fl;
+  hNew=hArea*num(H.cost);
+  const f=Math.max(0,1-num(H.age)*num(H.dep)/100);
+  hNow=hNew*f;
+  extra=num(H.extra);
+  if(area>0&&hw>0&&hl>0)cover=hw*hl/area*100;
+ }
+ const total=landTot+hNow+extra;
+ const n=Math.max(1,Math.round(num(L.split))||1);
+ return{w,d,area,price,landTot,hArea,hNew,hNow,extra,cover,total,n};
+}
+function thaiUnits(a){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai")} ${ngan} ${t("ngan")} ${fmt(wa,1)} ${t("wa")}`}
+function payCalc(total){
+ const P=S.pay;let down=P.dmode==="%"?total*num(P.down)/100:num(P.down);
+ down=Math.min(Math.max(down,0),total);
+ const loan=total-down,n=Math.max(1,Math.round(num(P.months))||1),r=num(P.rate)/100/12;
+ const m=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
+ return{down,loan,n,m,all:down+m*n};
+}
+
+/* ---------- render ---------- */
+function applyLang(){
+ const lang=S.lang;document.documentElement.lang=lang;document.body.classList.toggle("lo",lang==="lo");
+ qa("[data-t]").forEach(e=>{if(e===document.activeElement)return;const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ markEd();
+ $("editBar").classList.toggle("hide",!S.editMode);$("iEdit").checked=!!S.editMode;
+ qa("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
+ $("langShort").textContent={lo:"ລາວ",th:"TH",en:"EN"}[lang];
+ document.title=(S.cfg.brand||BRAND[LI[lang]])+" · "+t("title");
+ const hb=$("helpBody");const st=K.helpSteps[LI[lang]];
+ hb.innerHTML="<ol>"+st.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ol><h3 style='font-size:18px'>"+esc(t("installHow"))+"</h3><p>"+esc(t("andInstall"))+"</p><p>"+esc(t("iosInstall"))+"</p>";
+}
+function markEd(){qa("[data-t],#brandName,#placeTxt").forEach(e=>{if(e.closest("#editBar"))return;if(S.editMode){e.setAttribute("contenteditable","true");e.classList.add("ed")}else if(e.classList.contains("ed")){e.removeAttribute("contenteditable");e.classList.remove("ed")}})}
+function syncInputs(){
+ qa("[data-s]").forEach(e=>{if(e===document.activeElement)return;const v=getP(e.dataset.s);if(e.type==="checkbox")e.checked=!!v;else e.value=v==null?"":v});
+ qa("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.land.mode));
+ qa("#langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.lang));
+ qa("#curSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.cur));
+ qa("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.theme));
+ qa("#downSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.pay.dmode));
+ qa("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+ qa(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+S.view));
+}
+function render(){
+ const c=calc(),L=S.land,lang=S.lang,cn=curName(S.cur);
+ if(document.activeElement!==$("brandName"))$("brandName").textContent=S.cfg.brand||BRAND[LI[lang]];
+ if(document.activeElement!==$("placeTxt"))$("placeTxt").textContent=S.cfg.place||PLACE[LI[lang]];
+ $("tpls").innerHTML=Object.keys(TPL).map(k=>`<button data-tpl="${k}" class="${S.shape.tpl===k?"on":""}">${tplIcon(k)}<span data-t="${TPLN[k]}">${esc(t(TPLN[k]))}</span></button>`).join("");markEd();
+ $("tplLang").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[S.msgLang];
+ if(!$("tplList").contains(document.activeElement))$("tplList").innerHTML=MSGK.map(k=>`<div class="row"><div class="fld"><input data-s="custom.${S.msgLang}.${k}" value="${esc((S.custom[S.msgLang]||{})[k]||"")}" placeholder="${esc(K[k][LI[S.msgLang]])}" autocomplete="off"></div></div>`).join("");
+ const pu=cn+"/"+t("m2");
+ $("pUnit").textContent=pu;$("cUnit").textContent=pu;$("sUnit").textContent=pu;$("eUnit").textContent=cn;
+ $("downU").textContent=S.pay.dmode==="%"?"%":cn;$("downAmtBtn").textContent=t("amount");
+ $("docBox").classList.toggle("hide",L.mode!=="doc");
+ $("docHint").classList.toggle("hide",L.mode!=="doc");
+ $("splitBox").classList.remove("hide");
+ // step buttons
+ $("stepBtns").innerHTML=["0.5","1","5"].map(s=>`<button data-stepv="${s}" class="${L.step===s?"on":""}">${s} ${esc(t("m"))}</button>`).join("");
+ // area out
+ const ao=$("areaOut");
+ if(c.area>0){ao.innerHTML=`<b>${fmt(c.area,2)}</b> ${esc(t("m2"))} · ${fmt(c.area/10000,4)} ${esc(t("ha"))}<div class="conv">${esc(t("thaiUnit"))}: ${esc(thaiUnits(c.area))}${c.n>1?` · ${esc(t("eachPlot"))} ${fmt(c.area/c.n,2)} ${esc(t("m2"))}${L.mode==="rect"&&c.w>0?` (${fmt(c.w/c.n,2)}×${fmt(c.d,2)} ${esc(t("m"))})`:""}`:""}</div>`;ao.classList.remove("hide")}else ao.classList.add("hide");
+ // start tag
+ const sp=num(S.cfg.start);
+ $("startTag").innerHTML=sp>0?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>${esc(t("startFrom"))} <b>${esc(fmt(sp))} ${esc(pu)}</b></span><span class="pill">${esc(t("nego"))}</span>`:"";
+ // house
+ $("houseBox").classList.toggle("hide",!S.house.on);
+ $("iHA").placeholder=t("auto")+(c.hArea&&!has(S.house.area)?": "+fmt(c.hArea,2):"");
+ $("houseRes").innerHTML=S.house.on?[
+  [t("floorArea"),fmt(c.hArea,2)+" "+t("m2")],
+  [t("newCost"),money(c.hNew)],
+  [t("nowVal"),money(c.hNow)],
+  [t("cover"),c.cover>0?fmt(c.cover,1)+"%":"–"]
+ ].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join(""):"";
+ // total
+ if(c.total>0){
+  $("totNum").innerHTML=esc(fmt(c.total,CUR[S.cur].d))+"<small>"+esc(cn)+"</small>";
+  const others=["LAK","THB","USD"].filter(x=>x!==S.cur).map(x=>{const v=conv(c.total,S.cur,x);return v==null?null:money(v,x)}).filter(Boolean);
+  $("totSub").textContent=others.join(" · ")||(c.area>0&&c.price>0?fmt(c.area,2)+" "+t("m2")+" × "+fmt(c.price)+" "+pu:"");
+  const lines=[];
+  if(S.house.on){lines.push([t("landPart"),money(c.landTot)]);lines.push([t("housePart"),money(c.hNow)]);if(c.extra)lines.push([t("extraPart"),money(c.extra)]);if(c.area>0)lines.push([t("avgPer"),money(c.total/c.area)])}
+  if(c.n>1)lines.push([t("eachPlot")+" ("+c.n+")",money(c.total/c.n)]);
+  $("totLines").innerHTML=lines.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join("");
+ }else{$("totNum").innerHTML="—<small>"+esc(cn)+"</small>";$("totSub").textContent=t("fillHint");$("totLines").innerHTML=""}
+ // plot
+ const p=plotSVG(c);$("plotBox").innerHTML=p;if($("bigSheet").classList.contains("on")&&!E)$("bigPlot").innerHTML=p;
+ // message
+ const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
+ $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
+ if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
+ renderPay(c);renderLoc();renderSaved();
+ const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
+ document.documentElement.dataset.theme=S.theme==="auto"?"":S.theme;if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
+ save();
+}
+function message(c,ml){
+ const L=S.land,H=S.house,P=S.pay,cur=S.cur,cnm=curName(cur,ml),out=[];
+ const m=(x,cr)=>{cr=cr||cur;const d=CUR[cr].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(cr,ml)};
+ out.push(fill(t("msgHello",ml),{b:S.cfg.brand||BRAND[LI[ml]]}));
+ out.push("📍 "+(S.cfg.place||PLACE[LI[ml]]));
+ if(c.area>0){
+  out.push(fill(t("msgArea",ml),{a:fmt(c.area,2)})+(c.w>0&&c.d>0?" ("+fill(t("msgDim",ml),{w:fmt(c.w,2),d:fmt(c.d,2)})+")":""));
+  if(c.price>0)out.push(fill(t("msgPrice",ml),{p:fmt(c.price)+" "+cnm}));
+  if(H.on&&c.hArea>0){out.push(fill(t("msgLand",ml),{p:m(c.landTot)}));out.push(fill(t("msgHouse",ml),{w:fmt(num(H.w),2),l:fmt(num(H.l),2),f:Math.max(1,Math.round(num(H.fl))||1),a:fmt(c.hArea,2),p:m(c.hNow)}));if(c.extra)out.push(fill(t("msgExtra",ml),{p:m(c.extra)}))}
+  if(c.total>0){const o=["LAK","THB","USD"].filter(x=>x!==cur).map(x=>{const v=conv(c.total,cur,x);return v==null?null:m(v,x)}).filter(Boolean);out.push("💰 "+fill(t("msgTotal",ml),{p:m(c.total)})+(o.length?" ("+o.join(" / ")+")":""))}
+  if(c.n>1&&c.total>0)out.push(fill(t("msgSplit",ml),{n:c.n,a:fmt(c.area/c.n,2),p:m(c.total/c.n)}));
+  if(P.inMsg&&c.total>0){const q=payCalc(c.total);out.push(fill(t("msgPay",ml),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(t("msgPayRate",ml),{r:fmt(num(P.rate))}):""))}
+ }else{const sp=num(S.cfg.start);if(sp>0)out.push(fill(t("msgStart",ml),{p:fmt(sp)+" "+cnm}))}
+ if(S.gps&&S.msgMap)out.push(fill(t("msgMap",ml),{u:mapUrl(S.gps.lat,S.gps.lon)}));
+ if(S.cfg.phone)out.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
+ return out.join("\n");
+}
+
+/* ---------- drawings ---------- */
+const TPL={rect:[[0,0],[100,0],[100,100],[0,100]],trap:[[25,0],[75,0],[100,100],[0,100]],tri:[[45,0],[100,100],[0,100]],L:[[0,0],[45,0],[45,55],[100,55],[100,100],[0,100]],cut:[[0,0],[68,0],[100,32],[100,100],[0,100]],poly:[[22,4],[80,0],[100,45],[84,100],[16,96],[0,46]]};
+const TPLN={rect:"tRect",trap:"tTrap",tri:"tTri",L:"tL",cut:"tCut",poly:"tPoly"};
+const shapePts=()=>S.shape.pts||TPL[S.shape.tpl]||TPL.rect;
+function geom(c){const VW=360,VH=290,m=44;let ar=1;if(c.w>0&&c.d>0)ar=c.w/c.d;let bw=VW-2*m,bh=bw/ar;if(bh>VH-2*m){bh=VH-2*m;bw=bh*ar}return{VW,VH,bw,bh,ox:(VW-bw)/2,oy:(VH-bh)/2}}
+function shapeSVG(c,pts,edit,sel){
+ const g=geom(c),X=x=>g.ox+x/100*g.bw,Y=y=>g.oy+y/100*g.bh;
+ const plain=S.shape.tpl==="rect"&&!S.shape.pts;const ok=c.w>0&&c.d>0;
+ let s=`<svg viewBox="0 0 ${g.VW} ${g.VH}" role="img" aria-label="plot" id="${edit?"edSvg":""}"><defs><pattern id="st" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#c9e8a4"/><rect width="7" height="14" fill="#b6df8a"/></pattern></defs>`;
+ s+=`<polygon points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="url(#st)" stroke="#0b6e50" stroke-width="3" stroke-linejoin="round"/>`;
+ if(plain&&c.n>1)for(let i=1;i<c.n;i++){const x=X(100*i/c.n);s+=`<line x1="${x}" y1="${Y(0)}" x2="${x}" y2="${Y(100)}" stroke="#0b6e50" stroke-width="1.6" stroke-dasharray="6 5"/>`}
+ if(plain&&ok&&S.house.on){const hw=num(S.house.w),hl=num(S.house.l);if(hw>0&&hl>0){const pw=Math.min(100,hw/c.w*100),ph=Math.min(100,hl/c.d*100),x0=(100-pw)/2,y0=Math.min(100-ph,100-ph-6>0?100-ph-6:0);s+=`<rect x="${X(x0)}" y="${Y(y0)}" width="${pw/100*g.bw}" height="${ph/100*g.bh}" fill="#e8b27a" stroke="#9a5a26" stroke-width="2"/><text x="${X(50)}" y="${Y(y0+ph/2)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#5a3214">${esc(t("housePart"))} ${fmt(hw,1)}×${fmt(hl,1)}</text>`}}
+ if(ok&&plain){s+=`<text x="${X(50)}" y="${Y(100)+26}" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${esc(t("width"))} ${fmt(c.w,2)} ${esc(t("m"))}</text><text transform="translate(${X(100)+22} ${Y(50)}) rotate(90)" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${esc(t("depth"))} ${fmt(c.d,2)} ${esc(t("m"))}</text>`}
+ pts.forEach((p,i)=>{s+=`<circle class="h" data-i="${i}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${edit?13:7}" fill="${edit&&i===sel?"#e9a227":"#fff"}" stroke="#0b6e50" stroke-width="3"/>`});
+ return s+"</svg>";
+}
+function plotSVG(c){
+ const plain=S.shape.tpl==="rect"&&!S.shape.pts,ok=c.w>0&&c.d>0;
+ const cap=plain&&ok?(c.area>0?fmt(c.area,2)+" "+t("m2"):""):(plain?t("simHint"):t("sketchNote"));
+ return shapeSVG(c,shapePts(),false)+`<p>${esc(cap)}</p>`;
+}
+function tplIcon(k){const p=TPL[k];return`<svg viewBox="-6 -6 112 112"><polygon points="${p.map(q=>q.join(",")).join(" ")}" fill="#dcefcf" stroke="#3a7d62" stroke-width="8" stroke-linejoin="round"/></svg>`}
+/* shape editor */
+let E=null,hist=[],sel=-1,drag=false;
+function edRender(){$("bigPlot").innerHTML=shapeSVG(calc(),E,true,sel)}
+function edOpen(){E=JSON.parse(JSON.stringify(shapePts()));hist=[];sel=E.length-1;["edTools","edBtns","edHint"].forEach(i=>$(i).classList.remove("hide"));$("bigTitle").textContent=t("editShape");edRender();openSheet("bigSheet")}
+function edPoint(ev){const svg=$("edSvg");if(!svg)return null;const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());const g=geom(calc());return[Math.max(0,Math.min(100,Math.round((q.x-g.ox)/g.bw*1000)/10)),Math.max(0,Math.min(100,Math.round((q.y-g.oy)/g.bh*1000)/10))]}
+$("bigPlot").addEventListener("pointerdown",ev=>{if(!E)return;const h=ev.target.closest&&ev.target.closest(".h");if(!h)return;sel=+h.dataset.i;hist.push(JSON.stringify(E));drag=true;try{ev.target.setPointerCapture(ev.pointerId)}catch(e){}ev.preventDefault();edRender()});
+$("bigPlot").addEventListener("pointermove",ev=>{if(!E||!drag||sel<0)return;const p=edPoint(ev);if(p){E[sel]=p;edRender()}});
+window.addEventListener("pointerup",()=>{drag=false});
+(function wave(){let g="";for(let i=0;i<26;i++){const k=i*7;g+=`<path d="M${60+k} 0C${100+k} 60 ${20+k} 120 ${200} ${130+k*.6}"/>`}$("waveG").innerHTML=g})();
+
+/* ---------- pay ---------- */
+function renderPay(c){
+ $("payBase").innerHTML=c.total>0?`${esc(t("payBase"))}<br><b>${esc(money(c.total))}</b>`:esc(t("fillHint"));
+ if(!(c.total>0)){$("payRes").innerHTML="";return}
+ const q=payCalc(c.total);
+ $("payRes").innerHTML=[[t("downAmt"),money(q.down)],[t("loan"),money(q.loan)],[t("monthly")+" ("+q.n+")",money(q.m)],[t("paidAll"),money(q.all)]].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("");
+}
+
+/* ---------- location ---------- */
+const mapUrl=(la,lo)=>`https://www.google.com/maps?q=${la.toFixed(6)},${lo.toFixed(6)}`;
+function getPos(cb){
+ if(!navigator.geolocation){toast(t("gpsErr"));return}
+ navigator.geolocation.getCurrentPosition(p=>cb({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()}),()=>{toast(t("gpsErr"));cb(null)},{enableHighAccuracy:true,timeout:25000,maximumAge:0});
+}
+function proj(pts){const R=6371008.8,la0=pts[0].lat*Math.PI/180,lo0=pts[0].lon;return pts.map(p=>[(p.lon-lo0)*Math.PI/180*R*Math.cos(la0),(p.lat-pts[0].lat)*Math.PI/180*R])}
+function polyInfo(pts){if(pts.length<2)return null;const xy=proj(pts);let A=0,per=0;const sides=[];for(let i=0;i<xy.length;i++){const p=xy[i],q=xy[(i+1)%xy.length];A+=p[0]*q[1]-q[0]*p[1];const L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(i<xy.length-1||xy.length>2){sides.push(L);per+=L}}return{area:Math.abs(A)/2,per,sides,xy}}
+function renderLoc(){
+ const g=S.gps;
+ $("gpsOut").className=g?"":"empty";
+ $("gpsOut").innerHTML=g?`<div class="coord">${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}</div><div class="conv">${esc(t("acc"))}${fmt(g.acc,0)} ${esc(t("m"))} · ${esc(new Date(g.at).toLocaleString())}</div>`:esc(t("noGps"));
+ const w=S.walk,info=polyInfo(w);
+ $("walkPts").innerHTML=w.map((p,i)=>`<li>${esc(t("corner"))} ${i+1}: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)} (±${fmt(p.acc,0)} ${esc(t("m"))})</li>`).join("");
+ if(info&&w.length>=3){$("walkOut").innerHTML=`<b>${fmt(info.area,1)}</b> ${esc(t("m2"))} · ${esc(t("perim"))} ${fmt(info.per,1)} ${esc(t("m"))}<div class="conv">${esc(thaiUnits(info.area))}</div>`;$("walkOut").classList.remove("hide")}
+ else{$("walkOut").textContent=t("needCorners");$("walkOut").classList.toggle("hide",!w.length)}
+ // drawing
+ if(info){const xs=info.xy.map(p=>p[0]),ys=info.xy.map(p=>p[1]);const mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);const span=Math.max(Mx-mx,My-my,1);const k=240/span;const pts=info.xy.map(p=>[30+(p[0]-mx)*k,270-(p[1]-my)*k]);
+  let s=`<svg viewBox="0 0 300 300">`;s+=`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="#8fd060" fill-opacity=".7" stroke="#0b5e45" stroke-width="2"/>`;
+  pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#0b5e45"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text>`;if(i<info.sides.length&&(i<pts.length-1||pts.length>2)){const q=pts[(i+1)%pts.length];s+=`<text x="${(p[0]+q[0])/2}" y="${(p[1]+q[1])/2-6}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${fmt(info.sides[i],1)}</text>`}});
+  $("walkPlot").innerHTML=s+"</svg>";$("walkPlot").classList.remove("hide")}
+ else $("walkPlot").classList.add("hide");
+}
+
+/* ---------- saved ---------- */
+function renderSaved(){
+ const el=$("savedList");if(!S.rec.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
+ el.innerHTML=S.rec.map((r,i)=>`<div class="item"><h4>${esc(r.name)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${fmt(r.area,2)} ${esc(t("m2"))}${r.total?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}${r.gps?" · 📍":""}</p><div class="acts"><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`).join("");
+}
+
+/* ---------- ui helpers ---------- */
+const scrollTop=()=>{try{window.scrollTo({top:0})}catch(e){}};
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+function openSheet(id){$(id).classList.add("on")}
+function closeSheets(){qa(".sheet").forEach(s=>s.classList.remove("on"));E=null}
+let askCb=null;function ask(msg,cb){$("askTxt").textContent=msg;askCb=cb;openSheet("askSheet")}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t("copied"));return}catch(e){}
+ const ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){}ta.remove()}
+function openUrl(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const fmtInput=v=>{if(!has(v))return v;const x=num(v);return x.toLocaleString("en-US",{maximumFractionDigits:6})};
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{const el=e.target;
+ if(S.editMode&&el.closest&&el.closest("[contenteditable=true]")&&el.id!=="msgBox"){if(el.id==="brandName"){S.cfg.brand=el.textContent.trim()}else if(el.id==="placeTxt"){S.cfg.place=el.textContent.trim()}else{const k=el.closest("[data-t]");if(k){S.custom[S.lang]=S.custom[S.lang]||{};S.custom[S.lang][k.dataset.t]=k.textContent}}save();return}
+ if(!el.dataset||!el.dataset.s)return;setP(el.dataset.s,el.type==="checkbox"?el.checked:el.value);if(el.type==="checkbox")syncInputs();render()});
+document.addEventListener("change",e=>{const el=e.target;if(el.id==="iEdit"){S.editMode=el.checked;closeSheets();applyLang();render();return}if(el.dataset&&el.dataset.s&&el.type==="checkbox"){setP(el.dataset.s,el.checked);render()}});
+document.addEventListener("focusout",e=>{const el=e.target;if(el.dataset&&el.dataset.money&&has(el.value)){el.value=fmtInput(el.value);setP(el.dataset.s,el.value);render()}});
+document.addEventListener("click",e=>{
+ if(S.editMode&&e.target.closest&&e.target.closest("[contenteditable=true]")&&!e.target.closest("#editBar")){e.preventDefault();return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tpl){S.shape.tpl=b.dataset.tpl;S.shape.pts=null;render();return}
+ if(b.dataset.step){const p=b.dataset.step,isInt=b.dataset.int;let v=num(getP(p));const st=isInt?1:num(S.land.step)||1;v=v+Number(b.dataset.d)*st;v=isInt?Math.max(1,Math.round(v)):Math.max(0,Math.round(v*100)/100);setP(p,String(v));if(p.startsWith("land.")&&S.land.mode==="doc"&&(p==="land.w"||p==="land.d")){}syncInputs();render();return}
+ if(b.dataset.stepv){S.land.step=b.dataset.stepv;render();return}
+ if(b.hasAttribute("data-close")){closeSheets();return}
+ const seg=b.parentElement&&b.parentElement.id;
+ if(seg==="modeSeg"){S.land.mode=b.dataset.v;syncInputs();render();return}
+ if(seg==="langSeg"){S.lang=b.dataset.v;S.msgLang=b.dataset.v==="en"?S.msgLang:b.dataset.v;applyLang();syncInputs();render();return}
+ if(seg==="themeSeg"){S.theme=b.dataset.v;syncInputs();render();return}
+ if(seg==="downSeg"){S.pay.dmode=b.dataset.v;syncInputs();render();return}
+ if(seg==="curSeg"){const to=b.dataset.v,from=S.cur;if(to===from)return;const f=conv(1,from,to);
+  if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down)}else toast(t("noRate"));
+  S.cur=to;syncInputs();render();return}
+ if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
+ const act=b.dataset.act;
+ if(act){const i=+b.dataset.i,r=S.rec[i];if(!r)return;
+  if(act==="open"){S.land=JSON.parse(JSON.stringify(r.land));S.house=JSON.parse(JSON.stringify(r.house));S.cur=r.cur;S.view="land";syncInputs();render();scrollTop()}
+  if(act==="copy")copyText(r.msg);
+  if(act==="nav")openUrl(`https://www.google.com/maps/dir/?api=1&destination=${r.gps.lat},${r.gps.lon}`);
+  if(act==="del")ask(t("askDel"),()=>{S.rec.splice(i,1);render()});
+  return}
+ switch(b.id){
+  case"setBtn":openSheet("setSheet");break;
+  case"helpBtn":openSheet("helpSheet");break;
+  case"clearBtn":ask(t("askClear"),()=>{const d=def();S.land=Object.assign(d.land,{price:S.land.price,step:S.land.step});S.house=Object.assign(d.house,{cost:S.house.cost,dep:S.house.dep});syncInputs();render()});break;
+  case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
+  case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
+  case"copyBtn":copyText($("msgBox").textContent);break;
+  case"shareBtn":{const tx=$("msgBox").textContent;if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else copyText(tx);break}
+  case"saveBtn":{const c=calc();$("iName").value=(S.cfg.brand||BRAND[LI[S.lang]])+" "+(c.area>0?fmt(c.area,0)+" "+t("m2"):"");$("iAttach").checked=!!S.gps;$("iAttach").disabled=!S.gps;openSheet("nameSheet");break}
+  case"nameOk":{const c=calc();S.rec.unshift({name:$("iName").value||"—",at:Date.now(),area:c.area,total:c.total,cur:S.cur,land:JSON.parse(JSON.stringify(S.land)),house:JSON.parse(JSON.stringify(S.house)),gps:$("iAttach").checked&&S.gps?S.gps:null,msg:$("msgBox").textContent});closeSheets();toast(t("savedOk"));render();break}
+  case"bigBtn":E=null;["edTools","edBtns","edHint"].forEach(i=>$(i).classList.add("hide"));$("bigTitle").textContent=t("sim");$("bigPlot").innerHTML=$("plotBox").innerHTML;openSheet("bigSheet");break;
+  case"editBtn":edOpen();break;
+  case"edAdd":{if(!E)break;hist.push(JSON.stringify(E));const i=sel<0?E.length-1:sel,j=(i+1)%E.length;E.splice(i+1,0,[Math.round((E[i][0]+E[j][0])*5)/10,Math.round((E[i][1]+E[j][1])*5)/10]);sel=i+1;edRender();break}
+  case"edDel":if(E&&E.length>3&&sel>=0){hist.push(JSON.stringify(E));E.splice(sel,1);sel=Math.min(sel,E.length-1);edRender()}break;
+  case"edFlip":if(E){hist.push(JSON.stringify(E));E=E.map(p=>[100-p[0],p[1]]);edRender()}break;
+  case"edUndo":if(E&&hist.length){E=JSON.parse(hist.pop());sel=Math.min(sel,E.length-1);edRender()}break;
+  case"edOk":S.shape.pts=E;E=null;closeSheets();render();break;
+  case"editDone":S.editMode=false;applyLang();render();toast(t("savedOk"));break;
+  case"resetTexts":ask(t("resetTexts")+"?",()=>{S.custom={lo:{},th:{},en:{}};S.cfg.brand="";S.cfg.place="";applyLang();render()});break;
+  case"gpsBtn":b.disabled=true;b.textContent=t("finding");getPos(p=>{b.disabled=false;b.textContent=t("findMe");if(p){S.gps=p;render()}});break;
+  case"gpsCopy":if(S.gps)copyText(S.gps.lat.toFixed(6)+", "+S.gps.lon.toFixed(6));else toast(t("noGps"));break;
+  case"gpsMap":if(S.gps)openUrl(mapUrl(S.gps.lat,S.gps.lon));else toast(t("noGps"));break;
+  case"cornerBtn":b.disabled=true;b.textContent=t("finding");getPos(p=>{b.disabled=false;b.textContent=t("addCorner");if(p){S.walk.push(p);S.gps=p;render()}});break;
+  case"undoBtn":S.walk.pop();render();break;
+  case"walkClear":ask(t("clear")+"?",()=>{S.walk=[];render()});break;
+  case"useWalk":{const info=polyInfo(S.walk);if(!info||S.walk.length<3){toast(t("needCorners"));break}S.land.mode="doc";S.land.area=fmt(info.area,2);S.view="land";syncInputs();render();scrollTop();break}
+  case"searchBtn":{const q=$("iSearch").value.trim();if(q)openUrl("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q));break}
+  case"installBtn":if(deferred){deferred.prompt();deferred=null}else{openSheet("helpSheet")}break;
+ }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheets()});
+qa(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s)closeSheets()}));
+window.addEventListener("online",render);window.addEventListener("offline",render);
+
+/* ---------- install / offline ---------- */
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+function offState(msg){$("offState").textContent=msg}
+if(location.protocol==="file:"||location.protocol==="content:"){offState(t("offFile"))}
+else if("serviceWorker" in navigator){
+ try{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
+}
+
+applyLang();syncInputs();render();
+}
+</script>
+</body>
+</html>
