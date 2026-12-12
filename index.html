@@ -134,6 +134,11 @@ nav button.on{color:var(--g);background:var(--soft)}
 .phs img{width:100%;height:100%;object-fit:cover;display:block}
 .phs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:1}
 .sub{font-size:16px;margin:16px 0 6px;color:var(--g)}
+.fly{position:relative;border-radius:18px;overflow:hidden;background:#111;margin:4px auto 10px;max-width:100%}
+.fly canvas{display:block;width:100%;height:100%}
+.fly video{display:block;width:100%;height:100%;background:#000}
+.flybar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0}
+.flybar i{display:block;height:100%;width:0;background:var(--g);transition:width .2s linear}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dbox{position:relative;overflow:auto;max-height:70vh;border-radius:14px;border:1px solid var(--line);background:#222;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .dbox canvas{display:block}
@@ -359,6 +364,24 @@ label.btn{cursor:pointer}
     <button class="btn alt sm" id="useWalk"><span data-t="useArea"></span></button>
     <ul class="pts" id="walkPts"></ul>
     <p class="hint" data-t="walkHow"></p>
+  </div>
+  <div class="card" id="flyCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h2 data-t="flyTitle"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="flyHow"></p>
+    <div class="area-out" id="flySrc"></div>
+    <label class="lbl" data-t="flyShape"></label>
+    <div class="seg" id="flyAsp" style="--n:3"><button data-v="916">9:16</button><button data-v="169">16:9</button><button data-v="11">1:1</button></div>
+    <label class="lbl" data-t="flyLen"></label>
+    <div class="seg" id="flyDur" style="--n:3"><button data-v="10">10 s</button><button data-v="15">15 s</button><button data-v="20">20 s</button></div>
+    <label class="sw"><input type="checkbox" data-s="fly.price"><span data-t="flyPrice"></span></label>
+    <label class="sw" style="margin-top:8px"><input type="checkbox" data-s="fly.phone"><span data-t="flyPhone"></span></label>
+    <div class="fly hide" id="flyBox"><canvas id="flyCan"></canvas></div>
+    <div class="flybar hide" id="flyBar"><i></i></div>
+    <div class="fly hide" id="flyVidBox"><video id="flyVid" controls playsinline loop></video></div>
+    <button class="btn" id="flyGo"><span>🎬</span><span data-t="flyGo"></span></button>
+    <div class="btns hide" id="flyActs"><button class="btn alt sm" id="flyShare"><span data-t="flyShare"></span></button><button class="btn alt sm" id="flySave"><span data-t="flySave"></span></button></div>
+    <button class="btn alt sm hide" id="flyStop"><span data-t="flyStop"></span></button>
+    <p class="hint" data-t="flyNote"></p>
   </div>
   <div class="card" id="deedCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l3-2 4 3-1 4-5-1z"/></svg></div><h2 data-t="deedTitle"></h2></div>
@@ -591,6 +614,26 @@ label.btn{cursor:pointer}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
+flyTitle:["ວິດີໂອ 3D ບິນອ້ອມດິນ","วิดีโอ 3D บินรอบแปลง","3D flyover video"],
+flyHow:["ແອັບບິນອ້ອມຮູບແປງດິນຄືໂດຣນ ແລະ ບັນທຶກເປັນວິດີໂອໃຫ້ເອງ. ສົ່ງໃຫ້ລູກຄ້າໄດ້ເລີຍ.","แอปจะบินวนรอบรูปแปลงแบบโดรนแล้วบันทึกเป็นวิดีโอให้เอง ส่งให้ลูกค้าได้เลย","The app flies around the plot like a drone and records a video for you to send."],
+flySrcWalk:["ໃຊ້ຮູບແປງຈາກ: ຍ່າງວັດ ({n} ມຸມ)","ใช้รูปแปลงจาก: เดินวัด ({n} มุม)","Shape from: walk ({n} corners)"],
+flySrcDeed:["ໃຊ້ຮູບແປງຈາກ: ຮູບໃບຕາດິນ ({n} ມຸມ)","ใช้รูปแปลงจาก: รูปโฉนด ({n} มุม)","Shape from: deed photo ({n} corners)"],
+flySrcRect:["ໃຊ້ຮູບແປງຈາກ: ໜ້າຄຳນວນ {w} × {d} ມ.","ใช้รูปแปลงจาก: หน้าคำนวณ {w} × {d} ม.","Shape from: Calculate {w} × {d} m"],
+flyNoSrc:["ຍັງບໍ່ມີຮູບແປງ. ຍ່າງປັກໝຸດ 3 ມຸມຂຶ້ນໄປ, ຫຼື ວັດຈາກຮູບໃບຕາດິນ, ຫຼື ໃສ່ ກວ້າງ×ເລິກ ໃນໜ້າຄຳນວນ.","ยังไม่มีรูปแปลง เดินปักหมุด 3 มุมขึ้นไป หรือวัดจากรูปโฉนด หรือใส่กว้าง×ลึกในหน้าคำนวณ","No plot shape yet. Pin 3+ corners on a walk, measure a deed photo, or enter width × depth in Calculate."],
+flyShape:["ຮູບແບບວິດີໂອ","รูปแบบวิดีโอ","Video shape"],
+flyLen:["ຄວາມຍາວ","ความยาว","Length"],
+flyPrice:["ສະແດງລາຄາຈາກໜ້າຄຳນວນ","แสดงราคาจากหน้าคำนวณ","Show the price from Calculate"],
+flyPhone:["ສະແດງເບີໂທຂອງຮ້ານ","แสดงเบอร์โทรของร้าน","Show the business phone"],
+flyGo:["ບັນທຶກວິດີໂອ 3D","บันทึกวิดีโอ 3D","Record 3D video"],
+flyRec:["ກຳລັງບັນທຶກ… {s} ວິ","กำลังบันทึก… {s} วิ","Recording… {s} s"],
+flyStop:["ຢຸດ","หยุด","Stop"],
+flyShare:["ແບ່ງປັນ","แชร์","Share"],
+flySave:["ບັນທຶກລົງເຄື່ອງ","บันทึกลงเครื่อง","Save to phone"],
+flyDone:["ວິດີໂອພ້ອມແລ້ວ","วิดีโอพร้อมแล้ว","Video ready"],
+flyNoRec:["ໂທລະສັບນີ້ບັນທຶກວິດີໂອຈາກແອັບບໍ່ໄດ້. ລອງເປີດໃນ Chrome.","มือถือนี้บันทึกวิดีโอจากแอปไม่ได้ ลองเปิดใน Chrome","This phone can't record video from the app. Try Chrome."],
+flyKeepOpen:["ເປີດໜ້ານີ້ໄວ້ຈົນບັນທຶກແລ້ວ","เปิดหน้านี้ค้างไว้จนบันทึกเสร็จ","Keep this screen open until it finishes"],
+flyNote:["ເປັນພາບເຄື່ອນໄຫວຈຳລອງຈາກຮູບແປງ ບໍ່ແມ່ນພາບຈາກໂດຣນແທ້. ຕອນມີເນັດຈະມີແຜນທີ່ຢູ່ລຸ່ມ, ບໍ່ມີເນັດຈະເປັນຕາລາງ.","เป็นภาพเคลื่อนไหวจำลองจากรูปแปลง ไม่ใช่ภาพจากโดรนจริง ตอนมีเน็ตจะมีแผนที่อยู่ด้านล่าง ไม่มีเน็ตจะเป็นตาราง","An animated drawing of the plot, not real drone footage. With internet the map shows underneath; offline it shows a grid."],
+flySim:["ພາບຈຳລອງ ບໍ່ແມ່ນພາບໂດຣນແທ້","ภาพจำลอง ไม่ใช่ภาพโดรนจริง","Simulated view, not real drone footage"],
 nChk:["ກວດຊັບ","ตรวจทรัพย์","Check"],
 chkTitle:["ກວດຊັບກ່ອນຮັບຂາຍ","ตรวจสอบทรัพย์ก่อนรับขาย","Property check before listing"],
 ckAgent:["ຊື່ຄົນຮັບ","ชื่อคนรับ","Taken by"],
@@ -942,7 +985,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1"},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
- gps:null,walk:[],rec:[],chk:null,chks:[],deed:{pts:[],len:{},zoom:1},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true},deed:{pts:[],len:{},zoom:1},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
@@ -1068,7 +1111,7 @@ function render(){
  const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
- renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
+ renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderFly();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
  const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
  document.documentElement.dataset.theme=S.theme==="auto"?"":S.theme;if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
  save();
@@ -1172,6 +1215,129 @@ $("deedFile").addEventListener("change",e=>{const f=e.target.files&&e.target.fil
 $("dCan").addEventListener("pointerdown",e=>{dDown={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}});
 $("dCan").addEventListener("pointercancel",()=>{dDown=null});
 $("dCan").addEventListener("pointerup",e=>{const d=dDown;dDown=null;if(!d||S.editMode)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Date.now()-d.t>800)return;const r=$("dCan").getBoundingClientRect();deedTap(e.clientX-r.left,e.clientY-r.top)});
+
+/* ---------- 3D flyover video ---------- */
+function flyShape(){
+ if(S.walk.length>=3){const pi=polyInfo(S.walk);return{src:"walk",n:S.walk.length,xy:pi.xy.map(p=>[p[0],p[1]]),area:pi.area,sides:pi.sides,geo:S.walk}}
+ try{const di=deedInfo();if(deedImg&&S.deed.pts.length>=3&&di.k>0){const xy=S.deed.pts.map(p=>[p[0]*di.k,-p[1]*di.k]);return{src:"deed",n:xy.length,xy,area:di.area,sides:di.sides.map(x=>x.px*di.k)}}}catch(e){}
+ const w=num(S.land.w),d=num(S.land.d);if(S.land.mode==="rect"&&w>0&&d>0)return{src:"rect",w,d,n:4,xy:[[0,0],[w,0],[w,d],[0,d]],area:w*d,sides:[w,d,w,d]};
+ return null}
+let flyRec=null,flyBlob=null,flyURL=null;
+function renderFly(){if(!$("flyCard"))return;const f=flyShape();const F=S.fly;
+ $("flySrc").textContent=!f?t("flyNoSrc"):f.src==="rect"?fill(t("flySrcRect"),{w:fmt(f.w,2),d:fmt(f.d,2)}):fill(t(f.src==="walk"?"flySrcWalk":"flySrcDeed"),{n:f.n});
+ qa("#flyAsp button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.asp));qa("#flyDur button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.dur));
+ const busy=!!flyRec;$("flyGo").disabled=busy||!f;$("flyStop").classList.toggle("hide",!busy);$("flyBox").classList.toggle("hide",!busy);$("flyBar").classList.toggle("hide",!busy);
+ $("flyVidBox").classList.toggle("hide",busy||!flyBlob);$("flyActs").classList.toggle("hide",busy||!flyBlob);
+ const sz=flySize();[$("flyBox"),$("flyVidBox")].forEach(b=>{b.style.aspectRatio=sz[0]+"/"+sz[1];b.style.maxHeight="70vh";b.style.width=sz[0]>sz[1]?"100%":"auto";b.style.height=sz[0]>sz[1]?"auto":"min(70vh,"+Math.round(340*sz[1]/sz[0])+"px)"})}
+function flySize(){return S.fly.asp==="169"?[1280,720]:S.fly.asp==="11"?[960,960]:[720,1280]}
+const flyTiles={};
+function flyLoadTiles(geo,G){/* returns promise of {img,ok} ground canvas built from OSM tiles */
+ return new Promise(res=>{if(!geo||navigator.onLine===false){res(null);return}
+  const lat0=geo.reduce((a,p)=>a+p.lat,0)/geo.length,lon0=geo.reduce((a,p)=>a+p.lon,0)/geo.length;
+  const mpp20=156543.03392*Math.cos(lat0*Math.PI/180)/Math.pow(2,20);const c=merc(lat0,lon0);
+  let tz=Math.min(19,Math.max(12,Math.round(20-Math.log2(2*G/1024/mpp20))));const f=Math.pow(2,20-tz),span=G/mpp20;
+  const x0=Math.floor((c[0]-span)/(256*f)),x1=Math.floor((c[0]+span)/(256*f)),y0=Math.floor((c[1]-span)/(256*f)),y1=Math.floor((c[1]+span)/(256*f));
+  const list=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)list.push([x,y]);if(list.length>64){res(null);return}
+  let left=list.length,done=false;const fin=()=>{if(done)return;done=true;
+   const cv=document.createElement("canvas");cv.width=cv.height=1024;const g=cv.getContext("2d");g.fillStyle="#dfe8d8";g.fillRect(0,0,1024,1024);let any=false;
+   const sc=1024/(2*span);list.forEach(([x,y])=>{const im=flyTiles[tz+"/"+x+"/"+y];if(im&&im.ok){try{g.drawImage(im,(x*256*f-(c[0]-span))*sc,(y*256*f-(c[1]-span))*sc,256*f*sc+1,256*f*sc+1);any=true}catch(e){}}});
+   res(any?{cv,c,mpp20}:null)};
+  list.forEach(([x,y])=>{const k=tz+"/"+x+"/"+y;let im=flyTiles[k];const one=()=>{if(--left<=0)fin()};
+   if(im&&(im.ok||im.bad)){one();return}if(!im){im=new Image();im.crossOrigin="anonymous";im.src="https://tile.openstreetmap.org/"+k+".png";flyTiles[k]=im}
+   im.addEventListener("load",()=>{im.ok=1;one()});im.addEventListener("error",()=>{im.bad=1;one()})});
+  setTimeout(fin,6000)})}
+function flyGround(f,G,tiles){const cv=document.createElement("canvas");cv.width=cv.height=1024;const g=cv.getContext("2d");const s=1024/(2*G);
+ if(tiles){g.drawImage(tiles.cv,0,0)}else{g.fillStyle="#e4eddc";g.fillRect(0,0,1024,1024);
+  const st=[1,2,5,10,20,50,100,200,500].find(v=>v*s>=48)||500;g.strokeStyle="rgba(11,94,69,.13)";g.lineWidth=1.2;g.beginPath();for(let v=-Math.floor(G/st)*st;v<=G;v+=st){const q=512+v*s;g.moveTo(q,0);g.lineTo(q,1024);g.moveTo(0,q);g.lineTo(1024,q)}g.stroke()}
+ const rg=g.createRadialGradient(512,512,300,512,512,512);rg.addColorStop(0,"rgba(223,232,216,0)");rg.addColorStop(1,"rgba(223,232,216,1)");g.fillStyle=rg;g.fillRect(0,0,1024,1024);
+ return cv}
+function flyTri(ctx,img,s0,s1,s2,d0,d1,d2){const [u0,v0]=s0,[u1,v1]=s1,[u2,v2]=s2,[x0,y0]=d0,[x1,y1]=d1,[x2,y2]=d2;
+ const den=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(!den)return;
+ const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/den,b=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/den,c=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/den,d=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/den,e=x0-a*u0-c*v0,ff=y0-b*u0-d*v0;
+ const cx=(x0+x1+x2)/3,cy=(y0+y1+y2)/3,g=p=>{const dx=p[0]-cx,dy=p[1]-cy,l=Math.hypot(dx,dy)||1;return[p[0]+dx/l*.8,p[1]+dy/l*.8]};const A=g(d0),B=g(d1),C=g(d2);
+ ctx.save();ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.closePath();ctx.clip();ctx.transform(a,b,c,d,e,ff);ctx.drawImage(img,0,0);ctx.restore()}
+function flyFrame(ctx,W,H,T,sc){/* T in 0..1 */
+ const {f,ground,G,R,logo,tiles}=sc;const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;const e=ease(T);
+ const th=(-110+360*e)*Math.PI/180,dist=R*(2.1-0.6*e),hgt=R*(0.5+1.2*e);
+ const C=[Math.cos(th)*dist,Math.sin(th)*dist,hgt];const tgt=[0,0,R*0.05];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const pad=Math.round(Math.min(W,H)*0.035),ls=Math.round(Math.min(W,H)*(W>H?0.09:0.11));
+ const lines=W>H?[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2"),0.55],[thaiUnits(sc.area),0.45]]:[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2")+"  ·  "+thaiUnits(sc.area),0.5]];
+ let pi=-1;if(S.fly.price){const c=calc();if(c.total>0){pi=lines.length;lines.push([money(c.total),0.62])}}
+ if(S.fly.phone&&S.cfg.phone)lines.push(["📞 "+S.cfg.phone,0.45]);
+ if(S.cfg.place)lines.push(["📍 "+S.cfg.place,0.4]);
+ const land=W>H,lh=land?H*0.075:W*0.075,ph=lines.length*lh+pad*1.2;
+ const pw=land?W*0.4:W-pad*2,pxl=land?W-pw-pad:pad,py=H-ph-pad*2.6;
+ const top=pad*2+ls,bot=land?H-pad*2.6:py-pad,CX=land?(pxl-pad)/2+pad/2:W/2,CY=(top+bot)/2,aw=land?pxl-pad*2:W-pad*2,ah=bot-top;
+ const fw=nrm(sub(tgt,C)),rt=nrm(crs(fw,[0,0,1])),up=crs(rt,fw);const near=R*0.05;
+ let mx=0,my=0;sc.xy.forEach(p=>[0,Math.max(1.2,R*0.07)*1.9].forEach(z=>{const d=sub([p[0],p[1],z],C),zz=dot(d,fw);if(zz>near){mx=Math.max(mx,Math.abs(dot(d,rt)/zz));my=Math.max(my,Math.abs(dot(d,up)/zz))}}));
+ const foc=Math.min(aw*0.42/(mx||1),ah*0.40/(my||1),Math.max(W,H)*2);
+ const P=p=>{const d=sub(p,C),z=dot(d,fw);if(z<near)return null;return[CX+foc*dot(d,rt)/z,CY-foc*dot(d,up)/z,z]};
+ // ground base + sky
+ ctx.fillStyle="#dfe8d8";ctx.fillRect(0,0,W,H);
+ const fh=nrm([fw[0],fw[1],0]);const hz=CY-foc*dot(fh,up)/Math.max(1e-6,dot(fh,fw));
+ if(hz>0){const sg=ctx.createLinearGradient(0,0,0,hz);sg.addColorStop(0,"#6fa8dc");sg.addColorStop(1,"#d9ecf7");ctx.fillStyle=sg;ctx.fillRect(0,0,W,Math.min(H,hz+1))}
+ // textured ground
+ const N=16,cell=2*G/N,px=1024/N;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x0=-G+i*cell,y0=G-j*cell;const q=[[x0,y0,0],[x0+cell,y0,0],[x0+cell,y0-cell,0],[x0,y0-cell,0]].map(P);if(q.some(v=>!v))continue;
+  if(q.every(v=>v[0]<-50)||q.every(v=>v[0]>W+50)||q.every(v=>v[1]<-50)||q.every(v=>v[1]>H+50))continue;
+  const u=[[i*px,j*px],[(i+1)*px,j*px],[(i+1)*px,(j+1)*px],[i*px,(j+1)*px]];flyTri(ctx,ground,u[0],u[1],u[2],q[0],q[1],q[2]);flyTri(ctx,ground,u[0],u[2],u[3],q[0],q[2],q[3])}
+ if(hz>0){const hg=ctx.createLinearGradient(0,hz-6,0,hz+H*0.08);hg.addColorStop(0,"rgba(217,236,247,.9)");hg.addColorStop(1,"rgba(217,236,247,0)");ctx.fillStyle=hg;ctx.fillRect(0,hz-6,W,H*0.08+6)}
+ // plot
+ const xy=sc.xy,n=xy.length,hw=Math.max(1.2,R*0.07);const gp=xy.map(p=>P([p[0],p[1],0])),tp=xy.map(p=>P([p[0],p[1],hw]));
+ if(gp.every(Boolean)){ctx.beginPath();gp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle="rgba(143,208,96,.42)";ctx.fill();ctx.lineWidth=Math.max(3,W/240);ctx.strokeStyle="#0b5e45";ctx.stroke()}
+ const walls=[];for(let i=0;i<n;i++){const a=gp[i],b=gp[(i+1)%n],c=tp[(i+1)%n],d=tp[i];if(a&&b&&c&&d)walls.push({z:(a[2]+b[2])/2,q:[a,b,c,d]})}
+ walls.sort((p,q)=>q.z-p.z).forEach(w=>{ctx.beginPath();w.q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle="rgba(255,255,255,.28)";ctx.fill();ctx.strokeStyle="rgba(11,94,69,.9)";ctx.lineWidth=2;ctx.stroke()});
+ // posts and pins
+ const fs=Math.round(Math.min(W,H)/24);
+ xy.forEach((p,i)=>{const a=gp[i],b=P([p[0],p[1],hw*1.9]);if(!a||!b)return;ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.beginPath();ctx.arc(b[0],b[1],fs*0.55,0,7);ctx.fillStyle=i===0?"#e2a92b":"#0b5e45";ctx.fill();ctx.lineWidth=3;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold "+Math.round(fs*0.6)+"px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),b[0],b[1]+1)});
+ // side lengths
+ ctx.font="bold "+fs+"px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ sc.sides.forEach((L,i)=>{const a=xy[i],b=xy[(i+1)%n];const m=P([(a[0]+b[0])/2,(a[1]+b[1])/2,hw*1.15]);if(!m)return;const lb=fmt(L,1)+" "+t("m");const tw=ctx.measureText(lb).width;
+  ctx.fillStyle="rgba(11,61,46,.82)";flyRR(ctx,m[0]-tw/2-fs*0.4,m[1]-fs*0.7,tw+fs*0.8,fs*1.4,fs*0.35);ctx.fill();ctx.fillStyle="#fff";ctx.fillText(lb,m[0],m[1]+1)});
+ // overlay: brand
+ const brand=S.cfg.brand||BRAND[LI[S.lang]];ctx.font="bold "+Math.round(ls*0.42)+"px system-ui,sans-serif";const bw=ctx.measureText(brand).width;
+ ctx.fillStyle="rgba(255,255,255,.88)";flyRR(ctx,pad,pad,ls+bw+pad*1.6,ls+pad*0.6,ls*0.3);ctx.fill();
+ if(logo&&logo.complete&&logo.naturalWidth){try{ctx.drawImage(logo,pad+pad*0.3,pad+pad*0.3,ls,ls)}catch(e){}}
+ ctx.fillStyle="#0b5e45";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(brand,pad+ls+pad*0.8,pad+(ls+pad*0.6)/2);
+ // overlay: info panel (fades in)
+ const al=Math.min(1,Math.max(0,(T-0.06)/0.1));ctx.globalAlpha=al;
+ ctx.fillStyle="rgba(11,61,46,.86)";flyRR(ctx,pxl,py,pw,ph,pad);ctx.fill();
+ lines.forEach(([tx,k],i)=>{ctx.font="bold "+Math.round(lh*k)+"px system-ui,sans-serif";ctx.fillStyle=i===pi?"#ffd166":"#fff";ctx.textAlign="center";let x=tx;while(ctx.measureText(x).width>pw-pad*2&&x.length>4)x=x.slice(0,-2);if(x!==tx)x+="…";ctx.fillText(x,pxl+pw/2,py+pad*0.6+lh*(i+0.5))});
+ ctx.globalAlpha=1;
+ // caption
+ ctx.font=Math.round(Math.min(W,H)*0.026)+"px system-ui,sans-serif";ctx.textAlign="left";ctx.textBaseline="bottom";
+ const cap=t("flySim")+(tiles?"  ·  © OpenStreetMap":"");ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.55)";ctx.strokeText(cap,pad,H-pad*0.8);ctx.fillStyle="#fff";ctx.fillText(cap,pad,H-pad*0.8);
+ // fades
+ const fd=T<0.04?1-T/0.04:T>0.96?(T-0.96)/0.04:0;if(fd>0){ctx.fillStyle="rgba(0,0,0,"+fd.toFixed(3)+")";ctx.fillRect(0,0,W,H)}}
+function flyRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function flyScene(){const f=flyShape();if(!f)return null;
+ const cx=f.xy.reduce((a,p)=>a+p[0],0)/f.n,cy=f.xy.reduce((a,p)=>a+p[1],0)/f.n;const xy=f.xy.map(p=>[p[0]-cx,p[1]-cy]);
+ const R=Math.max(12,...xy.map(p=>Math.hypot(p[0],p[1])));const G=R*3.4;
+ let tiles=null;if(f.src==="walk"){const tl=await flyLoadTiles(f.geo,G);if(tl){/* recentre tiles on plot centroid (meters) */
+   const lat0=f.geo[0].lat,cen=[cx,cy];const c0=merc(f.geo[0].lat,f.geo[0].lon);const cc=[c0[0]+cen[0]/tl.mpp20,c0[1]-cen[1]/tl.mpp20];
+   const span=G/tl.mpp20,cv=document.createElement("canvas");cv.width=cv.height=1024;const g=cv.getContext("2d");const s=1024/(2*span);
+   g.drawImage(tl.cv,(tl.c[0]-span-(cc[0]-span))*s,(tl.c[1]-span-(cc[1]-span))*s,1024,1024);tiles={cv}}}
+ const logo=new Image();logo.src="icons/logo-mark.png";await new Promise(r=>{logo.onload=logo.onerror=r;setTimeout(r,1500)});
+ return{f,xy,sides:f.sides,area:f.area,R,G,ground:flyGround(f,G,tiles),logo,tiles:!!tiles}}
+window.__fly={flyScene,flyFrame,flyShape};
+function flyMime(){const M=window.MediaRecorder;if(!M)return null;const c=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];return c.find(m=>M.isTypeSupported&&M.isTypeSupported(m))||""}
+async function flyStart(){if(flyRec)return;const cv=$("flyCan");if(!cv.captureStream||!window.MediaRecorder){toast(t("flyNoRec"));return}
+ const [W,H]=flySize();cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+ flyRec={stop:false};flyBlob=null;if(flyURL){URL.revokeObjectURL(flyURL);flyURL=null}renderFly();toast(t("flyKeepOpen"));
+ const sc=await flyScene();if(!sc){flyRec=null;renderFly();toast(t("flyNoSrc"));return}
+ const mime=flyMime();let mr;try{const st=cv.captureStream(30);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6})}catch(e){flyRec=null;renderFly();toast(t("flyNoRec"));return}
+ const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{const type=(mr.mimeType||mime||"video/webm").split(";")[0];flyBlob=chunks.length?new Blob(chunks,{type}):null;flyRec=null;
+  if(flyBlob){flyURL=URL.createObjectURL(flyBlob);$("flyVid").src=flyURL;toast(t("flyDone"))}else toast(t("flyNoRec"));renderFly();if(flyBlob)$("flyVidBox").scrollIntoView({block:"center",behavior:"smooth"})};
+ const dur=(+S.fly.dur||15)*1000;flyFrame(ctx,W,H,0,sc);mr.start(500);const t0=performance.now();
+ const bar=$("flyBar").firstElementChild;
+ const step=()=>{const el=performance.now()-t0,T=Math.min(1,el/dur);flyFrame(ctx,W,H,T,sc);bar.style.width=(T*100).toFixed(1)+"%";$("flyGo").lastElementChild.textContent=fill(t("flyRec"),{s:Math.ceil((dur-el)/1000)});
+  if(T<1&&!flyRec.stop)requestAnimationFrame(step);else setTimeout(()=>{try{mr.stop()}catch(e){}$("flyGo").lastElementChild.textContent=t("flyGo")},120)};
+ requestAnimationFrame(step)}
+function flyFile(){if(!flyBlob)return null;const ext=flyBlob.type.includes("mp4")?"mp4":"webm";const nm=(S.cfg.brand||"baanpensuk").replace(/[^\w฀-໿-]+/g,"-")+"-3d-"+new Date().toISOString().slice(0,10)+"."+ext;return new File([flyBlob],nm,{type:flyBlob.type})}
+async function flyShare(){const f=flyFile();if(!f)return;try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}flySave()}
+function flySave(){const f=flyFile();if(!f)return;const a=document.createElement("a");a.href=flyURL;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
 
 /* ---------- property check ---------- */
 const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
@@ -1436,6 +1602,8 @@ document.addEventListener("click",e=>{
  if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();return}
  if(b.dataset.phdel){const f=b.dataset.phdel,id=b.dataset.id;S.chk[f]=S.chk[f].filter(x=>x!==id);if(!inRec(id))phDel(id);render();return}
  if(b.dataset.exdel!=null){S.chk.exC.splice(+b.dataset.exdel,1);render();return}
+ if(seg==="flyAsp"){S.fly.asp=b.dataset.v;render();return}
+ if(seg==="flyDur"){S.fly.dur=b.dataset.v;render();return}
  if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
  if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
  const ka=b.dataset.kact;
@@ -1495,6 +1663,10 @@ document.addEventListener("click",e=>{
   case"useWalk":{const info=polyInfo(S.walk);if(!info||S.walk.length<3){toast(t("needCorners"));break}S.land.mode="doc";S.land.area=fmt(info.area,2);S.view="land";syncInputs();render();scrollTop();break}
   case"searchBtn":{const q=$("iSearch").value.trim();if(q)openUrl("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q));break}
   case"custSave":saveCust();break;
+  case"flyGo":flyStart();break;
+  case"flyStop":if(flyRec)flyRec.stop=true;break;
+  case"flyShare":flyShare();break;
+  case"flySave":flySave();break;
   case"ckCall":custCall({phone:S.chk.phone,cc:S.cfg.cc});break;
   case"ckGpsBtn":b.disabled=true;getPos(p=>{b.disabled=false;if(p){S.chk.gps=p;render()}});break;
   case"ckGpsMap":if(S.chk.gps)openUrl(mapUrl(S.chk.gps.lat,S.chk.gps.lon));else toast(t("ckNoLoc"));break;
@@ -1535,7 +1707,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.12-8";
+const APP_VER="2026.12.12-9";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
