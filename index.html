@@ -423,7 +423,7 @@ label.btn{cursor:pointer}
       <p class="hint hide" id="dcSideBox"></p>
       <div class="dsn"><b>3</b><span data-t="dTapT"></span></div>
       <div class="wstep" id="dStep"></div>
-      <div class="wbar"><button class="chip" id="dZoomOut">−</button><span class="chip" id="dZoomTxt"></span><button class="chip" id="dZoomIn">+</button><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
+      <div class="wbar"><span class="chip" id="dZoomTxt"></span><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
       <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
       <ul class="dsides hide" id="dSides"></ul>
       <div class="conv" id="dCheck"></div>
@@ -438,8 +438,7 @@ label.btn{cursor:pointer}
     <div class="btns"><button class="btn" id="pCalc"><span data-t="pCalc"></span></button><button class="btn alt" id="pClear"><span data-t="pClear"></span></button></div>
   </div>
   <div class="card" id="pAreaCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16" stroke-dasharray="2 2"/></svg></div><h2 data-t="resT"></h2></div>
-    <div id="pKindBox">
+        <div id="pKindBox">
     <label class="lbl" data-t="pKindL"></label>
     <div class="seg" id="pKind" style="--n:3"><button data-v="rect" data-t="pRect"></button><button data-v="trap" data-t="pTrap"></button><button data-v="irr" data-t="pIrr"></button></div>
     <div id="pRectBox" class="g2 row"><div><label class="lbl" for="pRW" data-t="pWidth"></label><div class="fld"><select id="pRW" data-psel="rw"></select></div></div><div><label class="lbl" for="pRL" data-t="pLength"></label><div class="fld"><select id="pRL" data-psel="rl"></select></div></div></div>
@@ -451,13 +450,8 @@ label.btn{cursor:pointer}
     <canvas id="pCan" class="hide"></canvas>
     <div class="p3d" id="p3dBox"><canvas id="p3d"></canvas></div>
     <div class="wbar" id="p3dBar"><button class="chip" id="p3L">⟲</button><button class="chip" id="p3R">⟳</button><button class="chip" id="p3Up">▲</button><button class="chip" id="p3Dn">▼</button><button class="chip" id="p3Out">−</button><button class="chip" id="p3In">+</button></div>
-    <div class="seg" id="p3Kind" style="--n:2;margin-top:8px"><button data-v="land" data-t="kLand"></button><button data-v="house" data-t="kHouse"></button></div>
     <p class="hint" style="margin-top:4px" data-t="p3How"></p>
     <div class="btns"><button class="btn alt sm" id="p3Edit"><span data-t="editShape"></span></button><button class="btn alt sm" id="p3Save"><span data-t="saveImg"></span></button></div>
-    <button class="btn" id="pUse" style="margin-top:12px"><span data-t="pUse"></span></button>
-    <p class="hint" data-t="pUseHint"></p>
-    <button class="btn alt" id="measSave"><span>💾</span><span data-t="measSave"></span></button>
-    <p class="hint" data-t="measSaveHint"></p>
   </div>
   <div class="card" id="simCard">
     <div class="ch">
@@ -466,15 +460,13 @@ label.btn{cursor:pointer}
       <button class="link" id="simSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="saveImg"></span></button>
       <button class="link" id="bigBtn" aria-label="full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
-    <div class="tpls" id="tpls"></div>
+    <div class="tpls hide" id="tpls"></div>
     <div class="plot" id="plotBox"></div>
   </div>
   <div class="card" id="flyCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h2 data-t="flyTitle"></h2></div>
     <p class="hint" style="margin-top:0" data-t="flyHow"></p>
     <div class="area-out" id="flySrc"></div>
-    <label class="lbl" data-t="flyKindL"></label>
-    <div class="seg" id="flyKind" style="--n:2"><button data-v="land" data-t="kLand"></button><button data-v="house" data-t="kHouse"></button></div>
     <label class="lbl" data-t="flyShape"></label>
     <div class="seg" id="flyAsp" style="--n:3"><button data-v="916">9:16</button><button data-v="169">16:9</button><button data-v="11">1:1</button></div>
     <label class="lbl" data-t="flyLen"></label>
@@ -917,7 +909,8 @@ cSize:["ຂະໜາດ", "ขนาด", "Size"],
 cArea:["ເນື້ອທີ່", "เนื้อที่", "Area"],
 pdfBtn:["📄 ໄຟລ໌", "📄 ไฟล์", "📄 File"],
 fileSaved:["ບັນທຶກໄຟລ໌ລົງໂທລະສັບແລ້ວ", "บันทึกไฟล์ลงมือถือแล้ว", "File saved to the phone"],
-saveImg:["ບັນທຶກຮູບ", "บันทึกรูป", "Save picture"],
+galSaved:["ບັນທຶກແລ້ວ ເບິ່ງໄດ້ໃນຄັງຮູບ (ອັນລະບໍ້ Download)", "บันทึกแล้ว ดูได้ในแกลเลอรี (อัลบั้ม Download)", "Saved. Find it in your gallery (Download album)"],
+saveImg:["ບັນທຶກລົງຄັງຮູບ", "บันทึกลงแกลเลอรี", "Save to gallery"],
 savedReset:["ບັນທຶກແລ້ວ. ເລີ່ມແປງໃໝ່ໄດ້ເລີຍ", "บันทึกแล้ว เริ่มแปลงใหม่ได้เลย", "Saved. Ready for a new plot"],
 pdfAfter:["ສ້າງໄຟລ໌ PDF ຂອງແປງນີ້ (ມີລິ້ງແຜນທີ່)", "สร้างไฟล์ PDF ของแปลงนี้ (มีลิงก์แผนที่)", "Make a PDF file for this plot (with map link)"],
 resetAfter:["ລ້າງໜ້າເພື່ອເລີ່ມແປງໃໝ່ຫຼັງບັນທຶກ", "ล้างหน้าเพื่อเริ่มแปลงใหม่หลังบันทึก", "Clear the page for a new plot after saving"],
@@ -956,7 +949,7 @@ dRulerS2:["ແຕະຂີດທີສອງຂອງໄມ້ບັນທັດ
 dRcm:["ໄລຍະລະຫວ່າງ 2 ຂີດ","ระยะระหว่าง 2 ขีด","Distance between the 2 marks"],
 dNeedArea:["ໃສ່ເນື້ອທີ່ໃນໃບຕາດິນໃນຂັ້ນ 2", "ใส่เนื้อที่ในโฉนดในขั้น 2", "Type the deed area in step 2"],
 dNeedRuler:["ກົດປຸ່ມໄມ້ບັນທັດໃນຂັ້ນ 2 ແລ້ວແຕະ 2 ຂີດທີ່ຫ່າງກັນ 1 ຊມ. ໃນຮູບ", "กดปุ่มไม้บรรทัดในขั้น 2 แล้วแตะ 2 ขีดที่ห่างกัน 1 ซม. บนรูป", "Press the ruler button in step 2, then tap 2 marks 1 cm apart"],
-dDone2:["✓ ໄດ້ຄວາມຍາວແຕ່ລະດ້ານແລ້ວ. ເບິ່ງເນື້ອທີ່ທີ່ ຜົນເນື້ອທີ່ ຂ້າງລຸ່ມ.", "✓ ได้ความยาวแต่ละด้านแล้ว ดูเนื้อที่ที่ ผลเนื้อที่ ด้านล่าง", "✓ Every side has a length. See Area result below."],
+dDone2:["✓ ໄດ້ຄວາມຍາວແຕ່ລະດ້ານແລ້ວ. ເບິ່ງເນື້ອທີ່ ຂ້າງລຸ່ມ.", "✓ ได้ความยาวแต่ละด้านแล้ว ดูเนื้อที่ด้านล่าง", "✓ Every side has a length. See the area below."],
 dToPaper:["ໃສ່ຄວາມຍາວໃນລາຍການດ້ານ","ใส่ความยาวในรายการด้าน","Put lengths in the side list"],
 dFilled:["ໃສ່ {n} ດ້ານແລ້ວ","ใส่ {n} ด้านแล้ว","{n} sides filled in"],
 dNeedPts:["ແຕະມຸມດິນໃນຮູບໃຫ້ຄົບກ່ອນ (3 ມຸມຂຶ້ນໄປ)","แตะมุมแปลงบนรูปให้ครบก่อน (3 มุมขึ้นไป)","Tap at least 3 plot corners on the photo first"],
@@ -1030,7 +1023,7 @@ flyGo:["ບັນທຶກວິດີໂອ 3D","บันทึกวิดี
 flyRec:["ກຳລັງບັນທຶກ… {s} ວິ","กำลังบันทึก… {s} วิ","Recording… {s} s"],
 flyStop:["ຢຸດ","หยุด","Stop"],
 flyShare:["ແບ່ງປັນ","แชร์","Share"],
-flySave:["ບັນທຶກລົງເຄື່ອງ","บันทึกลงเครื่อง","Save to phone"],
+flySave:["ບັນທຶກລົງຄັງຮູບ","บันทึกลงแกลเลอรี","Save to gallery"],
 flyDone:["ວິດີໂອພ້ອມແລ້ວ","วิดีโอพร้อมแล้ว","Video ready"],
 flyNoRec:["ໂທລະສັບນີ້ບັນທຶກວິດີໂອຈາກແອັບບໍ່ໄດ້. ລອງເປີດໃນ Chrome.","มือถือนี้บันทึกวิดีโอจากแอปไม่ได้ ลองเปิดใน Chrome","This phone can't record video from the app. Try Chrome."],
 flyKeepOpen:["ເປີດໜ້ານີ້ໄວ້ຈົນບັນທຶກແລ້ວ","เปิดหน้านี้ค้างไว้จนบันทึกเสร็จ","Keep this screen open until it finishes"],
@@ -1288,7 +1281,7 @@ useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວ�
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
 wStepN:["ຍ່າງຕາມແນວເຂດດິນໄປມຸມທີ {n} ແລ້ວກົດ ປັກໝຸດ","เดินตามแนวเขตไปมุมที่ {n} แล้วกดปักหมุด","Walk along the edge to corner {n}, then tap Pin"],
-wStepDone:["ໄດ້ {k} ມຸມແລ້ວ. ມີມຸມອີກ ກໍຍ່າງໄປປັກຕໍ່. ຄົບແລ້ວ ເບິ່ງ ຜົນເນື້ອທີ່ ຂ້າງລຸ່ມ", "ได้ {k} มุมแล้ว ถ้ายังมีมุมอีกให้เดินไปปักต่อ ครบแล้วดู ผลเนื้อที่ ด้านล่าง", "{k} corners so far. If there are more, walk on and pin them. When done, see Area result below"],
+wStepDone:["ໄດ້ {k} ມຸມແລ້ວ. ມີມຸມອີກ ກໍຍ່າງໄປປັກຕໍ່. ຄົບແລ້ວ ເບິ່ງເນື້ອທີ່ ຂ້າງລຸ່ມ", "ได้ {k} มุมแล้ว ถ้ายังมีมุมอีกให้เดินไปปักต่อ ครบแล้วดูเนื้อที่ด้านล่าง", "{k} corners so far. If there are more, walk on and pin them. When done, see the area below"],
 pinN:["📍 ປັກໝຸດມຸມທີ {n}","📍 ปักหมุดมุมที่ {n}","📍 Pin corner {n}"],
 trackOn:["● ກຳລັງຕິດຕາມຕຳແໜ່ງ","● กำลังติดตามตำแหน่ง","● Following you"],
 trackOff:["ເປີດ GPS ຕິດຕາມ","เปิด GPS ติดตาม","Turn on GPS"],
@@ -1355,7 +1348,7 @@ ha:["ເຮັກຕາ","เฮกตาร์","ha"],
 rai:["ໄຮ່","ไร่","rai"],ngan:["ງານ","งาน","ngan"],wa:["ຕາລາງວາ","ตร.วา","sq wa"],
 thaiUnit:["ຫົວໜ່ວຍໄທ","หน่วยไทย","Thai units"],
 per:["ຕໍ່","ต่อ","per"],
-helpSteps:[["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ຜົນທີ່ວັດໄວ້ຈະສະແດງຢູ່ນີ້ເຊັ່ນກັນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ. ກົດ ບັນທຶກຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງລົງໂທລະສັບ.", "ໜ້າ ທີ່ຕັ້ງ: ກົດຫາ ທີ່ຕັ້ງປັດຈຸບັນ, ແລ້ວເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D, ຮູບໃບຕາດິນ (ມາດຕາສ່ວນ → ທຽບຂະໜາດຮູບ → ແຕະມຸມ) ຫຼື ຕົວເລກໃບຕາດິນ (ຊມ.). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ກົດ ບັນທຶກຂໍ້ມູນ ແລ້ວເລີ່ມແປງໃໝ່: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."], ["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก ผลที่วัดไว้จะแสดงที่นี่ด้วย", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาด กด บันทึกรูป เพื่อเก็บภาพจำลองแปลงลงมือถือ", "หน้า ตำแหน่ง: กดหา ตำแหน่งปัจจุบัน แล้วเลือกวิธีวัดเนื้อที่: ปักหมุด / 3D, รูปโฉนด (มาตราส่วน → เทียบขนาดรูป → แตะมุม) หรือ ตัวเลขในโฉนด (ซม.) ผลเป็น ตร.ม. และ ไร่ งาน วา", "กด บันทึกข้อมูล แล้วเริ่มแปลงใหม่: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"], ["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Your measurement shows here too.", "Enter the agreed price per m². For a house, switch on House and enter its size. Tap Save picture to keep the plot sketch on your phone.", "Location: find your current location, then pick how to measure: pin corners / 3D, deed photo (scale → set photo scale → tap corners) or deed numbers (cm). Results come in m² and rai-ngan-wah.", "Tap Save, then start a new plot: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the 🌐 button at the top."]],
+helpSteps:[["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ຜົນທີ່ວັດໄວ້ຈະສະແດງຢູ່ນີ້ເຊັ່ນກັນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ. ກົດ ບັນທຶກລົງຄັງຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງລົງຄັງຮູບ.", "ໜ້າ ທີ່ຕັ້ງ: ກົດຫາ ທີ່ຕັ້ງປັດຈຸບັນ, ແລ້ວເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D, ຮູບໃບຕາດິນ (ມາດຕາສ່ວນ → ທຽບຂະໜາດຮູບ → ແຕະມຸມ) ຫຼື ຕົວເລກໃບຕາດິນ (ຊມ.). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ກົດ ບັນທຶກ ໃນໜ້າ ຄຳນວນ: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."], ["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก ผลที่วัดไว้จะแสดงที่นี่ด้วย", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาด กด บันทึกลงแกลเลอรี เพื่อเก็บภาพจำลองแปลงลงแกลเลอรี", "หน้า ตำแหน่ง: กดหา ตำแหน่งปัจจุบัน แล้วเลือกวิธีวัดเนื้อที่: ปักหมุด / 3D, รูปโฉนด (มาตราส่วน → เทียบขนาดรูป → แตะมุม) หรือ ตัวเลขในโฉนด (ซม.) ผลเป็น ตร.ม. และ ไร่ งาน วา", "กด บันทึก ที่หน้า คำนวณ: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"], ["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Your measurement shows here too.", "Enter the agreed price per m². For a house, switch on House and enter its size. Tap Save to gallery to keep the plot sketch in your gallery.", "Location: find your current location, then pick how to measure: pin corners / 3D, deed photo (scale → set photo scale → tap corners) or deed numbers (cm). Results come in m² and rai-ngan-wah.", "Tap Save on Calculate: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the 🌐 button at the top."]],
 installHow:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on your phone"],
 msgHello:["ສະບາຍດີ ຂອບໃຈທີ່ສົນໃຈທີ່ດິນຈາກເພຈ {b} 🌿","สวัสดีครับ ขอบคุณที่สนใจที่ดินจากเพจ {b} 🌿","Hello, thank you for your interest in land from {b} 🌿"],
 msgStart:["ລາຄາເລີ່ມຕົ້ນ {p}/ຕາແມັດ (ຕໍ່ລອງໄດ້)","ราคาเริ่มต้น {p}/ตร.ม. (ต่อรองได้)","Starting price {p}/m² (negotiable)"],
@@ -1637,9 +1630,18 @@ function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick
  renderDeed(true);save();deedAuto()}
 function deedZoom(f){const b=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*f*100)/100));if(z===z0)return;const cx=(b.scrollLeft+b.clientWidth/2)/z0,cy=(b.scrollTop+b.clientHeight/2)/z0;S.deed.zoom=z;renderDeed(false);drawDeed();b.scrollLeft=cx*z-b.clientWidth/2;b.scrollTop=cy*z-b.clientHeight/2;save()}
 $("deedFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];deedFile(f);e.target.value=""});
-$("dCan").addEventListener("pointerdown",e=>{dDown={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}});
+$("dCan").addEventListener("pointerdown",e=>{if(dPinch||e.isPrimary===false||Date.now()-dPinchT<400){dDown=null;return}dDown={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}});
 $("dCan").addEventListener("pointercancel",()=>{dDown=null});
-$("dCan").addEventListener("pointerup",e=>{const d=dDown;dDown=null;if(!d||S.editMode)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Date.now()-d.t>800)return;const r=$("dCan").getBoundingClientRect();deedTap(e.clientX-r.left,e.clientY-r.top)});
+/* two-finger pinch zoom on the deed photo */
+let dPinch=null,dPinchT=0;
+{const box=$("dBox"),dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ const mid=(a,b)=>{const r=box.getBoundingClientRect();return[(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]};
+ box.addEventListener("touchstart",e=>{if(e.touches.length===2&&deedImg){const[a,b]=e.touches,m=mid(a,b),z=S.deed.zoom||1;dPinch={d0:dist(a,b)||1,z0:z,cx:(box.scrollLeft+m[0])/z,cy:(box.scrollTop+m[1])/z};dDown=null;dPinchT=Date.now();e.preventDefault()}},{passive:false});
+ box.addEventListener("touchmove",e=>{if(!dPinch||e.touches.length<2)return;e.preventDefault();const[a,b]=e.touches,m=mid(a,b),z=Math.max(1,Math.min(6,dPinch.z0*dist(a,b)/dPinch.d0));
+  if(Math.abs(z-(S.deed.zoom||1))<.01)return;S.deed.zoom=z;drawDeed();box.scrollLeft=dPinch.cx*z-m[0];box.scrollTop=dPinch.cy*z-m[1];const zt=$("dZoomTxt");if(zt)zt.textContent=Math.round(z*100)+"%";dPinchT=Date.now()},{passive:false});
+ const end=e=>{if(!dPinch||(e.touches&&e.touches.length>=2))return;dPinch=null;dPinchT=Date.now();S.deed.zoom=Math.round((S.deed.zoom||1)*100)/100;renderDeed(false);drawDeed();save()};
+ box.addEventListener("touchend",end);box.addEventListener("touchcancel",end)}
+$("dCan").addEventListener("pointerup",e=>{const d=dDown;dDown=null;if(!d||S.editMode||dPinch||Date.now()-dPinchT<400)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Date.now()-d.t>800)return;const r=$("dCan").getBoundingClientRect();deedTap(e.clientX-r.left,e.clientY-r.top)});
 
 /* ---------- deed map (paper) calculator ---------- */
 const pScale=()=>S.paper.sc==="c"?num(S.paper.custom):num(S.paper.sc);
@@ -1686,7 +1688,7 @@ document.addEventListener("change",e=>{const el=e.target;if(el.dataset&&el.datas
 const PAPER_ON=false;
 function plotM(){const m=S.plotM;if(m==="walk"||m==="photo"||(PAPER_ON&&m==="paper"))return m;if(S.walk.length>=3)return"walk";if(S.deed.pts.length>=3)return"photo";return"walk"}
 const mName=m=>t({walk:"mWalk",photo:"mPhoto",paper:"mPaper"}[m]||"mWalk");
-function plotNow(){const m=plotM(),r={src:m,area:0,xy:null,sides:null,formula:"",est:false,err:"",warn:""};
+function plotNow(mo){const m=mo||plotM(),r={src:m,area:0,xy:null,sides:null,formula:"",est:false,err:"",warn:""};
  if(m==="walk"){const w=S.walk,pi=w.length>=3?polyInfo(w):null;if(!pi){r.err=t("needCorners");return r}r.xy=pi.xy.map(p=>[p[0],p[1]]);r.area=pi.area;r.sides=pi.sides;r.per=pi.per;r.formula=t("resWalkNote");r.est=true;return r}
  if(m==="photo"){if(!deedImg&&!S.deed.pts.length){r.err=t("pNoPhoto");return r}if(S.deed.pts.length<3){r.err=t("dNeedPts");return r}const di=deedInfo();if(!(di.k>0)){r.err=t("dNeedK");return r}
   r.xy=S.deed.pts.map(p=>[p[0]*di.k,-p[1]*di.k]);r.area=di.area;r.sides=di.sides.map(x=>x.px*di.k);r.per=di.per;r.formula=t(di.mode==="area"?"pFPhotoA":"pFPhoto");r.est=di.mode!=="area";if(di.spread!=null&&di.spread>5)r.warn=fill(t("deedSpread"),{p:fmt(di.spread,1)});return r}
@@ -1696,7 +1698,8 @@ function renderPlot(){if(!$("plotMSeg"))return;const m=plotM();qa("#plotMSeg but
  $("walkCard").classList.toggle("hide",m!=="walk");$("pScaleCard").classList.add("hide");$("deedCard").classList.toggle("hide",m!=="photo");$("pSidesCard").classList.toggle("hide",m!=="paper");$("pKindBox").classList.toggle("hide",m!=="paper");
  const r=plotNow(),o=$("pAreaOut");
  o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
- $("pUse").disabled=!(r.area>0&&r.xy);
+ if($("pUse"))$("pUse").disabled=!(r.area>0&&r.xy);
+ {const sig=r.area>0&&r.xy?r.src+":"+fmt(r.area,2)+":"+r.xy.length:"";if(S.mSig===undefined)S.mSig=sig;else if(sig&&sig!==S.mSig&&S.view==="loc"){S.mSig=sig;try{plotApply(r);syncInputs();if(typeof save==="function")save()}catch(e){}setTimeout(()=>{try{render()}catch(e){}},0)}}
  if(S.view==="loc")(window.requestAnimationFrame||setTimeout)(()=>drawPaper(r))}
 function plotApply(r){if(r.src==="paper")S.paper.shape={xy:r.xy,area:r.area,sides:r.sides,kind:r.kind};
  if(r.src==="paper"&&r.kind==="rect"){S.land.mode="rect";S.land.w=fmt(r.xy[1][0],2);S.land.d=fmt(r.xy[2][1],2);S.shape={tpl:"rect",pts:null}}else{S.land.mode="doc";S.land.area=fmt(r.area,2);setRealShape(r.xy,r.sides,r.src==="walk"?"walk":"paper")}}
@@ -1716,7 +1719,7 @@ function resetPlot(){const d=def();S.resEd=null;S.walk=[];S.gps=null;if(typeof s
  try{if(flyURL)URL.revokeObjectURL(flyURL)}catch(e){}flyURL=null;flyBlob=null}
 
 /* ---------- 3D flyover video ---------- */
-function flyShape(){const r=plotNow();if(r.area>0&&r.xy&&r.xy.length>=3)return{src:r.src,n:r.xy.length,xy:r.xy.map(q=>[q[0],q[1]]),area:r.area,sides:r.sides,geo:r.src==="walk"?S.walk:null};
+function flyShape(){let r=null;if(S.deed.pts.length>=3){const p=plotNow("photo");if(p.area>0&&p.xy&&p.xy.length>=3)r=p}if(!r)r=plotNow();if(r.area>0&&r.xy&&r.xy.length>=3)return{src:r.src,n:r.xy.length,xy:r.xy.map(q=>[q[0],q[1]]),area:r.area,sides:r.sides,geo:r.src==="walk"?S.walk:null};
  const c=calc(),w=num(S.land.w),d=num(S.land.d);if(S.land.mode==="rect"&&w>0&&d>0)return{src:"rect",w,d,n:4,xy:[[0,0],[w,0],[w,d],[0,d]],area:w*d,sides:[w,d,w,d]};return null}
 let flyRec=null,flyBlob=null,flyURL=null;
 function renderFly(){if(!$("flyCard"))return;const f=flyShape();const F=S.fly;
@@ -1857,7 +1860,7 @@ function blkHouse(b,zb,v){const c=Math.cos(b.ang),s=Math.sin(b.ang),L=b.hs*1.25,
  f.push({q:[P(-L*o,-Wd*o,hh-rh*0.08),P(L*o,-Wd*o,hh-rh*0.08),P(L*o,0,hh+rh),P(-L*o,0,hh+rh)],n:rn(-1),col:"#c0583d",roof:1});
  f.push({q:[P(L*o,Wd*o,hh-rh*0.08),P(-L*o,Wd*o,hh-rh*0.08),P(-L*o,0,hh+rh),P(L*o,0,hh+rh)],n:rn(1),col:"#c0583d",roof:1});
  return{f,top:zb+hh+rh,base:g,hh}}
-function flyBlock(ctx,W,H,T,sc){const R=sc.R,xy=sc.xy,n=xy.length,b=blkPrep(sc),Lt=flyLayout(W,H,sc),cm=sc.cam,A=cm?1:T,house=(S.fly.kind||"land")==="house";
+function flyBlock(ctx,W,H,T,sc){const R=sc.R,xy=sc.xy,n=xy.length,b=blkPrep(sc),Lt=flyLayout(W,H,sc),cm=sc.cam,A=cm?1:T,house=!!(S.house&&S.house.on);
  const e=eOutC(kClamp(T));const thD=cm?cm.th:-125+70*e,elD=cm?Math.max(12,Math.min(70,Math.atan2(cm.h,cm.d)*180/Math.PI)):38-8*e;
  const th=thD*Math.PI/180,el=elD*Math.PI/180;const cv=[Math.cos(el)*Math.cos(th),Math.cos(el)*Math.sin(th),Math.sin(el)];
  const rt=[-Math.sin(th),Math.cos(th),0],up=[-Math.sin(el)*Math.cos(th),-Math.sin(el)*Math.sin(th),Math.cos(el)];
@@ -2104,7 +2107,7 @@ window.__fly={flyScene,flyFrame,flyShape,flyBlock};window.__ctrPages=ctrPages;
 /* ---------- 3D area result: view, rotate, edit, save ---------- */
 const xySig=xy=>xy.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join(";");
 function xyInfo(xy){let A=0,per=0;const sides=[];for(let i=0;i<xy.length;i++){const p=xy[i],q=xy[(i+1)%xy.length];A+=p[0]*q[1]-q[0]*p[1];const L=Math.hypot(q[0]-p[0],q[1]-p[1]);sides.push(L);per+=L}return{area:Math.abs(A)/2,sides,per}}
-const plotNow0=plotNow;plotNow=function(){const r=plotNow0();if(r.area>0&&r.xy&&S.resEd&&S.resEd.sig===xySig(r.xy)&&S.resEd.xy&&S.resEd.xy.length>=3){const xy=S.resEd.xy.map(p=>[p[0],p[1]]),i=xyInfo(xy);r.base=r.xy;r.xy=xy;r.area=i.area;r.sides=i.sides;r.per=i.per;r.edited=true;r.formula=t("p3Edited");r.warn=""}return r};
+const plotNow0=plotNow;plotNow=function(mo){const r=plotNow0(mo);if(r.area>0&&r.xy&&S.resEd&&S.resEd.sig===xySig(r.xy)&&S.resEd.xy&&S.resEd.xy.length>=3){const xy=S.resEd.xy.map(p=>[p[0],p[1]]),i=xyInfo(xy);r.base=r.xy;r.xy=xy;r.area=i.area;r.sides=i.sides;r.per=i.per;r.edited=true;r.formula=t("p3Edited");r.warn=""}return r};
 let p3Cam={th:-60,h:1.2,d:2},p3Logo=null,p3G=null;
 function p3Scene(){const r=plotNow();if(!(r.area>0&&r.xy&&r.xy.length>=3))return null;const n=r.xy.length;
  const cx=r.xy.reduce((a,p)=>a+p[0],0)/n,cy=r.xy.reduce((a,p)=>a+p[1],0)/n,xy=r.xy.map(p=>[p[0]-cx,p[1]-cy]);
@@ -2127,7 +2130,7 @@ function p3Edit(){const r=plotNow();if(!(r.area>0&&r.xy))return;const base=r.bas
  ["edTools","edBtns","edHint"].forEach(i=>$(i).classList.remove("hide"));$("bigTitle").textContent=t("editShape");edRender();openSheet("bigSheet")}
 function resEdOk(){const c=edCtx;if(!c||!E||E.length<3){closeSheets();return}const xy=E.map(p=>[c.mx+p[0]/100*c.W,c.My-p[1]/100*c.H]);S.resEd={sig:c.sig,xy};closeSheets();plotUse(true)}
 function p3Save(){const sc=p3Scene();if(!sc)return;const cv=document.createElement("canvas");cv.width=1080;cv.height=1080;let ctx;try{ctx=cv.getContext("2d")}catch(e){return}if(!ctx)return;flyFrame(ctx,1080,1080,0.5,sc);
- let u;try{u=cv.toDataURL("image/png")}catch(e){return}const r=recNow("");r.code="";r.name=(S.cfg.brand||BRAND[LI[S.lang]])+" "+fmt(sc.area,0)+" "+t("m2");shareOrSave(new Blob([b64bytes(u)],{type:"image/png"}),fileName(r,"png").replace(/\.png$/,"-3d.png"))}
+ let u;try{u=cv.toDataURL("image/png")}catch(e){return}const r=recNow("");r.code="";r.name=(S.cfg.brand||BRAND[LI[S.lang]])+" "+fmt(sc.area,0)+" "+t("m2");toGallery(new Blob([b64bytes(u)],{type:"image/png"}),fileName(r,"png").replace(/\.png$/,"-3d.png"))}
 const renderPlot0=renderPlot;renderPlot=function(){renderPlot0();if(S.view==="loc")(window.requestAnimationFrame||setTimeout)(renderP3)};window.__dbg={S:()=>S,img:im=>{deedImg=im}};
 function flyMime(){const M=window.MediaRecorder;if(!M)return null;const c=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];return c.find(m=>M.isTypeSupported&&M.isTypeSupported(m))||""}
 async function flyStart(){if(flyRec)return;const cv=$("flyCan");if(!cv.captureStream||!window.MediaRecorder){toast(t("flyNoRec"));return}
@@ -2145,7 +2148,7 @@ async function flyStart(){if(flyRec)return;const cv=$("flyCan");if(!cv.captureSt
  requestAnimationFrame(step)}
 function flyFile(){if(!flyBlob)return null;const ext=flyBlob.type.includes("mp4")?"mp4":"webm";const nm=(S.cfg.brand||"baanpensuk").replace(/[^\w฀-໿-]+/g,"-")+"-3d-"+new Date().toISOString().slice(0,10)+"."+ext;return new File([flyBlob],nm,{type:flyBlob.type})}
 async function flyShare(){const f=flyFile();if(!f)return;try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}flySave()}
-function flySave(){const f=flyFile();if(!f)return;const a=document.createElement("a");a.href=flyURL;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+function flySave(){const f=flyFile();if(!f)return;toGallery(flyBlob,f.name)}
 
 /* ---------- property check ---------- */
 const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",vill:"",dist:"",prov:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
@@ -2445,12 +2448,14 @@ function makePdf(jpg,w,h,links){const pw=595.28,ph=+(pw*h/w).toFixed(2),enc=s=>{
  for(let i=1;i<n;i++){off[i]=pos;if(i===4){push(enc(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`));push(jpg);push(enc("\nendstream\nendobj\n"))}else push(enc(`${i} 0 obj\n${objs[i]}\nendobj\n`))}
  const xref=pos;let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(off[i]).padStart(10,"0")+" 00000 n \n";push(enc(x+`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
  return new Blob(parts,{type:"application/pdf"})}
-function dlBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(t("fileSaved"))}
+function dlBlob(blob,name,msg){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(t(msg||"fileSaved"))}
+function toGallery(blob,name){const ua=navigator.userAgent||"",ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);let f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+ try{if(ios&&f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,name,"galSaved")});return}}catch(e){}dlBlob(blob,name,"galSaved")}
 function shareOrSave(blob,name){let f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,name)});return}}catch(e){}dlBlob(blob,name)}
 const fileName=(r,ext)=>((r.code?r.code+"-":"")+(r.name||"plot")).replace(/[\\/:*?"<>|\n\r]+/g," ").trim().slice(0,50)+"."+ext;
 function recPdf(r){const c=plotCard(r);if(!c){toast(t("gsFail"));return}let u;try{u=c.cv.toDataURL("image/jpeg",.9)}catch(e){return}const blob=makePdf(b64bytes(u),c.W,c.H,c.links);shareOrSave(blob,fileName(r,"pdf"));return blob}
-function simSave(){const r=recNow("");r.code="";const c=calc();r.name=(S.cfg.brand||BRAND[LI[S.lang]])+(c.area>0?" "+fmt(c.area,0)+" "+t("m2"):"");const k=plotCard(r);if(!k)return;let u;try{u=k.cv.toDataURL("image/png")}catch(e){return}shareOrSave(new Blob([b64bytes(u)],{type:"image/png"}),fileName(r,"png"))}
+function simSave(){const r=recNow("");r.code="";const c=calc();r.name=(S.cfg.brand||BRAND[LI[S.lang]])+(c.area>0?" "+fmt(c.area,0)+" "+t("m2"):"");const k=plotCard(r);if(!k)return;let u;try{u=k.cv.toDataURL("image/png")}catch(e){return}toGallery(new Blob([b64bytes(u)],{type:"image/png"}),fileName(r,"png"))}
 
 /* Google Sheet sync (several phones) */
 const GS_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
@@ -2701,7 +2706,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-8";
+const APP_VER="2026.12.13-9";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
