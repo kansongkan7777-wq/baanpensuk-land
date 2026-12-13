@@ -75,6 +75,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .pill{background:var(--soft);color:var(--g);font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
 .conv{color:var(--mut);font-size:14px;margin-top:8px}
 .area-out{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px}
+.meas{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}.meas h3{margin:0 0 6px;font-size:15px}.meas .big{font-size:22px;font-weight:800}.meas ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.meas li{background:var(--soft);border-radius:10px;padding:3px 9px;font-size:13px}.meas svg{width:100%;max-height:170px;display:block;margin-top:8px}.meas .ok{color:#0b6e50;font-weight:700;margin-top:8px}
+.res-big{font-size:24px}.res-sides{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.res-sides li{background:var(--card);border-radius:10px;padding:3px 9px;font-size:13px}
 .area-out b{font-size:22px}
 .steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:10px}
 .steps button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;min-width:44px;padding:0 8px;font-weight:700}
@@ -110,12 +112,14 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .foot{display:flex;justify-content:center;gap:8px;color:var(--mut);font-size:14px;padding:6px 10px 18px;text-align:center}
 .foot svg{width:18px;height:18px;flex:none;margin-top:2px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:11.5px;line-height:1.15;text-align:center;font-weight:700;border-radius:12px;line-height:1.2}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--g);background:var(--soft)}
 .list{display:grid;gap:10px}
 .item{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.gsteps{padding-left:22px;margin:4px 0 12px;font-size:15px;line-height:1.5}.gsteps li{margin-bottom:6px}
+.rcode{display:inline-block;background:var(--g);color:#fff;border-radius:8px;padding:1px 8px;font-size:14px;margin-right:6px}
 .item h4{margin:0 0 2px;font-size:17px}
 .item p{margin:0;color:var(--mut);font-size:14px}
 .item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -242,6 +246,16 @@ label.btn{cursor:pointer}
 <main>
 <!-- LAND VIEW -->
 <section class="view on" id="v-land">
+  <div class="card" id="pasteCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div><h2 data-t="pasteT"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="pasteHow"></p>
+    <div class="fld"><textarea id="iPaste" rows="4" data-tp="pastePh"></textarea></div>
+    <div class="btns"><button class="btn alt sm" id="pasteClip"><span>📋</span><span data-t="pasteClip"></span></button><button class="btn sm" id="pasteRead"><span data-t="pasteRead"></span></button></div>
+    <div class="area-out hide" id="pasteOut"></div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iAddr" data-t="lAddr"></label><div class="fld"><input id="iAddr" data-s="land.addr" autocomplete="off"></div></div>
+    <div class="g2 row"><div><label class="lbl" for="iDeedT" data-t="lDeedT"></label><div class="fld"><input id="iDeedT" data-s="land.deedT" autocomplete="off"></div></div><div><label class="lbl" for="iMapL" data-t="lMap"></label><div class="fld"><input id="iMapL" data-s="land.map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…"></div></div></div>
+    <button class="btn alt sm" id="mapOpen"><span>🗺</span><span data-t="openMap"></span></button>
+  </div>
   <div class="card">
     <div class="ch">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div>
@@ -253,6 +267,7 @@ label.btn{cursor:pointer}
       <button data-v="rect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span data-t="byRect"></span></button>
     </div>
 
+    <div class="meas" id="measBox"></div>
     <div id="docBox">
       <div class="row">
         <label class="lbl" for="iArea" data-t="docArea"></label>
@@ -328,6 +343,7 @@ label.btn{cursor:pointer}
     <div class="ch">
       <h2 data-t="sim"></h2>
       <button class="link pen" id="editBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg><span data-t="editShape"></span></button>
+      <button class="link" id="simSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="saveImg"></span></button>
       <button class="link" id="bigBtn" aria-label="full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
     <div class="tpls" id="tpls"></div>
@@ -363,26 +379,77 @@ label.btn{cursor:pointer}
     <label class="sw" style="margin-top:10px"><input type="checkbox" data-s="msgMap"><span data-t="mapInMsg"></span></label>
     <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="gpsNote"></span></p>
   </div>
-  <div class="card">
+  <div class="card" id="measCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M13 7l4 4M10 10l2 2M7 13l2 2"/></svg></div><h2 data-t="measT"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="measHow"></p>
+    <div class="seg" id="plotMSeg" style="--n:3"><button data-v="walk" data-t="mWalk"></button><button data-v="photo" data-t="mPhoto"></button><button data-v="paper" data-t="mPaper"></button></div>
+  </div>
+  <div class="card" id="walkCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 8 5l9 3 3 11z"/><circle cx="4" cy="18" r="1.5"/><circle cx="8" cy="5" r="1.5"/><circle cx="17" cy="8" r="1.5"/><circle cx="20" cy="19" r="1.5"/></svg></div><h2 data-t="walk"></h2></div>
     <div class="wstep" id="walkStep"></div>
     <div class="wbar"><button class="chip" id="wTrack"></button><button class="chip" id="wLayer"></button><button class="chip" id="w3d"><span data-t="view3d"></span></button></div>
     <div class="wmap" id="wmapBox"><canvas id="wmap"></canvas><div class="wacc" id="wAcc"></div><div class="wattr" id="wAttr"></div></div>
-    <div class="area-out" id="walkOut"></div>
     <button class="btn wpin" id="cornerBtn"></button>
     <div class="btns">
       <button class="btn alt sm" id="undoBtn"><span data-t="undo"></span></button>
       <button class="btn alt sm" id="walkClear"><span data-t="clear"></span></button>
     </div>
-    <button class="btn alt sm" id="useWalk"><span data-t="useArea"></span></button>
     <ul class="pts" id="walkPts"></ul>
     <p class="hint" data-t="walkHow"></p>
+  </div>
+  <div class="card" id="pScaleCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M6 15l3-6 6 2 3 5"/></svg></div><h2 data-t="pTitle"></h2></div>
+    <p class="hint" id="pStepHint" style="margin-top:0" data-t="photoSteps"></p>
+    <p class="pwarn" data-t="pWarn"></p>
+    <label class="lbl" data-t="pScale"></label>
+    <div class="opts" id="pScaleOpts"><button data-psc="500">1:500</button><button data-psc="1000">1:1,000</button><button data-psc="1500">1:1,500</button><button data-psc="2000">1:2,000</button><button data-psc="c" data-t="pCustom"></button></div>
+    <div class="fld hide" id="pCustomBox"><span class="u" style="margin:0 6px 0 12px">1 :</span><input id="iPCustom" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="2,500"></div>
+  </div>
+  <div class="card" id="deedCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l3-2 4 3-1 4-5-1z"/></svg></div><h2 data-t="deedTitle"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="deedHow"></p>
+    <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
+    <div id="deedWork" class="hide">
+      <label class="lbl" style="margin-top:10px" data-t="dcT"></label>
+      <div class="seg" id="dCal" style="--n:3"><button data-v="area" data-t="dcArea"></button><button data-v="ruler" data-t="dcRuler"></button><button data-v="side" data-t="dcSide"></button></div>
+      <div id="dcAreaBox"><p class="hint" style="margin-top:0" data-t="dcAreaHow"></p><div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="3,372"><span class="u" data-t="m2"></span></div></div></div>
+      <div id="dcRulerBox"><p class="hint" style="margin-top:0" data-t="dcRulerHow"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="row"><label class="lbl" for="iDRcm" data-t="dRcm"></label><div class="fld"><input id="iDRcm" data-s="deed.rcm" inputmode="decimal" autocomplete="off" placeholder="5"><span class="u" data-t="cm"></span></div></div></div>
+      <p class="hint" id="dcSideBox" style="margin-top:0" data-t="dcSideHow"></p>
+      <label class="lbl" style="margin-top:14px" data-t="dTapT"></label>
+      <div class="wstep" id="dStep"></div>
+      <div class="wbar"><button class="chip" id="dZoomOut">−</button><span class="chip" id="dZoomTxt"></span><button class="chip" id="dZoomIn">+</button><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
+      <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
+      <ul class="dsides" id="dSides"></ul>
+      <p class="hint" data-t="deedWarn"></p>
+    </div>
+  </div>
+  <div class="card" id="pSidesCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M13 7l4 4M10 10l2 2M7 13l2 2"/></svg></div><h2 data-t="pSidesT"></h2></div>
+    <p class="hint" style="margin-top:0" data-t="pOrder"></p>
+    <div id="pSides"></div>
+    <button class="btn alt" id="pAdd"><span data-t="pAdd"></span></button>
+    <div class="btns"><button class="btn" id="pCalc"><span data-t="pCalc"></span></button><button class="btn alt" id="pClear"><span data-t="pClear"></span></button></div>
+  </div>
+  <div class="card" id="pAreaCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16" stroke-dasharray="2 2"/></svg></div><h2 data-t="resT"></h2></div>
+    <div id="pKindBox">
+    <label class="lbl" data-t="pKindL"></label>
+    <div class="seg" id="pKind" style="--n:3"><button data-v="rect" data-t="pRect"></button><button data-v="trap" data-t="pTrap"></button><button data-v="irr" data-t="pIrr"></button></div>
+    <div id="pRectBox" class="g2 row"><div><label class="lbl" for="pRW" data-t="pWidth"></label><div class="fld"><select id="pRW" data-psel="rw"></select></div></div><div><label class="lbl" for="pRL" data-t="pLength"></label><div class="fld"><select id="pRL" data-psel="rl"></select></div></div></div>
+    <div id="pTrapBox"><div class="g2 row"><div><label class="lbl" for="pTF" data-t="pFront"></label><div class="fld"><select id="pTF" data-psel="tf"></select></div></div><div><label class="lbl" for="pTB" data-t="pBack"></label><div class="fld"><select id="pTB" data-psel="tb"></select></div></div></div>
+      <div class="row"><label class="lbl" for="iPDepth" data-t="pDepth"></label><div class="fld"><input id="iPDepth" data-s="paper.dcm" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="cm"></span></div><div class="pres" id="pDepthOut"></div></div></div>
+    <p class="hint hide" id="pIrrNote" style="margin-top:0" data-t="pIrrNote"></p>
+    </div>
+    <div class="area-out" id="pAreaOut"></div>
+    <canvas id="pCan"></canvas>
+    <button class="btn" id="pUse" style="margin-top:12px"><span data-t="pUse"></span></button>
+    <p class="hint" data-t="pUseHint"></p>
+    <button class="btn alt" id="measSave"><span>💾</span><span data-t="measSave"></span></button>
+    <p class="hint" data-t="measSaveHint"></p>
   </div>
   <div class="card" id="flyCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h2 data-t="flyTitle"></h2></div>
     <p class="hint" style="margin-top:0" data-t="flyHow"></p>
-    <label class="lbl" data-t="flyFrom"></label>
-    <div class="opts" id="flyFromOpts"></div>
     <div class="area-out" id="flySrc"></div>
     <label class="lbl" data-t="flyShape"></label>
     <div class="seg" id="flyAsp" style="--n:3"><button data-v="916">9:16</button><button data-v="169">16:9</button><button data-v="11">1:1</button></div>
@@ -448,54 +515,6 @@ label.btn{cursor:pointer}
 
 
 
-<!-- PAPER MAP VIEW -->
-<section class="view" id="v-paper">
-  <div class="card">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M6 15l3-6 6 2 3 5"/></svg></div><h2 data-t="pTitle"></h2></div>
-    <p class="pwarn" data-t="pWarn"></p>
-    <label class="lbl" data-t="pScale"></label>
-    <div class="opts" id="pScaleOpts"><button data-psc="500">1:500</button><button data-psc="1000">1:1,000</button><button data-psc="1500">1:1,500</button><button data-psc="2000">1:2,000</button><button data-psc="c" data-t="pCustom"></button></div>
-    <div class="fld hide" id="pCustomBox"><span class="u" style="margin:0 6px 0 12px">1 :</span><input id="iPCustom" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="2,500"></div>
-  </div>
-  <div class="card" id="deedCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l3-2 4 3-1 4-5-1z"/></svg></div><h2 data-t="deedTitle"></h2></div>
-    <p class="hint" style="margin-top:0" data-t="deedHow"></p>
-    <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
-    <div id="deedWork" class="hide">
-      <div class="wbar"><button class="chip" id="dZoomOut">−</button><span class="chip" id="dZoomTxt"></span><button class="chip" id="dZoomIn">+</button><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
-      <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
-      <div class="wstep" id="dStep"></div>
-      <label class="lbl" style="margin-top:14px" data-t="dcT"></label>
-      <div class="seg" id="dCal" style="--n:3"><button data-v="area" data-t="dcArea"></button><button data-v="ruler" data-t="dcRuler"></button><button data-v="side" data-t="dcSide"></button></div>
-      <div id="dcAreaBox"><p class="hint" style="margin-top:0" data-t="dcAreaHow"></p><div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="3,372"><span class="u" data-t="m2"></span></div></div></div>
-      <div id="dcRulerBox"><p class="hint" style="margin-top:0" data-t="dcRulerHow"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="row"><label class="lbl" for="iDRcm" data-t="dRcm"></label><div class="fld"><input id="iDRcm" data-s="deed.rcm" inputmode="decimal" autocomplete="off" placeholder="5"><span class="u" data-t="cm"></span></div></div></div>
-      <p class="hint" id="dcSideBox" style="margin-top:0" data-t="dcSideHow"></p>
-      <ul class="dsides" id="dSides"></ul>
-      <div class="area-out" id="dOut"></div>
-      <button class="btn" id="dToPaper"><span data-t="dToPaper"></span></button>
-      <p class="hint" data-t="deedWarn"></p>
-    </div>
-  </div>
-  <div class="card">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M13 7l4 4M10 10l2 2M7 13l2 2"/></svg></div><h2 data-t="pSidesT"></h2></div>
-    <p class="hint" style="margin-top:0" data-t="pOrder"></p>
-    <div id="pSides"></div>
-    <button class="btn alt" id="pAdd"><span data-t="pAdd"></span></button>
-    <div class="btns"><button class="btn" id="pCalc"><span data-t="pCalc"></span></button><button class="btn alt" id="pClear"><span data-t="pClear"></span></button></div>
-  </div>
-  <div class="card" id="pAreaCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16" stroke-dasharray="2 2"/></svg></div><h2 data-t="pAreaT"></h2></div>
-    <div class="seg" id="pKind" style="--n:4"><button data-v="rect" data-t="pRect"></button><button data-v="trap" data-t="pTrap"></button><button data-v="irr" data-t="pIrr"></button><button data-v="photo" data-t="pPhotoK"></button></div>
-    <div id="pRectBox" class="g2 row"><div><label class="lbl" for="pRW" data-t="pWidth"></label><div class="fld"><select id="pRW" data-psel="rw"></select></div></div><div><label class="lbl" for="pRL" data-t="pLength"></label><div class="fld"><select id="pRL" data-psel="rl"></select></div></div></div>
-    <div id="pTrapBox"><div class="g2 row"><div><label class="lbl" for="pTF" data-t="pFront"></label><div class="fld"><select id="pTF" data-psel="tf"></select></div></div><div><label class="lbl" for="pTB" data-t="pBack"></label><div class="fld"><select id="pTB" data-psel="tb"></select></div></div></div>
-      <div class="row"><label class="lbl" for="iPDepth" data-t="pDepth"></label><div class="fld"><input id="iPDepth" data-s="paper.dcm" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="cm"></span></div><div class="pres" id="pDepthOut"></div></div></div>
-    <p class="hint hide" id="pIrrNote" style="margin-top:0" data-t="pIrrNote"></p>
-    <div class="area-out" id="pAreaOut"></div>
-    <canvas id="pCan"></canvas>
-    <button class="btn" id="pUse" style="margin-top:12px"><span data-t="pUse"></span></button>
-    <p class="hint" data-t="pUseHint"></p>
-  </div>
-</section>
 <!-- CHECK VIEW -->
 <section class="view" id="v-chk">
   <div class="card">
@@ -566,7 +585,9 @@ label.btn{cursor:pointer}
 <section class="view" id="v-saved">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h2 data-t="saved"></h2></div>
-    <div class="list" id="savedList"></div>
+    <div class="area-out" id="gsStat" style="margin-top:0"></div>
+    <div class="btns"><button class="btn alt sm" id="gsSyncBtn"><span>🔄</span><span data-t="gsSync"></span></button><button class="btn alt sm" id="gsSetBtn"><span>⚙️</span><span data-t="gsSet"></span></button></div>
+    <div class="list" id="savedList" style="margin-top:12px"></div>
   </div>
   <div class="card" id="chkListCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="ckList"></h2></div>
@@ -588,9 +609,8 @@ label.btn{cursor:pointer}
 <nav id="nav">
   <button data-v="land" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-t="nLand"></span></button>
   <button data-v="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="nLoc"></span></button>
-  <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
-  <button data-v="paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M6 15l3-6 6 2 3 5"/></svg><span data-t="nPaper"></span></button>
   <button data-v="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg><span data-t="nChk"></span></button>
+  <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
   <button data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
 </nav>
 
@@ -636,11 +656,25 @@ label.btn{cursor:pointer}
   <button class="btn" id="placeOk"><span data-t="save"></span></button>
   <button class="btn alt sm" id="placeDef"><span data-t="placeReset"></span></button>
 </div></div>
+<div class="sheet" id="gsSheet"><div>
+  <h3><span data-t="gsTitle"></span><button class="x" data-close>×</button></h3>
+  <ol class="gsteps"><li data-t="gsSt1"></li><li data-t="gsSt2"></li><li data-t="gsSt3"></li><li data-t="gsSt4"></li><li data-t="gsSt5"></li></ol>
+  <button class="btn alt sm" id="gsCode"><span>📋</span><span data-t="gsCopyCode"></span></button>
+  <label class="lbl" for="iGsUrl" style="margin-top:12px" data-t="gsUrlL"></label>
+  <div class="fld"><input id="iGsUrl" autocomplete="off" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+  <label class="lbl" for="iDev" style="margin-top:10px" data-t="gsDevL"></label>
+  <div class="fld"><input id="iDev" data-s="cfg.dev" autocomplete="off"></div>
+  <p class="pwarn" data-t="gsWarn"></p>
+  <button class="btn" id="gsSave"><span data-t="gsSaveTest"></span></button>
+  <div class="btns"><button class="btn alt sm" id="gsCopyUrl"><span data-t="gsCopyUrl"></span></button><button class="btn alt sm" id="gsOff"><span data-t="gsOff"></span></button></div>
+</div></div>
 <div class="sheet" id="nameSheet"><div>
   <h3><span data-t="save"></span><button class="x" data-close>×</button></h3>
   <label class="lbl" for="iName" data-t="nameLbl"></label>
   <div class="fld"><input id="iName" autocomplete="off"></div>
   <label class="sw" style="margin-top:10px"><input type="checkbox" id="iAttach"><span data-t="attachLoc"></span></label>
+  <label class="sw" style="margin-top:10px"><input type="checkbox" id="iPdf"><span data-t="pdfAfter"></span></label>
+  <label class="sw" style="margin-top:10px"><input type="checkbox" id="iReset"><span data-t="resetAfter"></span></label>
   <button class="btn" id="nameOk"><span data-t="save"></span></button>
 </div></div>
 
@@ -664,11 +698,84 @@ label.btn{cursor:pointer}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
-realShape:["ຮູບແປງຈາກໜ້າ ໃບຕາດິນ","รูปแปลงจากหน้าแผนที่โฉนด","Plot shape from the deed map page"],
+cDeedT:["ໃບຕາດິນ", "โฉนด", "Title"],
+cAddr:["ທີ່ຕັ້ງ", "ที่ตั้ง", "Location"],
+lMap:["ລິ້ງແຜນທີ່", "ลิงก์แผนที่", "Map link"],
+lDeedT:["ປະເພດໃບຕາດິນ", "ประเภทโฉนด", "Title type"],
+lAddr:["ທີ່ຕັ້ງ (ບ້ານ / ເມືອງ / ແຂວງ)", "ที่ตั้ง (บ้าน / อำเภอ / จังหวัด)", "Location (village / district / province)"],
+pasteNone:["ອ່ານບໍ່ພົບຂໍ້ມູນ ລອງໃສ່ເອງໃນແຕ່ລະຊ່ອງ.", "อ่านไม่พบข้อมูล ลองกรอกเองในแต่ละช่อง", "Couldn't find the details. Please fill in each field."],
+pasteCheck:["ກວດຕົວເລກໃຫ້ຖືກກ່ອນໃຊ້ ແກ້ໄດ້ທຸກຊ່ອງ.", "ตรวจตัวเลขให้ถูกก่อนใช้ แก้ได้ทุกช่อง", "Check the numbers before using them. Every field can be edited."],
+pasteGot:["ອ່ານໄດ້ ແລະໃສ່ໃຫ້ແລ້ວ:", "อ่านได้และใส่ให้แล้ว:", "Read and filled in:"],
+pasteNoClip:["ອ່ານຄລິບບອດບໍ່ໄດ້ ໃຫ້ກົດຄ້າງໃນຊ່ອງແລ້ວເລືອກ ວາງ", "อ่านคลิปบอร์ดไม่ได้ ให้กดค้างในช่องแล้วเลือก วาง", "Can't read the clipboard. Long-press the box and choose Paste."],
+pasteRead:["ແຍກຂໍ້ມູນ", "แยกข้อมูล", "Read it"],
+pasteClip:["ວາງຈາກຄລິບບອດ", "วางจากคลิปบอร์ด", "Paste from clipboard"],
+pastePh:["ວາງຂໍ້ຄວາມທີ່ນີ້…", "วางข้อความที่นี่…", "Paste the text here…"],
+pasteHow:["ກັອບຂໍ້ຄວາມຈາກ WhatsApp ມາວາງ, ແອັບຈະແຍກ ທີ່ຕັ້ງ, ເນື້ອທີ່, ລາຄາ, ໃບຕາດິນ ແລະລິ້ງແຜນທີ່ ໄປໃສ່ແຕ່ລະຊ່ອງໃຫ້. ກວດ ແລະແກ້ໄດ້.", "ก๊อปข้อความจาก WhatsApp มาวาง แอปจะแยก ที่ตั้ง เนื้อที่ ราคา โฉนด และลิงก์แผนที่ ไปใส่แต่ละช่องให้ ตรวจและแก้ได้", "Paste a WhatsApp listing. The app splits out location, area, price, deed and map link into each field. Check and fix as needed."],
+pasteT:["ວາງຂໍ້ຄວາມປະກາດຂາຍ", "วางข้อความประกาศขาย", "Paste a listing"],
+gsOffOk:["ຍົກເລີກການເຊື່ອມແລ້ວ. ລາຍການໃນເຄື່ອງຍັງຢູ່ຄົບ", "ยกเลิกการเชื่อมแล้ว รายการในเครื่องยังอยู่ครบ", "Unlinked. Records on this phone are all still here"],
+gsOff:["ຍົກເລີກການເຊື່ອມ", "ยกเลิกการเชื่อม", "Unlink"],
+gsCopyUrl:["ສຳເນົາລິ້ງໄປໃສ່ເຄື່ອງອື່ນ", "คัดลอกลิงก์ไปใส่เครื่องอื่น", "Copy link for another phone"],
+gsSaveTest:["ບັນທຶກ ແລະທົດລອງ", "บันทึกและทดลอง", "Save and test"],
+gsWarn:["ໃຜມີລິ້ງນີ້ ອ່ານ ແລະຂຽນຂໍ້ມູນໄດ້. ເກັບລິ້ງໄວ້ເປັນຄວາມລັບ ສົ່ງໃຫ້ສະເພາະເຄື່ອງຂອງທ່ານ. ຮູບໃບຕາດິນ ແລະຮູບຖ່າຍ ບໍ່ຖືກສົ່ງຂຶ້ນ Sheet.", "ใครมีลิงก์นี้อ่านและเขียนข้อมูลได้ เก็บลิงก์เป็นความลับ ส่งให้เฉพาะเครื่องของคุณ รูปโฉนดและรูปถ่ายไม่ถูกส่งขึ้น Sheet", "Anyone with this link can read and write the data. Keep it private and only put it on your own phones. Deed photos and pictures are not sent to the Sheet."],
+gsDevL:["ຊື່ເຄື່ອງນີ້", "ชื่อเครื่องนี้", "This phone's name"],
+gsUrlL:["ລິ້ງ Web app (ລົງທ້າຍ /exec)", "ลิงก์ Web app (ลงท้าย /exec)", "Web app link (ends in /exec)"],
+gsCopyCode:["ສຳເນົາໂຄ້ດ Apps Script", "คัดลอกโค้ด Apps Script", "Copy the Apps Script code"],
+gsSt5:["ເຄື່ອງອື່ນ: ເປີດແອັບ, ມາທີ່ນີ້ ແລ້ວວາງລິ້ງດຽວກັນ. ໜ້າ ບັນທຶກ ຂອງທຸກເຄື່ອງຈະລວມກັນ.", "เครื่องอื่น: เปิดแอป มาที่หน้านี้ แล้ววางลิงก์เดียวกัน หน้า บันทึก ของทุกเครื่องจะรวมกัน", "Other phones: open the app, come here and paste the same link. The Saved page on every phone then shows everything."],
+gsSt4:["ສຳເນົາ Web app URL (ລົງທ້າຍ /exec) ມາວາງໃນຊ່ອງຂ້າງລຸ່ມ ແລ້ວກົດ ບັນທຶກ ແລະທົດລອງ.", "คัดลอก Web app URL (ลงท้าย /exec) มาวางในช่องด้านล่าง แล้วกด บันทึกและทดลอง", "Copy the Web app URL (ends in /exec), paste it below, and tap Save and test."],
+gsSt3:["ກົດ Deploy → New deployment → ເລືອກ Web app → Who has access: Anyone → Deploy, ແລ້ວກົດອະນຸຍາດດ້ວຍບັນຊີ Google ຂອງທ່ານ.", "กด Deploy → New deployment → เลือก Web app → Who has access: Anyone → Deploy แล้วกดอนุญาตด้วยบัญชี Google ของคุณ", "Tap Deploy → New deployment → Web app → Who has access: Anyone → Deploy, then allow it with your Google account."],
+gsSt2:["ເມນູ ສ່ວນຂະຫຍາຍ (Extensions) → Apps Script. ລຶບໂຄ້ດເກົ່າອອກ, ວາງໂຄ້ດຈາກປຸ່ມ ສຳເນົາໂຄ້ດ ຂ້າງລຸ່ມ, ແລ້ວກົດບັນທຶກ.", "เมนู ส่วนขยาย (Extensions) → Apps Script ลบโค้ดเดิม วางโค้ดจากปุ่ม คัดลอกโค้ด ด้านล่าง แล้วกดบันทึก", "Menu Extensions → Apps Script. Delete the old code, paste the code from Copy code below, and save."],
+gsSt1:["ເປີດ Google Sheet ຊື່ “ບ້ານເປັນສຸກ - ບັນທຶກທີ່ດິນ” ໃນ Google Drive ຂອງທ່ານ (ຫຼືສ້າງ Sheet ໃໝ່). ເຮັດໃນຄອມງ່າຍກວ່າ.", "เปิด Google Sheet ชื่อ “บ้านเป็นสุข - บันทึกที่ดิน” ใน Google Drive ของคุณ (หรือสร้าง Sheet ใหม่) ทำบนคอมจะง่ายกว่า", "Open the Google Sheet named “Baan Pen Suk - land records” in your Google Drive (or make a new one). It's easier on a computer."],
+gsTitle:["ເຊື່ອມ Google Sheet (ຫຼາຍເຄື່ອງ)", "เชื่อม Google Sheet (หลายเครื่อง)", "Link Google Sheet (several phones)"],
+gsBadUrl:["ລິ້ງຕ້ອງຂຶ້ນຕົ້ນ https://script.google.com/macros/s/ ແລະລົງທ້າຍ /exec", "ลิงก์ต้องขึ้นต้น https://script.google.com/macros/s/ และลงท้าย /exec", "The link must start with https://script.google.com/macros/s/ and end with /exec"],
+gsOffline:["ບໍ່ມີອິນເຕີເນັດ. ຈະສົ່ງໃຫ້ເອງເມື່ອມີສັນຍານ", "ไม่มีอินเทอร์เน็ต จะส่งให้เองเมื่อมีสัญญาณ", "No internet. It will send by itself when you're back online"],
+gsFail:["ຊິງບໍ່ໄດ້. ກວດລິ້ງ ແລະອິນເຕີເນັດ ແລ້ວລອງໃໝ່", "ซิงก์ไม่ได้ ตรวจลิงก์และอินเทอร์เน็ตแล้วลองใหม่", "Sync failed. Check the link and the internet, then try again"],
+gsDone:["ຊິງແລ້ວ · ມີ {n} ລາຍການ", "ซิงก์แล้ว · มี {n} รายการ", "Synced · {n} records"],
+gsBusy:["ກຳລັງຊິງ...", "กำลังซิงก์...", "Syncing..."],
+gsPend:["ລໍຖ້າສົ່ງ {n} ລາຍການ", "รอส่ง {n} รายการ", "{n} waiting to send"],
+gsNever:["ຍັງບໍ່ທັນຊິງ", "ยังไม่ได้ซิงก์", "not synced yet"],
+gsLast:["ເຊື່ອມ Google Sheet ແລ້ວ · ຊິງລ່າສຸດ {d}", "เชื่อม Google Sheet แล้ว · ซิงก์ล่าสุด {d}", "Google Sheet linked · last sync {d}"],
+gsNone:["ຍັງບໍ່ໄດ້ເຊື່ອມ Google Sheet. ເຊື່ອມແລ້ວ ລາຍການຈາກທຸກເຄື່ອງຈະມາລວມຢູ່ນີ້.", "ยังไม่ได้เชื่อม Google Sheet เชื่อมแล้ว รายการจากทุกเครื่องจะมารวมอยู่ที่นี่", "Google Sheet isn't linked yet. Once linked, records from every phone show up here."],
+gsSet:["ຕັ້ງຄ່າ", "ตั้งค่า", "Set up"],
+gsSync:["ຊິງ Google Sheet", "ซิงก์ Google Sheet", "Sync Google Sheet"],
+cApp:["ຄິດໄລ່ທີ່ດິນ", "คำนวณที่ดิน", "Land calculator"],
+cSketch:["ຮູບຈຳລອງແປງ (ປະມານ)", "ภาพจำลองแปลง (โดยประมาณ)", "Plot sketch (approximate)"],
+cMap:["🗺 ເປີດແຜນທີ່ Google Maps (ກົດໃນໄຟລ໌ PDF)", "🗺 เปิดแผนที่ Google Maps (กดในไฟล์ PDF)", "🗺 Open in Google Maps (tap in the PDF)"],
+cLoc:["ພິກັດ", "พิกัด", "Location"],
+cHouse:["ເຮືອນ", "บ้าน", "House"],
+cTotal:["ລາຄາລວມ", "ราคารวม", "Total"],
+cPrice:["ລາຄາ", "ราคา", "Price"],
+cSides:["ຄວາມຍາວດ້ານ", "ความยาวด้าน", "Side lengths"],
+cSize:["ຂະໜາດ", "ขนาด", "Size"],
+cArea:["ເນື້ອທີ່", "เนื้อที่", "Area"],
+pdfBtn:["📄 ໄຟລ໌", "📄 ไฟล์", "📄 File"],
+fileSaved:["ບັນທຶກໄຟລ໌ລົງໂທລະສັບແລ້ວ", "บันทึกไฟล์ลงมือถือแล้ว", "File saved to the phone"],
+saveImg:["ບັນທຶກຮູບ", "บันทึกรูป", "Save picture"],
+savedReset:["ບັນທຶກແລ້ວ. ເລີ່ມແປງໃໝ່ໄດ້ເລີຍ", "บันทึกแล้ว เริ่มแปลงใหม่ได้เลย", "Saved. Ready for a new plot"],
+pdfAfter:["ສ້າງໄຟລ໌ PDF ຂອງແປງນີ້ (ມີລິ້ງແຜນທີ່)", "สร้างไฟล์ PDF ของแปลงนี้ (มีลิงก์แผนที่)", "Make a PDF file for this plot (with map link)"],
+resetAfter:["ລ້າງໜ້າເພື່ອເລີ່ມແປງໃໝ່ຫຼັງບັນທຶກ", "ล้างหน้าเพื่อเริ่มแปลงใหม่หลังบันทึก", "Clear the page for a new plot after saving"],
+measSaveHint:["ເກັບໄວ້ໃນໜ້າ ບັນທຶກ ພ້ອມໄຟລ໌ PDF, ແລ້ວລ້າງໜ້າໃຫ້ເອງ. ເປີດຄືນໄດ້ຈາກໜ້າ ບັນທຶກ.", "เก็บไว้ที่หน้า บันทึก พร้อมไฟล์ PDF แล้วล้างหน้าให้เอง เปิดกลับมาดูได้จากหน้า บันทึก", "Kept on the Saved page with a PDF file, then the page clears itself. Open it again from Saved."],
+measSave:["ບັນທຶກຂໍ້ມູນ ແລ້ວເລີ່ມແປງໃໝ່", "บันทึกข้อมูล แล้วเริ่มแปลงใหม่", "Save, then start a new plot"],
+measNone:["ຍັງບໍ່ໄດ້ວັດ. ໄປແຖບ ທີ່ຕັ້ງ ເພື່ອປັກໝຸດ ຫຼື ວັດຈາກໃບຕາດິນ.", "ยังไม่ได้วัด ไปที่แถบ ตำแหน่ง เพื่อปักหมุดหรือวัดจากโฉนด", "Not measured yet. Open the Location tab to pin corners or measure from the deed."],
+measGo:["ໄປວັດ / ແກ້ໄຂ", "ไปวัด / แก้ไข", "Measure / edit"],
+measUsed:["✓ ໃຊ້ຄິດລາຄາຢູ່ແລ້ວ", "✓ ใช้คิดราคาอยู่แล้ว", "✓ Already used for the price"],
+measUse:["ໃຊ້ເນື້ອທີ່ນີ້ຄິດລາຄາ", "ใช้เนื้อที่นี้คิดราคา", "Use this area for the price"],
+measOnCalc:["ຜົນທີ່ວັດໄວ້", "ผลที่วัดไว้", "Your measurement"],
+dTapT:["ແຕະມຸມແປງໃນຮູບ", "แตะมุมแปลงบนรูป", "Tap the plot corners"],
+photoSteps:["ຂັ້ນ 1 ເລືອກມາດຕາສ່ວນທີ່ພິມໃນໃບຕາດິນ · ຂັ້ນ 2 ໃສ່ຮູບ ແລະທຽບຂະໜາດຮູບ · ຂັ້ນ 3 ແຕະມຸມແປງ. ແຕະຮອດຈຸດທີ 2 ຈະເຫັນຄວາມຍາວດ້ານໃນຮູບທັນທີ, ແລະເນື້ອທີ່ລວມຢູ່ກາງແປງ.", "ขั้น 1 เลือกมาตราส่วนที่พิมพ์ในโฉนด · ขั้น 2 ใส่รูปและเทียบขนาดรูป · ขั้น 3 แตะมุมแปลง พอแตะถึงจุดที่ 2 จะเห็นความยาวด้านบนรูปทันที และเนื้อที่รวมอยู่กลางแปลง", "Step 1 pick the scale printed on the deed · Step 2 add the photo and set its scale · Step 3 tap the plot corners. From the 2nd point each side's length shows on the photo, with the total area in the middle."],
+pKindL:["ຮູບຮ່າງແປງ", "รูปทรงแปลง", "Plot shape"],
+resWalkNote:["ຄ່າປະມານຈາກ GPS (ຄາດເຄື່ອນໄດ້ 3-10 ມ.)", "ค่าประมาณจาก GPS (คลาดเคลื่อนได้ 3-10 ม.)", "Estimate from GPS (can be off by 3–10 m)"],
+resFrom:["ວັດຈາກ: {m}", "วัดจาก: {m}", "Measured by: {m}"],
+resT:["ຜົນເນື້ອທີ່", "ผลเนื้อที่", "Area result"],
+mPaper:["ຕົວເລກໃບຕາດິນ", "ตัวเลขในโฉนด", "Deed numbers"],
+mPhoto:["ຮູບໃບຕາດິນ", "รูปโฉนด", "Deed photo"],
+mWalk:["ປັກໝຸດ / 3D", "ปักหมุด / 3D", "Pin corners / 3D"],
+measHow:["ເລືອກວິທີວັດ. ວັດແບບໃດກໍໄດ້ຮູບແປງດຽວກັນ ທີ່ໃຊ້ໃນໜ້າ ຄຳນວນ ແລະວິດີໂອ 3D.", "เลือกวิธีวัด วัดแบบไหนก็ได้รูปแปลงเดียวกัน ที่ใช้ในหน้าคำนวณและวิดีโอ 3D", "Pick a way to measure. Each one gives the single plot shape used in Calculate and the 3D video."],
+measT:["ວັດເນື້ອທີ່ໂດຍຮອບ", "วัดเนื้อที่โดยรอบ", "Measure the plot area"],
+realShape:["ຮູບແປງທີ່ວັດໄວ້", "รูปแปลงที่วัดไว้", "Measured plot shape"],
 realShapeW:["ຮູບແປງຈາກການຍ່າງປັກໝຸດ","รูปแปลงจากการเดินปักหมุด","Plot shape from walking the corners"],
-dcT:["ວິທີທຽບຂະໜາດຮູບ","วิธีเทียบขนาดรูป","How to set the photo's scale"],
+dcT:["ທຽບຂະໜາດຮູບ (ເຮັດກ່ອນແຕະມຸມ)", "เทียบขนาดรูป (ทำก่อนแตะมุม)", "Set the photo's scale (before tapping corners)"],
 dcArea:["ເນື້ອທີ່ໃນໃບຕາດິນ","เนื้อที่ในโฉนด","Deed area"],
-dcRuler:["ໄມ້ບັນທັດໃນຮູບ","ไม้บรรทัดในรูป","Ruler in photo"],
+dcRuler:["ໄມ້ບັນທັດ / ແຖບມາດຕາສ່ວນ", "ไม้บรรทัด / แถบมาตราส่วน", "Ruler / scale bar"],
 dcSide:["ຮູ້ 1 ດ້ານ","รู้ 1 ด้าน","One side known"],
 dcAreaHow:["ໃສ່ເນື້ອທີ່ທີ່ຂຽນໃນໃບຕາດິນ (ຕາແມັດ). ແອັບຈະຄິດຄວາມຍາວແຕ່ລະດ້ານໃຫ້.","ใส่เนื้อที่ที่เขียนในโฉนด (ตร.ม.) แอปจะคิดความยาวแต่ละด้านให้","Enter the area written on the deed (m²). The app works out each side's length."],
 dcRulerHow:["ຮູບໃນໂທລະສັບບໍ່ຮູ້ຂະໜາດ ຊມ. ຂອງເຈ້ຍ, ສະນັ້ນໃຫ້ວາງໄມ້ບັນທັດໄວ້ຂ້າງແຜນທີ່ຕອນຖ່າຍຮູບ. ກົດ ໝາຍໄມ້ບັນທັດ, ແຕະ 2 ຂີດເທິງໄມ້ບັນທັດໃນຮູບ, ແລ້ວໃສ່ໄລຍະເປັນ ຊມ. ແອັບຈະໃຊ້ມາດຕາສ່ວນຂ້າງເທິງ.","รูปในมือถือไม่รู้ขนาด ซม. ของกระดาษ จึงให้วางไม้บรรทัดไว้ข้างแผนที่ตอนถ่ายรูป กด กำหนดไม้บรรทัด แตะ 2 ขีดบนไม้บรรทัดในรูป แล้วใส่ระยะเป็น ซม. แอปจะใช้มาตราส่วนด้านบน","A phone photo doesn't know the paper's cm, so lay a ruler next to the map when you take the photo. Tap Mark ruler, tap 2 marks on the ruler in the photo, and enter the distance in cm. The app uses the scale above."],
@@ -681,7 +788,7 @@ dRulerS2:["ແຕະຂີດທີສອງຂອງໄມ້ບັນທັດ
 dRcm:["ໄລຍະລະຫວ່າງ 2 ຂີດ","ระยะระหว่าง 2 ขีด","Distance between the 2 marks"],
 dNeedArea:["ໃສ່ເນື້ອທີ່ທີ່ຂຽນໃນໃບຕາດິນ ຂ້າງລຸ່ມ","ใส่เนื้อที่ที่เขียนในโฉนด ด้านล่าง","Enter the deed's area below"],
 dNeedRuler:["ກົດ ໝາຍໄມ້ບັນທັດ ແລ້ວໃສ່ໄລຍະເປັນ ຊມ. ຂ້າງລຸ່ມ","กด กำหนดไม้บรรทัด แล้วใส่ระยะเป็น ซม. ด้านล่าง","Tap Mark ruler, then enter the distance in cm below"],
-dDone2:["✓ ໄດ້ຄວາມຍາວແຕ່ລະດ້ານແລ້ວ. ກົດປຸ່ມຂ້າງລຸ່ມ ເພື່ອໃສ່ໃນລາຍການດ້ານ.","✓ ได้ความยาวแต่ละด้านแล้ว กดปุ่มด้านล่างเพื่อใส่ในรายการด้าน","✓ Side lengths found. Tap the button below to put them in the side list."],
+dDone2:["✓ ໄດ້ຄວາມຍາວແຕ່ລະດ້ານແລ້ວ. ເບິ່ງເນື້ອທີ່ທີ່ ຜົນເນື້ອທີ່ ຂ້າງລຸ່ມ.", "✓ ได้ความยาวแต่ละด้านแล้ว ดูเนื้อที่ที่ ผลเนื้อที่ ด้านล่าง", "✓ Every side has a length. See Area result below."],
 dToPaper:["ໃສ່ຄວາມຍາວໃນລາຍການດ້ານ","ใส่ความยาวในรายการด้าน","Put lengths in the side list"],
 dFilled:["ໃສ່ {n} ດ້ານແລ້ວ","ใส่ {n} ด้านแล้ว","{n} sides filled in"],
 dNeedPts:["ແຕະມຸມດິນໃນຮູບໃຫ້ຄົບກ່ອນ (3 ມຸມຂຶ້ນໄປ)","แตะมุมแปลงบนรูปให้ครบก่อน (3 มุมขึ้นไป)","Tap at least 3 plot corners on the photo first"],
@@ -780,7 +887,7 @@ ckLandSec:["ດິນ","ที่ดิน","Land"],
 ckHouseSec:["ເຮືອນ","บ้าน","House"],
 ckAreaDoc:["ເນື້ອທີ່ຕາມໃບຕາດິນ","เนื้อที่ตามโฉนด","Area on the deed"],
 ckAreaReal:["ເນື້ອທີ່ວັດຈິງ","เนื้อที่วัดจริง","Measured area"],
-ckUseMeas:["ໃຊ້ຄ່າທີ່ວັດໄວ້ (ໃບຕາດິນ / ຍ່າງວັດ)","ใช้ค่าที่วัดไว้ (แผนที่โฉนด / เดินวัด)","Use my measurement (deed map / walk)"],
+ckUseMeas:["ໃຊ້ຄ່າທີ່ວັດໄວ້", "ใช้ค่าที่วัดไว้", "Use my measurement"],
 ckNoMeas:["ຍັງບໍ່ມີຄ່າທີ່ວັດ. ວັດໄດ້ຢູ່ໜ້າທີ່ຕັ້ງ.","ยังไม่มีค่าที่วัด วัดได้ที่หน้าตำแหน่ง","Nothing measured yet. Measure on the Location page."],
 length:["ຍາວ","ยาว","Length"],
 flU:["ຊັ້ນ","ชั้น","floors"],
@@ -1013,7 +1120,7 @@ useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວ�
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
 wStepN:["ຍ່າງຕາມແນວເຂດດິນໄປມຸມທີ {n} ແລ້ວກົດ ປັກໝຸດ","เดินตามแนวเขตไปมุมที่ {n} แล้วกดปักหมุด","Walk along the edge to corner {n}, then tap Pin"],
-wStepDone:["ໄດ້ {k} ມຸມແລ້ວ. ມີມຸມອີກ ກໍຍ່າງໄປປັກຕໍ່. ຄົບແລ້ວ ກົດ ໃຊ້ເນື້ອທີ່ນີ້ ດ້ານລຸ່ມ","ได้ {k} มุมแล้ว ถ้ายังมีมุมอีกให้เดินไปปักต่อ ถ้าครบแล้วกดใช้พื้นที่นี้ด้านล่าง","{k} corners pinned. More corners? Walk on and pin. Done? Tap use this area below"],
+wStepDone:["ໄດ້ {k} ມຸມແລ້ວ. ມີມຸມອີກ ກໍຍ່າງໄປປັກຕໍ່. ຄົບແລ້ວ ເບິ່ງ ຜົນເນື້ອທີ່ ຂ້າງລຸ່ມ", "ได้ {k} มุมแล้ว ถ้ายังมีมุมอีกให้เดินไปปักต่อ ครบแล้วดู ผลเนื้อที่ ด้านล่าง", "{k} corners so far. If there are more, walk on and pin them. When done, see Area result below"],
 pinN:["📍 ປັກໝຸດມຸມທີ {n}","📍 ปักหมุดมุมที่ {n}","📍 Pin corner {n}"],
 trackOn:["● ກຳລັງຕິດຕາມຕຳແໜ່ງ","● กำลังติดตามตำแหน่ง","● Following you"],
 trackOff:["ເປີດ GPS ຕິດຕາມ","เปิด GPS ติดตาม","Turn on GPS"],
@@ -1080,10 +1187,7 @@ ha:["ເຮັກຕາ","เฮกตาร์","ha"],
 rai:["ໄຮ່","ไร่","rai"],ngan:["ງານ","งาน","ngan"],wa:["ຕາລາງວາ","ตร.วา","sq wa"],
 thaiUnit:["ຫົວໜ່ວຍໄທ","หน่วยไทย","Thai units"],
 per:["ຕໍ່","ต่อ","per"],
-helpSteps:[
-["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ກົດ − / + ເພື່ອປ່ຽນຂະໜາດ.","ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ ແລະ ຄ່າກໍ່ສ້າງ. ສຳເນົາຂໍ້ຄວາມສົ່ງລູກຄ້າ ຫຼື ກົດ ບັນທຶກ.","ໜ້າ ທີ່ຕັ້ງ: ຫາ GPS, ວັດເນື້ອທີ່ໂດຍຍ່າງປັກໝຸດແຕ່ລະມຸມ, ແລະ ສ້າງວິດີໂອ 3D ບິນຮອບແປງ.","ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ, ແລະ ບັນທຶກຂໍ້ມູນລູກຄ້າ.","ໜ້າ ໃບຕາດິນ: ເລືອກມາດຕາສ່ວນ ແລ້ວໃສ່ຄວາມຍາວໃນເຈ້ຍເປັນ ຊມ. ຫຼື ຖ່າຍຮູບໃບຕາດິນແລ້ວແຕະມຸມ. ແອັບຈະຄິດຄວາມຍາວຈິງ ແລະ ເນື້ອທີ່ ແລ້ວສົ່ງໄປໜ້າ ຄຳນວນ.","ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດທີ່ເກັບໄວ້.","ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."],
-["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก กด − / + เพื่อเปลี่ยนขนาด","กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาดและค่าก่อสร้าง คัดลอกข้อความส่งลูกค้า หรือกด บันทึก","หน้า ตำแหน่ง: หาพิกัด GPS วัดพื้นที่โดยเดินปักหมุดแต่ละมุม และทำวิดีโอ 3D บินรอบแปลง","หน้า ผ่อน: คิดเงินดาวน์และค่างวด และบันทึกข้อมูลลูกค้า","หน้า แผนที่โฉนด: เลือกมาตราส่วน แล้วใส่ความยาวบนกระดาษเป็น ซม. หรือถ่ายรูปโฉนดแล้วแตะมุม แอปจะคิดความยาวจริงและเนื้อที่ แล้วส่งไปหน้าคำนวณ","หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า บันทึก: ดูรายการทั้งหมดที่เก็บไว้","เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"],
-["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Tap − / + to change the size.","Enter the agreed price per m². For a house, switch on House and enter its size and building cost. Copy the message for the buyer, or tap Save.","Location: GPS position, measuring by walking the corners, and a 3D flyover video of the plot.","Installments: down payment and monthly amount, plus customer records.","Deed map: choose the scale, then enter lengths on paper in cm, or take a photo of the deed and tap the corners. The app works out real lengths and area and sends them to Calculate.","Check: record land or house details before taking a listing. Saved: everything you've kept.","Change language and currency with the 🌐 button at the top."]],
+helpSteps:[["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ຜົນທີ່ວັດໄວ້ຈະສະແດງຢູ່ນີ້ເຊັ່ນກັນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ. ກົດ ບັນທຶກຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງລົງໂທລະສັບ.", "ໜ້າ ທີ່ຕັ້ງ: ກົດຫາ ທີ່ຕັ້ງປັດຈຸບັນ, ແລ້ວເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D, ຮູບໃບຕາດິນ (ມາດຕາສ່ວນ → ທຽບຂະໜາດຮູບ → ແຕະມຸມ) ຫຼື ຕົວເລກໃບຕາດິນ (ຊມ.). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ກົດ ບັນທຶກຂໍ້ມູນ ແລ້ວເລີ່ມແປງໃໝ່: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."], ["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก ผลที่วัดไว้จะแสดงที่นี่ด้วย", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาด กด บันทึกรูป เพื่อเก็บภาพจำลองแปลงลงมือถือ", "หน้า ตำแหน่ง: กดหา ตำแหน่งปัจจุบัน แล้วเลือกวิธีวัดเนื้อที่: ปักหมุด / 3D, รูปโฉนด (มาตราส่วน → เทียบขนาดรูป → แตะมุม) หรือ ตัวเลขในโฉนด (ซม.) ผลเป็น ตร.ม. และ ไร่ งาน วา", "กด บันทึกข้อมูล แล้วเริ่มแปลงใหม่: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"], ["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Your measurement shows here too.", "Enter the agreed price per m². For a house, switch on House and enter its size. Tap Save picture to keep the plot sketch on your phone.", "Location: find your current location, then pick how to measure: pin corners / 3D, deed photo (scale → set photo scale → tap corners) or deed numbers (cm). Results come in m² and rai-ngan-wah.", "Tap Save, then start a new plot: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the 🌐 button at the top."]],
 installHow:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on your phone"],
 msgHello:["ສະບາຍດີ ຂອບໃຈທີ່ສົນໃຈທີ່ດິນຈາກເພຈ {b} 🌿","สวัสดีครับ ขอบคุณที่สนใจที่ดินจากเพจ {b} 🌿","Hello, thank you for your interest in land from {b} 🌿"],
 msgStart:["ລາຄາເລີ່ມຕົ້ນ {p}/ຕາແມັດ (ຕໍ່ລອງໄດ້)","ราคาเริ่มต้น {p}/ตร.ม. (ต่อรองได้)","Starting price {p}/m² (negotiable)"],
@@ -1109,15 +1213,20 @@ const MSGK=["msgHello","msgStart","msgArea","msgDim","msgPrice","msgLand","msgHo
 
 const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  cfg:{rTHB:"",rUSD:"",brand:"",place:"",start:"1,700",phone:"",cc:"856"},
- land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1"},
+ land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1",addr:"",deedT:"",map:""},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
- gps:null,walk:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto"},paper:{sc:"1500",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto"},paper:{sc:"1500",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
 if(!S||typeof S!=="object")S=D0;
 for(const k in D0){if(S[k]===undefined)S[k]=D0[k];else if(D0[k]&&typeof D0[k]==="object"&&!Array.isArray(D0[k])){for(const j in D0[k])if(S[k][j]===undefined)S[k][j]=D0[k][j]}}
+if(S.view==="paper")S.view="loc";if(S.paper&&S.paper.kind==="photo"){S.paper.kind="rect";if(!S.plotM)S.plotM="photo"}
+if(!S.cfg.dev)S.cfg.dev="Phone-"+Math.random().toString(36).slice(2,6).toUpperCase();
+(S.custs||[]).forEach(r=>{if(r.code&&/^BPS-/.test(r.code))r.code=r.code.slice(4)});if(S.custEdit&&/^BPS-/.test(S.custEdit))S.custEdit=S.custEdit.slice(4);
+(S.rec||[]).slice().sort((a,b)=>(a.at||0)-(b.at||0)).forEach(r=>{if(!r.code){const n=Math.max(0,...S.rec.map(x=>parseInt(x.code,10)||0))+1;r.code=String(n).padStart(3,"0")}});
+(S.rec||[]).forEach(r=>{if(!r.id)r.id="r"+(r.at||Date.now())+Math.random().toString(36).slice(2,6);if(!r.u)r.u=r.at||Date.now();if(!r.dev)r.dev=S.cfg.dev});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const $=id=>document.getElementById(id);
@@ -1238,7 +1347,7 @@ function render(){
  const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
- renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderPaper();renderFly();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
+ renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderPaper();renderPlot();renderMeasBox();renderFly();renderGs();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
  const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
  document.documentElement.dataset.theme=S.theme==="auto"?"":S.theme;if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
  save();
@@ -1314,7 +1423,7 @@ function loadDeedImg(src,keep){const im=new Image();im.onload=()=>{deedImg=im;if
 try{const d=localStorage.getItem(DKEY);if(d)loadDeedImg(d,true)}catch(e){}
 function deedFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=2000,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*r);cv.height=Math.round(im.naturalHeight*r);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);let u;try{u=cv.toDataURL("image/jpeg",.85)}catch(e){u=rd.result}try{localStorage.setItem(DKEY,u)}catch(e){try{localStorage.removeItem(DKEY)}catch(_){}}loadDeedImg(u,false)};im.onerror=()=>toast(t("deedBad"));im.src=rd.result};rd.onerror=()=>toast(t("deedBad"));rd.readAsDataURL(f)}
 function deedSides(){const P=S.deed.pts,n=P.length,out=[];const m=n>=3?n:n-1;for(let i=0;i<m;i++){const a=P[i],b=P[(i+1)%n];out.push({i,a:i+1,b:(i+1)%n+1,px:Math.hypot(b[0]-a[0],b[1]-a[1])})}return out}
-function deedCal(){const c=S.deed.cal;if(c)return c;return Object.keys(S.deed.len||{}).some(k=>num(S.deed.len[k])>0)?"side":"area"}
+function deedCal(){const c=S.deed.cal;if(c)return c;if(Object.keys(S.deed.len||{}).some(k=>num(S.deed.len[k])>0))return"side";return num(S.deed.darea)>0?"area":"ruler"}
 function deedInfo(){const P=S.deed.pts,sd=deedSides(),mode=deedCal(),sc=pScale();let k=0,spread=null,nk=0;
  let A=0;if(P.length>=3)for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]}const areaPx=Math.abs(A)/2;
  if(mode==="side"){const ks=sd.map(s=>{const L=num(S.deed.len[s.i]);return L>0&&s.px>0?L/s.px:0}).filter(k=>k>0);nk=ks.length;
@@ -1331,6 +1440,7 @@ function drawDeed(){const cv=$("dCan");if(!deedImg||!cv)return;const ds=dScale()
  if(P.length>=2){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(P.length>=3)g.closePath();g.lineWidth=3;g.strokeStyle="#e11d48";g.stroke()}
  g.font="bold 13px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
  info.sides.forEach(s=>{const a=P[s.i],b=P[(s.i+1)%P.length];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const L=num(S.deed.len[s.i]);const mu=" "+t("m");const tx=L>0?fmt(L,2)+mu:info.k?"≈"+fmt(s.px*info.k,1)+mu:s.a+"–"+s.b;const w=g.measureText(tx).width+10;g.fillStyle=L>0?"#0e244a":"rgba(255,255,255,.92)";g.fillRect(mx-w/2,my-10,w,20);g.fillStyle=L>0?"#fff":"#0e244a";g.fillText(tx,mx,my)});
+ if(P.length>=3&&info.k>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1="≈ "+fmt(info.area,info.area<100?1:0)+" "+t("m2"),l2=thaiUnits(info.area);g.font="bold 17px system-ui,sans-serif";const w1=g.measureText(l1).width;g.font="bold 13px system-ui,sans-serif";const w=Math.max(w1,g.measureText(l2).width)+18;g.fillStyle="rgba(11,94,69,.93)";g.fillRect(cx-w/2,cy-24,w,48);g.fillStyle="#fff";g.font="bold 17px system-ui,sans-serif";g.fillText(l1,cx,cy-10);g.font="bold 13px system-ui,sans-serif";g.fillText(l2,cx,cy+12)}
  const R=(S.deed.r||[]).map(p=>[p[0]*ds,p[1]*ds]);if(info.mode==="ruler"&&R.length){g.lineWidth=4;g.strokeStyle="#f59e0b";if(R.length===2){g.beginPath();g.moveTo(R[0][0],R[0][1]);g.lineTo(R[1][0],R[1][1]);g.stroke();const c=num(S.deed.rcm),tx=c>0?fmt(c,2)+" "+t("cm"):"? "+t("cm"),mx=(R[0][0]+R[1][0])/2,my=(R[0][1]+R[1][1])/2-18,w=g.measureText(tx).width+12;g.fillStyle="#f59e0b";g.fillRect(mx-w/2,my-11,w,22);g.fillStyle="#fff";g.fillText(tx,mx,my)}
   R.forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]-14);g.lineTo(p[0],p[1]+14);g.moveTo(p[0]-7,p[1]);g.lineTo(p[0]+7,p[1]);g.lineWidth=3;g.strokeStyle="#f59e0b";g.stroke()})}
  P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],i===dSel?15:12,0,7);g.fillStyle=i===dSel?"#2563eb":i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold 13px system-ui,sans-serif";g.fillText(String(i+1),p[0],p[1]+.5)})}
@@ -1347,12 +1457,9 @@ function renderDeed(full){const has=!!deedImg;$("deedWork").classList.toggle("hi
  if(full||el.dataset.sig!==sig){if(!el.contains(document.activeElement)){el.dataset.sig=sig;el.innerHTML=info.sides.map(s=>mode==="side"?`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b><small data-dest="${s.i}"></small></div><div class="fld"><input data-dside="${s.i}" inputmode="decimal" autocomplete="off" placeholder="${esc(t("deedReal"))}" value="${esc(S.deed.len[s.i]||"")}"><span class="u">${esc(t("m"))}</span></div></li>`:`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b></div><div class="dres" data-dres="${s.i}"></div></li>`).join("")}}
  qa("[data-dest]",el).forEach(e=>{const s=info.sides[+e.dataset.dest];e.innerHTML=s&&info.k?esc(fill(t("deedEst"),{l:fmt(s.px*info.k,2)}))+(info.cmpx?" · "+esc(fill(t("dHowCm"),{c:fmt(s.px*info.cmpx,2),s:fmt(info.sc,0)})):""):""});
  qa("[data-dres]",el).forEach(e=>{const s=info.sides[+e.dataset.dres];e.innerHTML=s?res(s):""});
- const o=$("dOut");if(n>=3&&info.k){o.innerHTML=`<b>${fmt(info.area,2)}</b> ${esc(t("m2"))}<div class="conv">${esc(thaiUnits(info.area))} · ${esc(t("deedPer"))} ${fmt(info.per,2)} ${esc(t("m"))}</div>`+(info.spread!=null?(info.spread>5?`<div class="dwarn">${esc(fill(t("deedSpread"),{p:fmt(info.spread,1)}))}</div>`:`<div class="dgood">${esc(fill(t("deedAgree"),{p:fmt(info.spread,1)}))}</div>`):"");o.classList.remove("hide")}else{o.innerHTML="";o.classList.add("hide")}
- $("dToPaper").disabled=!(n>=3&&info.k);
- if(S.view==="paper")requestAnimationFrame(drawDeed)}
-function deedToPaper(){const info=deedInfo();if(S.deed.pts.length<3){toast(t("dNeedPts"));return}if(!info.k){toast(t("dNeedK"));return}if(!(info.sc>0)){toast(t("pNeedScale"));return}
- S.paper.sides=info.sides.map(s=>({n:fill(t("deedSide"),{a:s.a,b:s.b}),cm:String(Math.round(s.px*info.cmpx*100)/100)}));S.paper.kind="photo";S.paper.rw=0;S.paper.rl=1;S.paper.tf=0;S.paper.tb=2;
- render();toast(fill(t("dFilled"),{n:info.sides.length}));setTimeout(()=>{const c=$("pSides");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"})},80)}
+ 
+ if(S.view==="loc"&&plotM()==="photo")(window.requestAnimationFrame||setTimeout)(drawDeed)}
+const renderDeed0=renderDeed;renderDeed=function(f){renderDeed0(f);if(S.view==="loc"&&plotM()==="photo"){renderPlot();renderMeasBox()}};
 function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
  if(best>=0){dSel=dSel===best?-1:best}else if(dSel>=0){P[dSel]=[x,y];dSel=-1}else P.push([x,y]);
  renderDeed(true);save()}
@@ -1378,7 +1485,6 @@ function paperCalc(){const P=S.paper,n=P.sides.length,L=P.sides.map((_,i)=>pLen(
  if(P.kind==="rect"){const a=L[cl(P.rw,0)],b=L[cl(P.rl,1)];if(a>0&&b>0){r.area=a*b;r.formula=fill(t("pFRect"),{a:fmt(a,2),b:fmt(b,2),r:fmt(r.area,2)});r.xy=[[0,0],[a,0],[a,b],[0,b]]}}
  else if(P.kind==="trap"){const a=L[cl(P.tf,0)],b=L[cl(P.tb,Math.min(2,n-1))],k=pScale(),d=num(P.dcm)>0&&k>0?num(P.dcm)*k/100:0;r.depth=d;
   if(a>0&&b>0&&d>0){r.area=(a+b)/2*d;r.formula=fill(t("pFTrap"),{a:fmt(a,2),b:fmt(b,2),d:fmt(d,2),r:fmt(r.area,2)});const m=Math.max(a,b);r.xy=[[(m-a)/2,0],[(m+a)/2,0],[(m+b)/2,d],[(m-b)/2,d]]}}
- else if(P.kind==="photo"){const di=deedImg&&S.deed.pts.length>=3?deedInfo():null;if(di&&di.k>0){r.xy=S.deed.pts.map(p=>[p[0]*di.k,-p[1]*di.k]);r.area=di.area;r.formula=t(di.mode==="area"?"pFPhotoA":"pFPhoto")}else r.err=t("pNoPhoto")}
  else{if(L.length>=3&&L.every(x=>x>0)){const xy=cyclicPoly(L);if(xy){r.xy=xy;r.area=shoe(xy);r.est=true}else r.err=t("pNoClose")}}
  if(r.xy){const s=[];for(let i=0;i<r.xy.length;i++){const p=r.xy[i],q=r.xy[(i+1)%r.xy.length];s.push(Math.hypot(q[0]-p[0],q[1]-p[1]))}r.sides=s}
  return r}
@@ -1391,7 +1497,7 @@ function drawPaper(r){const cv=$("pCan");if(!cv||!cv.getContext)return;let ctx;t
  ctx.font="bold 13px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
  r.xy.forEach((p,i)=>{const q=r.xy[(i+1)%r.xy.length],tx=(X(p)+X(q))/2,ty=(Y(p)+Y(q))/2,lb=fmt(r.sides[i],2)+" "+t("m");ctx.lineWidth=4;ctx.strokeStyle="#fff";ctx.strokeText(lb,tx,ty);ctx.fillStyle="#0b3d2e";ctx.fillText(lb,tx,ty)});
  r.xy.forEach((p,i)=>{ctx.beginPath();ctx.arc(X(p),Y(p),5,0,7);ctx.fillStyle=i?"#0b5e45":"#e2a92b";ctx.fill()})}
-function renderPaper(){if(!$("v-paper"))return;const P=S.paper,n=P.sides.length,k=pScale();
+function renderPaper(){if(!$("pSides"))return;const P=S.paper,n=P.sides.length,k=pScale();
  qa("#pScaleOpts button").forEach(b=>b.classList.toggle("on",b.dataset.psc===P.sc));$("pCustomBox").classList.toggle("hide",P.sc!=="c");$("pCustomBox").style.display=P.sc==="c"?"flex":"";
  const box=$("pSides");if(box.childElementCount!==n||!box.contains(document.activeElement)){
   box.innerHTML=P.sides.map((x,i)=>`<div class="psd"><div class="ph"><span class="pno">${i+1}</span><div class="fld pn"><input data-pside="${i}" data-pf="n" value="${esc(x.n)}" placeholder="${esc(pName(i))}" aria-label="${esc(t("pSideName"))}" autocomplete="off"></div><button class="pd" data-pdel="${i}" aria-label="del">×</button></div><div class="fld"><input data-pside="${i}" data-pf="cm" value="${esc(x.cm)}" inputmode="decimal" placeholder="${esc(t("pPaper"))}" autocomplete="off"><span class="u">${esc(t("cm"))}</span></div><div class="pres" id="pR${i}"></div></div>`).join("")}
@@ -1402,27 +1508,46 @@ function renderPaper(){if(!$("v-paper"))return;const P=S.paper,n=P.sides.length,
  qa("#pKind button").forEach(b=>b.classList.toggle("on",b.dataset.v===P.kind));
  $("pRectBox").classList.toggle("hide",P.kind!=="rect");$("pTrapBox").classList.toggle("hide",P.kind!=="trap");$("pIrrNote").classList.toggle("hide",P.kind!=="irr");
  const d=num(P.dcm);$("pDepthOut").innerHTML=d>0&&k>0?`${esc(t("pReal"))}: <b>${fmt(d*k/100,2)} ${esc(t("m"))}</b><br>${esc(fill(t("pHow"),{c:fmt(d,2),s:fmt(k,0),m:fmt(d*k/100,2)}))}`:"";
- const r=paperCalc();const o=$("pAreaOut");
- o.innerHTML=r.area>0?`${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))} · <b>${fmt(r.area/10000,4)}</b> ${esc(t("pHa"))}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}`:esc(r.err||t("pNeedArea"));
- if(S.view==="paper")(window.requestAnimationFrame||setTimeout)(()=>drawPaper(r))}
-document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.pside!=null){const x=S.paper.sides[+el.dataset.pside];if(x){x[el.dataset.pf]=el.value;save();renderPaper()}}});
-document.addEventListener("change",e=>{const el=e.target;if(el.dataset&&el.dataset.psel){S.paper[el.dataset.psel]=+el.value;save();renderPaper()}});
-function paperUse(){const r=paperCalc();if(!(pScale()>0)){toast(t("pNeedScale"));return}if(!(r.area>0)||!r.xy){toast(r.err||t("pNeedArea"));return}
- S.paper.shape={xy:r.xy,area:r.area,sides:r.sides,kind:r.kind};
- if(r.kind==="rect"){S.land.mode="rect";S.land.w=fmt(r.xy[1][0],2);S.land.d=fmt(r.xy[2][1],2);S.shape={tpl:"rect",pts:null}}else{S.land.mode="doc";S.land.area=fmt(r.area,2);setRealShape(r.xy,r.sides,"paper")}
- S.fly.src="paper";S.view="loc";syncInputs();render();toast(t("pDone"));setTimeout(()=>{const c=$("flyCard");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"})},80)}
+}
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.pside!=null){const x=S.paper.sides[+el.dataset.pside];if(x){x[el.dataset.pf]=el.value;save();renderPaper();renderPlot();renderMeasBox()}}});
+document.addEventListener("change",e=>{const el=e.target;if(el.dataset&&el.dataset.psel){S.paper[el.dataset.psel]=+el.value;save();renderPaper();renderPlot();renderMeasBox()}});
+function plotM(){const m=S.plotM;if(m==="walk"||m==="photo"||m==="paper")return m;if(S.walk.length>=3)return"walk";if(S.deed.pts.length>=3)return"photo";return"walk"}
+const mName=m=>t({walk:"mWalk",photo:"mPhoto",paper:"mPaper"}[m]||"mWalk");
+function plotNow(){const m=plotM(),r={src:m,area:0,xy:null,sides:null,formula:"",est:false,err:"",warn:""};
+ if(m==="walk"){const w=S.walk,pi=w.length>=3?polyInfo(w):null;if(!pi){r.err=t("needCorners");return r}r.xy=pi.xy.map(p=>[p[0],p[1]]);r.area=pi.area;r.sides=pi.sides;r.per=pi.per;r.formula=t("resWalkNote");r.est=true;return r}
+ if(m==="photo"){if(!deedImg&&!S.deed.pts.length){r.err=t("pNoPhoto");return r}if(S.deed.pts.length<3){r.err=t("dNeedPts");return r}const di=deedInfo();if(!(di.k>0)){r.err=t("dNeedK");return r}
+  r.xy=S.deed.pts.map(p=>[p[0]*di.k,-p[1]*di.k]);r.area=di.area;r.sides=di.sides.map(x=>x.px*di.k);r.per=di.per;r.formula=t(di.mode==="area"?"pFPhotoA":"pFPhoto");r.est=di.mode!=="area";if(di.spread!=null&&di.spread>5)r.warn=fill(t("deedSpread"),{p:fmt(di.spread,1)});return r}
+ if(!(pScale()>0)){r.err=t("pNeedScale");return r}const pr=paperCalc();Object.assign(r,pr,{src:"paper"});if(!r.err&&!(r.area>0))r.err=t("pNeedArea");return r}
+const sideTag=(i,n)=>`${i+1}–${(i+1)%n+1}`;
+function renderPlot(){if(!$("plotMSeg"))return;const m=plotM();qa("#plotMSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===m));
+ $("walkCard").classList.toggle("hide",m!=="walk");$("pScaleCard").classList.toggle("hide",m==="walk");$("pStepHint").classList.toggle("hide",m!=="photo");$("deedCard").classList.toggle("hide",m!=="photo");$("pSidesCard").classList.toggle("hide",m!=="paper");$("pKindBox").classList.toggle("hide",m!=="paper");
+ const r=plotNow(),o=$("pAreaOut");
+ o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
+ $("pUse").disabled=!(r.area>0&&r.xy);
+ if(S.view==="loc")(window.requestAnimationFrame||setTimeout)(()=>drawPaper(r))}
+function plotApply(r){if(r.src==="paper")S.paper.shape={xy:r.xy,area:r.area,sides:r.sides,kind:r.kind};
+ if(r.src==="paper"&&r.kind==="rect"){S.land.mode="rect";S.land.w=fmt(r.xy[1][0],2);S.land.d=fmt(r.xy[2][1],2);S.shape={tpl:"rect",pts:null}}else{S.land.mode="doc";S.land.area=fmt(r.area,2);setRealShape(r.xy,r.sides,r.src==="walk"?"walk":"paper")}}
+function plotUse(stay){const r=plotNow();if(!(r.area>0)||!r.xy){toast(r.err||t("pNeedArea"));return}plotApply(r);syncInputs();render();toast(t("pDone"));
+ if(!stay)setTimeout(()=>{const c=$("flyCard");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"})},80)}
+const measUsed=r=>{const c=calc();return r.area>0&&Math.abs(c.area-r.area)<=Math.max(.05,r.area*.002)};
+function polySVG(xy,W,H){let mx=Infinity,Mx=-Infinity,my=Infinity,My=-Infinity;xy.forEach(p=>{mx=Math.min(mx,p[0]);Mx=Math.max(Mx,p[0]);my=Math.min(my,p[1]);My=Math.max(My,p[1])});
+ const sc=Math.min((W-24)/((Mx-mx)||1),(H-24)/((My-my)||1)),X=p=>((p[0]-(mx+Mx)/2)*sc+W/2).toFixed(1),Y=p=>(H/2-(p[1]-(my+My)/2)*sc).toFixed(1);
+ return`<svg viewBox="0 0 ${W} ${H}"><polygon points="${xy.map(p=>X(p)+","+Y(p)).join(" ")}" fill="#c9e8a4" stroke="#0b6e50" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+function renderMeasBox(){const el=$("measBox");if(!el)return;const r=plotNow(),m=plotM(),g=S.gps;
+ if(!(r.area>0)){el.innerHTML=`<h3>${esc(t("measOnCalc"))}</h3><div class="conv" style="margin-top:0">${esc(t("measNone"))}</div><button class="btn alt sm" data-go="loc">${esc(t("measGo"))}</button>`;return}
+ el.innerHTML=`<h3>${esc(t("measOnCalc"))} · ${esc(mName(m))}</h3><div class="big">${r.est?esc(t("pEst"))+" ":""}${fmt(r.area,2)} ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length?`<ul>${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.xy?polySVG(r.xy,300,150):""}${g?`<div class="conv">📍 ${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}</div>`:""}${measUsed(r)?`<div class="ok">${esc(t("measUsed"))}</div>`:`<button class="btn sm" id="measUse">${esc(t("measUse"))}</button>`}<button class="btn alt sm" data-go="loc">${esc(t("measGo"))}</button>`}
+function resetPlot(){const d=def();S.walk=[];S.gps=null;if(typeof stopTrack==="function"&&watchId!=null)stopTrack();
+ S.deed=Object.assign(d.deed,{cal:S.deed.cal});deedImg=null;dSel=-1;dRPick=false;try{localStorage.removeItem(DKEY)}catch(e){}
+ S.paper=Object.assign(d.paper,{sc:S.paper.sc,custom:S.paper.custom,kind:S.paper.kind});S.shape=d.shape?JSON.parse(JSON.stringify(d.shape)):{tpl:"rect",pts:null};
+ S.land=Object.assign(d.land,{price:S.land.price,step:S.land.step});S.house=Object.assign(d.house,{cost:S.house.cost,dep:S.house.dep});
+ try{if(flyURL)URL.revokeObjectURL(flyURL)}catch(e){}flyURL=null;flyBlob=null}
 
 /* ---------- 3D flyover video ---------- */
-function flySources(){const o=[];if(S.walk.length>=3)o.push("walk");try{const di=deedInfo();if(deedImg&&S.deed.pts.length>=3&&di.k>0)o.push("deed")}catch(e){}if(S.paper.shape&&S.paper.shape.xy&&S.paper.shape.xy.length>=3)o.push("paper");const w=num(S.land.w),d=num(S.land.d);if(S.land.mode==="rect"&&w>0&&d>0)o.push("rect");return o}
-function flyShape(){const av=flySources();if(!av.length)return null;const src=av.includes(S.fly.src)?S.fly.src:av[0];
- if(src==="paper"){const p=S.paper.shape;return{src:"paper",n:p.xy.length,xy:p.xy.map(q=>[q[0],q[1]]),area:p.area,sides:p.sides}}
- if(src==="walk"){const pi=polyInfo(S.walk);return{src:"walk",n:S.walk.length,xy:pi.xy.map(p=>[p[0],p[1]]),area:pi.area,sides:pi.sides,geo:S.walk}}
- try{const di=deedInfo();if(src==="deed"){const xy=S.deed.pts.map(p=>[p[0]*di.k,-p[1]*di.k]);return{src:"deed",n:xy.length,xy,area:di.area,sides:di.sides.map(x=>x.px*di.k)}}}catch(e){}
- const w=num(S.land.w),d=num(S.land.d);if(src==="rect")return{src:"rect",w,d,n:4,xy:[[0,0],[w,0],[w,d],[0,d]],area:w*d,sides:[w,d,w,d]};
- return null}
+function flyShape(){const r=plotNow();if(r.area>0&&r.xy&&r.xy.length>=3)return{src:r.src,n:r.xy.length,xy:r.xy.map(q=>[q[0],q[1]]),area:r.area,sides:r.sides,geo:r.src==="walk"?S.walk:null};
+ const c=calc(),w=num(S.land.w),d=num(S.land.d);if(S.land.mode==="rect"&&w>0&&d>0)return{src:"rect",w,d,n:4,xy:[[0,0],[w,0],[w,d],[0,d]],area:w*d,sides:[w,d,w,d]};return null}
 let flyRec=null,flyBlob=null,flyURL=null;
 function renderFly(){if(!$("flyCard"))return;const f=flyShape();const F=S.fly;
- const av=flySources();$("flyFromOpts").innerHTML=av.length>1?av.map(k=>`<button data-fsrc="${k}" class="${f&&f.src===k?"on":""}">${esc(t({walk:"fsWalk",deed:"fsDeed",paper:"fsPaper",rect:"fsRect"}[k]))}</button>`).join(""):"";$("flyFromOpts").classList.toggle("hide",av.length<2);$("flyFromOpts").previousElementSibling.classList.toggle("hide",av.length<2);
+ 
  $("flySrc").textContent=!f?t("flyNoSrc"):f.src==="rect"?fill(t("flySrcRect"),{w:fmt(f.w,2),d:fmt(f.d,2)}):f.src==="paper"?fill(t("flySrcPaper"),{n:f.n}):fill(t(f.src==="walk"?"flySrcWalk":"flySrcDeed"),{n:f.n});
  qa("#flyAsp button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.asp));qa("#flyDur button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.dur));
  const busy=!!flyRec;$("flyGo").disabled=busy||!f;$("flyStop").classList.toggle("hide",!busy);$("flyBox").classList.toggle("hide",!busy);$("flyBar").classList.toggle("hide",!busy);
@@ -1622,7 +1747,7 @@ document.addEventListener("change",e=>{const el=e.target;
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="iCkExNew"){e.preventDefault();$("ckExAdd").click()}});
 
 /* ---------- customers ---------- */
-const custCodeOf=n=>"BPS-"+String(n).padStart(3,"0");
+const custCodeOf=n=>String(n).padStart(3,"0");
 function nextCustCode(){let n=Math.max(1,S.custSeq|0);const used=new Set(S.custs.map(r=>r.code));while(used.has(custCodeOf(n)))n++;return custCodeOf(n)}
 const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function custFigs(c){c=c||calc();const T=payTotal(c);if(!(T>0))return null;const q=payCalc(T);
@@ -1665,7 +1790,7 @@ function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custP
  return[H.map(cell).join("\t")].concat(S.custs.slice().reverse().map(r=>CUST_COLS.map(k=>{const v=r[k];return typeof v==="number"?Math.round(v*100)/100:cell(v)}).join("\t"))).join("\n")}
 function saveCust(){const d=draftCust();if(!d.name&&!d.phone){toast(t("custNeedName"));try{$("iCName").focus()}catch(e){}return}
  if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:old.code,date:old.date,at:old.at,updated:Date.now()})}}
- else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=parseInt(d.code.split("-")[1],10);S.custSeq=Math.max(S.custSeq|0,n+1)}
+ else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=parseInt(String(d.code).replace(/\D/g,""),10)||0;S.custSeq=Math.max(S.custSeq|0,n+1)}
  toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:""};syncInputs();render()}
 function custCall(r){const h=telHref(r.phone,r.cc);if(!h){toast(t("custNoPhone"));return}openUrl(h)}
 function custWa(r){const n=waNumber(r.phone,r.cc);if(!n){toast(t("custNoPhone"));return}openUrl("https://wa.me/"+n+"?text="+encodeURIComponent(waText(r)))}
@@ -1685,8 +1810,8 @@ function renderLoc(){
  $("gpsOut").innerHTML=g?`<div class="coord">${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}</div><div class="conv">${esc(t("acc"))}${fmt(g.acc,0)} ${esc(t("m"))} · ${esc(new Date(g.at).toLocaleString())}</div>`:esc(t("noGps"));
  const w=S.walk,info=polyInfo(w);
  $("walkPts").innerHTML=w.map((p,i)=>`<li>${esc(t("corner"))} ${i+1}: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)} (±${fmt(p.acc,0)} ${esc(t("m"))})</li>`).join("");
- if(info&&w.length>=3){$("walkOut").innerHTML=`<b>${fmt(info.area,1)}</b> ${esc(t("m2"))} · ${esc(t("perim"))} ${fmt(info.per,1)} ${esc(t("m"))}<div class="conv">${esc(thaiUnits(info.area))}</div>`;$("walkOut").classList.remove("hide")}
- else{$("walkOut").textContent=t("needCorners");$("walkOut").classList.toggle("hide",!w.length)}
+ 
+ 
  const n=w.length;
  $("walkStep").innerHTML=n===0?`<b>1</b>${esc(t("wStep1"))}`:n<3?`<b>${n+1}</b>${esc(fill(t("wStepN"),{n:n+1}))}`:`<b>✓</b>${esc(fill(t("wStepDone"),{k:n}))}`;
  const cb=$("cornerBtn");if(!cb.disabled)cb.textContent=fill(t("pinN"),{n:n+1});
@@ -1760,8 +1885,127 @@ function drawWalk(){
 /* ---------- saved ---------- */
 function renderSaved(){
  const el=$("savedList");if(!S.rec.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
- el.innerHTML=S.rec.map((r,i)=>`<div class="item"><h4>${esc(r.name)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${fmt(r.area,2)} ${esc(t("m2"))}${r.total?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}${r.gps?" · 📍":""}</p><div class="acts"><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`).join("");
+ const gs=!!gsUrl();el.innerHTML=S.rec.map((r,i)=>`<div class="item"><h4>${r.code?`<span class="rcode">${esc(r.code)}</span>`:""}${esc(r.name)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${fmt(r.area,2)} ${esc(t("m2"))}${r.area>0?" · "+esc(thaiUnits(r.area)):""}${r.total&&CUR[r.cur]?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}${r.gps||(r.land&&r.land.map)?" · 📍":""}${r.dev?" · 📱"+esc(r.dev):""}${gs?(r.sy===r.u?" · ☁️":" · ⏳"):""}</p><div class="acts"><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="pdf" data-i="${i}">${esc(t("pdfBtn"))}</button><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`).join("");
 }
+
+
+/* ---------- records: card picture, PDF, Google Sheet ---------- */
+const nextRecCode=()=>String(Math.max(0,...S.rec.map(x=>parseInt(x.code,10)||0))+1).padStart(3,"0");
+function recNow(name){const c=calc(),r=plotNow(),now=Date.now();const cp=o=>JSON.parse(JSON.stringify(o));
+ return{id:"r"+now+Math.random().toString(36).slice(2,6),code:nextRecCode(),u:now,dev:S.cfg.dev,name:name||"—",at:now,area:c.area>0?c.area:(r.area||0),total:c.total,cur:S.cur,land:cp(S.land),house:cp(S.house),shape:cp(S.shape),
+  meas:r.area>0&&r.xy?{src:r.src,area:r.area,sides:r.sides,xy:r.xy.map(p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100]),est:!!r.est}:null,gps:S.gps||null,place:S.cfg.place||"",
+  walk:cp(S.walk),paper:cp(S.paper),deedPts:cp({pts:S.deed.pts,len:S.deed.len,cal:S.deed.cal,r:S.deed.r,rcm:S.deed.rcm,darea:S.deed.darea}),plotM:S.plotM,msg:($("msgBox")&&$("msgBox").textContent)||""}}
+const recMap=r=>r.gps?mapUrl(r.gps.lat,r.gps.lon):(r.land&&/^https:\/\/[^\s]+$/.test(r.land.map||"")?r.land.map:"");
+function wrapTxt(g,txt,maxW){const out=[];String(txt).split("\n").forEach(par=>{let line="";for(const ch of Array.from(par)){const tryL=line+ch;if(g.measureText(tryL).width>maxW&&line){const sp=line.lastIndexOf(" ");if(sp>line.length*.5){out.push(line.slice(0,sp));line=line.slice(sp+1)+ch}else{out.push(line);line=ch}}else line=tryL}out.push(line)});return out}
+function plotCard(r){const W=1080,P=60,cv=document.createElement("canvas");cv.width=W;cv.height=10;let g=cv.getContext&&cv.getContext("2d");if(!g)return null;
+ const F=(sz,b)=>`${b?"bold ":""}${sz}px system-ui,-apple-system,"Noto Sans Lao","Noto Sans Thai",sans-serif`;
+ let xy=null,L=null;if(r.meas&&r.meas.xy){xy=r.meas.xy;L=r.meas.sides}else{const w=num(r.land&&r.land.w),d=num(r.land&&r.land.d);if(r.land&&r.land.mode==="rect"&&w>0&&d>0){xy=[[0,0],[w,0],[w,d],[0,d]];L=[w,d,w,d]}else if(r.shape&&r.shape.pts){const ar=r.shape.ar||1;xy=r.shape.pts.map(p=>[p[0]*ar,-p[1]]);L=r.shape.len&&r.shape.len.length===xy.length?r.shape.len:null}}
+ const rows=[];const A=r.area||0;
+ if(A>0)rows.push([t("cArea"),`${fmt(A,2)} ${t("m2")} · ${thaiUnits(A)}`]);
+ const la=r.land||{};if(la.mode==="rect"&&num(la.w)>0&&num(la.d)>0)rows.push([t("cSize"),`${fmt(num(la.w),2)} × ${fmt(num(la.d),2)} ${t("m")}`]);
+ if(r.meas)rows.push([t("resFrom").replace(/\{m\}.*/,"").replace(/[:：]\s*$/,"")||"·",mName(r.meas.src)]);
+ if(L&&L.length)rows.push([t("cSides"),L.map((x,i)=>`${sideTag(i,L.length)}: ${fmt(x,2)} ${t("m")}`).join("   ")]);
+ if(la.addr)rows.push([t("cAddr"),la.addr]);if(la.deedT)rows.push([t("cDeedT"),la.deedT]);
+ const cur=r.cur||S.cur;if(num(la.price)>0)rows.push([t("cPrice"),`${fmt(num(la.price))} ${curName(cur)}/${t("m2")}`]);if(r.total>0)rows.push([t("cTotal"),money(r.total,cur)]);
+ if(r.house&&r.house.on&&num(r.house.w)>0)rows.push([t("cHouse"),`${fmt(num(r.house.w),1)} × ${fmt(num(r.house.l),1)} ${t("m")} · ${fmt(num(r.house.fl)||1,0)}`]);
+ if(r.gps)rows.push([t("cLoc"),`${r.gps.lat.toFixed(6)}, ${r.gps.lon.toFixed(6)}`]);
+ const map=recMap(r);
+ g.font=F(30);const lines=[];rows.forEach(([k,v])=>{const wl=wrapTxt(g,v,W-2*P-260);lines.push({k,wl})});
+ const headH=170,titleH=120,skH=xy?640:0,rowsH=lines.reduce((a,l)=>a+l.wl.length*42+18,0)+20,mapH=map?130:0,footH=80;
+ const H=headH+titleH+skH+rowsH+mapH+footH;cv.height=H;g=cv.getContext("2d");
+ g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.fillStyle="#0b5e45";g.fillRect(0,0,W,headH);
+ g.textBaseline="middle";g.textAlign="left";g.fillStyle="#fff";g.font=F(52,1);g.fillText(S.cfg.brand||BRAND[LI[S.lang]],P,62);g.font=F(28);g.fillText((r.place||S.cfg.place||PLACE[LI[S.lang]]).slice(0,60),P,122);
+ let y=headH+40;g.fillStyle="#0e244a";g.font=F(42,1);const tl=(r.code?r.code+"  ":"")+(r.name||"");g.fillText(wrapTxt(g,tl,W-2*P)[0],P,y);y+=50;g.font=F(26);g.fillStyle="#5b6b63";g.fillText(new Date(r.at||Date.now()).toLocaleString()+(r.dev?" · "+r.dev:""),P,y);y=headH+titleH;
+ if(xy){const bx=P,by=y+10,bw=W-2*P,bh=skH-40;g.fillStyle="#f2f7ee";g.fillRect(bx,by,bw,bh);g.fillStyle="#5b6b63";g.font=F(24);g.fillText(t("cSketch"),bx+16,by+26);
+  let mx=Infinity,Mx=-Infinity,my=Infinity,My=-Infinity;xy.forEach(p=>{mx=Math.min(mx,p[0]);Mx=Math.max(Mx,p[0]);my=Math.min(my,p[1]);My=Math.max(My,p[1])});
+  const sc=Math.min((bw-220)/((Mx-mx)||1),(bh-150)/((My-my)||1)),cx=bx+bw/2,cy=by+bh/2+14,X=p=>(p[0]-(mx+Mx)/2)*sc+cx,Y=p=>cy-(p[1]-(my+My)/2)*sc;
+  g.beginPath();xy.forEach((p,i)=>i?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p)));g.closePath();g.fillStyle="#c9e8a4";g.fill();g.lineWidth=6;g.lineJoin="round";g.strokeStyle="#0b6e50";g.stroke();
+  g.textAlign="center";if(L&&L.length===xy.length){let ax=0,ay=0;xy.forEach(p=>{ax+=X(p);ay+=Y(p)});ax/=xy.length;ay/=xy.length;g.font=F(28,1);xy.forEach((p,i)=>{const q=xy[(i+1)%xy.length];let tx=(X(p)+X(q))/2,ty=(Y(p)+Y(q))/2;const dx=tx-ax,dy=ty-ay,dl=Math.hypot(dx,dy)||1;tx+=dx/dl*30;ty+=dy/dl*30;const lb=fmt(L[i],2)+" "+t("m");g.lineWidth=8;g.strokeStyle="#fff";g.strokeText(lb,tx,ty);g.fillStyle="#0b3d2e";g.fillText(lb,tx,ty)})}
+  xy.forEach((p,i)=>{g.beginPath();g.arc(X(p),Y(p),9,0,7);g.fillStyle=i?"#0b6e50":"#e2a92b";g.fill()});
+  if(A>0){let ax=0,ay=0;xy.forEach(p=>{ax+=X(p);ay+=Y(p)});ax/=xy.length;ay/=xy.length;const l1=fmt(A,A<100?1:0)+" "+t("m2"),l2=thaiUnits(A);g.font=F(34,1);const w1=g.measureText(l1).width;g.font=F(24,1);const ww=Math.max(w1,g.measureText(l2).width)+36;g.fillStyle="rgba(11,94,69,.93)";g.fillRect(ax-ww/2,ay-44,ww,88);g.fillStyle="#fff";g.font=F(34,1);g.fillText(l1,ax,ay-14);g.font=F(24,1);g.fillText(l2,ax,ay+22)}
+  g.textAlign="left";y+=skH}
+ y+=10;lines.forEach(l=>{g.fillStyle="#5b6b63";g.font=F(28);g.fillText(l.k,P,y+21);g.fillStyle="#0e244a";g.font=F(30,1);l.wl.forEach((wl,i)=>g.fillText(wl,P+260,y+21+i*42));y+=l.wl.length*42+18});
+ let mapBox=null;if(map){y+=10;const bh=100;g.fillStyle="#1a73e8";g.fillRect(P,y,W-2*P,bh);g.fillStyle="#fff";g.font=F(32,1);g.fillText(t("cMap"),P+24,y+36);g.font=F(22);g.fillText(map.length>70?map.slice(0,70)+"…":map,P+24,y+76);mapBox={x:P,y,w:W-2*P,h:bh,url:map};y+=bh+20}
+ g.fillStyle="#8a958f";g.font=F(24);g.fillText((S.cfg.brand||BRAND[LI[S.lang]])+" · "+t("cApp"),P,H-40);
+ return{cv,W,H,links:mapBox?[mapBox]:[]}}
+function b64bytes(u){const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function makePdf(jpg,w,h,links){const pw=595.28,ph=+(pw*h/w).toFixed(2),enc=s=>{const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a};
+ const objs=[];const ann=(links||[]).filter(l=>/^https:\/\/[\x21-\x7e]+$/.test(l.url)).map(l=>{const x1=(l.x/w*pw).toFixed(2),x2=((l.x+l.w)/w*pw).toFixed(2),y2=(ph-l.y/h*ph).toFixed(2),y1=(ph-(l.y+l.h)/h*ph).toFixed(2);return`<< /Type /Annot /Subtype /Link /Rect [${x1} ${y1} ${x2} ${y2}] /Border [0 0 0] /A << /S /URI /URI (${l.url.replace(/[\\()]/g,m=>"\\"+m)}) >> >>`});
+ const content=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;objs[1]="<< /Type /Catalog /Pages 2 0 R >>";objs[2]="<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+ objs[3]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R${ann.length?` /Annots [${ann.map((_,i)=>(6+i)+" 0 R").join(" ")}]`:""} >>`;
+ objs[5]=`<< /Length ${content.length} >>\nstream\n${content}\nendstream`;ann.forEach((a,i)=>objs[6+i]=a);
+ const parts=[],off=[];let pos=0;const push=b=>{parts.push(b);pos+=b.length};push(enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));const n=objs.length;
+ for(let i=1;i<n;i++){off[i]=pos;if(i===4){push(enc(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`));push(jpg);push(enc("\nendstream\nendobj\n"))}else push(enc(`${i} 0 obj\n${objs[i]}\nendobj\n`))}
+ const xref=pos;let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(off[i]).padStart(10,"0")+" 00000 n \n";push(enc(x+`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
+ return new Blob(parts,{type:"application/pdf"})}
+function dlBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(t("fileSaved"))}
+function shareOrSave(blob,name){let f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+ try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,name)});return}}catch(e){}dlBlob(blob,name)}
+const fileName=(r,ext)=>((r.code?r.code+"-":"")+(r.name||"plot")).replace(/[\\/:*?"<>|\n\r]+/g," ").trim().slice(0,50)+"."+ext;
+function recPdf(r){const c=plotCard(r);if(!c){toast(t("gsFail"));return}let u;try{u=c.cv.toDataURL("image/jpeg",.9)}catch(e){return}const blob=makePdf(b64bytes(u),c.W,c.H,c.links);shareOrSave(blob,fileName(r,"pdf"));return blob}
+function simSave(){const r=recNow("");r.code="";const c=calc();r.name=(S.cfg.brand||BRAND[LI[S.lang]])+(c.area>0?" "+fmt(c.area,0)+" "+t("m2"):"");const k=plotCard(r);if(!k)return;let u;try{u=k.cv.toDataURL("image/png")}catch(e){return}shareOrSave(new Blob([b64bytes(u)],{type:"image/png"}),fileName(r,"png"))}
+
+/* Google Sheet sync (several phones) */
+const GS_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+const gsUrl=()=>GS_RE.test(S.cfg.gs||"")?S.cfg.gs:"";
+const GS_CODE=["// Baan Pen Suk land records - paste into Extensions > Apps Script, then Deploy > Web app (Anyone)",
+"var TAB='Records';",
+"var HEAD=['id','ລະຫັດ','ວັນທີ','ຊື່ລາຍການ','ເນື້ອທີ່ (ມ²)','ໄຮ່ ງານ ວາ','ຄວາມຍາວດ້ານ (ມ.)','ທີ່ຕັ້ງ','ໃບຕາດິນ','ລາຄາ/ມ²','ລາຄາລວມ','ສະກຸນເງິນ','ວິທີວັດ','ພິກັດ','ລິ້ງແຜນທີ່','ເຄື່ອງ','ແກ້ໄຂລ່າສຸດ','data (ຫ້າມແກ້)'];",
+"var DATA=HEAD.length-1;",
+"function sh_(){var ss=SpreadsheetApp.getActiveSpreadsheet();var s=ss.getSheetByName(TAB)||ss.insertSheet(TAB);if(s.getLastRow()===0){s.appendRow(HEAD);s.setFrozenRows(1);}return s;}",
+"function out_(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}",
+"function doGet(e){var s=sh_(),v=s.getDataRange().getValues(),rec=[];for(var i=1;i<v.length;i++){try{if(v[i][DATA])rec.push(JSON.parse(v[i][DATA]));}catch(x){}}return out_({ok:1,rec:rec});}",
+"function doPost(e){var lk=LockService.getScriptLock();lk.waitLock(20000);try{var d=JSON.parse(e.postData.contents),s=sh_(),n=s.getLastRow();",
+" var ids=n>1?s.getRange(2,1,n-1,1).getValues().map(function(r){return String(r[0]);}):[];",
+" (d.items||[]).forEach(function(it){var i=ids.indexOf(String(it.id));if(it.del){if(i>=0){s.deleteRow(i+2);ids.splice(i,1);}return;}",
+"  var row=[it.id,\"'\"+it.code,it.date,it.name,it.area,it.thai,it.sides,it.addr,it.deedT,it.price,it.total,it.cur,it.method,it.coord,it.map,it.dev,it.when,JSON.stringify(it.rec)];",
+"  if(i>=0){s.getRange(i+2,1,1,row.length).setValues([row]);}else{s.appendRow(row);ids.push(String(it.id));}});",
+" return out_({ok:1});}finally{lk.releaseLock();}}"].join("\n");
+let gsBusy=false;
+function gsItem(r){const la=r.land||{},rec=Object.assign({},r);delete rec.sy;const L=r.meas&&r.meas.sides||[];
+ return{id:r.id,code:r.code||"",date:new Date(r.at||Date.now()).toLocaleString(),name:r.name||"",area:r.area>0?Math.round(r.area*100)/100:"",thai:r.area>0?thaiUnits(r.area):"",sides:L.map((x,i)=>sideTag(i,L.length)+": "+fmt(x,2)).join(" / "),addr:la.addr||"",deedT:la.deedT||"",price:la.price||"",total:r.total?Math.round(r.total*100)/100:"",cur:r.cur||"",method:r.meas?mName(r.meas.src):"",coord:r.gps?r.gps.lat.toFixed(6)+", "+r.gps.lon.toFixed(6):"",map:recMap(r),dev:r.dev||"",when:new Date(r.u||r.at||Date.now()).toLocaleString(),rec}}
+async function gsSync(manual){const u=gsUrl();if(!u){if(manual)openGs();return}if(gsBusy)return;if(navigator.onLine===false){if(manual)toast(t("gsOffline"));return}gsBusy=true;renderGs();
+ try{const items=(S.gsDel||[]).map(id=>({id,del:1})).concat(S.rec.filter(r=>r.sy!==r.u).map(gsItem));
+  if(items.length)await fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({items})});
+  const res=await fetch(u+"?t="+Date.now(),{cache:"no-store"});const j=await res.json();if(!j||!Array.isArray(j.rec))throw new Error("bad");
+  const remote=new Map(j.rec.filter(x=>x&&x.id).map(x=>[x.id,x]));S.gsDel=(S.gsDel||[]).filter(id=>remote.has(id));
+  S.rec.forEach(r=>{const x=remote.get(r.id);if(x&&x.u===r.u)r.sy=r.u});
+  remote.forEach((x,id)=>{const i=S.rec.findIndex(r=>r.id===id);if(i<0){if(!S.gsDel.includes(id)){x.sy=x.u;S.rec.push(x)}}else if((x.u||0)>(S.rec[i].u||0)){x.sy=x.u;S.rec[i]=x}});
+  S.rec.sort((a,b)=>(b.at||0)-(a.at||0));S.gsLast=Date.now();save();if(manual)toast(fill(t("gsDone"),{n:S.rec.length}))}
+ catch(e){if(manual)toast(t("gsFail"))}finally{gsBusy=false;render()}}
+function renderGs(){const el=$("gsStat");if(!el)return;const u=gsUrl();const pend=S.rec.filter(r=>r.sy!==r.u).length+(S.gsDel||[]).length;
+ el.textContent=gsBusy?t("gsBusy"):!u?t("gsNone"):fill(t("gsLast"),{d:S.gsLast?new Date(S.gsLast).toLocaleString():t("gsNever")})+(pend?" · "+fill(t("gsPend"),{n:pend}):"");$("gsSyncBtn").disabled=gsBusy}
+function openGs(){$("iGsUrl").value=S.cfg.gs||"";openSheet("gsSheet")}
+window.addEventListener("online",()=>{if(gsUrl())gsSync(false)});
+setTimeout(()=>{if(gsUrl()&&navigator.onLine!==false)gsSync(false)},2500);
+
+/* paste a listing (WhatsApp text) */
+function parseListing(txt){const T=String(txt||"").replace(/ /g," ");const o={};const N=v=>num(v);
+ const mu={"ລ້ານ":1e6,"ล้าน":1e6,"ແສນ":1e5,"แสน":1e5,"ໝື່ນ":1e4,"หมื่น":1e4,"ພັນ":1e3,"พัน":1e3,"k":1e3,"K":1e3,"m":1e6,"M":1e6};
+ const curOf=s=>/\$|usd|ໂດລາ|ດອນລາ|ดอลลาร์|dollar/i.test(s)?"USD":/₭|ກີບ|kip|lak/i.test(s)?"LAK":/฿|บาท|ບາດ|thb|baht/i.test(s)?"THB":"";
+ const map=T.match(/https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)[^\s<>"']*/i);if(map)o.map=map[0].replace(/[.,)]+$/,"");
+ const ll=T.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);if(ll){const la=+ll[1],lo=+ll[2];if(Math.abs(la)<=90&&Math.abs(lo)<=180)o.ll=[la,lo]}
+ const U="(?:ຕາແມັດ|ຕາລາງແມັດ|ຕລ\\.?ມ\\.?|ตร\\.?\\s?ม\\.?|ตารางเมตร|m²|m2|sqm|ແມັດມົນທົນ)";
+ let m=T.match(new RegExp("(?:ເນື້ອ\\s*ທີ່|เนื้อ\\s*ที่|พื้น\\s*ที่|area)[^\\d\\n]{0,20}([\\d\\u0ED0-\\u0ED9\\u0E50-\\u0E59.,]+)\\s*("+U+"|ໄຮ່|ไร่|ha|ເຮັກຕາ|เฮกตาร์)?","i"));
+ if(!m)m=T.match(new RegExp("([\\d\\u0ED0-\\u0ED9\\u0E50-\\u0E59.,]+)\\s*("+U+")","i"));
+ if(m){let a=N(m[1]);const un=m[2]||"";if(/ໄຮ່|ไร่/.test(un))a*=1600;else if(/ha|ເຮັກ|เฮก/i.test(un))a*=10000;if(a>0)o.area=a}
+ const rai=T.match(/(\d+)\s*(?:ไร่|ໄຮ່)\s*(?:(\d+)\s*(?:งาน|ງານ))?\s*(?:([\d.]+)\s*(?:ตร\.?\s?ว|ວາ|วา))?/);if(!o.area&&rai){o.area=N(rai[1])*1600+N(rai[2])*400+N(rai[3])*4}
+ const pm=T.match(/(?:ລາຄາ|ราคา|price)[^\n]*/i);if(pm){const line=pm[0];const q=line.match(/([$฿₭])?\s*([\d໐-໙๐-๙][\d໐-໙๐-๙.,]*)\s*(ລ້ານ|ล้าน|ແສນ|แสน|ໝື່ນ|หมื่น|ພັນ|พัน|[kKmM](?![a-z²]))?/);
+  if(q){let v=N(q[2])*(mu[q[3]]||1);const rest=line.slice(line.indexOf(q[0]));o.cur=curOf((q[1]||"")+rest)||curOf(line);const per=/(?:\/|ຕໍ່|ต่อ|per)\s*(?:1\s*)?(?:ຕາແມັດ|ຕາລາງແມັດ|ຕລ|ตร|m²|m2|sqm|ແມັດ|เมตร)/i.test(rest);
+   const perWa=/(?:\/|ຕໍ່|ต่อ)\s*(?:ตร\.?\s?ว|วา|ວາ)/.test(rest),perRai=/(?:\/|ຕໍ່|ต่อ)\s*(?:ไร่|ໄຮ່)/.test(rest);
+   if(v>0){if(per)o.price=v;else if(perWa)o.price=v/4;else if(perRai)o.price=v/1600;else o.total=v}}}
+ const dm=T.match(/(ໃບຕາດິນ[^\s,.;:!?\n]*|ໃບຢັ້ງຢືນ[^\s,.;:!?\n]*|ໃບແຈ້ງ[^\s,.;:!?\n]*|โฉนด[^\s,.;:!?\n]*|น\.ส\.\s?\d\S*|ส\.ป\.ก\.?\S*)/);if(dm)o.deedT=dm[1].replace(/https?:.*/,"");
+ const lines=T.split(/\n/).map(x=>x.trim()).filter(Boolean);const ln=lines.find(x=>/(ບ້ານ|ເມືອງ|ແຂວງ|ນະຄອນຫຼວງ|ນະຄອນຫລວງ|บ้าน|ตำบล|อำเภอ|จังหวัด|เมือง)/.test(x));
+ if(ln){let a=ln.replace(/https?:\S+/g,"");const k=a.search(/(ບ້ານ|บ้าน|ເມືອງ|ตำบล|อำเภอ)/);if(k>0)a=a.slice(k);a=a.split(/[.。!?]\s|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|ເນື້ອ\s*ທີ່|เนื้อ\s*ที่|พื้น\s*ที่|ລາຄາ|ราคา|https?:/u)[0];a=a.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/[\s.,;:!]+$/,"").replace(/\s{2,}/g," ").trim();if(a)o.addr=a}
+ if(o.total>0&&o.area>0&&!o.price)o.price=o.total/o.area;
+ return o}
+function pasteApply(o){const L=S.land,got=[];
+ if(o.cur&&o.cur!==S.cur&&CUR[o.cur]){S.cur=o.cur;got.push(curName(o.cur))}
+ if(o.area>0){L.mode="doc";L.area=fmt(o.area,2);if(S.shape.tpl==="real")S.shape={tpl:"rect",pts:null};got.push(t("cArea")+" "+fmt(o.area,2)+" "+t("m2"))}
+ if(o.price>0){L.price=fmt(Math.round(o.price*100)/100,2);got.push(t("cPrice")+" "+fmt(o.price,2)+" "+curName(S.cur)+"/"+t("m2"))}
+ if(o.addr){L.addr=o.addr;got.push(t("lAddr")+": "+o.addr)}if(o.deedT){L.deedT=o.deedT;got.push(t("lDeedT")+": "+o.deedT)}if(o.map){L.map=o.map;got.push(t("lMap")+" ✓")}
+ if(o.ll&&!S.gps){S.gps={lat:o.ll[0],lon:o.ll[1],acc:0,at:Date.now()};got.push(t("cLoc")+" ✓")}
+ const c=calc();if(c.total>0)got.push(t("cTotal")+" "+money(c.total));return got}
 
 /* ---------- ui helpers ---------- */
 const scrollTop=()=>{try{window.scrollTo({top:0})}catch(e){}};
@@ -1803,8 +2047,9 @@ document.addEventListener("click",e=>{
  if(b.dataset.exdel!=null){S.chk.exC.splice(+b.dataset.exdel,1);render();return}
  if(b.dataset.psc){S.paper.sc=b.dataset.psc;render();if(b.dataset.psc==="c")setTimeout(()=>$("iPCustom").focus(),50);return}
  if(b.dataset.pdel!=null){const i=+b.dataset.pdel;if(S.paper.sides.length<=3){toast(t("pMin3"));return}const x=S.paper.sides[i];const go=()=>{S.paper.sides.splice(i,1);render()};if(x.n||x.cm)ask(t("pAskDel"),go);else go();return}
- if(b.dataset.fsrc){S.fly.src=b.dataset.fsrc;render();return}
  if(seg==="pKind"){S.paper.kind=b.dataset.v;render();return}
+ if(seg==="plotMSeg"){S.plotM=b.dataset.v;dRPick=false;render();return}
+ if(b.dataset.go){S.view=b.dataset.go;render();scrollTop();return}
  if(seg==="dCal"){S.deed.cal=b.dataset.v;if(b.dataset.v!=="ruler")dRPick=false;render();return}
  if(seg==="flyAsp"){S.fly.asp=b.dataset.v;render();return}
  if(seg==="flyDur"){S.fly.dur=b.dataset.v;render();return}
@@ -1830,10 +2075,11 @@ document.addEventListener("click",e=>{
   return}
  const act=b.dataset.act;
  if(act){const i=+b.dataset.i,r=S.rec[i];if(!r)return;
-  if(act==="open"){S.land=JSON.parse(JSON.stringify(r.land));S.house=JSON.parse(JSON.stringify(r.house));S.cur=r.cur;S.view="land";syncInputs();render();scrollTop()}
+  if(act==="open"){const cp=o=>JSON.parse(JSON.stringify(o));S.land=Object.assign(def().land,cp(r.land));S.house=cp(r.house);S.cur=r.cur;if(r.shape)S.shape=cp(r.shape);if(r.walk)S.walk=cp(r.walk);if(r.paper)S.paper=Object.assign(def().paper,cp(r.paper));if(r.deedPts){if(r.deedPts.pts&&r.deedPts.pts.length){deedImg=null;try{localStorage.removeItem(DKEY)}catch(e){}}Object.assign(S.deed,cp(r.deedPts))}if(r.plotM!=null)S.plotM=r.plotM;S.gps=r.gps||S.gps;S.view="land";syncInputs();render();scrollTop()}
   if(act==="copy")copyText(r.msg);
   if(act==="nav")openUrl(`https://www.google.com/maps/dir/?api=1&destination=${r.gps.lat},${r.gps.lon}`);
-  if(act==="del")ask(t("askDel"),()=>{S.rec.splice(i,1);render()});
+  if(act==="pdf")recPdf(r);
+  if(act==="del")ask(t("askDel"),()=>{const x=S.rec.splice(i,1)[0];if(x&&x.id&&x.sy){S.gsDel=S.gsDel||[];S.gsDel.push(x.id)}render();if(gsUrl())gsSync(false)});
   return}
  switch(b.id){
   case"setBtn":openSheet("setSheet");break;
@@ -1843,8 +2089,8 @@ document.addEventListener("click",e=>{
   case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
   case"copyBtn":copyText($("msgBox").textContent);break;
   case"shareBtn":{const tx=$("msgBox").textContent;if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else copyText(tx);break}
-  case"saveBtn":{const c=calc();$("iName").value=(S.cfg.brand||BRAND[LI[S.lang]])+" "+(c.area>0?fmt(c.area,0)+" "+t("m2"):"");$("iAttach").checked=!!S.gps;$("iAttach").disabled=!S.gps;openSheet("nameSheet");break}
-  case"nameOk":{const c=calc();S.rec.unshift({name:$("iName").value||"—",at:Date.now(),area:c.area,total:c.total,cur:S.cur,land:JSON.parse(JSON.stringify(S.land)),house:JSON.parse(JSON.stringify(S.house)),gps:$("iAttach").checked&&S.gps?S.gps:null,msg:$("msgBox").textContent});closeSheets();toast(t("savedOk"));render();break}
+  case"measSave":case"saveBtn":{if(b.id==="measSave"){const r=plotNow();if(r.area>0&&r.xy&&!measUsed(r)){plotApply(r);syncInputs();render()}}const c=calc();$("iName").value=(S.land.addr?S.land.addr.slice(0,40)+" ":"")+(c.area>0?fmt(c.area,0)+" "+t("m2"):"")||(S.cfg.brand||BRAND[LI[S.lang]]);$("iAttach").checked=!!S.gps;$("iAttach").disabled=!S.gps;$("iPdf").checked=true;$("iReset").checked=true;openSheet("nameSheet");break}
+  case"nameOk":{const r=recNow($("iName").value.trim());if(!$("iAttach").checked)r.gps=null;S.rec.unshift(r);const pdf=$("iPdf").checked,rs=$("iReset").checked;closeSheets();if(pdf)recPdf(r);if(rs){resetPlot();syncInputs();render();scrollTop();toast(t("savedReset"))}else{toast(t("savedOk"));render()}if(gsUrl())setTimeout(()=>gsSync(false),400);break}
   case"bigBtn":E=null;["edTools","edBtns","edHint"].forEach(i=>$(i).classList.add("hide"));$("bigTitle").textContent=t("sim");$("bigPlot").innerHTML=$("plotBox").innerHTML;openSheet("bigSheet");break;
   case"editBtn":edOpen();break;
   case"edAdd":{if(!E)break;hist.push(JSON.stringify(E));const i=sel<0?E.length-1:sel,j=(i+1)%E.length;E.splice(i+1,0,[Math.round((E[i][0]+E[j][0])*5)/10,Math.round((E[i][1]+E[j][1])*5)/10]);sel=i+1;edRender();break}
@@ -1864,21 +2110,31 @@ document.addEventListener("click",e=>{
   case"w3d":S.w3d=!S.w3d;renderLoc();save();break;
   case"undoBtn":S.walk.pop();render();break;
   case"walkClear":ask(t("clear")+"?",()=>{S.walk=[];render()});break;
-  case"useWalk":{const info=polyInfo(S.walk);if(!info||S.walk.length<3){toast(t("needCorners"));break}S.land.mode="doc";S.land.area=fmt(info.area,2);setRealShape(info.xy,info.sides,"walk");S.view="land";syncInputs();render();scrollTop();break}
+  case"measUse":plotUse(true);break;
   case"searchBtn":{const q=$("iSearch").value.trim();if(q)openUrl("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q));break}
   case"custSave":saveCust();break;
   case"flyGo":flyStart();break;
   case"pAdd":S.paper.sides.push({n:"",cm:""});render();setTimeout(()=>{const e=document.querySelector(`#pSides input[data-pside="${S.paper.sides.length-1}"][data-pf=cm]`);if(e)e.focus()},50);break;
   case"pCalc":{try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}if(!(pScale()>0)){toast(t("pNeedScale"));break}if(!S.paper.sides.some(x=>num(x.cm)>0)){toast(t("pNeedCm"));break}render();const c=$("pAreaCard");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});break}
   case"pClear":ask(t("pAskClear"),()=>{S.paper.sides=[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}];S.paper.dcm="";S.paper.custom="";S.paper.rw=0;S.paper.rl=1;S.paper.tf=0;S.paper.tb=2;syncInputs();render()});break;
-  case"pUse":paperUse();break;
+  case"pUse":plotUse();break;
+  case"simSave":simSave();break;
+  case"gsSyncBtn":gsSync(true);break;
+  case"gsSetBtn":openGs();break;
+  case"gsCode":copyText(GS_CODE);break;
+  case"gsSave":{const v=$("iGsUrl").value.trim();if(!GS_RE.test(v)){toast(t("gsBadUrl"));break}S.cfg.gs=v;save();closeSheets();gsSync(true);break}
+  case"gsCopyUrl":{const v=$("iGsUrl").value.trim()||S.cfg.gs||"";if(GS_RE.test(v))copyText(v);else toast(t("gsBadUrl"));break}
+  case"gsOff":S.cfg.gs="";$("iGsUrl").value="";save();closeSheets();render();toast(t("gsOffOk"));break;
+  case"pasteClip":(async()=>{try{const v=await navigator.clipboard.readText();if(v){$("iPaste").value=v;$("pasteRead").click()}}catch(e){toast(t("pasteNoClip"))}})();break;
+  case"pasteRead":{const o=parseListing($("iPaste").value);const got=pasteApply(o);syncInputs();render();const el=$("pasteOut");el.classList.remove("hide");el.innerHTML=got.length?`<b>${esc(t("pasteGot"))}</b><ul class="res-sides">${got.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="conv">${esc(t("pasteCheck"))}</div>`:esc(t("pasteNone"));break}
+  case"mapOpen":{const m=S.land.map||"";if(/^https:\/\/[^\s]+$/.test(m))openUrl(m);else if(S.gps)openUrl(mapUrl(S.gps.lat,S.gps.lon));else toast(t("noGps"));break}
   case"flyStop":if(flyRec)flyRec.stop=true;break;
   case"flyShare":flyShare();break;
   case"flySave":flySave();break;
   case"ckCall":custCall({phone:S.chk.phone,cc:S.cfg.cc});break;
   case"ckGpsBtn":b.disabled=true;getPos(p=>{b.disabled=false;if(p){S.chk.gps=p;render()}});break;
   case"ckGpsMap":if(S.chk.gps)openUrl(mapUrl(S.chk.gps.lat,S.chk.gps.lon));else toast(t("ckNoLoc"));break;
-  case"ckUseMeas":{let a=0;try{const pr=paperCalc();if(pr.area>0&&pScale()>0)a=pr.area}catch(e){}if(!a)try{const di=deedInfo();if(deedImg&&S.deed.pts.length>=3&&di.k)a=di.area}catch(e){}if(!a&&S.walk.length>=3){const pi=polyInfo(S.walk);if(pi)a=pi.area}if(a>0){S.chk.areaReal=fmt(a,2);syncInputs();render()}else toast(t("ckNoMeas"));break}
+  case"ckUseMeas":{const a=plotNow().area;if(a>0){S.chk.areaReal=fmt(a,2);syncInputs();render()}else toast(t("ckNoMeas"));break}
   case"ckEstBtn":{const c=calc();if(c.total>0){S.chk.est=fmtInput(String(Math.round(c.total*100)/100));S.chk.cur=S.cur;syncInputs();render()}else toast(t("ckNoEst"));break}
   case"ckExAdd":{const v=$("iCkExNew").value.trim();if(v){S.chk.exC.push({n:v,on:true});$("iCkExNew").value="";render()}break}
   case"ckLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
@@ -1891,7 +2147,6 @@ document.addEventListener("click",e=>{
   case"dZoomOut":deedZoom(1/1.5);break;
   case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save()}break;
   case"dClear":ask(t("deedAsk"),()=>{S.deed.pts=[];S.deed.len={};S.deed.r=[];dSel=-1;dRPick=false;renderDeed(true);save()});break;
-  case"dToPaper":deedToPaper();break;
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
   case"updGo":doUpdate();break;
   case"updCheck":checkUpdate(true);break;
@@ -1916,7 +2171,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-2";
+const APP_VER="2026.12.13-3";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
