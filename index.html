@@ -6,9 +6,9 @@
 <title>บ้านเป็นสุข คำนวณที่ดิน</title>
 <meta name="claude:search" content="A mobile land price calculator for selling land plots. Enter the area from the title deed or the width and depth of a rectangular plot, an agreed price per square metre, an optional house on the land and its building cost, and it shows the total price, a plot drawing and a ready-to-copy customer message. It also has GPS location and area measuring by walking the corners, an installment calculator, saved records, three languages and three currencies, in a green Thai-Lao countryside style.">
 <meta name="theme-color" content="#0b5e45">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" href="icons/bps-icon-192-v2.png">
+<link rel="apple-touch-icon" href="icons/bps-apple-touch-icon-v2.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="บ้านเป็นสุข">
@@ -2706,7 +2706,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-9";
+const APP_VER="2026.12.13-10";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
