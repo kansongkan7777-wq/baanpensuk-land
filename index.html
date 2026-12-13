@@ -222,10 +222,11 @@ label.btn{cursor:pointer}
 #bigPlot svg{touch-action:none;max-height:60vh}
 .h{cursor:grab}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:430px){#helpBtn span{display:none}#helpBtn{padding:0 10px}.brand{font-size:19px}.brand svg{width:38px;height:33px}}
+@media (max-width:430px){#helpBtn span{display:none}#helpBtn{padding:0 10px}header{gap:7px}#shareApp,#setBtn{padding:0 10px}#langShort{display:none}.brand{font-size:19px}.brand svg{width:38px;height:33px}}
 @media (min-width:700px){.hero{padding:30px 24px 70px}.hero h1{max-width:none}}
 .dsn{display:flex;align-items:center;gap:8px;font-weight:700;margin:14px 0 8px}.dsn b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center}#deedCard>.dsn:first-of-type{margin-top:0}details.how{margin-top:10px;font-size:13px;color:var(--mut)}details.how summary{cursor:pointer;font-weight:600;color:var(--g)}details.how p{margin:6px 0}
 .p3d{border-radius:14px;overflow:hidden;background:#dfe8d8;margin-top:12px;touch-action:none}.p3d canvas{display:block;width:100%;height:auto}
+body.viewer .own{display:none!important}
 </style>
 </head>
 <body>
@@ -235,13 +236,14 @@ label.btn{cursor:pointer}
     <span id="brandName">บ้านเป็นสุข</span>
   </div>
   <span class="dot" id="netDot" title=""></span>
-  <button class="hbtn" id="setBtn" aria-label="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langShort">TH</span></button>
+  <button class="hbtn" id="shareApp" aria-label="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  <button class="hbtn" id="setBtn" aria-label="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="langShort">TH</span></button>
   <button class="hbtn" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span data-t="help"></span></button>
 </header>
 
 <section class="hero">
   <h1 id="heroTitle" data-t="title"></h1>
-  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span><button class="pencil" id="placeEditBtn" aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span><button class="pencil own" id="placeEditBtn" aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></p>
   <svg class="scene" viewBox="0 0 420 220" aria-hidden="true">
     <path d="M0 150 60 90l50 30 70-70 80 60 60-40 100 70v80H0z" fill="#b9d8a0" opacity=".8"/>
     <path d="M0 170 90 120l80 30 90-50 160 70v50H0z" fill="#9cc97c"/>
@@ -364,7 +366,7 @@ label.btn{cursor:pointer}
     <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-t="copy"></span></button>
     <div class="btns">
       <button class="btn alt sm" id="shareBtn"><span data-t="share"></span></button>
-      <button class="btn alt sm" id="saveBtn"><span data-t="save"></span></button>
+      <button class="btn alt sm own" id="saveBtn"><span data-t="save"></span></button>
     </div>
   </div>
 </section>
@@ -523,9 +525,9 @@ label.btn{cursor:pointer}
       <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="waBtn"></span></button>
     </div>
     <p class="hint" data-t="waHint"></p>
-    <button class="btn" id="custSave"></button>
+    <div class="own"><button class="btn" id="custSave"></button>
     <button class="btn alt sm hide" id="custCancel" data-t="custCancel"></button>
-    <button class="btn alt sm" id="custGo"></button>
+    <button class="btn alt sm" id="custGo"></button></div>
   </div>
 </section>
 
@@ -676,9 +678,9 @@ label.btn{cursor:pointer}
 <nav id="nav">
   <button data-v="land" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-t="nLand"></span></button>
   <button data-v="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="nLoc"></span></button>
-  <button data-v="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg><span data-t="nChk"></span></button>
+  <button data-v="chk" class="own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg><span data-t="nChk"></span></button>
   <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
-  <button data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
+  <button data-v="saved" class="own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
 </nav>
 
 <div class="sheet" id="setSheet"><div>
@@ -687,6 +689,7 @@ label.btn{cursor:pointer}
   <div class="seg" style="--n:3" id="langSeg"><button data-v="lo">ລາວ</button><button data-v="th">ไทย</button><button data-v="en">English</button></div>
   <label class="lbl" data-t="currency"></label>
   <div class="seg" style="--n:3" id="curSeg"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
+  <div class="own">
   <label class="lbl" data-t="rates"></label>
   <div class="g2 row">
     <div><div class="fld"><span class="u">1 ฿ =</span><input data-s="cfg.rTHB" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">₭</span></div></div>
@@ -703,6 +706,23 @@ label.btn{cursor:pointer}
   <p class="hint" style="margin-top:0" data-t="msgTplNote"></p>
   <div id="tplList"></div>
   <button class="btn alt sm" id="resetTexts"><span data-t="resetTexts"></span></button>
+  </div>
+  <hr>
+  <label class="lbl" data-t="ownT"></label>
+  <button class="btn alt sm" id="shareApp2"><span>🔗</span><span data-t="shareApp"></span></button>
+  <p class="hint" id="ownState"></p>
+  <div id="ownIn">
+    <details class="how"><summary data-t="ownHow"></summary><ol class="gsteps"><li data-t="ownSt1"></li><li data-t="ownSt2"></li><li data-t="ownSt3"></li><li data-t="ownSt4"></li></ol>
+    <button class="btn alt sm" id="ownKeyPage"><span data-t="ownKeyPage"></span></button></details>
+    <label class="lbl" for="iOwnKey" style="margin-top:10px" data-t="ownKeyL"></label>
+    <div class="fld"><input id="iOwnKey" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+    <button class="btn" id="ownEnter"></button>
+  </div>
+  <div class="own">
+    <button class="btn" id="pubBtn"><span data-t="pubBtn"></span></button>
+    <p class="hint" data-t="pubNote"></p>
+    <button class="btn alt sm" id="ownExit"><span data-t="ownExit"></span></button>
+  </div>
   <hr>
   <label class="lbl" data-t="theme"></label>
   <div class="seg" style="--n:3" id="themeSeg"><button data-v="auto" data-t="tAuto"></button><button data-v="light" data-t="tLight"></button><button data-v="dark" data-t="tDark"></button></div>
@@ -1324,6 +1344,33 @@ cancel:["ຍົກເລີກ","ยกเลิก","Cancel"],
 ok:["ຕົກລົງ","ตกลง","OK"],
 nameLbl:["ຊື່ລາຍການ (ເຊັ່ນ ຕອນ 3, ລູກຄ້າ...)","ชื่อรายการ (เช่น แปลง 3, ชื่อลูกค้า)","Name (e.g. plot 3, buyer)"],
 attachLoc:["ແນບທີ່ຕັ້ງ GPS ລ່າສຸດ","แนบตำแหน่ง GPS ล่าสุด","Attach last GPS position"],
+ownT:["ໂໝດເຈົ້າຂອງ","โหมดเจ้าของ","Owner mode"],
+shareApp:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
+shareAppTxt:["ແອັບຄິດໄລ່ທີ່ດິນ","แอปคำนวณที่ดิน","Land calculator app"],
+ownOn:["ເປີດໂໝດເຈົ້າຂອງຢູ່ ເຄື່ອງນີ້ແກ້ໄຂໄດ້ທຸກຢ່າງ","โหมดเจ้าของเปิดอยู่ เครื่องนี้แก้ไขได้ทุกอย่าง","Owner mode is on. This phone can edit everything."],
+ownOnNoKey:["ໃສ່ກະແຈ GitHub ເທື່ອດຽວ ເພື່ອເຜີຍແຜ່ການຕັ້ງຄ່າໃຫ້ທຸກຄົນ","ใส่กุญแจ GitHub ครั้งเดียว เพื่อเผยแพร่การตั้งค่าให้ทุกคน","Add your GitHub key once to publish settings to everyone."],
+ownOff:["ຄົນທົ່ວໄປ ກອກຂໍ້ມູນ ຄິດໄລ່ ສຳເນົາ ແລະແບ່ງປັນໄດ້ ແຕ່ແກ້ການຕັ້ງຄ່າ ແລະລາຍການທີ່ບັນທຶກບໍ່ໄດ້","ผู้ใช้ทั่วไป กรอกข้อมูล คำนวณ คัดลอก และแชร์ได้ แต่แก้การตั้งค่าและรายการที่บันทึกไม่ได้","Visitors can fill in, calculate, copy and share, but can't change settings or saved records."],
+ownHow:["ວິທີເອົາກະແຈ GitHub","วิธีเอากุญแจ GitHub","How to get a GitHub key"],
+ownSt1:["ເຂົ້າ GitHub ບັນຊີທີ່ເກັບແອັບນີ້ ແລ້ວກົດປຸ່ມລຸ່ມນີ້","เข้า GitHub บัญชีที่เก็บแอปนี้ แล้วกดปุ่มด้านล่าง","Sign in to the GitHub account that holds this app, then tap the button below"],
+ownSt2:["ຕັ້ງຊື່ baanpensuk-land ເລືອກ Only select repositories ແລ້ວເລືອກ baanpensuk-land","ตั้งชื่อ baanpensuk-land เลือก Only select repositories แล้วเลือก baanpensuk-land","Name it baanpensuk-land, pick Only select repositories, then baanpensuk-land"],
+ownSt3:["ທີ່ Permissions > Contents ເລືອກ Read and write ແລ້ວກົດ Generate token","ที่ Permissions > Contents เลือก Read and write แล้วกด Generate token","Under Permissions > Contents choose Read and write, then Generate token"],
+ownSt4:["ສຳເນົາກະແຈ ແລ້ວວາງໃນຊ່ອງລຸ່ມນີ້","คัดลอกกุญแจ แล้ววางในช่องด้านล่าง","Copy the key and paste it below"],
+ownKeyPage:["ເປີດໜ້າສ້າງກະແຈ","เปิดหน้าสร้างกุญแจ","Open the key page"],
+ownKeyL:["ກະແຈ GitHub","กุญแจ GitHub","GitHub key"],
+ownEnter:["ເຂົ້າໂໝດເຈົ້າຂອງ","เข้าโหมดเจ้าของ","Enter owner mode"],
+ownKeySave:["ບັນທຶກກະແຈ","บันทึกกุญแจ","Save key"],
+ownExit:["ອອກຈາກໂໝດເຈົ້າຂອງ","ออกจากโหมดเจ้าของ","Leave owner mode"],
+ownExitAsk:["ອອກຈາກໂໝດເຈົ້າຂອງໃນເຄື່ອງນີ້? ຂໍ້ມູນທີ່ບັນທຶກຍັງຢູ່ ແຕ່ຈະເຂົ້າຄືນຕ້ອງໃຊ້ກະແຈ GitHub","ออกจากโหมดเจ้าของในเครื่องนี้? ข้อมูลที่บันทึกยังอยู่ แต่จะเข้ากลับต้องใช้กุญแจ GitHub","Leave owner mode on this phone? Saved data stays, but you'll need the GitHub key to come back."],
+ownChecking:["ກຳລັງກວດກະແຈ…","กำลังตรวจกุญแจ…","Checking the key…"],
+ownBad:["ກະແຈບໍ່ຖືກ ຫຼືບໍ່ມີສິດແກ້ baanpensuk-land","กุญแจไม่ถูกต้อง หรือไม่มีสิทธิ์แก้ baanpensuk-land","Wrong key, or it can't edit baanpensuk-land"],
+ownOk:["ເຂົ້າໂໝດເຈົ້າຂອງແລ້ວ","เข้าโหมดเจ้าของแล้ว","Owner mode on"],
+ownOut:["ອອກຈາກໂໝດເຈົ້າຂອງແລ້ວ","ออกจากโหมดเจ้าของแล้ว","Left owner mode"],
+pubBtn:["ເຜີຍແຜ່ການຕັ້ງຄ່າໃຫ້ທຸກຄົນ","เผยแพร่การตั้งค่าให้ทุกคน","Publish settings to everyone"],
+pubNote:["ຊື່ຮ້ານ ທີ່ຕັ້ງ ລາຄາເລີ່ມຕົ້ນ ເບີໂທ ອັດຕາແລກປ່ຽນ ແລະຂໍ້ຄວາມທີ່ແກ້ ຈະສະແດງໃນແອັບຂອງທຸກຄົນ ຂໍ້ມູນລູກຄ້າ ແລະລາຍການທີ່ບັນທຶກບໍ່ຖືກສົ່ງ","ชื่อร้าน ที่ตั้ง ราคาเริ่มต้น เบอร์โทร อัตราแลกเปลี่ยน และข้อความที่แก้ จะแสดงในแอปของทุกคน ข้อมูลลูกค้าและรายการที่บันทึกไม่ถูกส่งไป","Shop name, place, starting price, phone, rates and edited texts appear in everyone's app. Customers and saved records are not sent."],
+pubAsk:["ເຜີຍແຜ່ ຊື່ຮ້ານ ທີ່ຕັ້ງ ລາຄາເລີ່ມຕົ້ນ ເບີໂທ ອັດຕາແລກປ່ຽນ ແລະຂໍ້ຄວາມທີ່ແກ້ ໃຫ້ທຸກຄົນທີ່ເປີດແອັບເຫັນ?","เผยแพร่ ชื่อร้าน ที่ตั้ง ราคาเริ่มต้น เบอร์โทร อัตราแลกเปลี่ยน และข้อความที่แก้ ให้ทุกคนที่เปิดแอปเห็น?","Publish shop name, place, starting price, phone, rates and edited texts for everyone who opens the app?"],
+pubBusy:["ກຳລັງເຜີຍແຜ່…","กำลังเผยแพร่…","Publishing…"],
+pubOk:["ເຜີຍແຜ່ແລ້ວ ຄົນອື່ນຈະເຫັນເມື່ອເປີດແອັບເທື່ອຕໍ່ໄປ","เผยแพร่แล้ว คนอื่นจะเห็นเมื่อเปิดแอปครั้งถัดไป","Published. Others see it next time they open the app."],
+pubErr:["ເຜີຍແຜ່ບໍ່ສຳເລັດ","เผยแพร่ไม่สำเร็จ","Couldn't publish"],
 settings:["ຕັ້ງຄ່າ","ตั้งค่า","Settings"],
 language:["ພາສາ","ภาษา","Language"],
 currency:["ສະກຸນເງິນ","สกุลเงิน","Currency"],
@@ -1348,7 +1395,7 @@ ha:["ເຮັກຕາ","เฮกตาร์","ha"],
 rai:["ໄຮ່","ไร่","rai"],ngan:["ງານ","งาน","ngan"],wa:["ຕາລາງວາ","ตร.วา","sq wa"],
 thaiUnit:["ຫົວໜ່ວຍໄທ","หน่วยไทย","Thai units"],
 per:["ຕໍ່","ต่อ","per"],
-helpSteps:[["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ຜົນທີ່ວັດໄວ້ຈະສະແດງຢູ່ນີ້ເຊັ່ນກັນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ. ກົດ ບັນທຶກລົງຄັງຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງລົງຄັງຮູບ.", "ໜ້າ ທີ່ຕັ້ງ: ກົດຫາ ທີ່ຕັ້ງປັດຈຸບັນ, ແລ້ວເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D, ຮູບໃບຕາດິນ (ມາດຕາສ່ວນ → ທຽບຂະໜາດຮູບ → ແຕະມຸມ) ຫຼື ຕົວເລກໃບຕາດິນ (ຊມ.). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ກົດ ບັນທຶກ ໃນໜ້າ ຄຳນວນ: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ 🌐 ເທິງສຸດ."], ["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก ผลที่วัดไว้จะแสดงที่นี่ด้วย", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาด กด บันทึกลงแกลเลอรี เพื่อเก็บภาพจำลองแปลงลงแกลเลอรี", "หน้า ตำแหน่ง: กดหา ตำแหน่งปัจจุบัน แล้วเลือกวิธีวัดเนื้อที่: ปักหมุด / 3D, รูปโฉนด (มาตราส่วน → เทียบขนาดรูป → แตะมุม) หรือ ตัวเลขในโฉนด (ซม.) ผลเป็น ตร.ม. และ ไร่ งาน วา", "กด บันทึก ที่หน้า คำนวณ: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม 🌐 ด้านบน"], ["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Your measurement shows here too.", "Enter the agreed price per m². For a house, switch on House and enter its size. Tap Save to gallery to keep the plot sketch in your gallery.", "Location: find your current location, then pick how to measure: pin corners / 3D, deed photo (scale → set photo scale → tap corners) or deed numbers (cm). Results come in m² and rai-ngan-wah.", "Tap Save on Calculate: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the 🌐 button at the top."]],
+helpSteps:[["ໜ້າ ຄຳນວນ: ເລືອກ ຕາມໃບຕາດິນ ແລ້ວໃສ່ເນື້ອທີ່ ຫຼື ເລືອກ ຕອນສີ່ແຈ ແລ້ວໃສ່ ໜ້າກວ້າງ × ຄວາມເລິກ. ຜົນທີ່ວັດໄວ້ຈະສະແດງຢູ່ນີ້ເຊັ່ນກັນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນ ແລ້ວໃສ່ຂະໜາດ. ກົດ ບັນທຶກລົງຄັງຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງລົງຄັງຮູບ.", "ໜ້າ ທີ່ຕັ້ງ: ກົດຫາ ທີ່ຕັ້ງປັດຈຸບັນ, ແລ້ວເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D, ຮູບໃບຕາດິນ (ມາດຕາສ່ວນ → ທຽບຂະໜາດຮູບ → ແຕະມຸມ) ຫຼື ຕົວເລກໃບຕາດິນ (ຊມ.). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ກົດ ບັນທຶກ ໃນໜ້າ ຄຳນວນ: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ ⚙ ເທິງສຸດ."], ["หน้า คำนวณ: เลือก ตามเอกสาร แล้วกรอกพื้นที่ หรือเลือก แปลงสี่เหลี่ยม แล้วกรอก หน้ากว้าง × ความลึก ผลที่วัดไว้จะแสดงที่นี่ด้วย", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้าน แล้วกรอกขนาด กด บันทึกลงแกลเลอรี เพื่อเก็บภาพจำลองแปลงลงแกลเลอรี", "หน้า ตำแหน่ง: กดหา ตำแหน่งปัจจุบัน แล้วเลือกวิธีวัดเนื้อที่: ปักหมุด / 3D, รูปโฉนด (มาตราส่วน → เทียบขนาดรูป → แตะมุม) หรือ ตัวเลขในโฉนด (ซม.) ผลเป็น ตร.ม. และ ไร่ งาน วา", "กด บันทึก ที่หน้า คำนวณ: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม ⚙ ด้านบน"], ["Calculate: pick By title deed and enter the area, or Rectangle and enter width × depth. Your measurement shows here too.", "Enter the agreed price per m². For a house, switch on House and enter its size. Tap Save to gallery to keep the plot sketch in your gallery.", "Location: find your current location, then pick how to measure: pin corners / 3D, deed photo (scale → set photo scale → tap corners) or deed numbers (cm). Results come in m² and rai-ngan-wah.", "Tap Save on Calculate: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the 🌐 button at the top."]],
 installHow:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on your phone"],
 msgHello:["ສະບາຍດີ ຂອບໃຈທີ່ສົນໃຈທີ່ດິນຈາກເພຈ {b} 🌿","สวัสดีครับ ขอบคุณที่สนใจที่ดินจากเพจ {b} 🌿","Hello, thank you for your interest in land from {b} 🌿"],
 msgStart:["ລາຄາເລີ່ມຕົ້ນ {p}/ຕາແມັດ (ຕໍ່ລອງໄດ້)","ราคาเริ่มต้น {p}/ตร.ม. (ต่อรองได้)","Starting price {p}/m² (negotiable)"],
@@ -1378,6 +1425,10 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
  gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+const OWNK="baanpensuk.owner",TOKK="baanpensuk.ghkey";
+try{if(!localStorage.getItem("baanpensuk.ownerInit")){localStorage.setItem("baanpensuk.ownerInit","1");if(localStorage.getItem(KEY))localStorage.setItem(OWNK,"1")}}catch(e){}
+let OWN=false;try{OWN=localStorage.getItem(OWNK)==="1"}catch(e){}
+const ghTok=()=>{try{return localStorage.getItem(TOKK)||""}catch(e){return""}};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
@@ -1464,6 +1515,7 @@ function syncInputs(){
  qa(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+S.view));
 }
 function render(){
+ document.body.classList.toggle("viewer",!OWN);if(!OWN){S.editMode=false;if(S.view==="chk"||S.view==="saved")S.view="land"}try{renderOwn()}catch(e){}
  const c=calc(),L=S.land,lang=S.lang,cn=curName(S.cur);
  if(document.activeElement!==$("brandName"))$("brandName").textContent=S.cfg.brand||BRAND[LI[lang]];
  if(document.activeElement!==$("placeTxt"))$("placeTxt").textContent=S.cfg.place||PLACE[LI[lang]];
@@ -2544,15 +2596,42 @@ async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t("c
 function openUrl(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 const fmtInput=v=>{if(!has(v))return v;const x=num(v);return x.toLocaleString("en-US",{maximumFractionDigits:6})};
 
+/* ---------- owner mode & sharing ---------- */
+const REPO=(()=>{try{const m=/^([^.]+)\.github\.io$/i.exec(location.hostname),p=location.pathname.split("/").filter(Boolean)[0];if(m&&p)return[m[1],p]}catch(e){}return["kansongkan7777-wq","baanpensuk-land"]})();
+const GHAPI="https://api.github.com/repos/"+REPO[0]+"/"+REPO[1];
+const appUrl=()=>{try{return location.origin+location.pathname.replace(/index\.html$/,"")}catch(e){return""}};
+function shareApp(){const u=appUrl(),ti=S.cfg.brand||BRAND[LI[S.lang]];if(navigator.share){navigator.share({title:ti,text:ti+" · "+t("shareAppTxt"),url:u}).catch(()=>{})}else copyText(u)}
+async function ghReq(path,k,opt={}){const r=await fetch(GHAPI+path,{cache:"no-store",...opt,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+k,...(opt.body?{"Content-Type":"application/json"}:{})}});if(!r.ok){const er=new Error("GitHub "+r.status);er.status=r.status;throw er}return r.json()}
+async function verifyKey(k){try{const j=await ghReq("",k);return!!(j.permissions&&j.permissions.push)}catch(e){return false}}
+let ownBusy=false;
+async function ownEnter(){if(ownBusy)return;const k=($("iOwnKey").value||"").trim();if(!k){$("iOwnKey").focus();return}if(navigator.onLine===false){toast(t("needNet"));return}
+ ownBusy=true;toast(t("ownChecking"));const ok=await verifyKey(k);ownBusy=false;if(!ok){toast(t("ownBad"));return}
+ try{localStorage.setItem(OWNK,"1");localStorage.setItem(TOKK,k)}catch(e){}const was=OWN;OWN=true;$("iOwnKey").value="";applyLang();syncInputs();render();toast(t("ownOk"));if(was)pubStart()}
+function pubData(){const c=S.cfg,o={v:1,at:new Date().toISOString(),cur:S.cur,cfg:{}};["rTHB","rUSD","brand","place","start","phone","cc"].forEach(k=>{o.cfg[k]=c[k]==null?"":String(c[k])});o.custom={};["lo","th","en"].forEach(l=>{o.custom[l]=Object.assign({},(S.custom||{})[l]||{})});return o}
+const b64u=x=>btoa(unescape(encodeURIComponent(x)));
+function pubStart(){if(!OWN)return;const k=ghTok();if(!k){toast(t("ownOnNoKey"));const i=$("iOwnKey");if(i)i.focus();return}if(navigator.onLine===false){toast(t("needNet"));return}ask(t("pubAsk"),()=>publish(k))}
+async function publish(k){if(ownBusy)return;ownBusy=true;toast(t("pubBusy"));try{const body=JSON.stringify(pubData(),null,1);let sha;try{sha=(await ghReq("/contents/config.json?t="+Date.now(),k)).sha}catch(e){if(e.status!==404)throw e}
+ await ghReq("/contents/config.json",k,{method:"PUT",body:JSON.stringify({message:"Update app settings",content:b64u(body),...(sha?{sha}:{})})});toast(t("pubOk"))}
+ catch(e){if(e.status===401){try{localStorage.removeItem(TOKK)}catch(x){}render()}toast(t("pubErr")+(e.message?" · "+e.message:""))}finally{ownBusy=false}}
+function applyPub(p){if(!p||typeof p!=="object"||!p.cfg||typeof p.cfg!=="object")return false;const c=p.cfg;
+ ["rTHB","rUSD","brand","place","phone","cc"].forEach(k=>{if(typeof c[k]==="string")S.cfg[k]=c[k]});
+ if(typeof c.start==="string"){let v=c.start;if(p.cur&&p.cur!==S.cur&&has(v)){const f=conv(1,p.cur,S.cur);if(f!=null)v=fmtInput(String(Math.round(num(v)*f*100)/100))}S.cfg.start=v}
+ if(p.custom&&typeof p.custom==="object"){const o={};["lo","th","en"].forEach(l=>{const x=p.custom[l];o[l]={};if(x&&typeof x==="object")for(const k in x)if(typeof x[k]==="string")o[l][k]=x[k]});S.custom=o}
+ return true}
+async function loadPub(){if(OWN||typeof fetch!=="function")return;try{const r=await fetch("config.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const p=await r.json();if(!OWN&&applyPub(p)){save();applyLang();syncInputs();render()}}catch(e){}}
+function renderOwn(){const st=$("ownState");if(!st)return;const k=!!ghTok();st.textContent=OWN?(k?t("ownOn"):t("ownOn")+" "+t("ownOnNoKey")):t("ownOff");
+ $("ownIn").classList.toggle("hide",OWN&&k);$("ownEnter").textContent=OWN?t("ownKeySave"):t("ownEnter");}
+
 /* ---------- events ---------- */
 document.addEventListener("input",e=>{const el=e.target;
  if(el.id==="custQ"){renderCustList();return}
  if(el.dataset&&el.dataset.dside!=null){S.deed.len[el.dataset.dside]=el.value;renderDeed(false);save();return}
  if(S.editMode&&el.closest&&el.closest("[contenteditable=true]")&&el.id!=="msgBox"){if(el.id==="brandName"){S.cfg.brand=el.textContent.trim()}else if(el.id==="placeTxt"){S.cfg.place=el.textContent.trim()}else{const k=el.closest("[data-t]");if(k){S.custom[S.lang]=S.custom[S.lang]||{};S.custom[S.lang][k.dataset.t]=k.textContent}}save();return}
  if(!el.dataset||!el.dataset.s)return;if(/^land\.(area|w|d)$/.test(el.dataset.s)&&S.shape.len)S.shape.len=null;setP(el.dataset.s,el.type==="checkbox"?el.checked:el.value);if(el.type==="checkbox")syncInputs();render();if(/^(deed\.darea|paper\.custom)$/.test(el.dataset.s))deedAuto()});
-document.addEventListener("change",e=>{const el=e.target;if(el.id==="iEdit"){S.editMode=el.checked;closeSheets();applyLang();render();return}if(el.dataset&&el.dataset.s&&el.type==="checkbox"){setP(el.dataset.s,el.checked);render()}});
+document.addEventListener("change",e=>{const el=e.target;if(el.id==="iEdit"){if(!OWN){el.checked=false;return}S.editMode=el.checked;closeSheets();applyLang();render();return}if(el.dataset&&el.dataset.s&&el.type==="checkbox"){setP(el.dataset.s,el.checked);render()}});
 document.addEventListener("focusout",e=>{const el=e.target;if(el.dataset&&el.dataset.money&&has(el.value)){el.value=fmtInput(el.value);setP(el.dataset.s,el.value);render()}});
 document.addEventListener("click",e=>{
+ if(!OWN&&e.target.closest&&e.target.closest(".own")){e.preventDefault();e.stopPropagation();return}
  if(S.editMode&&e.target.closest&&e.target.closest("[contenteditable=true]")&&!e.target.closest("#editBar")){e.preventDefault();return}
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.tpl){S.shape={tpl:b.dataset.tpl,pts:null};render();return}
@@ -2614,6 +2693,11 @@ document.addEventListener("click",e=>{
   return}
  switch(b.id){
   case"setBtn":openSheet("setSheet");break;
+  case"shareApp":case"shareApp2":shareApp();break;
+  case"ownKeyPage":openUrl("https://github.com/settings/personal-access-tokens/new");break;
+  case"ownEnter":ownEnter();break;
+  case"ownExit":ask(t("ownExitAsk"),()=>{try{localStorage.removeItem(OWNK);localStorage.removeItem(TOKK)}catch(e){}OWN=false;S.editMode=false;applyLang();render();toast(t("ownOut"))});break;
+  case"pubBtn":pubStart();break;
   case"helpBtn":openSheet("helpSheet");break;
   case"clearBtn":ask(t("askClear"),()=>{const d=def();S.land=Object.assign(d.land,{price:S.land.price,step:S.land.step});S.house=Object.assign(d.house,{cost:S.house.cost,dep:S.house.dep});syncInputs();render()});break;
   case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
@@ -2695,7 +2779,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheets()});
 qa(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s)closeSheets()}));
-window.addEventListener("online",render);window.addEventListener("offline",render);
+window.addEventListener("online",render);window.addEventListener("offline",render);loadPub();window.addEventListener("online",loadPub);
 
 /* ---------- install / offline ---------- */
 let deferred=null;
@@ -2706,7 +2790,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-10";
+const APP_VER="2026.12.13-11";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}

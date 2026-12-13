@@ -1,4 +1,4 @@
-const V="bps-land-v18";
+const V="bps-land-v19";
 const FILES=["./","index.html","manifest.webmanifest","manifest.webmanifest?v=2","icons/bps-icon-192-v2.png","icons/bps-icon-512-v2.png","icons/bps-maskable-512-v2.png","icons/bps-apple-touch-icon-v2.png","icons/logo-mark.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -6,6 +6,7 @@ self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
   if(u.pathname.endsWith("version.json"))return;
+  if(u.pathname.endsWith("config.json")){e.respondWith(fetch(r,{cache:"no-store"}).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put("config.json",cp))}return res}).catch(()=>caches.match("config.json",{ignoreSearch:true}).then(m=>m||new Response("{}",{status:404}))));return}
   if(r.mode==="navigate"){
     e.respondWith(fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put("index.html",cp));return res}).catch(()=>caches.match("index.html",{ignoreSearch:true})));
     return;
