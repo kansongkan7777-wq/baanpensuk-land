@@ -1246,7 +1246,7 @@ try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
 if(!S||typeof S!=="object")S=D0;
 for(const k in D0){if(S[k]===undefined)S[k]=D0[k];else if(D0[k]&&typeof D0[k]==="object"&&!Array.isArray(D0[k])){for(const j in D0[k])if(S[k][j]===undefined)S[k][j]=D0[k][j]}}
-if(S.view==="paper")S.view="loc";if(S.paper&&S.paper.sc!=="c"){if(!(num(S.paper.custom)>0))S.paper.custom=S.paper.sc||"";S.paper.sc="c"}if(S.deed&&!S.deed.rcm)S.deed.rcm="1";if(S.paper&&S.paper.kind==="photo"){S.paper.kind="rect";if(!S.plotM)S.plotM="photo"}
+if(S.view==="paper")S.view="loc";try{if(S.paper&&S.paper.sc!=="c"){if(!(parseFloat(String(S.paper.custom||"").replace(/,/g,""))>0))S.paper.custom=S.paper.sc||"";S.paper.sc="c"}if(S.deed&&!S.deed.rcm)S.deed.rcm="1";}catch(e){}if(S.paper&&S.paper.kind==="photo"){S.paper.kind="rect";if(!S.plotM)S.plotM="photo"}
 if(!S.cfg.dev)S.cfg.dev="Phone-"+Math.random().toString(36).slice(2,6).toUpperCase();
 if(S.land&&S.land.addr&&!S.land.vill&&!S.land.dist&&!S.land.prov)Object.assign(S.land,splitAddr(S.land.addr));
 (S.custs||[]).forEach(r=>{if(r.code&&/^BPS-/.test(r.code))r.code=r.code.slice(4)});if(S.custEdit&&/^BPS-/.test(S.custEdit))S.custEdit=S.custEdit.slice(4);
@@ -2242,7 +2242,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-4";
+const APP_VER="2026.12.13-5";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
