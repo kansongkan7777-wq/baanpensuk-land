@@ -401,19 +401,23 @@ label.btn{cursor:pointer}
   </div>
   <div class="card" id="deedCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l3-2 4 3-1 4-5-1z"/></svg></div><h2 data-t="deedTitle"></h2></div>
+    <p class="pwarn" data-t="pWarn"></p>
     <div class="dsn"><b>1</b><span data-t="dS1"></span></div>
     <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
     <div id="deedWork" class="hide">
       <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
-      <div class="seg" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
-      <div id="dcAreaBox"><div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="3,372"><span class="u" data-t="m2"></span></div></div></div>
-      <div id="dcRulerBox"><p class="hint" id="dScaleLink" style="margin-top:0"></p><div class="row"><label class="lbl" for="iDRcm" data-t="dRcm"></label><div class="fld"><input id="iDRcm" data-s="deed.rcm" inputmode="decimal" autocomplete="off" placeholder="1"><span class="u" data-t="cm"></span></div></div><button class="btn alt sm" id="dRuler" style="margin-top:8px"><span id="dRulerTxt"></span></button></div>
-      <p class="hint" id="dcSideBox" style="margin-top:0" data-t="dcSideHow"></p>
+      <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
+      <div class="row"><label class="lbl" for="iDScale" data-t="pScale"></label><div class="fld"><span class="u" style="margin:0 4px 0 12px">1 :</span><input id="iDScale" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="1,000"></div></div>
+      <div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="648"><span class="u" data-t="m2"></span></div></div>
+      <div id="dcAreaBox" class="hide"></div>
+      <div id="dcRulerBox"><p class="hint" id="dScaleLink" style="margin:8px 0 6px"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="hide"><input id="iDRcm" data-s="deed.rcm"></div></div>
+      <p class="hint hide" id="dcSideBox"></p>
       <div class="dsn"><b>3</b><span data-t="dTapT"></span></div>
       <div class="wstep" id="dStep"></div>
       <div class="wbar"><button class="chip" id="dZoomOut">−</button><span class="chip" id="dZoomTxt"></span><button class="chip" id="dZoomIn">+</button><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
       <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
       <ul class="dsides" id="dSides"></ul>
+      <div class="conv" id="dCheck"></div>
       <details class="how"><summary data-t="howTo"></summary><p data-t="deedHow"></p><p data-t="dcAreaHow"></p><p data-t="dcRulerHow"></p></details>
     </div>
   </div>
@@ -707,6 +711,13 @@ label.btn{cursor:pointer}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
+dWait3:["ແຕະມຸມທີ 3 ແລ້ວຄວາມຍາວຈະຂຶ້ນ (ການຄິດຈາກເນື້ອທີ່ຕ້ອງມີຢ່າງໜ້ອຍ 3 ມຸມ)", "แตะมุมที่ 3 แล้วความยาวจะขึ้น (คิดจากเนื้อที่ต้องมีอย่างน้อย 3 มุม)", "Tap corner 3 and the lengths will show (sizing by area needs 3 corners)"],
+dChkSc:["ຄວາມຍາວໃນເຈ້ຍຄິດຕາມ 1:{s}.", "ความยาวบนกระดาษคิดตาม 1:{s}", "Paper lengths use 1:{s}."],
+dChkArea:["ປັບຂະໜາດຮູບຕາມເນື້ອທີ່ໃນໃບຕາດິນ {d} ຕາແມັດ.", "ปรับขนาดรูปตามเนื้อที่ในโฉนด {d} ตร.ม.", "Photo sized to the deed area of {d} m²."],
+dChk:["ວັດໄດ້ {a} ຕາແມັດ · ໃນໃບຕາດິນ {d} ຕາແມັດ · ຕ່າງກັນ {x} ຕາແມັດ ({p}%)", "วัดได้ {a} ตร.ม. · ในโฉนด {d} ตร.ม. · ต่างกัน {x} ตร.ม. ({p}%)", "Measured {a} m² · deed {d} m² · difference {x} m² ({p}%)"],
+dNeedEither:["ໃສ່ເນື້ອທີ່ໃນໃບຕາດິນ ຫຼື ມາດຕາສ່ວນ ໃນຂັ້ນ 2", "ใส่เนื้อที่ในโฉนด หรือมาตราส่วน ในขั้น 2", "Fill in the deed area or the scale in step 2"],
+dRulerOpt:["ກວດດ້ວຍມາດຕາສ່ວນ: ແຕະ 2 ຂີດທີ່ຫ່າງກັນ 1 ຊມ. ເທິງໄມ້ບັນທັດໃນຮູບ", "ตรวจด้วยมาตราส่วน: แตะ 2 ขีดที่ห่างกัน 1 ซม. บนไม้บรรทัดในรูป", "Check with the scale: tap 2 marks 1 cm apart on a ruler in the photo"],
+dRulerAlt:["ບໍ່ມີເນື້ອທີ່ໃນໃບຕາດິນ? ໃສ່ມາດຕາສ່ວນຂ້າງເທິງ ແລ້ວກົດປຸ່ມນີ້ ແຕະ 2 ຂີດທີ່ຫ່າງກັນ 1 ຊມ. ເທິງໄມ້ບັນທັດໃນຮູບ", "ไม่มีเนื้อที่ในโฉนด? ใส่มาตราส่วนข้างบน แล้วกดปุ่มนี้ แตะ 2 ขีดที่ห่างกัน 1 ซม. บนไม้บรรทัดในรูป", "No deed area? Type the scale above, press this, then tap 2 marks 1 cm apart on a ruler in the photo"],
 gpsFromLink:["ຈາກລິ້ງແຜນທີ່", "จากลิงก์แผนที่", "From the map link"],
 mapLinkHint:["ລິ້ງທີ່ວາງໃນໜ້າ ຄຳນວນ ຈະມາຢູ່ນີ້ເອງ", "ลิงก์ที่วางในหน้า คำนวณ จะมาอยู่ตรงนี้เอง", "A link pasted on the Calculate page shows here by itself"],
 dScaleUse:["ໃຊ້ມາດຕາສ່ວນ 1:{s} ຈາກຊ່ອງ ຄິດໄລ່ໃບຕາດິນ. ແຕະ 2 ຂີດໃນຮູບທີ່ຫ່າງກັນຕາມໄລຍະລຸ່ມນີ້ ແລ້ວແຕະມຸມແປງ.", "ใช้มาตราส่วน 1:{s} จากช่อง คิดคำนวณจากโฉนด แตะ 2 ขีดบนรูปที่ห่างกันตามระยะด้านล่าง แล้วแตะมุมแปลง", "Using scale 1:{s} from the deed calculator. Tap 2 marks on the photo that are the distance below apart, then tap the corners."],
@@ -784,7 +795,7 @@ measGo:["ໄປວັດ / ແກ້ໄຂ", "ไปวัด / แก้ไข"
 measUsed:["✓ ໃຊ້ຄິດລາຄາຢູ່ແລ້ວ", "✓ ใช้คิดราคาอยู่แล้ว", "✓ Already used for the price"],
 measUse:["ໃຊ້ເນື້ອທີ່ນີ້ຄິດລາຄາ", "ใช้เนื้อที่นี้คิดราคา", "Use this area for the price"],
 measOnCalc:["ຜົນທີ່ວັດໄວ້", "ผลที่วัดไว้", "Your measurement"],
-dTapT:["ແຕະມຸມແປງໃນຮູບ", "แตะมุมแปลงบนรูป", "Tap the plot corners"],
+dTapT:["ແຕະມຸມແປງໃນຮູບ ຄວາມຍາວແຕ່ລະດ້ານຂຶ້ນທັນທີ", "แตะมุมแปลงบนรูป ความยาวแต่ละข้างขึ้นทันที", "Tap the plot corners; each side's length shows right away"],
 photoSteps:["ຂັ້ນ 1 ເລືອກມາດຕາສ່ວນທີ່ພິມໃນໃບຕາດິນ · ຂັ້ນ 2 ໃສ່ຮູບ ແລະທຽບຂະໜາດຮູບ · ຂັ້ນ 3 ແຕະມຸມແປງ. ແຕະຮອດຈຸດທີ 2 ຈະເຫັນຄວາມຍາວດ້ານໃນຮູບທັນທີ, ແລະເນື້ອທີ່ລວມຢູ່ກາງແປງ.", "ขั้น 1 เลือกมาตราส่วนที่พิมพ์ในโฉนด · ขั้น 2 ใส่รูปและเทียบขนาดรูป · ขั้น 3 แตะมุมแปลง พอแตะถึงจุดที่ 2 จะเห็นความยาวด้านบนรูปทันที และเนื้อที่รวมอยู่กลางแปลง", "Step 1 pick the scale printed on the deed · Step 2 add the photo and set its scale · Step 3 tap the plot corners. From the 2nd point each side's length shows on the photo, with the total area in the middle."],
 pKindL:["ຮູບຮ່າງແປງ", "รูปทรงแปลง", "Plot shape"],
 resWalkNote:["ຄ່າປະມານຈາກ GPS (ຄາດເຄື່ອນໄດ້ 3-10 ມ.)", "ค่าประมาณจาก GPS (คลาดเคลื่อนได้ 3-10 ม.)", "Estimate from GPS (can be off by 3–10 m)"],
@@ -797,7 +808,7 @@ measHow:["ເລືອກວິທີວັດ. ວັດແບບໃດກໍ�
 measT:["ວັດເນື້ອທີ່ໂດຍຮອບ", "วัดเนื้อที่โดยรอบ", "Measure the plot area"],
 realShape:["ຮູບແປງທີ່ວັດໄວ້", "รูปแปลงที่วัดไว้", "Measured plot shape"],
 realShapeW:["ຮູບແປງຈາກການຍ່າງປັກໝຸດ","รูปแปลงจากการเดินปักหมุด","Plot shape from walking the corners"],
-dcT:["ທຽບຂະໜາດຮູບ", "เทียบขนาดรูป", "Set the photo's scale"],
+dcT:["ເລືອກມາດຕາສ່ວນ ແລະ ເນື້ອທີ່ໃນໃບຕາດິນ", "เลือกมาตราส่วน และเนื้อที่ในโฉนด", "Choose the scale and the deed area"],
 dcArea:["ເນື້ອທີ່ໃນໃບຕາດິນ","เนื้อที่ในโฉนด","Deed area"],
 dcRuler:["ຕາມມາດຕາສ່ວນ", "ตามมาตราส่วน", "By map scale"],
 dcSide:["ຮູ້ 1 ດ້ານ","รู้ 1 ด้าน","One side known"],
@@ -810,8 +821,8 @@ dRulerOn:["📏 ແຕະ 2 ຂີດໃນຮູບ...","📏 แตะ 2 ข�
 dRulerS1:["ແຕະຂີດທຳອິດຂອງໄມ້ບັນທັດໃນຮູບ (ເຊັ່ນ 0 ຊມ.)","แตะขีดแรกของไม้บรรทัดบนรูป (เช่น 0 ซม.)","Tap the first mark on the ruler (e.g. 0 cm)"],
 dRulerS2:["ແຕະຂີດທີສອງຂອງໄມ້ບັນທັດ (ເຊັ່ນ 5 ຊມ.)","แตะขีดที่สองของไม้บรรทัด (เช่น 5 ซม.)","Tap the second mark on the ruler (e.g. 5 cm)"],
 dRcm:["ໄລຍະລະຫວ່າງ 2 ຂີດ","ระยะระหว่าง 2 ขีด","Distance between the 2 marks"],
-dNeedArea:["ໃສ່ເນື້ອທີ່ທີ່ຂຽນໃນໃບຕາດິນ ຂ້າງລຸ່ມ","ใส่เนื้อที่ที่เขียนในโฉนด ด้านล่าง","Enter the deed's area below"],
-dNeedRuler:["ກົດ ໝາຍໄມ້ບັນທັດ ແລ້ວໃສ່ໄລຍະເປັນ ຊມ. ຂ້າງລຸ່ມ","กด กำหนดไม้บรรทัด แล้วใส่ระยะเป็น ซม. ด้านล่าง","Tap Mark ruler, then enter the distance in cm below"],
+dNeedArea:["ໃສ່ເນື້ອທີ່ໃນໃບຕາດິນໃນຂັ້ນ 2", "ใส่เนื้อที่ในโฉนดในขั้น 2", "Type the deed area in step 2"],
+dNeedRuler:["ກົດປຸ່ມໄມ້ບັນທັດໃນຂັ້ນ 2 ແລ້ວແຕະ 2 ຂີດທີ່ຫ່າງກັນ 1 ຊມ. ໃນຮູບ", "กดปุ่มไม้บรรทัดในขั้น 2 แล้วแตะ 2 ขีดที่ห่างกัน 1 ซม. บนรูป", "Press the ruler button in step 2, then tap 2 marks 1 cm apart"],
 dDone2:["✓ ໄດ້ຄວາມຍາວແຕ່ລະດ້ານແລ້ວ. ເບິ່ງເນື້ອທີ່ທີ່ ຜົນເນື້ອທີ່ ຂ້າງລຸ່ມ.", "✓ ได้ความยาวแต่ละด้านแล้ว ดูเนื้อที่ที่ ผลเนื้อที่ ด้านล่าง", "✓ Every side has a length. See Area result below."],
 dToPaper:["ໃສ່ຄວາມຍາວໃນລາຍການດ້ານ","ใส่ความยาวในรายการด้าน","Put lengths in the side list"],
 dFilled:["ໃສ່ {n} ດ້ານແລ້ວ","ใส่ {n} ด้านแล้ว","{n} sides filled in"],
@@ -1449,7 +1460,7 @@ function loadDeedImg(src,keep){const im=new Image();im.onload=()=>{deedImg=im;if
 try{const d=localStorage.getItem(DKEY);if(d)loadDeedImg(d,true)}catch(e){}
 function deedFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=2000,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*r);cv.height=Math.round(im.naturalHeight*r);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);let u;try{u=cv.toDataURL("image/jpeg",.85)}catch(e){u=rd.result}try{localStorage.setItem(DKEY,u)}catch(e){try{localStorage.removeItem(DKEY)}catch(_){}}loadDeedImg(u,false)};im.onerror=()=>toast(t("deedBad"));im.src=rd.result};rd.onerror=()=>toast(t("deedBad"));rd.readAsDataURL(f)}
 function deedSides(){const P=S.deed.pts,n=P.length,out=[];const m=n>=3?n:n-1;for(let i=0;i<m;i++){const a=P[i],b=P[(i+1)%n];out.push({i,a:i+1,b:(i+1)%n+1,px:Math.hypot(b[0]-a[0],b[1]-a[1])})}return out}
-function deedCal(){const c=S.deed.cal;if(c)return c;if(Object.keys(S.deed.len||{}).some(k=>num(S.deed.len[k])>0))return"side";return num(S.deed.darea)>0?"area":"ruler"}
+function deedCal(){const R=S.deed.r||[];if(R.length===2&&pScale()>0&&num(S.deed.rcm)>0)return"ruler";if(num(S.deed.darea)>0)return"area";return"ruler"}
 function deedInfo(){const P=S.deed.pts,sd=deedSides(),mode=deedCal(),sc=pScale();let k=0,spread=null,nk=0;
  let A=0;if(P.length>=3)for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]}const areaPx=Math.abs(A)/2;
  if(mode==="side"){const ks=sd.map(s=>{const L=num(S.deed.len[s.i]);return L>0&&s.px>0?L/s.px:0}).filter(k=>k>0);nk=ks.length;
@@ -1474,10 +1485,11 @@ function renderDeed(full){const has=!!deedImg;$("deedWork").classList.toggle("hi
  if(!has)return;const n=S.deed.pts.length,info=deedInfo(),mode=info.mode;
  $("dZoomTxt").textContent=Math.round((S.deed.zoom||1)*100)+"%";
  qa("#dCal button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
- $("dcAreaBox").classList.toggle("hide",mode!=="area");$("dcRulerBox").classList.toggle("hide",mode!=="ruler");$("dcSideBox").classList.toggle("hide",mode!=="side");
- $("dScaleLink").textContent=info.sc>0?fill(t("dScaleUse"),{s:fmt(info.sc,0)}):t("pNeedScale");$("dRuler").classList.toggle("on",dRPick);$("dRulerTxt").textContent=t(dRPick?"dRulerOn":"dRulerBtn");
- const need=mode==="side"?"deedSLen":mode==="ruler"?(info.sc>0?"dNeedRuler":"pNeedScale"):"dNeedArea";
- $("dStep").textContent=dRPick?t((S.deed.r||[]).length?"dRulerS2":"dRulerS1"):dSel>=0?fill(t("deedSel"),{n:dSel+1}):n===0?t("deedS0"):n<3?fill(t("deedSN"),{n}):!info.k?t(need):t(mode==="side"?"deedSDone":"dDone2");
+ const doc=num(S.deed.darea),rOn=(S.deed.r||[]).length===2;$("dcRulerBox").classList.toggle("hide",doc>0&&!rOn&&!dRPick);
+ $("dScaleLink").textContent=t(doc>0?"dRulerOpt":"dRulerAlt");$("dRuler").classList.toggle("on",dRPick);$("dRulerTxt").textContent=t(dRPick?"dRulerOn":"dRulerBtn");
+ const need=doc>0?"dNeedArea":info.sc>0?"dNeedRuler":"dNeedEither";
+ $("dStep").textContent=dRPick?t((S.deed.r||[]).length?"dRulerS2":"dRulerS1"):dSel>=0?fill(t("deedSel"),{n:dSel+1}):n===0?t("deedS0"):n===2&&!info.k&&num(S.deed.darea)>0?t("dWait3"):n<3?fill(t("deedSN"),{n}):!info.k?t(need):t(mode==="side"?"deedSDone":"dDone2");
+ {const ck=$("dCheck");if(ck){let h="";if(info.k&&n>=3){if(mode==="ruler"&&doc>0){const df=info.area-doc;h=fill(t("dChk"),{a:fmt(info.area,2),d:fmt(doc,2),x:(df>0?"+":"")+fmt(df,2),p:fmt(Math.abs(df)/doc*100,1)})}else if(mode==="area")h=fill(t("dChkArea"),{d:fmt(doc,2)})+(info.sc>0?" "+fill(t("dChkSc"),{s:fmt(info.sc,0)}):"")}ck.textContent=h;ck.classList.toggle("hide",!h)}}
  const el=$("dSides"),sig=mode+info.sides.length;
  const res=s=>{if(!info.k)return"";const m=fmt(s.px*info.k,2)+" "+t("m");return`${esc(m)}${info.cmpx?`<small>${esc(fill(t("dHowCm"),{c:fmt(s.px*info.cmpx,2),s:fmt(info.sc,0)}))}</small>`:""}`};
  if(full||el.dataset.sig!==sig){if(!el.contains(document.activeElement)){el.dataset.sig=sig;el.innerHTML=info.sides.map(s=>mode==="side"?`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b><small data-dest="${s.i}"></small></div><div class="fld"><input data-dside="${s.i}" inputmode="decimal" autocomplete="off" placeholder="${esc(t("deedReal"))}" value="${esc(S.deed.len[s.i]||"")}"><span class="u">${esc(t("m"))}</span></div></li>`:`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b></div><div class="dres" data-dres="${s.i}"></div></li>`).join("")}}
@@ -1486,9 +1498,10 @@ function renderDeed(full){const has=!!deedImg;$("deedWork").classList.toggle("hi
  
  if(S.view==="loc"&&plotM()==="photo")(window.requestAnimationFrame||setTimeout)(drawDeed)}
 const renderDeed0=renderDeed;renderDeed=function(f){renderDeed0(f);if(S.view==="loc"&&plotM()==="photo"){renderPlot();renderMeasBox()}};
-function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
+let dAutoSig="";function deedAuto(){if(plotM()!=="photo")return;const r=plotNow();if(!(r.area>0)||!r.xy)return;const g=JSON.stringify(r.xy.map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]));if(g===dAutoSig)return;dAutoSig=g;plotApply(r);syncInputs();render();save()}
+function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();deedAuto();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
  if(best>=0){dSel=dSel===best?-1:best}else if(dSel>=0){P[dSel]=[x,y];dSel=-1}else P.push([x,y]);
- renderDeed(true);save()}
+ renderDeed(true);save();deedAuto()}
 function deedZoom(f){const b=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*f*100)/100));if(z===z0)return;const cx=(b.scrollLeft+b.clientWidth/2)/z0,cy=(b.scrollTop+b.clientHeight/2)/z0;S.deed.zoom=z;renderDeed(false);drawDeed();b.scrollLeft=cx*z-b.clientWidth/2;b.scrollTop=cy*z-b.clientHeight/2;save()}
 $("deedFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];deedFile(f);e.target.value=""});
 $("dCan").addEventListener("pointerdown",e=>{dDown={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}});
@@ -1547,7 +1560,7 @@ function plotNow(){const m=plotM(),r={src:m,area:0,xy:null,sides:null,formula:""
  if(!(pScale()>0)){r.err=t("pNeedScale");return r}const pr=paperCalc();Object.assign(r,pr,{src:"paper"});if(!r.err&&!(r.area>0))r.err=t("pNeedArea");return r}
 const sideTag=(i,n)=>`${i+1}–${(i+1)%n+1}`;
 function renderPlot(){if(!$("plotMSeg"))return;const m=plotM();qa("#plotMSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===m));
- $("walkCard").classList.toggle("hide",m!=="walk");$("pScaleCard").classList.toggle("hide",m==="walk");$("deedCard").classList.toggle("hide",m!=="photo");$("pSidesCard").classList.toggle("hide",m!=="paper");$("pKindBox").classList.toggle("hide",m!=="paper");
+ $("walkCard").classList.toggle("hide",m!=="walk");$("pScaleCard").classList.add("hide");$("deedCard").classList.toggle("hide",m!=="photo");$("pSidesCard").classList.toggle("hide",m!=="paper");$("pKindBox").classList.toggle("hide",m!=="paper");
  const r=plotNow(),o=$("pAreaOut");
  o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
  $("pUse").disabled=!(r.area>0&&r.xy);
@@ -2093,7 +2106,7 @@ document.addEventListener("input",e=>{const el=e.target;
  if(el.id==="custQ"){renderCustList();return}
  if(el.dataset&&el.dataset.dside!=null){S.deed.len[el.dataset.dside]=el.value;renderDeed(false);save();return}
  if(S.editMode&&el.closest&&el.closest("[contenteditable=true]")&&el.id!=="msgBox"){if(el.id==="brandName"){S.cfg.brand=el.textContent.trim()}else if(el.id==="placeTxt"){S.cfg.place=el.textContent.trim()}else{const k=el.closest("[data-t]");if(k){S.custom[S.lang]=S.custom[S.lang]||{};S.custom[S.lang][k.dataset.t]=k.textContent}}save();return}
- if(!el.dataset||!el.dataset.s)return;if(/^land\.(area|w|d)$/.test(el.dataset.s)&&S.shape.len)S.shape.len=null;setP(el.dataset.s,el.type==="checkbox"?el.checked:el.value);if(el.type==="checkbox")syncInputs();render()});
+ if(!el.dataset||!el.dataset.s)return;if(/^land\.(area|w|d)$/.test(el.dataset.s)&&S.shape.len)S.shape.len=null;setP(el.dataset.s,el.type==="checkbox"?el.checked:el.value);if(el.type==="checkbox")syncInputs();render();if(/^(deed\.darea|paper\.custom)$/.test(el.dataset.s))deedAuto()});
 document.addEventListener("change",e=>{const el=e.target;if(el.id==="iEdit"){S.editMode=el.checked;closeSheets();applyLang();render();return}if(el.dataset&&el.dataset.s&&el.type==="checkbox"){setP(el.dataset.s,el.checked);render()}});
 document.addEventListener("focusout",e=>{const el=e.target;if(el.dataset&&el.dataset.money&&has(el.value)){el.value=fmtInput(el.value);setP(el.dataset.s,el.value);render()}});
 document.addEventListener("click",e=>{
@@ -2216,7 +2229,7 @@ document.addEventListener("click",e=>{
   case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
-  case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save()}break;
+  case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save();deedAuto()}break;
   case"dClear":ask(t("deedAsk"),()=>{S.deed.pts=[];S.deed.len={};S.deed.r=[];dSel=-1;dRPick=false;renderDeed(true);save()});break;
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
   case"updGo":doUpdate();break;
@@ -2242,7 +2255,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-5";
+const APP_VER="2026.12.13-6";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
