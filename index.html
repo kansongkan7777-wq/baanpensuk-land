@@ -95,7 +95,16 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .sw input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw input:checked{background:var(--g)}.sw input:checked::after{left:23px}
 .sw span{font-weight:700}
+.ctrPrev img{display:block;width:100%;margin-top:10px;border:1px solid var(--line,#ddd);border-radius:8px;background:#fff}
 .hide{display:none!important}
+.fld button.clr{flex:none!important;width:30px!important;height:30px!important;min-height:30px!important;min-width:30px!important;border:0!important;border-radius:50%!important;background:rgba(127,127,127,.2)!important;color:var(--ink)!important;font-size:20px!important;font-weight:400!important;line-height:1!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;opacity:.7;margin:0!important}
+.fld input:placeholder-shown+button.clr,.fld textarea:placeholder-shown+button.clr{display:none!important}
+.sgrp{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px;color:var(--g);font-size:16px}.sgrp span{color:var(--mut);font-size:13px}
+.item button.ihead{display:block!important;width:100%;text-align:left;background:none!important;border:0!important;padding:0 30px 0 0!important;min-height:0!important;color:inherit;font:inherit;position:relative}
+.ihead .ttl{display:block;font-weight:800;font-size:17px}.ihead .sub{display:block;color:var(--mut);font-size:14px;font-weight:400;margin-top:2px}.ihead .chev{position:absolute;right:4px;top:4px;color:var(--mut)}
+.idet{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.idet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:15px}.idet dt{color:var(--mut)}.idet dd{margin:0;font-weight:600}
+.imsg{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 0}
+.sfil{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.sfil .fld{min-height:48px;padding:0 8px}.sfil select{width:100%;border:0;background:none;font:inherit;font-size:16px;color:inherit;min-height:44px;outline:none}
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .res div{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mut)}
 .res b{display:block;color:var(--ink);font-size:17px}
@@ -301,7 +310,7 @@ label.btn{cursor:pointer}
     <hr>
     <label class="lbl" for="iPrice" data-t="agreed"></label>
     <div class="fld big"><input id="iPrice" data-s="land.price" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="pUnit"></span></div>
-    <div class="tag" id="startTag"></div>
+    <div class="tag hide" id="startTag"></div>
   </div>
 
   <div class="card">
@@ -442,6 +451,7 @@ label.btn{cursor:pointer}
     <canvas id="pCan" class="hide"></canvas>
     <div class="p3d" id="p3dBox"><canvas id="p3d"></canvas></div>
     <div class="wbar" id="p3dBar"><button class="chip" id="p3L">⟲</button><button class="chip" id="p3R">⟳</button><button class="chip" id="p3Up">▲</button><button class="chip" id="p3Dn">▼</button><button class="chip" id="p3Out">−</button><button class="chip" id="p3In">+</button></div>
+    <div class="seg" id="p3Kind" style="--n:2;margin-top:8px"><button data-v="land" data-t="kLand"></button><button data-v="house" data-t="kHouse"></button></div>
     <p class="hint" style="margin-top:4px" data-t="p3How"></p>
     <div class="btns"><button class="btn alt sm" id="p3Edit"><span data-t="editShape"></span></button><button class="btn alt sm" id="p3Save"><span data-t="saveImg"></span></button></div>
     <button class="btn" id="pUse" style="margin-top:12px"><span data-t="pUse"></span></button>
@@ -463,6 +473,8 @@ label.btn{cursor:pointer}
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h2 data-t="flyTitle"></h2></div>
     <p class="hint" style="margin-top:0" data-t="flyHow"></p>
     <div class="area-out" id="flySrc"></div>
+    <label class="lbl" data-t="flyKindL"></label>
+    <div class="seg" id="flyKind" style="--n:2"><button data-v="land" data-t="kLand"></button><button data-v="house" data-t="kHouse"></button></div>
     <label class="lbl" data-t="flyShape"></label>
     <div class="seg" id="flyAsp" style="--n:3"><button data-v="916">9:16</button><button data-v="169">16:9</button><button data-v="11">1:1</button></div>
     <label class="lbl" data-t="flyLen"></label>
@@ -593,6 +605,54 @@ label.btn{cursor:pointer}
     <div class="btns"><button class="btn alt sm" id="ckToCalc"><span>🧮</span><span data-t="ckToCalc"></span></button><button class="btn alt sm" id="ckNew"><span>＋</span><span data-t="ckNew"></span></button></div>
     <p class="hint" data-t="ckPhNote"></p>
   </div>
+  <div class="card" id="ctrCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2 data-t="ctrT"></h2></div>
+    <p class="hint" data-t="ctrHint"></p>
+    <button class="btn" id="ctrToggle"></button>
+    <div id="ctrBody" class="hide">
+      <p class="hint hide" id="ctMade"></p>
+      <h3 class="sub" data-t="ctrDoc"></h3>
+      <div class="g2 row"><div><label class="lbl" for="iCtNo" data-t="ctrNo"></label><div class="fld"><input id="iCtNo" data-s="chk.ctr.no" autocomplete="off"></div></div><div><label class="lbl" for="iCtDate" data-t="ctrDate"></label><div class="fld"><input id="iCtDate" type="date" data-s="chk.ctr.date"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtPlace" data-t="ctrPlace"></label><div class="fld"><input id="iCtPlace" data-s="chk.ctr.place" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrA"></h3>
+      <div class="row"><label class="lbl" for="iCtOwn" data-t="ctrName"></label><div class="fld"><input id="iCtOwn" data-s="chk.owner" autocomplete="off"></div></div>
+      <div class="row"><label class="lbl" for="iCtOid" data-t="ctrId"></label><div class="fld"><input id="iCtOid" data-s="chk.ctr.oid" autocomplete="off"></div></div>
+      <label class="lbl" data-t="ctrAddr"></label>
+      <div class="g3 row" style="margin-top:0"><div><label class="lbl" for="iCtOv" data-t="lVill"></label><div class="fld"><input id="iCtOv" data-s="chk.ctr.ov" autocomplete="off"></div></div><div><label class="lbl" for="iCtOd" data-t="lDist"></label><div class="fld"><input id="iCtOd" data-s="chk.ctr.od" autocomplete="off"></div></div><div><label class="lbl" for="iCtOp" data-t="lProv"></label><div class="fld"><input id="iCtOp" data-s="chk.ctr.op" autocomplete="off"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtOph" data-t="ctrPhone"></label><div class="fld"><input id="iCtOph" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrB"></h3>
+      <div class="row"><label class="lbl" for="iCtCo" data-t="ctrCo"></label><div class="fld"><input id="iCtCo" data-s="cfg.ag.co" autocomplete="off"></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtRep" data-t="ctrRep"></label><div class="fld"><input id="iCtRep" data-s="cfg.ag.rep" autocomplete="off"></div></div><div><label class="lbl" for="iCtRid" data-t="ctrRepId"></label><div class="fld"><input id="iCtRid" data-s="cfg.ag.id" autocomplete="off"></div></div></div>
+      <label class="lbl" data-t="ctrOffice"></label>
+      <div class="g2 row" style="margin-top:0"><div><label class="lbl" for="iCtAv" data-t="lVill"></label><div class="fld"><input id="iCtAv" data-s="cfg.ag.v" autocomplete="off"></div></div><div><label class="lbl" for="iCtAd" data-t="lDist"></label><div class="fld"><input id="iCtAd" data-s="cfg.ag.d" autocomplete="off"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtAPh" data-t="ctrPhone"></label><div class="fld"><input id="iCtAPh" data-s="cfg.ag.ph" type="tel" inputmode="tel" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrProp"></h3>
+      <label class="lbl" data-t="ctrPType"></label>
+      <div class="ticks"><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.land"><span data-t="pt1"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.house"><span data-t="pt2"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.shop"><span data-t="pt3"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.hotel"><span data-t="pt4"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.proj"><span data-t="pt5"></span></label></div>
+      <p class="hint" data-t="ctrLocNote"></p>
+      <label class="lbl" data-t="ctrDeedT"></label>
+      <div class="seg" id="ctDT"><button data-v="gold" data-t="dGold"></button><button data-v="notice" data-t="dNotice"></button><button data-v="other" data-t="dOther"></button></div>
+      <div class="fld hide" id="ctDtoBox" style="margin-top:8px"><input id="iCtDto" data-s="chk.ctr.dto" data-tp="dOtherPh" autocomplete="off"></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtDno" data-t="ckDeedNo"></label><div class="fld"><input id="iCtDno" data-s="chk.deedNo" autocomplete="off"></div></div><div><label class="lbl" for="iCtDName" data-t="ctrDName"></label><div class="fld"><input id="iCtDName" data-s="chk.ctr.dName" autocomplete="off"></div></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtDDate" data-t="ctrDDate"></label><div class="fld"><input id="iCtDDate" type="date" data-s="chk.ctr.dDate"></div></div><div><label class="lbl" for="iCtArea" data-t="ctrArea"></label><div class="fld"><input id="iCtArea" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off"><span class="u">m²</span></div></div></div>
+      <label class="lbl" data-t="ctrMort"></label>
+      <div class="seg" id="ctMort"><button data-v="no" data-t="mNo"></button><button data-v="bank" data-t="mBank"></button></div>
+      <div class="row"><label class="lbl" for="iCtAsk" data-t="ctrPrice"></label><div class="fld"><input id="iCtAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div>
+      <div class="seg" id="ctCur" style="margin-top:8px"><button data-v="LAK"></button><button data-v="USD"></button><button data-v="THB"></button></div>
+      <div class="row"><label class="lbl" for="iCtWords" data-t="ctrWords"></label><div class="fld"><input id="iCtWords" data-s="chk.ctr.words" autocomplete="off"></div></div>
+      <p class="hint" data-t="ctrWordsHint"></p>
+      <label class="lbl" data-t="ctrFee"></label>
+      <div class="seg" id="ctFee"><button data-v="seller" data-t="fSeller"></button><button data-v="buyer" data-t="fBuyer"></button><button data-v="half" data-t="fHalf"></button></div>
+      <h3 class="sub" data-t="ctrTerm"></h3>
+      <div class="g2 row"><div><label class="lbl" for="iCtMo" data-t="ctrMonths"></label><div class="fld"><input id="iCtMo" data-s="chk.ctr.months" inputmode="numeric" autocomplete="off"></div></div><div><label class="lbl" for="iCtStart" data-t="ctrStart"></label><div class="fld"><input id="iCtStart" type="date" data-s="chk.ctr.start"></div></div></div>
+      <div class="area-out" id="ctEndOut"></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtPct" data-t="ctrPct"></label><div class="fld"><input id="iCtPct" data-s="chk.ctr.pct" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFix" data-t="ctrFix"></label><div class="fld"><input id="iCtFix" data-s="chk.ctr.fix" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtPP" data-t="ctrPP"></label><div class="fld"><input id="iCtPP" data-s="chk.ctr.pp" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFine" data-t="ctrFine"></label><div class="fld"><input id="iCtFine" data-s="chk.ctr.fine" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
+      <p class="hint" data-t="ctrSignNote"></p>
+      <div class="btns"><button class="btn alt" id="ctrView"><span data-t="ctrView"></span></button><button class="btn" id="ctrPdf"><span data-t="ctrPdfB"></span></button></div>
+      <div class="ctrPrev" id="ctrPrev"></div>
+    </div>
+  </div>
 </section>
 <!-- SAVED VIEW -->
 <section class="view" id="v-saved">
@@ -600,7 +660,9 @@ label.btn{cursor:pointer}
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h2 data-t="saved"></h2></div>
     <div class="area-out" id="gsStat" style="margin-top:0"></div>
     <div class="btns"><button class="btn alt sm" id="gsSyncBtn"><span>🔄</span><span data-t="gsSync"></span></button><button class="btn alt sm" id="gsSetBtn"><span>⚙️</span><span data-t="gsSet"></span></button></div>
-    <div class="list" id="savedList" style="margin-top:12px"></div>
+    <div class="fld" style="margin-top:12px"><input id="sQ" data-tp="sSearchPh" autocomplete="off" inputmode="search"></div>
+    <div class="sfil"><div class="fld"><select id="sD" aria-label="day"></select></div><div class="fld"><select id="sM" aria-label="month"></select></div><div class="fld"><select id="sY" aria-label="year"></select></div></div>
+    <div class="list" id="savedList" style="margin-top:4px"></div>
   </div>
   <div class="card" id="chkListCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="ckList"></h2></div>
@@ -711,6 +773,77 @@ label.btn{cursor:pointer}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
+ctrMade:["ເຮັດ PDF ສັນຍາແລ້ວ {d}", "ทำ PDF สัญญาแล้ว {d}", "Contract PDF made {d}"],
+ctrShort:["📄 ສັນຍາ", "📄 สัญญา", "📄 Contract"],
+ctrPdfB:["📄 ບັນທຶກ / ສົ່ງ PDF", "📄 บันทึก / ส่ง PDF", "📄 Save / share PDF"],
+ctrView:["👁 ເບິ່ງສັນຍາ", "👁 ดูสัญญา", "👁 Preview"],
+ctrSignNote:["ລາຍເຊັນ, ຊື່ແຈ້ງ ແລະ ພະຍານ ປ່ອຍຫວ່າງໄວ້ໃຫ້ຂຽນດ້ວຍມື. ຊ່ອງໃດບໍ່ກອກ ຈະເປັນເສັ້ນຈຸດໃຫ້ຂຽນເອງ.", "ลายเซ็น ชื่อแจ้ง และพยาน เว้นว่างไว้ให้เขียนด้วยมือ ช่องไหนไม่กรอกจะเป็นเส้นจุดให้เขียนเอง", "Signatures, names and witnesses stay blank for handwriting. Any empty field prints as a dotted line."],
+ctrFine:["ຄ່າຊົດເຊີຍຖ້າລະເມີດສັນຍາ", "ค่าชดเชยถ้าผิดสัญญา", "Compensation if broken"],
+ctrPP:["ຂາຍພາຍໃນ 90 ວັນຫຼັງໝົດສັນຍາ", "ขายภายใน 90 วันหลังหมดสัญญา", "Sold within 90 days after"],
+ctrFix:["ຫຼື ຈຳນວນເງິນຄົງທີ່", "หรือจำนวนเงินคงที่", "Or a fixed amount"],
+ctrPct:["ຄ່ານາຍໜ້າ", "ค่านายหน้า", "Commission"],
+ctrEnd:["ສິ້ນສຸດວັນທີ {d}", "สิ้นสุดวันที่ {d}", "Ends {d}"],
+ctrStart:["ເລີ່ມວັນທີ", "เริ่มวันที่", "Start date"],
+ctrMonths:["ຈຳນວນເດືອນ", "จำนวนเดือน", "Months"],
+ctrTerm:["ໄລຍະສັນຍາ ແລະ ຄ່ານາຍໜ້າ", "ระยะสัญญาและค่านายหน้า", "Term and commission"],
+fHalf:["ລະເຄິ່ງ 50/50", "คนละครึ่ง 50/50", "Half each"],
+fBuyer:["ຜູ້ຊື້", "ผู้ซื้อ", "Buyer"],
+fSeller:["ຝ່າຍ ກ (ຜູ້ຂາຍ)", "ฝ่าย ก (ผู้ขาย)", "Seller"],
+ctrFee:["ຄ່າທຳນຽມການໂອນ ແລະ ພາສີ", "ค่าธรรมเนียมการโอนและภาษี", "Transfer fees and tax"],
+ctrWordsHint:["ປ່ອຍຫວ່າງ = ແອັບຂຽນໃຫ້ຕາມຕົວເລກ. ກວດເບິ່ງກ່ອນພິມ.", "เว้นว่าง = แอปเขียนให้ตามตัวเลข ตรวจดูก่อนพิมพ์", "Leave blank and the app writes it from the number. Check it before printing."],
+ctrWords:["ລາຄາເປັນຕົວໜັງສື (ພາສາລາວ)", "ราคาเป็นตัวหนังสือ (ภาษาลาว)", "Price in words (Lao)"],
+ctrPrice:["ລາຄາສະເໜີຂາຍ", "ราคาเสนอขาย", "Asking price"],
+mBank:["ຕິດທະນາຄານ", "ติดธนาคาร", "Mortgaged to a bank"],
+mNo:["ບໍ່ຕິດຈຳນອງ", "ไม่ติดจำนอง", "Not mortgaged"],
+ctrMort:["ສະຖານະ", "สถานะ", "Status"],
+ctrArea:["ເນື້ອທີ່ທັງໝົດ", "เนื้อที่ทั้งหมด", "Total area"],
+ctrDDate:["ລົງວັນທີ (ໃບຕາດິນ)", "ลงวันที่ (ใบตาดิน)", "Title date"],
+ctrDName:["ອອກຊື່", "ออกชื่อ", "Issued in the name of"],
+dOtherPh:["ລະບຸເອກະສານ", "ระบุเอกสาร", "Name the document"],
+dOther:["ອື່ນໆ", "อื่นๆ", "Other"],
+dNotice:["ໃບແຈ້ງທີ່ດິນ", "ใบแจ้งที่ดิน", "Land notice"],
+dGold:["ໃບຕາດິນຂອບທອງ", "ใบตาดินขอบทอง", "Gold-border title"],
+ctrDeedT:["ເອກະສານສິດ", "เอกสารสิทธิ์", "Title document"],
+ctrLocNote:["ທີ່ຕັ້ງຊັບ (ບ້ານ/ເມືອງ/ແຂວງ) ໃຊ້ຕາມຂໍ້ມູນການກວດດ້ານເທິງ", "ที่ตั้งทรัพย์ (บ้าน/เมือง/แขวง) ใช้ตามข้อมูลการตรวจด้านบน", "Property location comes from the check above"],
+pt5:["ໂຄງການຈັດສັນ", "โครงการจัดสรร", "Housing project"],
+pt4:["ໂຮງແຮມ/ອາພາດເມັນ", "โรงแรม/อพาร์ตเมนต์", "Hotel/apartment"],
+pt3:["ອາຄານພານິດ", "อาคารพาณิชย์", "Shophouse"],
+pt2:["ທີ່ດິນພ້ອມເຮືອນ", "ที่ดินพร้อมบ้าน", "Land with house"],
+pt1:["ທີ່ດິນເປົ່າ", "ที่ดินเปล่า", "Vacant land"],
+ctrPType:["ປະເພດຊັບສິນ", "ประเภททรัพย์", "Property type"],
+ctrProp:["ຊັບສິນ ແລະ ລາຄາ", "ทรัพย์และราคา", "Property and price"],
+ctrOffice:["ທີ່ຢູ່ສຳນັກງານ (ນະຄອນຫຼວງວຽງຈັນ)", "ที่อยู่สำนักงาน (นครหลวงเวียงจันทน์)", "Office address (Vientiane Capital)"],
+ctrRepId:["ເລກບັດປະຈຳຕົວ", "เลขบัตรประจำตัว", "ID no."],
+ctrRep:["ຜູ້ຕາງໜ້າເຮັດສັນຍາ", "ผู้แทนทำสัญญา", "Representative"],
+ctrCo:["ຊື່ບໍລິສັດ / ທີມງານຕົວແທນ", "ชื่อบริษัท / ทีมงานตัวแทน", "Company / team"],
+ctrB:["ຝ່າຍ ຂ (ຕົວແທນນາຍໜ້າ) · ກອກຄັ້ງດຽວ ແອັບຈື່ໄວ້", "ฝ่าย ข (ตัวแทนนายหน้า) · กรอกครั้งเดียว แอปจำไว้", "Party B (agent) · entered once, remembered"],
+ctrAddr:["ທີ່ຢູ່ເຈົ້າຂອງ", "ที่อยู่เจ้าของ", "Owner's address"],
+ctrPhone:["ເບີໂທ / WhatsApp", "เบอร์โทร / WhatsApp", "Phone / WhatsApp"],
+ctrId:["ເລກບັດປະຈຳຕົວ / ທະບຽນວິສາຫະກິດ", "เลขบัตรประจำตัว / ทะเบียนวิสาหกิจ", "ID or business reg. no."],
+ctrName:["ຊື່ ແລະ ນາມສະກຸນ / ນິຕິບຸກຄົນ", "ชื่อและนามสกุล / นิติบุคคล", "Name / company"],
+ctrA:["ຝ່າຍ ກ (ເຈົ້າຂອງຊັບສິນ)", "ฝ่าย ก (เจ้าของทรัพย์)", "Party A (owner)"],
+ctrDate:["ວັນທີເຮັດສັນຍາ", "วันที่ทำสัญญา", "Contract date"],
+ctrPlace:["ເຮັດທີ່", "ทำที่", "Made at"],
+ctrNo:["ເລກທີສັນຍາ", "เลขที่สัญญา", "Contract no."],
+ctrDoc:["ເລກທີ ແລະ ວັນທີສັນຍາ", "เลขที่และวันที่สัญญา", "Contract number and date"],
+ctrHide:["ປິດແບບຟອມສັນຍາ", "ปิดแบบฟอร์มสัญญา", "Close contract form"],
+ctrMake:["📝 ສ້າງສັນຍາ", "📝 สร้างสัญญา", "📝 Make contract"],
+ctrHint:["ໃຊ້ຂໍ້ມູນຈາກການກວດຊັບໃສ່ໃຫ້ອັດຕະໂນມັດ ແລ້ວໄດ້ໄຟລ໌ PDF ພາສາລາວ ຕາມແບບສັນຍາຂອງທ່ານ. ບ່ອນເຊັນປ່ອຍຫວ່າງໄວ້ໃຫ້ເຊັນດ້ວຍມື.", "ใช้ข้อมูลจากการตรวจทรัพย์ใส่ให้อัตโนมัติ แล้วได้ไฟล์ PDF ภาษาลาวตามแบบสัญญาของคุณ ช่องเซ็นเว้นว่างไว้ให้เซ็นด้วยมือ", "Fills in from the property check and makes a Lao PDF from your contract. Signature lines stay blank for hand signing."],
+ctrT:["ສັນຍາແຕ່ງຕັ້ງນາຍໜ້າ (ແບບຜູກຂາດ)", "สัญญาแต่งตั้งนายหน้า (แบบผูกขาด)", "Exclusive brokerage contract"],
+sArea:["ເນື້ອທີ່", "เนื้อที่", "Area"],
+sWhere:["ທີ່ຕັ້ງ", "ที่ตั้ง", "Location"],
+sWhen:["ວັນທີ", "วันที่", "Date"],
+sCount:["{n} ລາຍການ", "{n} รายการ", "{n} items"],
+sNone:["ບໍ່ພົບລາຍການ", "ไม่พบรายการ", "No matching items"],
+sAllD:["ທຸກວັນ", "ทุกวัน", "All days"],
+sAllM:["ທຸກເດືອນ", "ทุกเดือน", "All months"],
+sAllY:["ທຸກປີ", "ทุกปี", "All years"],
+sSearchPh:["ຄົ້ນຫາ: ລະຫັດ ຊື່ ບ້ານ ຫຼື ວັນທີ 13/12/2026", "ค้นหา: รหัส ชื่อ บ้าน หรือวันที่ 13/12/2026", "Search: code, name, village or date 13/12/2026"],
+clearIn:["ລຶບ", "ลบ", "Clear"],
+p3How:["ລາກເພື່ອໝຸນ ໃຊ້ປຸ່ມເພື່ອໝຸນ ແລະ ຊູມ", "ลากเพื่อหมุน ใช้ปุ่มเพื่อหมุนและซูม", "Drag to turn; use the buttons to turn and zoom"],
+kHouse:["ມີເຮືອນ", "มีบ้าน", "With a house"],
+kLand:["ດິນເປົ່າ", "ที่ดินเปล่า", "Land only"],
+flyKindL:["ສະແດງເປັນ", "แสดงเป็น", "Show as"],
 dWait3:["ແຕະມຸມທີ 3 ແລ້ວຄວາມຍາວຈະຂຶ້ນ (ການຄິດຈາກເນື້ອທີ່ຕ້ອງມີຢ່າງໜ້ອຍ 3 ມຸມ)", "แตะมุมที่ 3 แล้วความยาวจะขึ้น (คิดจากเนื้อที่ต้องมีอย่างน้อย 3 มุม)", "Tap corner 3 and the lengths will show (sizing by area needs 3 corners)"],
 dChkSc:["ຄວາມຍາວໃນເຈ້ຍຄິດຕາມ 1:{s}.", "ความยาวบนกระดาษคิดตาม 1:{s}", "Paper lengths use 1:{s}."],
 dChkArea:["ປັບຂະໜາດຮູບຕາມເນື້ອທີ່ໃນໃບຕາດິນ {d} ຕາແມັດ.", "ปรับขนาดรูปตามเนื้อที่ในโฉนด {d} ตร.ม.", "Photo sized to the deed area of {d} m²."],
@@ -1251,7 +1384,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1",addr:"",vill:"",dist:"",prov:"",deedT:"",map:""},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
- gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 const D0=def();
@@ -1589,7 +1722,7 @@ let flyRec=null,flyBlob=null,flyURL=null;
 function renderFly(){if(!$("flyCard"))return;const f=flyShape();const F=S.fly;
  
  $("flySrc").textContent=!f?t("flyNoSrc"):f.src==="rect"?fill(t("flySrcRect"),{w:fmt(f.w,2),d:fmt(f.d,2)}):f.src==="paper"?fill(t("flySrcPaper"),{n:f.n}):fill(t(f.src==="walk"?"flySrcWalk":"flySrcDeed"),{n:f.n});
- qa("#flyAsp button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.asp));qa("#flyDur button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.dur));
+ qa("#flyKind button,#p3Kind button").forEach(b=>b.classList.toggle("on",b.dataset.v===(S.fly.kind||"land")));qa("#flyAsp button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.asp));qa("#flyDur button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.dur));
  const busy=!!flyRec;$("flyGo").disabled=busy||!f;$("flyStop").classList.toggle("hide",!busy);$("flyBox").classList.toggle("hide",!busy);$("flyBar").classList.toggle("hide",!busy);
  $("flyVidBox").classList.toggle("hide",busy||!flyBlob);$("flyActs").classList.toggle("hide",busy||!flyBlob);
  const sz=flySize();[$("flyBox"),$("flyVidBox")].forEach(b=>{b.style.aspectRatio=sz[0]+"/"+sz[1];b.style.maxHeight="70vh";b.style.width=sz[0]>sz[1]?"100%":"auto";b.style.height=sz[0]>sz[1]?"auto":"min(70vh,"+Math.round(340*sz[1]/sz[0])+"px)"})}
@@ -1684,7 +1817,290 @@ async function flyScene(){const f=flyShape();if(!f)return null;
    g.drawImage(tl.cv,(tl.c[0]-span-(cc[0]-span))*s,(tl.c[1]-span-(cc[1]-span))*s,1024,1024);tiles={cv}}}
  const logo=new Image();logo.src="icons/logo-mark.png";await new Promise(r=>{logo.onload=logo.onerror=r;setTimeout(r,1500)});
  return{f,xy,sides:f.sides,area:f.area,R,G,ground:flyGround(f,G,tiles),logo,tiles:!!tiles}}
-window.__fly={flyScene,flyFrame,flyShape};
+/* ---------- 3D land block that rises from the ground (video + 3D result) ---------- */
+const kClamp=x=>Math.max(0,Math.min(1,x)),eOutC=x=>1-Math.pow(1-x,3),eBack=x=>{const c1=1.5,c3=c1+1;return x<=0?0:x>=1?1:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+ eBounce=x=>{const n1=7.5625,d1=2.75;if(x<1/d1)return n1*x*x;if(x<2/d1)return n1*(x-=1.5/d1)*x+.75;if(x<2.5/d1)return n1*(x-=2.25/d1)*x+.9375;return n1*(x-=2.625/d1)*x+.984375};
+function flyLayout(W,H,sc){const pad=Math.round(Math.min(W,H)*0.035),ls=Math.round(Math.min(W,H)*(W>H?0.09:0.11));
+ const lines=W>H?[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2"),0.55],[thaiUnits(sc.area),0.45]]:[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2")+"  ·  "+thaiUnits(sc.area),0.5]];
+ let pi=-1;if(S.fly.price){const c=calc();if(c.total>0){pi=lines.length;lines.push([money(c.total),0.62])}}
+ if(S.fly.phone&&S.cfg.phone)lines.push(["📞 "+S.cfg.phone,0.45]);
+ if(S.cfg.place)lines.push(["📍 "+S.cfg.place,0.4]);
+ const land=W>H,lh=land?H*0.075:W*0.075,ph=lines.length*lh+pad*1.2;
+ const pw=land?W*0.4:W-pad*2,pxl=land?W-pw-pad:pad,py=H-ph-pad*2.6;
+ const top=pad*2+ls,bot=land?H-pad*2.6:py-pad,CX=land?(pxl-pad)/2+pad/2:W/2,CY=(top+bot)/2,aw=land?pxl-pad*2:W-pad*2,ah=bot-top;
+ return{pad,ls,lines,pi,lh,ph,pw,pxl,py,CX,CY,aw,ah}}
+function blkPrep(sc){if(sc.blk)return sc.blk;const xy=sc.xy,n=xy.length,R=sc.R;
+ let A=0;for(let i=0;i<n;i++){const p=xy[i],q=xy[(i+1)%n];A+=p[0]*q[1]-q[0]*p[1]}const ccw=A>0;
+ let sd=7;xy.forEach(p=>{sd=Math.abs((sd*31+Math.round(p[0]*7+p[1]*13))%2147483647)});if(sd<=0)sd=12345;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const inside=(x,y)=>{let c=false;for(let i=0,j=n-1;i<n;j=i++){const a=xy[i],b=xy[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+ const edgeD=(x,y)=>{let m=1e9;for(let i=0;i<n;i++){const a=xy[i],b=xy[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1;let u=((x-a[0])*dx+(y-a[1])*dy)/l2;u=Math.max(0,Math.min(1,u));m=Math.min(m,Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy))}return m};
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;xy.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+ let pole=[0,0],pd=-1;for(let i=0;i<=30;i++)for(let j=0;j<=30;j++){const x=x0+(x1-x0)*i/30,y=y0+(y1-y0)*j/30;if(!inside(x,y))continue;const d=edgeD(x,y);if(d>pd){pd=d;pole=[x,y]}}
+ if(pd<=0){pole=[0,0];pd=R*0.15}
+ let li=0,lm=0;for(let i=0;i<n;i++){const a=xy[i],b=xy[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L>lm){lm=L;li=i}}
+ const ang=Math.atan2(xy[(li+1)%n][1]-xy[li][1],xy[(li+1)%n][0]-xy[li][0]);
+ const hs=Math.max(R*0.06,Math.min(pd*0.62,R*0.24)),th=R*0.17,D=R*0.13;
+ const trees=[],tufts=[];const nt=Math.max(4,Math.min(9,Math.round(Math.sqrt(sc.area)/9)));
+ for(let k=0;k<500&&trees.length<nt+4;k++){const x=x0+(x1-x0)*rnd(),y=y0+(y1-y0)*rnd();if(!inside(x,y))continue;const ed=edgeD(x,y);if(ed<th*0.25)continue;
+  if(Math.hypot(x-pole[0],y-pole[1])<Math.max(hs*2.1,R*0.3))continue;if(trees.some(q=>Math.hypot(q[0]-x,q[1]-y)<th*0.75))continue;
+  trees.push([x,y,0.75+rnd()*0.45,trees.length<nt?"t":"b",0.26+rnd()*0.16])}
+ for(let k=0;k<400&&tufts.length<26;k++){const x=x0+(x1-x0)*rnd(),y=y0+(y1-y0)*rnd();if(inside(x,y)&&edgeD(x,y)>R*0.04)tufts.push([x,y,rnd()])}
+ sc.blk={ccw,D,pole,pd,hs,ang,th,trees,tufts};return sc.blk}
+function blkHouse(b,zb,v){const c=Math.cos(b.ang),s=Math.sin(b.ang),L=b.hs*1.25,Wd=b.hs,hh=b.hs*1.05*v,rh=b.hs*0.72*v,o=1.1;
+ const P=(u,w,z)=>[b.pole[0]+u*c-w*s,b.pole[1]+u*s+w*c,zb+z];
+ const f=[];const g=[P(-L,-Wd,0),P(L,-Wd,0),P(L,Wd,0),P(-L,Wd,0)];
+ f.push({q:[g[0],g[1],P(L,-Wd,hh),P(-L,-Wd,hh)],n:[s,-c,0],col:"#f4ecdc",win:"long"});
+ f.push({q:[g[2],g[3],P(-L,Wd,hh),P(L,Wd,hh)],n:[-s,c,0],col:"#f4ecdc",win:"long"});
+ f.push({q:[g[1],g[2],P(L,Wd,hh),P(L,0,hh+rh),P(L,-Wd,hh)],n:[c,s,0],col:"#eadfc8",win:"end"});
+ f.push({q:[g[3],g[0],P(-L,-Wd,hh),P(-L,0,hh+rh),P(-L,Wd,hh)],n:[-c,-s,0],col:"#eadfc8",win:"end"});
+ const rn=(sg)=>{const a=[-s*sg*rh,c*sg*rh,Wd];const l=Math.hypot(...a)||1;return a.map(x=>x/l)};
+ f.push({q:[P(-L*o,-Wd*o,hh-rh*0.08),P(L*o,-Wd*o,hh-rh*0.08),P(L*o,0,hh+rh),P(-L*o,0,hh+rh)],n:rn(-1),col:"#c0583d",roof:1});
+ f.push({q:[P(L*o,Wd*o,hh-rh*0.08),P(-L*o,Wd*o,hh-rh*0.08),P(-L*o,0,hh+rh),P(L*o,0,hh+rh)],n:rn(1),col:"#c0583d",roof:1});
+ return{f,top:zb+hh+rh,base:g,hh}}
+function flyBlock(ctx,W,H,T,sc){const R=sc.R,xy=sc.xy,n=xy.length,b=blkPrep(sc),Lt=flyLayout(W,H,sc),cm=sc.cam,A=cm?1:T,house=(S.fly.kind||"land")==="house";
+ const e=eOutC(kClamp(T));const thD=cm?cm.th:-125+70*e,elD=cm?Math.max(12,Math.min(70,Math.atan2(cm.h,cm.d)*180/Math.PI)):38-8*e;
+ const th=thD*Math.PI/180,el=elD*Math.PI/180;const cv=[Math.cos(el)*Math.cos(th),Math.cos(el)*Math.sin(th),Math.sin(el)];
+ const rt=[-Math.sin(th),Math.cos(th),0],up=[-Math.sin(el)*Math.cos(th),-Math.sin(el)*Math.sin(th),Math.cos(el)];
+ const dot=(a,q)=>a[0]*q[0]+a[1]*q[1]+a[2]*q[2];
+ // rise
+ const u=kClamp((A-0.04)/0.22),hR=cm?1:eBack(u),sxy=cm?1:0.8+0.2*eOutC(u),Dh=b.D*hR;
+ const hv=house?(cm?1:eOutC(kClamp((A-0.3)/0.14))):0;const hb=house&&hv>0?blkHouse(b,Dh,hv):null;
+ const pinBase=hb?hb.top+b.hs*0.25:Dh,pinV=cm?1:kClamp((A-0.42)/0.14);
+ // fit (stable): extent over the orbit
+ const ext=[];const tall=(house?b.hs*1.9:0)+b.D+b.th*1.2;
+ xy.forEach(p=>{ext.push([p[0],p[1],0],[p[0],p[1],b.D*1.15]);ext.push([p[0],p[1],tall])});
+ const key=W+"x"+H+(cm?"c"+thD.toFixed(1)+elD.toFixed(1):"")+(house?"h":"");if(!sc.fit||sc.fit.k!==key){let sm=1e9,cy=0,cnt=0;
+  const angs=cm?[[thD,elD]]:[0,.25,.5,.75,1].map(x=>{const ee=eOutC(x);return[-125+70*ee,38-8*ee]});
+  angs.forEach(([a1,a2])=>{const t1=a1*Math.PI/180,t2=a2*Math.PI/180,r1=[-Math.sin(t1),Math.cos(t1),0],u1=[-Math.sin(t2)*Math.cos(t1),-Math.sin(t2)*Math.sin(t1),Math.cos(t2)];
+   let xa=1e9,xb=-1e9,ya=1e9,yb=-1e9;ext.forEach(p=>{const X=dot(p,r1),Y=dot(p,u1);xa=Math.min(xa,X);xb=Math.max(xb,X);ya=Math.min(ya,Y);yb=Math.max(yb,Y)});
+   sm=Math.min(sm,Lt.aw*0.94/((xb-xa)||1),Lt.ah*0.80/((yb-ya)||1))});sc.fit={k:key,s:sm}}
+ const zoom=cm?Math.max(0.4,Math.min(3,2/(cm.d||2))):1,SC=sc.fit.s*zoom;
+ let xa=1e9,xb=-1e9,ya=1e9,yb=-1e9;ext.forEach(p=>{const X=dot(p,rt),Y=dot(p,up);xa=Math.min(xa,X);xb=Math.max(xb,X);ya=Math.min(ya,Y);yb=Math.max(yb,Y)});
+ const ox=Lt.CX-SC*(xa+xb)/2,oy=Lt.CY+SC*(ya+yb)/2;
+ const Pj=p=>[ox+SC*dot(p,rt),oy-SC*dot(p,up),-dot(p,cv)];
+ const Q=(x,y,z)=>Pj([x*sxy,y*sxy,z]);
+ // background
+ const bg=ctx.createRadialGradient(W/2,H*0.42,Math.min(W,H)*0.1,W/2,H/2,Math.max(W,H)*0.75);bg.addColorStop(0,"#fbfdf9");bg.addColorStop(1,"#e3ece0");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const gap=Math.round(Math.min(W,H)/20);ctx.fillStyle="rgba(11,94,69,.16)";for(let x=gap/2;x<W;x+=gap)for(let y=gap/2;y<H;y+=gap){ctx.beginPath();ctx.arc(x,y,Math.max(1.2,gap*0.05),0,7);ctx.fill()}
+ const poly=(pts)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath()};
+ // ground shadow + dust ring while rising
+ const g0=xy.map(p=>Q(p[0],p[1],0));
+ ctx.save();ctx.globalAlpha=Math.min(1,u*2);ctx.shadowColor="rgba(20,50,30,.35)";ctx.shadowBlur=Math.min(W,H)*0.04;ctx.shadowOffsetY=Math.min(W,H)*0.012;poly(g0);ctx.fillStyle="rgba(20,50,30,.22)";ctx.fill();ctx.restore();
+ if(!cm&&u>0&&u<1){const rs=1+0.35*u;ctx.save();ctx.globalAlpha=(1-u)*0.6;poly(xy.map(p=>Pj([p[0]*rs,p[1]*rs,0])));ctx.lineWidth=Math.max(3,W/160);ctx.strokeStyle="#b98a55";ctx.setLineDash([W/60,W/90]);ctx.stroke();ctx.restore()}
+ if(u<=0)return blkOverlay(ctx,W,H,T,sc,Lt,0);
+ ctx.globalAlpha=Math.min(1,u*3);
+ // walls (soil + grass lip)
+ const walls=[];for(let i=0;i<n;i++){const a=xy[i],q=xy[(i+1)%n],dx=q[0]-a[0],dy=q[1]-a[1],l=Math.hypot(dx,dy)||1;let nx=dy/l,ny=-dx/l;if(!b.ccw){nx=-nx;ny=-ny}
+  if(nx*cv[0]+ny*cv[1]<=0)continue;walls.push({a,q,nx,ny,z:-dot([(a[0]+q[0])/2,(a[1]+q[1])/2,0],cv)})}
+ walls.sort((p,q)=>q.z-p.z).forEach(w=>{const lit=0.78+0.22*(w.nx*-0.55+w.ny*0.83);const sh=(r,g,bb)=>`rgb(${Math.round(r*lit)},${Math.round(g*lit)},${Math.round(bb*lit)})`;
+  const zl=Dh*0.8,A0=Q(w.a[0],w.a[1],0),B0=Q(w.q[0],w.q[1],0),A1=Q(w.a[0],w.a[1],zl),B1=Q(w.q[0],w.q[1],zl),A2=Q(w.a[0],w.a[1],Dh),B2=Q(w.q[0],w.q[1],Dh);
+  const gr=ctx.createLinearGradient((A1[0]+B1[0])/2,(A1[1]+B1[1])/2,(A0[0]+B0[0])/2,(A0[1]+B0[1])/2);gr.addColorStop(0,sh(196,132,70));gr.addColorStop(1,sh(128,78,38));
+  poly([A0,B0,B1,A1]);ctx.fillStyle=gr;ctx.fill();
+  const zm=Dh*0.42,Am=Q(w.a[0],w.a[1],zm),Bm=Q(w.q[0],w.q[1],zm);ctx.beginPath();ctx.moveTo(Am[0],Am[1]);ctx.lineTo(Bm[0],Bm[1]);ctx.lineWidth=Math.max(1.5,W/400);ctx.strokeStyle="rgba(255,225,180,.35)";ctx.stroke();
+  poly([A1,B1,B2,A2]);ctx.fillStyle=sh(86,160,60);ctx.fill();
+  poly([A0,B0,B2,A2]);ctx.lineWidth=1;ctx.strokeStyle="rgba(70,40,15,.35)";ctx.stroke()});
+ // top face
+ const tp=xy.map(p=>Q(p[0],p[1],Dh));let tx0=1e9,tx1=-1e9,ty0=1e9,ty1=-1e9;tp.forEach(p=>{tx0=Math.min(tx0,p[0]);tx1=Math.max(tx1,p[0]);ty0=Math.min(ty0,p[1]);ty1=Math.max(ty1,p[1])});
+ const tg=ctx.createLinearGradient(tx0,ty0,tx1,ty1);tg.addColorStop(0,"#b6e27f");tg.addColorStop(1,"#86c75a");
+ poly(tp);ctx.fillStyle=tg;ctx.fill();
+ ctx.save();poly(tp);ctx.clip();const ins=Math.max(4,Math.min(W,H)*0.018);poly(tp);ctx.lineWidth=ins*2;ctx.strokeStyle="rgba(240,255,210,.9)";ctx.stroke();poly(tp);ctx.lineWidth=(ins-Math.max(1.5,ins*0.22))*2;ctx.strokeStyle=tg;ctx.stroke();
+ b.tufts.forEach(([x,y,r])=>{const p=Q(x,y,Dh),k=Math.min(W,H)*0.008*(0.7+r);ctx.strokeStyle="rgba(46,125,50,.55)";ctx.lineWidth=Math.max(1.2,k*0.35);ctx.beginPath();ctx.moveTo(p[0]-k,p[1]-k*1.2);ctx.lineTo(p[0],p[1]);ctx.lineTo(p[0]+k,p[1]-k*1.2);ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-k*1.5);ctx.stroke();
+  if(r>0.6){ctx.fillStyle="rgba(46,125,50,.25)";ctx.beginPath();ctx.ellipse(p[0]+k*2.5,p[1],k*1.6,k*0.7,0,0,7);ctx.fill()}});
+ ctx.restore();poly(tp);ctx.lineWidth=Math.max(1.5,W/500);ctx.strokeStyle="rgba(255,255,255,.55)";ctx.stroke();
+ ctx.globalAlpha=1;
+ // objects on top
+ const objs=[];const px=SC*b.th;
+ b.trees.forEach(tr=>{const v=cm?1:eBack(kClamp((A-tr[4])/0.1));if(v<=0)return;const p=Q(tr[0],tr[1],Dh);objs.push({z:p[2],d:()=>blkTree(ctx,p,px*tr[2]*v,tr[3])})});
+ if(hb)hb.f.forEach(f=>{const cz=f.q.reduce((a,p)=>a+dot(p,cv),0)/f.q.length;if(dot(f.n,cv)<=0)return;objs.push({z:-cz-(f.roof?1e-3:0),d:()=>blkFace(ctx,f,Pj,cv,hb)})});
+ objs.sort((p,q)=>q.z-p.z).forEach(o=>o.d());
+ if(pinV>0){const tip=Pj([b.pole[0]*sxy,b.pole[1]*sxy,pinBase]),ph=Math.min(W,H)*0.15,drop=cm?0:(1-eBounce(pinV))*H*0.3;blkPin(ctx,tip,ph,drop,Math.min(1,pinV*4))}
+ // corner dots + side lengths
+ const la=cm?1:kClamp((A-0.52)/0.08);if(la>0){ctx.globalAlpha=la;const fs=Math.round(Math.min(W,H)/26);ctx.font="bold "+fs+"px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  let cxm=0,cym=0;xy.forEach(p=>{cxm+=p[0];cym+=p[1]});cxm/=n;cym/=n;
+  sc.sides.forEach((L,i)=>{const a=xy[i],q=xy[(i+1)%n];let mx=(a[0]+q[0])/2,my=(a[1]+q[1])/2;const dx=mx-cxm,dy=my-cym,dl=Math.hypot(dx,dy)||1;mx+=dx/dl*R*0.07;my+=dy/dl*R*0.07;
+   const m=Q(mx,my,Dh),lb=fmt(L,1)+" "+t("m"),tw=ctx.measureText(lb).width;ctx.fillStyle="rgba(11,61,46,.88)";flyRR(ctx,m[0]-tw/2-fs*0.45,m[1]-fs*0.72,tw+fs*0.9,fs*1.44,fs*0.5);ctx.fill();ctx.fillStyle="#fff";ctx.fillText(lb,m[0],m[1]+1)});
+  tp.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],fs*0.5,0,7);ctx.fillStyle=i===0?"#e2a92b":"#0b5e45";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold "+Math.round(fs*0.62)+"px system-ui,sans-serif";ctx.fillText(String(i+1),p[0],p[1]+1)});
+  ctx.globalAlpha=1}
+ blkOverlay(ctx,W,H,T,sc,Lt,cm?1:kClamp((A-0.58)/0.1))}
+function blkTree(ctx,p,h,k){if(h<1)return;ctx.fillStyle="rgba(20,60,30,.22)";ctx.beginPath();ctx.ellipse(p[0]+h*0.1,p[1],h*(k==="t"?0.3:0.26),h*0.1,0,0,7);ctx.fill();
+ if(k==="b"){const r=h*0.16;[[-r*0.7,0,1],[r*0.6,r*0.1,0.85]].forEach(([dx,dy,f])=>{const g=ctx.createRadialGradient(p[0]+dx-r*0.3,p[1]-r*f-r*0.4,r*0.1,p[0]+dx,p[1]-r*f,r*f*1.1);g.addColorStop(0,"#8bd46c");g.addColorStop(1,"#2e8b47");ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0]+dx,p[1]-r*f+dy,r*f,0,7);ctx.fill()});return}
+ ctx.fillStyle="#8a5a2b";ctx.fillRect(p[0]-h*0.035,p[1]-h*0.42,h*0.07,h*0.42);
+ const cx=p[0],cy=p[1]-h*0.66,rx=h*0.24,ry=h*0.36;const g=ctx.createRadialGradient(cx-rx*0.4,cy-ry*0.45,rx*0.1,cx,cy,ry*1.1);g.addColorStop(0,"#8fdc73");g.addColorStop(0.55,"#3fa856");g.addColorStop(1,"#22783d");
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.18)";ctx.beginPath();ctx.ellipse(cx-rx*0.35,cy-ry*0.35,rx*0.28,ry*0.22,-0.4,0,7);ctx.fill()}
+function blkFace(ctx,f,Pj,cv,hb){const q=f.q.map(Pj);const lit=0.8+0.2*(f.n[0]*-0.55+f.n[1]*0.83)+(f.roof?0.1*f.n[2]:0);const hx=f.col.slice(1),r=parseInt(hx.slice(0,2),16),g=parseInt(hx.slice(2,4),16),bb=parseInt(hx.slice(4,6),16);
+ const col=`rgb(${Math.min(255,Math.round(r*lit))},${Math.min(255,Math.round(g*lit))},${Math.min(255,Math.round(bb*lit))})`;
+ ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="rgba(60,40,25,.45)";ctx.stroke();
+ if(f.roof){ctx.strokeStyle="rgba(255,255,255,.18)";ctx.lineWidth=1;for(let k=1;k<5;k++){const a=[f.q[0][0]+(f.q[3][0]-f.q[0][0])*k/5,f.q[0][1]+(f.q[3][1]-f.q[0][1])*k/5,f.q[0][2]+(f.q[3][2]-f.q[0][2])*k/5],c=[f.q[1][0]+(f.q[2][0]-f.q[1][0])*k/5,f.q[1][1]+(f.q[2][1]-f.q[1][1])*k/5,f.q[1][2]+(f.q[2][2]-f.q[1][2])*k/5];const A=Pj(a),C=Pj(c);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(C[0],C[1]);ctx.stroke()}return}
+ const a=f.q[0],e=[f.q[1][0]-a[0],f.q[1][1]-a[1],f.q[1][2]-a[2]],hh=hb.hh;const W3=(uu,vv)=>Pj([a[0]+e[0]*uu,a[1]+e[1]*uu,a[2]+hh*vv]);
+ const rect=(u0,u1,v0,v1,c)=>{const p=[W3(u0,v0),W3(u1,v0),W3(u1,v1),W3(u0,v1)];ctx.beginPath();p.forEach((x,i)=>i?ctx.lineTo(x[0],x[1]):ctx.moveTo(x[0],x[1]));ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+ if(f.win==="long"){rect(0.43,0.57,0,0.62,"#7a4a26");rect(0.13,0.3,0.34,0.7,"#9fd3ef");rect(0.7,0.87,0.34,0.7,"#9fd3ef")}else rect(0.36,0.64,0.34,0.7,"#9fd3ef")}
+function blkPin(ctx,tip,ph,drop,al){const x=tip[0],y=tip[1]-drop,r=ph*0.32,cy=y-ph*0.66;ctx.save();ctx.globalAlpha=al;
+ ctx.beginPath();ctx.ellipse(tip[0],tip[1],r*0.65,r*0.24,0,0,7);ctx.lineWidth=Math.max(2,r*0.12);ctx.strokeStyle="rgba(255,255,255,.95)";ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-r*0.25,y-ph*0.18,x-r,cy+r*0.6,x-r,cy);ctx.arc(x,cy,r,Math.PI,0);ctx.bezierCurveTo(x+r,cy+r*0.6,x+r*0.25,y-ph*0.18,x,y);ctx.closePath();
+ const g=ctx.createLinearGradient(x-r,cy-r,x+r,y);g.addColorStop(0,"#25b37e");g.addColorStop(1,"#0b5e45");ctx.fillStyle=g;ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=r*0.4;ctx.shadowOffsetY=r*0.12;ctx.fill();ctx.shadowColor="transparent";
+ ctx.beginPath();ctx.arc(x,cy,r*0.42,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.restore()}
+function blkOverlay(ctx,W,H,T,sc,L,pa){const {pad,ls,lines,pi,lh,ph,pw,pxl,py}=L;
+ const brand=S.cfg.brand||BRAND[LI[S.lang]];ctx.font="bold "+Math.round(ls*0.42)+"px system-ui,sans-serif";const bw=ctx.measureText(brand).width;
+ ctx.fillStyle="rgba(255,255,255,.92)";flyRR(ctx,pad,pad,ls+bw+pad*1.6,ls+pad*0.6,ls*0.3);ctx.fill();
+ const logo=sc.logo;if(logo&&logo.complete&&logo.naturalWidth){try{ctx.drawImage(logo,pad+pad*0.3,pad+pad*0.3,ls,ls)}catch(e){}}
+ ctx.fillStyle="#0b5e45";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(brand,pad+ls+pad*0.8,pad+(ls+pad*0.6)/2);
+ if(pa>0){ctx.globalAlpha=pa;ctx.fillStyle="rgba(11,61,46,.9)";flyRR(ctx,pxl,py,pw,ph,pad);ctx.fill();
+  lines.forEach(([tx,k],i)=>{ctx.font="bold "+Math.round(lh*k)+"px system-ui,sans-serif";ctx.fillStyle=i===pi?"#ffd166":"#fff";ctx.textAlign="center";ctx.textBaseline="middle";let x=tx;while(ctx.measureText(x).width>pw-pad*2&&x.length>4)x=x.slice(0,-2);if(x!==tx)x+="…";ctx.fillText(x,pxl+pw/2,py+pad*0.6+lh*(i+0.5))});ctx.globalAlpha=1}
+ ctx.font=Math.round(Math.min(W,H)*0.026)+"px system-ui,sans-serif";ctx.textAlign="left";ctx.textBaseline="bottom";ctx.fillStyle="rgba(11,61,46,.6)";ctx.fillText(t("flySim"),pad,H-pad*0.8);
+ if(!sc.cam){const fd=T<0.03?1-T/0.03:T>0.96?0.7*(T-0.96)/0.04:0;if(fd>0){ctx.fillStyle="rgba(255,255,255,"+fd.toFixed(3)+")";ctx.fillRect(0,0,W,H)}}}
+const flyFrameMap=flyFrame;flyFrame=function(ctx,W,H,T,sc){try{flyBlock(ctx,W,H,T,sc)}catch(e){flyFrameMap(ctx,W,H,T,sc)}};
+/* ===== Exclusive brokerage contract (Lao), from the owner's own template ===== */
+const CT_F='"Noto Sans Lao","Noto Sans Lao UI","Phetsarath OT","Saysettha OT","Lao UI",system-ui,sans-serif';
+const CT_G="#0b5e45",CT_GD="#123f33";
+const CT_MON=["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
+const CT_PT=[["land","ທີ່ດິນເປົ່າ"],["house","ທີ່ດິນພ້ອມເຮືອນ"],["shop","ອາຄານພານິດ"],["hotel","ໂຮງແຮມ/ອາພາດເມັນ"],["proj","ໂຄງການຈັດສັນ"]];
+const LD=["ສູນ","ໜຶ່ງ","ສອງ","ສາມ","ສີ່","ຫ້າ","ຫົກ","ເຈັດ","ແປດ","ເກົ້າ"];
+let ctrOn=false;
+const ctHas=v=>v!=null&&String(v).trim()!=="";
+function laoNum(n){n=Math.floor(n);if(n===0)return LD[0];let out="";if(n>=1e6){out+=laoNum(Math.floor(n/1e6))+"ລ້ານ";n%=1e6;if(!n)return out}
+ const P=["ແສນ","ໝື່ນ","ພັນ","ຮ້ອຍ"],V=[1e5,1e4,1e3,100];for(let k=0;k<4;k++){const d=Math.floor(n/V[k]);if(d){out+=LD[d]+P[k];n%=V[k]}}
+ const te=Math.floor(n/10),u=n%10;if(te)out+=te===1?"ສິບ":te===2?"ຊາວ":LD[te]+"ສິບ";if(u)out+=(u===1&&out)?"ເອັດ":LD[u];return out}
+function laoWords(v,cur){const x=num(v);if(!(x>0))return"";const i=Math.floor(x),f=Math.round((x-i)*100);let s=laoNum(i);if(f>0)s+="ຈຸດ"+String(f).padStart(2,"0").split("").map(d=>LD[+d]).join("");return s+({LAK:"ກີບ",USD:"ໂດລາສະຫະລັດ",THB:"ບາດ"}[cur]||"")}
+const ctD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+const ctISO=e=>e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0");
+const ctDMY=s=>{const d=ctD(s);return d?String(d.d).padStart(2,"0")+"/"+String(d.m).padStart(2,"0")+"/"+d.y:""};
+function ctEnd(s,mo){const d=ctD(s),m=Math.round(num(mo));if(!d||!(m>0))return"";return ctISO(new Date(d.y,d.m-1+m,d.d))}
+function ctrEnsure(C){if(!S.cfg.ag||typeof S.cfg.ag!=="object")S.cfg.ag={co:"",rep:"",id:"",v:"",d:"",ph:""};
+ if(!C.ctr||typeof C.ctr!=="object")C.ctr={no:"",place:"ນະຄອນຫຼວງວຽງຈັນ",date:"",oid:"",ov:"",od:"",op:"",pt:{},dt:"",dto:"",dName:"",dDate:"",mort:"",fee:"",words:"",months:"6",start:"",pct:"",fix:"",pp:"",fine:"",made:0};
+ if(!C.ctr.pt||typeof C.ctr.pt!=="object")C.ctr.pt={};return C.ctr}
+const ctrNextNo=()=>String((S.cfg.ctrSeq||0)+1).padStart(3,"0")+"/"+new Date().getFullYear();
+function ctrOpenInit(C){const c=ctrEnsure(C);if(!c.no)c.no=ctrNextNo();if(!c.date)c.date=ctISO(new Date());if(!c.start)c.start=c.date;
+ if(!CT_PT.some(([k])=>c.pt[k]))c.pt[C.type==="house"?"house":"land"]=true;
+ if(!ctHas(c.pct)&&!ctHas(c.fix)){if(C.comMode==="%")c.pct=C.com||"";else c.fix=C.com||""}
+ if(!ctHas(c.pp)&&ctHas(c.pct))c.pp=c.pct;return c}
+const ctBrand=()=>S.cfg.brand||BRAND[0];
+const ctArea=C=>num(C.areaDoc)>0?num(C.areaDoc):num(C.areaReal);
+function ctrBlocks(C){const c=ctrEnsure(C),a=S.cfg.ag,cur=C.cur||S.cur,price=num(C.ask);
+ const V=(v,n)=>ctHas(v)?{t:String(v).trim(),u:1}:{t:".".repeat(n)},B=t=>({t,b:1}),X=on=>({box:!!on});
+ const Dt=s=>ctHas(s)&&ctD(s)?{t:ctDMY(s),u:1}:{t:"....../....../202..."};
+ const dt=ctD(c.date),end=ctEnd(c.start,c.months),ar=ctArea(C);
+ const words=ctHas(c.words)?c.words:laoWords(price,cur);
+ const money=v=>num(v)>0?ckMoney(v,cur,"lo"):"";
+ const H=[B("ເລກທີສັນຍາ: "),V(c.no,30),B(" | ເຮັດທີ່: "),V(c.place,24),B(", ວັນທີ "),V(dt&&dt.d,6),B(" ເດືອນ "),V(dt&&CT_MON[dt.m-1],12),B(" ປີ "),dt?{t:String(dt.y),u:1}:B("202...")];
+ const A=[[B("1. ຝ່າຍເຈົ້າຂອງຊັບສິນ (ຕໍ່ໄປນີ້ເອີ້ນວ່າ \"ຝ່າຍ ກ\")")],[["ຊື່ ແລະ ນາມສະກຸນ / ນິຕິບຸກຄົນ: ",V(C.owner,40)," ເລກບັດປະຈຳຕົວ / ທະບຽນວິສາຫະກິດ: ",V(c.oid,31)," ທີ່ຢູ່: ບ້ານ ",V(c.ov,25),", ເມືອງ ",V(c.od,25)," ແຂວງ/ນະຄອນຫຼວງ: ",V(c.op,40)," ເບີໂທລະສັບ / WhatsApp: ",V(C.phone,30)]]];
+ const Bp=[[B("2. ຝ່າຍຕົວແທນນາຍໜ້າ (ຕໍ່ໄປນີ້ເອີ້ນວ່າ \"ຝ່າຍ ຂ\")")],[["ຊື່ບໍລິສັດ / ທີມງານຕົວແທນ: ",V(a.co||ctBrand(),40)," ຜູ້ຕາງໜ້າເຮັດສັນຍາຊື່ນາມສະກຸນ: ",V(a.rep||C.agent,40)," ບັດປະຈຳຕົວເລກທີ: ",V(a.id,30)],["ທີ່ຢູ່ສຳນັກງານ: ບ້ານ ",V(a.v,22),", ເມືອງ ",V(a.d,20)," ນະຄອນຫຼວງວຽງຈັນ"],["ເບີໂທລະສັບ / WhatsApp: ",V(a.ph||S.cfg.phone,30)]]];
+ const P=[];const p=(runs,o)=>P.push({k:"p",runs,o:o||{}}),h=t=>P.push({k:"h",t});
+ P.push({k:"hdr"});p(H,{align:"c",before:10,after:22});P.push({k:"cols",cols:[A,Bp]});
+ p(["ທັງສອງຝ່າຍໄດ້ຕົກລົງເຫັນດີເຮັດສັນຍາສະບັບນີ້ຮ່ວມກັນ ໂດຍມີເນື້ອໃນ ແລະ ເງື່ອນໄຂດັ່ງຕໍ່ໄປນີ້:"],{before:14});
+ h("ໝວດທີ 1: ລາຍລະອຽດຂອງຊັບສິນ ແລະ ລາຄາສະເໜີຂາຍ");
+ p([B("1. ປະເພດຊັບສິນ:")].concat(...CT_PT.map(([k,l])=>[" ",X(c.pt[k])," "+l])));
+ p([B("2. ທີ່ຕັ້ງຊັບສິນ:")," ບ້ານ ",V(C.vill,40),", ເມືອງ ",V(C.dist,40),", ",ctHas(C.prov)?{t:C.prov.trim(),u:1}:"ນະຄອນຫຼວງວຽງຈັນ"]);
+ p([B("3. ເອກະສານສິດ (ໃບຕາດິນ):")," ປະເພດ: ",X(c.dt==="gold")," ໃບຕາດິນຂອບທອງ ",X(c.dt==="notice")," ໃບແຈ້ງທີ່ດິນ ",X(c.dt==="other")," ອື່ນໆ: ",V(c.dt==="other"?c.dto:"",27)," ເລກທີໃບຕາດິນ: ",V(C.deedNo,15)," ອອກຊື່: ",V(c.dName,78)," ລົງວັນທີ: ",ctHas(c.dDate)&&ctD(c.dDate)?{t:ctDMY(c.dDate),u:1}:"....../....../..........", " ເນື້ອທີ່ທັງໝົດ: ",V(ar>0?fmt(ar,2):"",27)," ຕາແມັດ (m²) | ສະຖານະ: ",X(c.mort==="no")," ບໍ່ຕິດຈຳນອງ ",X(c.mort==="bank")," ຕິດທະນາຄານ"]);
+ p([B("4. ລາຄາສະເໜີຂາຍ:")," ",V(price>0?fmt(price,2):"",54)," ( ",X(price>0&&cur==="LAK")," ກີບ ",X(price>0&&cur==="USD")," ໂດລາສະຫະລັດ ",X(price>0&&cur==="THB")," ບາດ ) (ຕົວໜັງສື: ",V(words,108),")"]);
+ p([B("5. ເງື່ອນໄຂຄ່າທຳນຽມການໂອນ ແລະ ພາສີ:")," ",X(c.fee==="seller")," ຝ່າຍ ກ (ຜູ້ຂາຍ) ຮັບຜິດຊອບທັງໝົດ ",X(c.fee==="buyer")," ຝ່າຍຜູ້ຊື້ຮັບຜິດຊອບ ",X(c.fee==="half")," ແບ່ງຈ່າຍຝ່າຍລະເຄິ່ງ (50/50)"]);
+ h("ໝວດທີ 2: ຂອບເຂດສິດຜູກຂາດ ແລະ ໄລຍະເວລາສັນຍາ");
+ p([B("1. ໄລຍະເວລາຜູກຂາດ:")," ສັນຍາມີຜົນບັງຄັບໃຊ້ເປັນເວລາ ",V(num(c.months)>0?c.months:"",7)," ເດືອນ ນັບແຕ່ວັນທີ ",Dt(c.start)," ຈົນເຖິງວັນທີ ",Dt(end)]);
+ p([B("2. ສິດຂາດພຽງຜູ້ດຽວ (Exclusivity):")," ໃນໄລຍະເວລາຂອງສັນຍາ ຝ່າຍ ກ ຕົກລົງແຕ່ງຕັ້ງໃຫ້ ຝ່າຍ ຂ ເປັນຕົວແທນນາຍໜ້າພຽງຜູ້ດຽວເທົ່ານັ້ນ ໃນການໂຄສະນາ, ຕິດປ້າຍປະກາດ, ພາລູກຄ້າເຂົ້າເບີ່ງຊັບຕົວຈີງ ແລະ ເຈລະຈາຕໍ່ລອງລາຄາ. ຝ່າຍ ກ ຈະບໍ່ແຕ່ງຕັ້ງນາຍໜ້າລາຍອື່ນ ຫຼື ດຳເນີນການຂາຍດ້ວຍຕົນເອງໂດຍບໍ່ຜ່ານ ຝ່າຍ ຂ."]);
+ p([B("3. ກໍລະນີມີຜູ້ຕິດຕໍ່ເຈົ້າຂອງຊັບໂດຍກົງ:")," ຫາກມີຜູ້ສົນໃຈຊື້ ຫຼື ນາຍໜ້າລາຍອື່ນຕິດຕໍ່ຫາ ຝ່າຍ ກ ໂດຍກົງ, ຝ່າຍ ກ ຕ້ອງສົ່ງຕໍ່ລາຍຊື່ ແລະ ຂໍ້ມູນການຕິດຕໍ່ໃຫ້ ຝ່າຍ ຂ ເປັນຜູ້ດຳເນີນການຕໍ່ທັງໝົດ."]);
+ h("ໝວດທີ 3: ໜ້າທີ່ ແລະ ຄວາມຮັບຜິດຊອບຂອງແຕ່ລະຝ່າຍ");
+ p([B("1. ໜ້າທີ່ຂອງ ຝ່າຍ ຂ (ຕົວແທນນາຍໜ້າ):")],{keep:1});
+ p(["• ວາງແຜນການຕະຫຼາດ, ຖ່າຍພາບນິ່ງ, ຖ່າຍວິດີໂອແນວຕັ້ງ, ບິນໂດຣນສຳຫຼວດພື້ນທີ່ (ຕາມຄວາມເໝາະສົມຂອງຊັບ) ແລະ ລົງໂຄສະນາຜ່ານຊ່ອງທາງອອນລາຍຕ່າງໆ (Facebook, TikTok, ເວັບໄຊ ແລະ ເຄືອຂ່າຍນັກລົງທຶນ) ໂດຍ ຝ່າຍ ຂ ເປັນຜູ້ຮັບຜິດຊອບຄ່າໃຊ້ຈ່າຍໃນການໂຄສະນາທັງໝົດ."]);
+ p(["• ຄັດກອງຜູ້ຊື້ທີ່ມີສັກກະຍະພາບ, ນຳພາລູກຄ້າເຂົ້າເບິ່ງສະຖານທີ່ຕົວຈິງ ແລະ ລາຍງານຄວາມຄືບໜ້າໃຫ້ ຝ່າຍ ກ ຊາບເປັນໄລຍະ."]);
+ p(["• ອຳນວຍຄວາມສະດວກໃນການເຈລະຈາຕໍ່ລອງ, ຮ່າງສັນຍາຊື້-ຂາຍ ແລະ ປະສານງານດ້ານເອກະສານການໂອນກຳມະສິດ."]);
+ p([B("2. ໜ້າທີ່ຂອງ ຝ່າຍ ກ (ເຈົ້າຂອງຊັບ):")],{keep:1});
+ p(["• ຮັບຮອງວ່າຕົນເອງເປັນເຈົ້າຂອງກຳມະສິດທີ່ຖືກຕ້ອງຕາມກົດໝາຍ, ຊັບສິນບໍ່ຕິດພັນທະຈຳນອງ, ບໍ່ມີຂໍ້ຂັດແຍ່ງ ຫຼື ຖືກອາຍັດ."]);
+ p(["• ມອບສຳເນົາໃບຕາດິນ, ບັດປະຈຳຕົວ/ສຳມະໂນຄົວ ແລະ ຂໍ້ມູນທີ່ເປັນຄວາມຈິງຂອງຊັບສິນໃຫ້ ຝ່າຍ ຂ ເພື່ອໃຊ້ໃນການກວດສອບ ແລະ ນຳສະເໜີຂາຍ."]);
+ p(["• ອຳນວຍຄວາມສະດວກໃຫ້ ຝ່າຍ ຂ ເຂົ້າຖ່າຍທຳສື່ໂຄສະນາ, ຕິດປ້າຍປະກາດຂາຍ ແລະ ພາລູກຄ້າເຂົ້າຊົມສະຖານທີ່ຕາມການນັດໝາຍ."]);
+ h("ໝວດທີ 4: ຄ່າຕອບແທນນາຍໜ້າ (Commission) ແລະ ການຊຳລະເງິນ");
+ p([B("1. ອັດຕາຄ່ານາຍໜ້າ:")," ຝ່າຍ ກ ຕົກລົງຈ່າຍຄ່າຕອບແທນໃຫ້ ຝ່າຍ ຂ ໃນອັດຕາ ",V(c.pct,7),"% ຂອງມູນຄ່າການຊື້-ຂາຍຕົວຈິງ (ຫຼື ເປັນຈຳນວນເງິນຄົງທີ່ ",V(money(c.fix),48),")."]);
+ p([B("2. ກຳນົດເວລາການຈ່າຍ:")," • ຫຼັງຈາກລູກຄ້າ (ວາງເງິນມັດຈຳ): ຈ່າຍ 20%ຂື້ນໄປຂອງມູນຄ່າຂາຍເຈົ້າຂອງຊັບຈະຕ້ອງຊຳລະຄ່ານາຍໜ້າທັງໝົດ ",V(c.pct,6),"%ທັນທີ ທີ່ຜູ້ຊື້ວາງເງິນມັດຈຳ ແລະ ເຊັນສັນຍາ ຊື້-ຂາຍ."]);
+ h("ໝວດທີ 5: ການປົກປ້ອງສິດຫຼັງສິ້ນສຸດສັນຍາ ແລະ ການລະເມີດສັນຍາ");
+ p([B("1. ໄລຍະເວລາຄຸ້ມຄອງລາຍຊື່ລູກຄ້າ (Protection Period):")," ພາຍຫຼັງສັນຍາສະບັບນີ້ໝົດອາຍຸລົງພາຍໃນ 90 ວັນ, ຫາກ ຝ່າຍ ກ ໄດ້ຕົກລົງຂາຍຊັບສິນດັ່ງກ່າວໃຫ້ແກ່ບຸກຄົນ, ນິຕິບຸກຄົນ ຫຼື ຍາດພີ່ນ້ອງຂອງລູກຄ້າທີ່ ຝ່າຍ ຂ ເຄີຍພາເຂົ້າຊົມ ຫຼື ບັນທຶກລາຍຊື່ໄວ້ໃນລະຫວ່າງສັນຍາ, ຝ່າຍ ກ ຍັງຄົງມີພັນທະຕ້ອງຈ່າຍຄ່ານາຍໜ້າໃຫ້ ຝ່າຍ ຂ ເຕັມຈຳນວນ",V(c.pp,7),"%"]);
+ p([B("2. ການລະເມີດສັນຍາ:")," ຫາກ ຝ່າຍ ກ ລະເມີດສັນຍາໂດຍການລັກລອບຂາຍຊັບສິນດ້ວຍຕົນເອງ, ຂາຍຜ່ານນາຍໜ້າລາຍອື່ນໃນໄລຍະສັນຍາ ຫຼື ຍົກເລີກສັນຍາກ່ອນກຳນົດໂດຍບໍ່ມີເຫດຜົນອັນສົມຄວນ, ຝ່າຍ ກ ຕ້ອງຊົດເຊີຍຄ່າໃຊ້ຈ່າຍໃນການຜະລິດສື່ ແລະ ການຕະຫຼາດໃຫ້ ຝ່າຍ ຂ ເປັນຈຳນວນເງິນ ",V(money(c.fine),33)," ຫຼື ຈ່າຍຄ່ານາຍໜ້າເຕັມຈຳນວນຫາກມີການຊື້-ຂາຍເກີດຂຶ້ນ."]);
+ h("ໝວດທີ 6: ຂໍ້ຕົກລົງອື່ນໆ ແລະ ການລົງລາຍເຊັນ");
+ p(["ສັນຍາສະບັບນີ້ເຮັດຂຶ້ນເປັນ 02 ສະບັບ ມີເນື້ອໃນຖືກຕ້ອງຄືກັນທຸກປະການ, ທັງສອງຝ່າຍໄດ້ອ່ານ ແລະ ເຂົ້າໃຈເນື້ອໃນຢ່າງລະອຽດແລ້ວ ຈຶ່ງໄດ້ລົງລາຍເຊັນ ແລະ ປະທັບຕາ (ຖ້າມີ) ໄວ້ເປັນຫຼັກຖານຕໍ່ໜ້າພະຍານ."]);
+ P.push({k:"sig"});P.push({k:"log"});return P}
+function ctTok(g,runs,sz){const sw=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("lo",{granularity:"word"}):null,out=[];
+ runs.forEach(r=>{if(r==null)return;if(typeof r==="string")r={t:r};const font=(r.b?"700 ":"400 ")+Math.round(sz)+"px "+CT_F;
+  if(r.box!=null){out.push({box:r.box,w:sz*0.95,font});return}
+  g.font=font;const parts=sw?[...sw.segment(String(r.t))].map(x=>x.segment):String(r.t).split(/(\s+)/);
+  parts.forEach(s=>{if(!s)return;const sp=/^\s+$/.test(s);if(sp)s=" ";const pv=out[out.length-1];
+   if(!sp&&/^[:,;)%]+$/.test(s)&&pv&&!pv.sp&&pv.box==null&&pv.font===font){pv.s+=s;pv.w=g.measureText(pv.s).width;return}
+   out.push({s,sp,w:g.measureText(s).width,font,r})})});return out}
+function ctGraph(s){try{if(Intl.Segmenter)return[...new Intl.Segmenter("lo",{granularity:"grapheme"}).segment(s)].map(x=>x.segment)}catch(e){}return Array.from(s)}
+function ctWrap(g,toks,W){const lines=[];let L=[],x=0;const push=()=>{while(L.length&&L[L.length-1].sp)L.pop();lines.push(L);L=[];x=0};
+ for(const tk of toks){if(tk.sp&&!L.length)continue;
+  if(x+tk.w>W&&L.length){push();if(tk.sp)continue}
+  if(tk.w>W&&tk.box==null){g.font=tk.font;let cur="";for(const ch of ctGraph(tk.s)){if(x+g.measureText(cur+ch).width>W&&cur){L.push(Object.assign({},tk,{s:cur,w:g.measureText(cur).width}));push();cur=ch}else cur+=ch}
+   if(cur){const w=g.measureText(cur).width;L.push(Object.assign({},tk,{s:cur,w}));x+=w}continue}
+  L.push(tk);x+=tk.w}
+ if(L.length)push();return lines}
+function ctLine(g,L,x,y,sz){let cx=x;for(const tk of L){
+ if(tk.box!=null){const s=sz*0.7,bx=cx+sz*0.1,by=y-s*0.95;g.strokeStyle="#333";g.lineWidth=Math.max(1,sz*0.07);g.strokeRect(bx,by,s,s);
+  if(tk.box){g.strokeStyle=CT_G;g.lineWidth=sz*0.13;g.lineCap="round";g.beginPath();g.moveTo(bx+s*0.18,by+s*0.52);g.lineTo(bx+s*0.42,by+s*0.8);g.lineTo(bx+s*0.88,by+s*0.14);g.stroke();g.lineCap="butt"}cx+=tk.w;continue}
+ g.font=tk.font;g.fillStyle=tk.r&&tk.r.c||"#1b1b1b";g.textAlign="left";g.fillText(tk.s,cx,y);
+ if(tk.r&&tk.r.u){g.strokeStyle="#8a8a8a";g.lineWidth=1.2;g.setLineDash([2,3]);g.beginPath();g.moveTo(cx,y+sz*0.36);g.lineTo(cx+tk.w,y+sz*0.36);g.stroke();g.setLineDash([])}
+ cx+=tk.w}}
+const ctLW=L=>L.reduce((s,t)=>s+t.w,0);
+function ctrPages(C){const PW=1240,PH=1754,M=90,CW=PW-2*M,S0=21,LHK=1.78;
+ const mk=()=>{const cv=document.createElement("canvas");cv.width=PW;cv.height=PH;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,PW,PH);g.textBaseline="alphabetic";return{cv,g}};
+ const mg=document.createElement("canvas").getContext("2d");
+ const pages=[];let P=mk(),y=M;pages.push(P);const newPage=()=>{P=mk();pages.push(P);y=M};
+ const para=(runs,o)=>{o=o||{};const sz=S0*(o.k||1),lh=sz*LHK,w=CW-(o.ind||0);const lines=ctWrap(mg,ctTok(mg,runs,sz),w);y+=o.before||0;
+  if(o.keep&&y+lh*3>PH-M)newPage();lines.forEach(L=>{if(y+lh>PH-M)newPage();const x=M+(o.ind||0)+(o.align==="c"?(w-ctLW(L))/2:0);ctLine(P.g,L,x,y+sz*1.28,sz);y+=lh});y+=o.after!=null?o.after:sz*0.42};
+ const B=t=>({t,b:1});
+ ctrBlocks(C).forEach(b=>{
+  if(b.k==="hdr"){const h=118;P.g.fillStyle=CT_GD;P.g.fillRect(M,y,CW,h);
+   P.g.save();const t1=ctWrap(mg,ctTok(mg,[{t:"ສັນຍາແຕ່ງຕັ້ງຕົວແທນນາຍໜ້າອະສັງຫາລິມະຊັບ (ແບບຜູກຂາດ / EXCLUSIVE)",b:1,c:"#fff"}],S0*1.32),CW-40);
+   let ty=y+18;t1.forEach(L=>{ctLine(P.g,L,M+(CW-ctLW(L))/2,ty+S0*1.32*1.25,S0*1.32);ty+=S0*1.32*1.6});
+   const t2=ctWrap(mg,ctTok(mg,[{t:"EXCLUSIVE REAL ESTATE BROKERAGE AGREEMENT",c:"#d8ebe2"}],S0*0.82),CW-40);t2.forEach(L=>{ctLine(P.g,L,M+(CW-ctLW(L))/2,ty+S0*0.82*1.3,S0*0.82);ty+=S0*1.3});
+   P.g.restore();y+=Math.max(h,ty-y+14);return}
+  if(b.k==="p"){para(b.runs,b.o);return}
+  if(b.k==="h"){if(y+S0*4.5>PH-M)newPage();para([{t:b.t,b:1,c:CT_G}],{k:1.12,before:S0*0.5,after:S0*0.25});return}
+  if(b.k==="cols"){const gap=18,cw=(CW-gap)/2,pad=16,sz=S0*0.95,lh=sz*LHK;
+   const lay=b.cols.map(([hd,body])=>{const hl=ctWrap(mg,ctTok(mg,hd,sz),cw-2*pad);const bl=body.map(r=>ctWrap(mg,ctTok(mg,r,sz),cw-2*pad));return{hl,bl}});
+   const hh=Math.max(...lay.map(l=>l.hl.length))*lh+pad*1.2,bh=Math.max(...lay.map(l=>l.bl.reduce((s,ls)=>s+ls.length*lh+sz*0.5,0)))+pad*1.4;
+   if(y+hh+bh>PH-M)newPage();
+   lay.forEach((l,i)=>{const x=M+i*(cw+gap);P.g.fillStyle="#f1f7f4";P.g.fillRect(x,y,cw,hh);P.g.strokeStyle="#4b6b60";P.g.lineWidth=1.5;P.g.strokeRect(x,y,cw,hh+bh);P.g.beginPath();P.g.moveTo(x,y+hh);P.g.lineTo(x+cw,y+hh);P.g.stroke();
+    let yy=y+pad*0.6;l.hl.forEach(L=>{ctLine(P.g,L,x+pad,yy+sz*1.28,sz);yy+=lh});yy=y+hh+pad*0.7;l.bl.forEach(ls=>{ls.forEach(L=>{ctLine(P.g,L,x+pad,yy+sz*1.28,sz);yy+=lh});yy+=sz*0.5})});
+   y+=hh+bh+8;return}
+  if(b.k==="sig"){const sz=S0*0.95,lh=sz*LHK,rows=[[["ຝ່າຍ ກ (ເຈົ້າຂອງຊັບສິນ)",1],["ຝ່າຍ ຂ (ຕົວແທນນາຍໜ້າ)",1]],[["ພະຍານ ຝ່າຍ ກ",0],["ພະຍານ ຝ່າຍ ຂ",0]]];
+   const cw=CW/2,pad=18,gl=lh*1.7,rh=[pad*2+lh*1.7+gl*3,pad*2+lh*1.7+gl*2];if(y+rh[0]+rh[1]+S0>PH-M)newPage();y+=S0*0.6;
+   rows.forEach((row,ri)=>{row.forEach(([lab,dated],ci)=>{const x=M+ci*cw;P.g.strokeStyle="#4b6b60";P.g.lineWidth=1.5;P.g.strokeRect(x,y,cw,rh[ri]);
+     let yy=y+pad;const ln=r=>{ctWrap(mg,ctTok(mg,r,sz),cw-2*pad).forEach(L=>{ctLine(P.g,L,x+pad,yy+sz*1.28,sz);yy+=lh});yy+=gl-lh};
+     ln([B(lab)]);yy+=lh*0.7-(gl-lh);ln(["ລາຍເຊັນ: "+".".repeat(46)]);ln(["ຊື່ແຈ້ງ: "+".".repeat(48)]);if(dated)ln(["ວັນທີ: ....../....../202..."])});y+=rh[ri]});y+=S0;return}
+  if(b.k==="log"){newPage();para([{t:"ເອກະສານຊ້ອນທ້າຍ: ບັນທຶກລາຍຊື່ລູກຄ້າເຂົ້າຊົມຊັບ (Client Viewing Log)",b:1,c:CT_G}],{k:1.12});
+   para([{t:"(ໃຊ້ເປັນຫຼັກຖານປະກອບ ໝວດທີ 5 ຂໍ້ 1 ເພື່ອຢືນຢັນວ່າລູກຄ້າລາຍໃດແດ່ທີ່ທີມງານໄດ້ພາມາເບິ່ງຊັບແລ້ວ)",c:"#555"}],{k:0.9,after:S0});
+   const fr=[0.08,0.17,0.33,0.16,0.26],hd=["ລ/ດ","ວັນ/ເດືອນ/ປີ","ຊື່ ແລະ ນາມສະກຸນລູກຄ້າ","ເບີໂທ (4 ຕົວທ້າຍ)","ລາຍເຊັນຮັບຮູ້ຂອງເຈົ້າຂອງຊັບ / ຜູ້ດູແລ"],sz=S0*0.9,lh=sz*1.6;
+   const hl=hd.map((t,i)=>ctWrap(mg,ctTok(mg,[B(t)],sz),fr[i]*CW-16));const hh=Math.max(...hl.map(l=>l.length))*lh+18;const rh=Math.floor((PH-M-y-hh)/12);
+   let x=M;hd.forEach((t,i)=>{const w=fr[i]*CW;P.g.fillStyle="#f1f7f4";P.g.fillRect(x,y,w,hh);P.g.strokeStyle="#4b6b60";P.g.lineWidth=1.3;P.g.strokeRect(x,y,w,hh);let yy=y+(hh-hl[i].length*lh)/2;hl[i].forEach(L=>{ctLine(P.g,L,x+(w-ctLW(L))/2,yy+sz*1.2,sz);yy+=lh});x+=w});
+   for(let r=0;r<12;r++){let x2=M;const ry=y+hh+r*rh;fr.forEach((f,i)=>{const w=f*CW;P.g.strokeRect(x2,ry,w,rh);if(i===0){const L=ctWrap(mg,ctTok(mg,[String(r+1)],sz),w)[0];ctLine(P.g,L,x2+(w-ctLW(L))/2,ry+rh/2+sz*0.4,sz)}x2+=w})}
+   y=PH;return}});
+ return pages.map(p=>p.cv)}
+function makePdfN(imgs){const enc=s=>{const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a};
+ const pw=595.28,parts=[],off=[];let pos=0;const push=b=>{parts.push(b);pos+=b.length};const n=2+imgs.length*3;
+ push(enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));off[1]=pos;push(enc("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+ off[2]=pos;push(enc(`2 0 obj\n<< /Type /Pages /Kids [${imgs.map((_,i)=>(3+i*3)+" 0 R").join(" ")}] /Count ${imgs.length} >>\nendobj\n`));
+ imgs.forEach((im,i)=>{const o=3+i*3,ph=+(pw*im.h/im.w).toFixed(2),ct=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  off[o]=pos;push(enc(`${o} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${o+1} 0 R >> >> /Contents ${o+2} 0 R >>\nendobj\n`));
+  off[o+1]=pos;push(enc(`${o+1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.jpg.length} >>\nstream\n`));push(im.jpg);push(enc("\nendstream\nendobj\n"));
+  off[o+2]=pos;push(enc(`${o+2} 0 obj\n<< /Length ${ct.length} >>\nstream\n${ct}\nendstream\nendobj\n`))});
+ const xref=pos;let x=`xref\n0 ${n+1}\n0000000000 65535 f \n`;for(let i=1;i<=n;i++)x+=String(off[i]).padStart(10,"0")+" 00000 n \n";push(enc(x+`trailer\n<< /Size ${n+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
+ return new Blob(parts,{type:"application/pdf"})}
+const ctrName=C=>("ສັນຍາ-"+(ctrEnsure(C).no||"")+"-"+(C.owner||"")).replace(/[\\/:*?"<>|\n\r]+/g,"-").replace(/-+$/,"").trim().slice(0,60)+".pdf";
+function ctrPdf(C,fromList){let cvs;try{cvs=ctrPages(C)}catch(e){toast(t("gsFail"));return null}
+ const imgs=[];for(const cv of cvs){let u;try{u=cv.toDataURL("image/jpeg",0.9)}catch(e){return null}imgs.push({jpg:b64bytes(u),w:cv.width,h:cv.height})}
+ const blob=makePdfN(imgs);shareOrSave(blob,ctrName(C));
+ if(!fromList){const c=ctrEnsure(C);if(c.no===ctrNextNo())S.cfg.ctrSeq=(S.cfg.ctrSeq||0)+1;c.made=Date.now();if(String(C.owner||"").trim()||String(C.phone||"").trim())saveChk();else{save();render()}}
+ return blob}
+function ctrPreview(C){const el=$("ctrPrev");if(!el)return;let cvs;try{cvs=ctrPages(C)}catch(e){el.textContent=String(e);return}
+ el.innerHTML="";cvs.forEach(cv=>{const im=document.createElement("img");try{im.src=cv.toDataURL("image/jpeg",0.8)}catch(e){}im.alt="";el.appendChild(im)})}
+function renderCtr(){const C=S.chk,card=$("ctrCard");if(!card||!C)return;const tb=$("ctrToggle");if(tb)tb.textContent=t(ctrOn?"ctrHide":"ctrMake");$("ctrBody").classList.toggle("hide",!ctrOn);if(!ctrOn)return;
+ const c=ctrEnsure(C).no?C.ctr:ctrOpenInit(C),cur=C.cur||S.cur;
+ qa("#ctDT button").forEach(b=>b.classList.toggle("on",b.dataset.v===c.dt));qa("#ctMort button").forEach(b=>b.classList.toggle("on",b.dataset.v===c.mort));qa("#ctFee button").forEach(b=>b.classList.toggle("on",b.dataset.v===c.fee));
+ qa("#ctCur button").forEach(b=>{b.classList.toggle("on",b.dataset.v===cur);b.textContent=curName(b.dataset.v)});
+ $("ctDtoBox").classList.toggle("hide",c.dt!=="other");
+ const ph=(id,v)=>{const e=$(id);if(e)e.placeholder=v||" "};ph("iCtCo",ctBrand());ph("iCtRep",C.agent||"");ph("iCtAPh",S.cfg.phone||"");ph("iCtWords",laoWords(C.ask,cur));
+ const e=ctEnd(c.start,c.months);$("ctEndOut").textContent=e?fill(t("ctrEnd"),{d:ctDMY(e)}):"";
+ qa(".ctcu").forEach(x=>x.textContent=curName(cur));
+ const mo=$("ctMade");mo.textContent=c.made?fill(t("ctrMade"),{d:new Date(c.made).toLocaleDateString()}):"";mo.classList.toggle("hide",!c.made)}
+
+window.__fly={flyScene,flyFrame,flyShape,flyBlock};window.__ctrPages=ctrPages;
 /* ---------- 3D area result: view, rotate, edit, save ---------- */
 const xySig=xy=>xy.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join(";");
 function xyInfo(xy){let A=0,per=0;const sides=[];for(let i=0;i<xy.length;i++){const p=xy[i],q=xy[(i+1)%xy.length];A+=p[0]*q[1]-q[0]*p[1];const L=Math.hypot(q[0]-p[0],q[1]-p[1]);sides.push(L);per+=L}return{area:Math.abs(A)/2,sides,per}}
@@ -1790,10 +2206,11 @@ function renderChk(){const C=S.chk;if(!$("v-chk"))return;
  $("ckLangBtn").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[S.msgLang];
  $("ckMsg").textContent=ckSummary(C);
  $("ckSave").textContent=t(C.id?"ckUpdBtn":"ckSaveBtn");
+ try{renderCtr()}catch(e){}
  const ce=$("chkEditing");ce.classList.toggle("hide",!C.id);ce.textContent=C.id?fill(t("ckEditing"),{n:C.owner||C.deedNo||""}):"";
 }
 function renderChkList(){const el=$("chkList");if(!el)return;if(!S.chks.length){el.innerHTML=`<div class="empty">${esc(t("ckNone"))}</div>`;return}
- el.innerHTML=S.chks.map(r=>{const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p><div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}).join("")}
+ el.innerHTML=S.chks.map(r=>{const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p><div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}${r.ctr&&r.ctr.made?`<button data-kact="ctr" data-id="${esc(r.id)}">${esc(t("ctrShort"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}).join("")}
 const clone=o=>JSON.parse(JSON.stringify(o));
 function saveChk(){const C=S.chk;if(!C.owner.trim()&&!C.phone.trim()){toast(t("ckNeed"));return}
  if(C.agent)S.cfg.agent=C.agent;const now=Date.now();
@@ -1952,10 +2369,31 @@ function drawWalk(){
 }
 
 /* ---------- saved ---------- */
+let savedOpen="";const savedF={q:"",y:"",m:"",d:""};
+const recLoc=()=>({lo:"lo-LA",th:"th-TH-u-ca-gregory",en:"en-GB"})[S.lang]||"en-GB";
+function fillSavedFilters(){const y=$("sY"),m=$("sM"),d=$("sD");if(!y)return;const loc=recLoc();
+ const ys=[...new Set(S.rec.map(r=>new Date(r.at||0).getFullYear()))].sort((a,b)=>b-a);const sig=S.lang+"|"+ys.join(",");
+ if(y.dataset.sig!==sig){y.dataset.sig=sig;y.innerHTML=`<option value="">${esc(t("sAllY"))}</option>`+ys.map(v=>`<option value="${v}">${v}</option>`).join("");
+  m.innerHTML=`<option value="">${esc(t("sAllM"))}</option>`+Array.from({length:12},(_,i)=>`<option value="${i}">${esc(new Date(2026,i,15).toLocaleDateString(loc,{month:"long"}))}</option>`).join("");
+  d.innerHTML=`<option value="">${esc(t("sAllD"))}</option>`+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}
+ y.value=savedF.y;m.value=savedF.m;d.value=savedF.d;if($("sQ")!==document.activeElement)$("sQ").value=savedF.q}
+const recDate=(r,loc)=>{const d=new Date(r.at||0);return d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"})};
+function recText(r){if(r.msg&&r.msg.trim())return r.msg;const L=r.land||{};return[(r.code?r.code+" ":"")+(r.name||""),[L.vill,L.dist,L.prov].filter(Boolean).join(", "),r.area>0?fmt(r.area,2)+" "+t("m2")+" · "+thaiUnits(r.area):"",r.total&&CUR[r.cur]?fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur):""].filter(Boolean).join("\n")}
 function renderSaved(){
- const el=$("savedList");if(!S.rec.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
- const gs=!!gsUrl();el.innerHTML=S.rec.map((r,i)=>`<div class="item"><h4>${r.code?`<span class="rcode">${esc(r.code)}</span>`:""}${esc(r.name)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${fmt(r.area,2)} ${esc(t("m2"))}${r.area>0?" · "+esc(thaiUnits(r.area)):""}${r.total&&CUR[r.cur]?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}${r.gps||(r.land&&r.land.map)?" · 📍":""}${r.dev?" · 📱"+esc(r.dev):""}${gs?(r.sy===r.u?" · ☁️":" · ⏳"):""}</p><div class="acts"><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="pdf" data-i="${i}">${esc(t("pdfBtn"))}</button><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`).join("");
-}
+ const el=$("savedList");fillSavedFilters();if(!S.rec.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
+ const F=savedF,q=F.q.trim().toLowerCase(),loc=recLoc(),gs=!!gsUrl();
+ const rows=S.rec.map((r,i)=>i).sort((a,b)=>(S.rec[b].at||0)-(S.rec[a].at||0)).filter(i=>{const r=S.rec[i],d=new Date(r.at||0);
+  if(F.y!==""&&d.getFullYear()!==+F.y)return false;if(F.m!==""&&d.getMonth()!==+F.m)return false;if(F.d!==""&&d.getDate()!==+F.d)return false;
+  if(q){const p2=x=>String(x).padStart(2,"0"),dd=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear(),L=r.land||{};const hay=[r.code,r.name,r.place,L.vill,L.dist,L.prov,dd,d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),recDate(r,loc),r.msg].join(" ").toLowerCase();if(!hay.includes(q))return false}return true});
+ if(!rows.length){el.innerHTML=`<div class="empty">${esc(t("sNone"))}</div>`;return}
+ const gk=i=>{const d=new Date(S.rec[i].at||0);return d.getFullYear()+"-"+d.getMonth()};let h="",last="";
+ rows.forEach(i=>{const r=S.rec[i],d=new Date(r.at||0),k=gk(i);
+  if(k!==last){last=k;h+=`<div class="sgrp"><b>${esc(d.toLocaleDateString(loc,{month:"long",year:"numeric"}))}</b><span>${esc(fill(t("sCount"),{n:rows.filter(j=>gk(j)===k).length}))}</span></div>`}
+  const op=savedOpen===r.id,L=r.land||{},tot=r.total&&CUR[r.cur]?fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur):"",loc3=[L.vill,L.dist,L.prov].filter(Boolean).join(", ");
+  h+=`<div class="item"><button class="ihead" data-act="tog" data-i="${i}"><span class="ttl">${r.code?`<span class="rcode">${esc(r.code)}</span>`:""}${esc(r.name)}</span><span class="sub">${esc(recDate(r,loc))} · ${fmt(r.area,2)} ${esc(t("m2"))}${tot?" · "+esc(tot):""}${r.gps||(r.land&&r.land.map)?" · 📍":""}${r.dev?" · 📱"+esc(r.dev):""}${gs?(r.sy===r.u?" · ☁️":" · ⏳"):""}</span><span class="chev">${op?"▲":"▼"}</span></button>`+
+   (op?`<div class="idet"><dl><dt>${esc(t("sWhen"))}</dt><dd>${esc(recDate(r,loc))}</dd>${loc3?`<dt>${esc(t("sWhere"))}</dt><dd>${esc(loc3)}</dd>`:""}<dt>${esc(t("sArea"))}</dt><dd>${fmt(r.area,2)} ${esc(t("m2"))}${r.area>0?" · "+esc(thaiUnits(r.area)):""}</dd>${tot?`<dt>${esc(t("totalPrice"))}</dt><dd>${esc(tot)}</dd>`:""}</dl><pre class="imsg">${esc(recText(r))}</pre>
+   <div class="acts"><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="pdf" data-i="${i}">${esc(t("pdfBtn"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`:"")+`</div>`});
+ el.innerHTML=h}
 
 
 /* ---------- records: card picture, PDF, Google Sheet ---------- */
@@ -2134,12 +2572,16 @@ document.addEventListener("click",e=>{
  if(seg==="plotMSeg"){S.plotM=b.dataset.v;dRPick=false;render();return}
  if(b.dataset.go){S.view=b.dataset.go;render();scrollTop();return}
  if(seg==="dCal"){S.deed.cal=b.dataset.v;if(b.dataset.v!=="ruler")dRPick=false;else if(!(S.deed.r||[]).length&&deedImg){dRPick=true;dSel=-1}render();return}
+ if(seg==="ctDT"||seg==="ctMort"||seg==="ctFee"){const c=ctrEnsure(S.chk),k={ctDT:"dt",ctMort:"mort",ctFee:"fee"}[seg];c[k]=c[k]===b.dataset.v?"":b.dataset.v;save();render();return}
+ if(seg==="ctCur"){S.chk.cur=b.dataset.v;save();render();return}
+ if(seg==="flyKind"||seg==="p3Kind"){S.fly.kind=b.dataset.v;render();renderP3();return}
  if(seg==="flyAsp"){S.fly.asp=b.dataset.v;render();return}
  if(seg==="flyDur"){S.fly.dur=b.dataset.v;render();return}
  if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
  if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
  const ka=b.dataset.kact;
  if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
+  if(ka==="ctr"){ctrPdf(r,true);return}
   if(ka==="open"){S.chk=clone(r);const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];S.view="chk";syncInputs();render();scrollTop()}
   if(ka==="copy")copyText(ckSummary(r));
   if(ka==="call")custCall({phone:r.phone,cc:S.cfg.cc});
@@ -2159,7 +2601,8 @@ document.addEventListener("click",e=>{
  const act=b.dataset.act;
  if(act){const i=+b.dataset.i,r=S.rec[i];if(!r)return;
   if(act==="open"){const cp=o=>JSON.parse(JSON.stringify(o));S.land=Object.assign(def().land,cp(r.land));S.house=cp(r.house);S.cur=r.cur;if(r.shape)S.shape=cp(r.shape);if(r.walk)S.walk=cp(r.walk);if(r.paper)S.paper=Object.assign(def().paper,cp(r.paper));if(r.deedPts){if(r.deedPts.pts&&r.deedPts.pts.length){deedImg=null;try{localStorage.removeItem(DKEY)}catch(e){}}Object.assign(S.deed,cp(r.deedPts))}if(r.plotM!=null)S.plotM=r.plotM;S.gps=r.gps||S.gps;S.view="land";syncInputs();render();scrollTop()}
-  if(act==="copy")copyText(r.msg);
+  if(act==="tog"){savedOpen=savedOpen===r.id?"":r.id;renderSaved();return}
+  if(act==="copy")copyText(recText(r));
   if(act==="nav")openUrl(`https://www.google.com/maps/dir/?api=1&destination=${r.gps.lat},${r.gps.lon}`);
   if(act==="pdf")recPdf(r);
   if(act==="del")ask(t("askDel"),()=>{const x=S.rec.splice(i,1)[0];if(x&&x.id&&x.sy){S.gsDel=S.gsDel||[];S.gsDel.push(x.id)}render();if(gsUrl())gsSync(false)});
@@ -2225,6 +2668,9 @@ document.addEventListener("click",e=>{
   case"ckCopy":copyText(ckSummary(S.chk));break;
   case"ckShare":shareChk(S.chk);break;
   case"ckSave":saveChk();break;
+  case"ctrToggle":ctrOn=!ctrOn;if(ctrOn){ctrOpenInit(S.chk);save();syncInputs()}render();break;
+  case"ctrView":ctrPreview(S.chk);break;
+  case"ctrPdf":ctrPdf(S.chk);break;
   case"ckToCalc":chkToCalc(S.chk);break;
   case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
@@ -2255,7 +2701,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.13-7";
+const APP_VER="2026.12.13-8";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -2271,6 +2717,10 @@ document.addEventListener("click",e=>{if(S.editMode)return;const tg=e.target;if(
  if(tg.closest("#placeDef")){S.cfg.place="";save();closeSheets();syncInputs();render();return}
  if(tg.closest(".hero p")){e.preventDefault();openPlace()}});
 applyLang();syncInputs();render();
+;(function(){const q=$("sQ");if(q)q.addEventListener("input",()=>{savedF.q=q.value;renderSaved()});[["sY","y"],["sM","m"],["sD","d"]].forEach(([id,k])=>{const e=$(id);if(e)e.addEventListener("change",()=>{savedF[k]=e.value;renderSaved()})});
+ function addClr(){qa(".fld input,.fld textarea").forEach(el=>{if(/^(checkbox|radio|file|hidden|range|color)$/.test(el.type)||el.readOnly||el.disabled)return;const nx=el.nextElementSibling;if(nx&&nx.classList.contains("clr"))return;if(!el.getAttribute("placeholder"))el.setAttribute("placeholder"," ");const b=document.createElement("button");b.type="button";b.className="clr";b.tabIndex=-1;b.setAttribute("aria-label",t("clearIn"));b.innerHTML="&times;";el.after(b)})}
+ let tm=0;try{new MutationObserver(()=>{if(tm)return;tm=setTimeout(()=>{tm=0;addClr()},0)}).observe(document.body,{childList:true,subtree:true})}catch(e){}addClr();window.__addClr=addClr;
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.clr");if(!b)return;e.preventDefault();e.stopPropagation();const el=b.previousElementSibling;if(!el)return;el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));try{el.focus()}catch(_){}},true)})();
 }
 
 </script>
