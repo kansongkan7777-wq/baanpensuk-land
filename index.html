@@ -224,7 +224,7 @@ label.btn{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:430px){#helpBtn span{display:none}#helpBtn{padding:0 10px}header{gap:7px}#shareApp,#setBtn{padding:0 10px}#langShort{display:none}.brand{font-size:19px}.brand svg{width:38px;height:33px}}
 @media (min-width:700px){.hero{padding:30px 24px 70px}.hero h1{max-width:none}}
-.dsn{display:flex;align-items:center;gap:8px;font-weight:700;margin:14px 0 8px}.dsn b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center}#deedCard>.dsn:first-of-type{margin-top:0}details.how{margin-top:10px;font-size:13px;color:var(--mut)}details.how summary{cursor:pointer;font-weight:600;color:var(--g)}details.how p{margin:6px 0}
+.dsn{display:flex;align-items:center;gap:8px;font-weight:700;margin:14px 0 8px}.dsn b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center}#deedCard>.dsn:first-of-type{margin-top:0}.stb{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}.st-res{background:#fef3c7;color:#92400e}.st-sold{background:#fee2e2;color:#991b1b}.cs{background:var(--soft);color:var(--ink)}.stseg{display:flex;gap:6px;margin:8px 0}.stseg button{flex:1;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:13px}.stseg button.on{background:var(--g);color:#fff;border-color:var(--g)}.ktag{display:inline-block;font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:middle}.due{color:#b45309;font-weight:700}.due.late{color:#dc2626}.pcust{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:14px}.pcust b{display:block;margin-bottom:4px}details.more{margin-top:12px}details.more>summary{cursor:pointer;font-weight:700;color:var(--g);padding:6px 0;list-style-position:inside}details.how{margin-top:10px;font-size:13px;color:var(--mut)}details.how summary{cursor:pointer;font-weight:600;color:var(--g)}details.how p{margin:6px 0}
 .p3d{border-radius:14px;overflow:hidden;background:#dfe8d8;margin-top:12px;touch-action:none}.p3d canvas{display:block;width:100%;height:auto}
 body.viewer .own{display:none!important}
 </style>
@@ -266,11 +266,13 @@ body.viewer .own{display:none!important}
     <div class="fld"><textarea id="iPaste" rows="4" data-tp="pastePh"></textarea></div>
     <div class="btns"><button class="btn alt sm" id="pasteClip"><span>📋</span><span data-t="pasteClip"></span></button><button class="btn sm" id="pasteRead"><span data-t="pasteRead"></span></button></div>
     <div class="g3 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"></div></div></div>
-    <label class="lbl" style="margin-top:12px" data-t="lDeedT"></label>
+    <details class="more"><summary data-t="more"></summary>
+    <label class="lbl" style="margin-top:8px" data-t="lDeedT"></label>
     <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick"><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
     <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
     <div class="row"><label class="lbl" for="iMapL" data-t="lMap"></label><div class="fld"><input id="iMapL" data-s="land.map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…"></div></div>
     <button class="btn alt sm" id="mapOpen"><span>🗺</span><span data-t="openMap"></span></button>
+    </details>
   </div>
   <div class="card">
     <div class="ch">
@@ -300,14 +302,15 @@ body.viewer .own{display:none!important}
         <div class="st"><button data-step="land.d" data-d="-1" aria-label="-">−</button><div class="fld"><input id="iD" data-s="land.d" inputmode="decimal" autocomplete="off" data-tp="enterD"><span class="u" data-t="m"></span></div><button data-step="land.d" data-d="1" aria-label="+">+</button></div>
       </div>
     </div>
-    <div class="steps"><span data-t="stepBy"></span><span id="stepBtns"></span></div>
     <p class="hint" id="docHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="drawOnly"></span></p>
     <div class="area-out" id="areaOut"></div>
-
+    <details class="more"><summary data-t="more"></summary>
+    <div class="steps"><span data-t="stepBy"></span><span id="stepBtns"></span></div>
     <div id="splitBox" class="row" style="margin-top:14px">
       <label class="lbl" for="iSplit" data-t="split"></label>
       <div class="st" style="max-width:260px"><button data-step="land.split" data-d="-1" data-int="1" aria-label="-">−</button><div class="fld"><input id="iSplit" data-s="land.split" inputmode="numeric" autocomplete="off"><span class="u" data-t="plots"></span></div><button data-step="land.split" data-d="1" data-int="1" aria-label="+">+</button></div>
     </div>
+    </details>
 
     <hr>
     <label class="lbl" for="iPrice" data-t="agreed"></label>
@@ -334,6 +337,7 @@ body.viewer .own{display:none!important}
         <label class="lbl" for="iCost" data-t="cost"></label>
         <div class="fld"><input id="iCost" data-s="house.cost" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="cUnit"></span></div>
       </div>
+      <details class="more"><summary data-t="more"></summary>
       <div class="g2 row">
         <div><label class="lbl" for="iAge" data-t="age"></label><div class="fld"><input id="iAge" data-s="house.age" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="yr"></span></div></div>
         <div><label class="lbl" for="iDep" data-t="dep"></label><div class="fld"><input id="iDep" data-s="house.dep" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
@@ -342,6 +346,7 @@ body.viewer .own{display:none!important}
         <label class="lbl" for="iExtra" data-t="extra"></label>
         <div class="fld"><input id="iExtra" data-s="house.extra" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="eUnit"></span></div>
       </div>
+      </details>
       <div class="res" id="houseRes"></div>
     </div>
   </div>
@@ -376,14 +381,16 @@ body.viewer .own{display:none!important}
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h2 data-t="myLoc"></h2></div>
     <div id="gpsOut" class="empty" data-t="noGps"></div>
-    <div class="row"><label class="lbl" for="iMapLoc" data-t="lMap"></label><div class="fld"><input id="iMapLoc" data-s="land.map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…"></div><p class="hint" style="margin-top:4px" data-t="mapLinkHint"></p></div>
     <button class="btn" id="gpsBtn"><span data-t="findMe"></span></button>
     <div class="btns">
       <button class="btn alt sm" id="gpsCopy"><span data-t="copyCoord"></span></button>
       <button class="btn alt sm" id="gpsMap"><span data-t="openMap"></span></button>
     </div>
+    <details class="more"><summary data-t="more"></summary>
+    <div class="row"><label class="lbl" for="iMapLoc" data-t="lMap"></label><div class="fld"><input id="iMapLoc" data-s="land.map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…"></div><p class="hint" style="margin-top:4px" data-t="mapLinkHint"></p></div>
     <label class="sw" style="margin-top:10px"><input type="checkbox" data-s="msgMap"><span data-t="mapInMsg"></span></label>
     <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="gpsNote"></span></p>
+    </details>
   </div>
   <div class="card" id="measCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="M13 7l4 4M10 10l2 2M7 13l2 2"/></svg></div><h2 data-t="measT"></h2></div>
@@ -487,7 +494,9 @@ body.viewer .own{display:none!important}
       <div><label class="lbl" for="iRate" data-t="rate"></label><div class="fld"><input id="iRate" data-s="pay.rate" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
     </div>
     <div class="res" id="payRes"></div>
-    <label class="sw" style="margin-top:12px"><input type="checkbox" data-s="pay.inMsg"><span data-t="payInMsg"></span></label>
+    <details class="more"><summary data-t="more"></summary>
+    <label class="sw" style="margin-top:8px"><input type="checkbox" data-s="pay.inMsg"><span data-t="payInMsg"></span></label>
+    </details>
   </div>
   <div class="card" id="custCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h2 data-t="custTitle"></h2></div>
@@ -497,7 +506,8 @@ body.viewer .own{display:none!important}
       <div><label class="lbl" for="iCPhone" data-t="custPhone"></label><div class="fld"><input id="iCPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
       <div><label class="lbl" for="iCC" data-t="custCC"></label><div class="fld"><span class="u" style="margin-right:2px">+</span><input id="iCC" data-s="cfg.cc" inputmode="numeric" autocomplete="off" placeholder="856"></div></div>
     </div>
-    <div class="row"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off" data-tp="custPlotPh"></div></div>
+    <div class="g2 row"><div><label class="lbl" for="iCSt" data-t="stL"></label><div class="fld"><select id="iCSt" data-s="cust.st"></select></div></div><div><label class="lbl" for="iCNext" data-t="custNext"></label><div class="fld"><input id="iCNext" type="date" data-s="cust.next"></div></div></div>
     <div class="area-out" id="custFig"></div>
     <div class="row"><label class="lbl" for="iCNote" data-t="custNote"></label><div class="fld"><textarea id="iCNote" data-s="cust.note" rows="2"></textarea></div></div>
     <div class="cbtns">
@@ -636,17 +646,19 @@ body.viewer .own{display:none!important}
     <div class="btns"><button class="btn alt sm" id="gsSyncBtn"><span>🔄</span><span data-t="gsSync"></span></button><button class="btn alt sm" id="gsSetBtn"><span>⚙️</span><span data-t="gsSet"></span></button></div>
     <div class="fld" style="margin-top:12px"><input id="sQ" data-tp="sSearchPh" autocomplete="off" inputmode="search"></div>
     <div class="sfil"><div class="fld"><select id="sD" aria-label="day"></select></div><div class="fld"><select id="sM" aria-label="month"></select></div><div class="fld"><select id="sY" aria-label="year"></select></div></div>
+    <div class="fld" style="margin-top:8px"><select id="sK" aria-label="kind"></select></div>
+    <div id="sDue"></div>
     <div class="list" id="savedList" style="margin-top:4px"></div>
+    <button class="btn alt sm hide" id="custCopyAll"><span>📋</span><span data-t="custCopyAll"></span></button>
   </div>
-  <div class="card" id="chkListCard">
+  <div class="card hide" id="chkListCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="ckList"></h2></div>
     <div class="list" id="chkList"></div>
   </div>
-  <div class="card" id="custListCard">
+  <div class="card hide" id="custListCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-4.8-5-5.3"/></svg></div><h2 data-t="custList"></h2></div>
     <div class="row"><div class="fld"><input id="custQ" autocomplete="off" type="search"></div></div>
     <div class="list" id="custList"></div>
-    <button class="btn alt sm" id="custCopyAll"><span>📋</span><span data-t="custCopyAll"></span></button>
   </div>
 </section>
 
@@ -1179,6 +1191,14 @@ custList:["ລູກຄ້າທີ່ບັນທຶກ","ลูกค้าท
 custNone:["ຍັງບໍ່ມີລູກຄ້າ. ບັນທຶກໄດ້ຢູ່ໜ້າຜ່ອນ.","ยังไม่มีลูกค้า บันทึกได้ที่หน้าผ่อนชำระ","No customers yet. Save one on the Installments page."],
 custSearch:["ຄົ້ນຫາຊື່, ເບີ ຫຼື ລະຫັດ","ค้นหาชื่อ เบอร์ หรือรหัส","Search name, phone or code"],
 custCopyAll:["ຄັດລອກເປັນຕາຕະລາງ","คัดลอกเป็นตาราง","Copy as table"],
+stL:["ສະຖານະ","สถานะ","Status"],stFree:["ຫວ່າງ","ว่าง","Available"],stRes:["ຈອງແລ້ວ","จองแล้ว","Reserved"],stSold:["ຂາຍແລ້ວ","ขายแล้ว","Sold"],
+csInt:["ສົນໃຈ","สนใจ","Interested"],csVisit:["ນັດເບິ່ງດິນ","นัดดูที่ดิน","Viewing booked"],csNego:["ກຳລັງຕໍ່ລອງ","กำลังต่อรอง","Negotiating"],csBuy:["ຊື້ແລ້ວ","ซื้อแล้ว","Bought"],csNo:["ບໍ່ສົນໃຈແລ້ວ","ไม่สนใจแล้ว","Not interested"],
+custNext:["ວັນໂທຫາຄືນ","วันโทรกลับ","Call back on"],dueToday:["ຕ້ອງໂທມື້ນີ້","ต้องโทรวันนี้","Call today"],dueLate:["ກາຍວັນໂທແລ້ວ","เลยวันโทรแล้ว","Call is overdue"],
+dueN:["ມີລູກຄ້າຕ້ອງໂທຫາ {n} ຄົນ","มีลูกค้าที่ต้องโทรหา {n} คน","{n} customers to call"],
+kAll:["ສະແດງທັງໝົດ","แสดงทั้งหมด","Show all"],kPlot:["ທີ່ດິນທີ່ບັນທຶກ","ที่ดินที่บันทึก","Saved plots"],kFree:["ທີ່ດິນທີ່ຍັງຫວ່າງ","ที่ดินที่ยังว่าง","Available plots"],kRes:["ທີ່ດິນທີ່ຈອງແລ້ວ","ที่ดินที่จองแล้ว","Reserved plots"],kSold:["ທີ່ດິນທີ່ຂາຍແລ້ວ","ที่ดินที่ขายแล้ว","Sold plots"],kChk:["ຊັບທີ່ກວດແລ້ວ","ทรัพย์ที่ตรวจแล้ว","Checked properties"],kCust:["ລູກຄ້າ","ลูกค้า","Customers"],kCall:["ລູກຄ້າທີ່ຕ້ອງໂທ","ลูกค้าที่ต้องโทร","Customers to call"],
+tgPlot:["ທີ່ດິນ","ที่ดิน","Plot"],tgChk:["ກວດຊັບ","ตรวจทรัพย์","Check"],tgCust:["ລູກຄ້າ","ลูกค้า","Customer"],
+custOfPlot:["ລູກຄ້າທີ່ສົນໃຈແປງນີ້","ลูกค้าที่สนใจแปลงนี้","Customers for this plot"],custPlotPh:["ລະຫັດ ຫຼື ຊື່ແປງ ເຊັ່ນ 001","รหัสหรือชื่อแปลง เช่น 001","Plot code or name, e.g. 001"],
+more:["ເພີ່ມເຕີມ","เพิ่มเติม","More"],
 custEditBtn:["ແກ້ໄຂ","แก้ไข","Edit"],
 custAskDel:["ລຶບລູກຄ້າ {c} ບໍ?","ลบลูกค้า {c} ไหม","Delete customer {c}?"],
 call:["ໂທ","โทร","Call"],
@@ -1406,7 +1426,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  land:{mode:"doc",area:"",w:"",d:"",split:"1",price:"1,700",step:"1",addr:"",vill:"",dist:"",prov:"",deedT:"",map:""},
  house:{on:false,w:"8",l:"10",fl:"1",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"12",rate:"0",inMsg:false},
- gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:"",st:"int",next:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 const OWNK="baanpensuk.owner",TOKK="baanpensuk.ghkey";
 try{if(!localStorage.getItem("baanpensuk.ownerInit")){localStorage.setItem("baanpensuk.ownerInit","1");if(localStorage.getItem(KEY))localStorage.setItem(OWNK,"1")}}catch(e){}
 let OWN=false;try{OWN=localStorage.getItem(OWNK)==="1"}catch(e){}
@@ -2257,7 +2277,8 @@ function renderChk(){const C=S.chk;if(!$("v-chk"))return;
  const ce=$("chkEditing");ce.classList.toggle("hide",!C.id);ce.textContent=C.id?fill(t("ckEditing"),{n:C.owner||C.deedNo||""}):"";
 }
 function renderChkList(){const el=$("chkList");if(!el)return;if(!S.chks.length){el.innerHTML=`<div class="empty">${esc(t("ckNone"))}</div>`;return}
- el.innerHTML=S.chks.map(r=>{const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p><div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}${r.ctr&&r.ctr.made?`<button data-kact="ctr" data-id="${esc(r.id)}">${esc(t("ctrShort"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}).join("")}
+ el.innerHTML=S.chks.map(chkItemHTML).join("")}
+function chkItemHTML(r){const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4><span class="ktag">${esc(t("tgChk"))}</span>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}${stBadge(r.st)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p>${stSeg("chk",r.id,r.st)}<div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}${r.ctr&&r.ctr.made?`<button data-kact="ctr" data-id="${esc(r.id)}">${esc(t("ctrShort"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}
 const clone=o=>JSON.parse(JSON.stringify(o));
 function saveChk(){const C=S.chk;if(!C.owner.trim()&&!C.phone.trim()){toast(t("ckNeed"));return}
  if(C.agent)S.cfg.agent=C.agent;const now=Date.now();
@@ -2299,8 +2320,9 @@ function waText(r,ml){ml=ml||S.msgLang;const m=x=>{const cr=r.cur||S.cur;const d
  if(S.cfg.phone)o.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
  o.push(S.cfg.brand||BRAND[LI[ml]]);return o.join("\n")}
 function draftCust(c){const f=custFigs(c)||{cur:S.cur,price:0,down:0,months:0,rate:0,monthly:0,total:0};const C=S.cust;
- return Object.assign({code:S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim()},f)}
+ return Object.assign({code:S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim(),st:C.st||"int",next:C.next||""},f)}
 function renderCust(c){
+ {const sel=$("iCSt");if(sel&&sel!==document.activeElement){const h=CST.map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join("");if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}sel.value=S.cust.st||"int"}}
  const ed=S.custEdit&&S.custs.find(r=>r.code===S.custEdit);if(S.custEdit&&!ed)S.custEdit=null;
  $("custCode").textContent=S.custEdit||nextCustCode();
  const ce=$("custEditing");ce.classList.toggle("hide",!S.custEdit);ce.textContent=S.custEdit?fill(t("custEditing"),{c:S.custEdit}):"";
@@ -2309,22 +2331,29 @@ function renderCust(c){
  const f=custFigs(c);
  $("custFig").innerHTML=`<div style="font-size:13px;color:var(--mut)">${esc(t("custFigs"))} · ${esc(t("custDate"))} ${esc(ed?ed.date:todayISO())}</div>`+(f?`<div class="cfig">${esc(t("payAmt"))} <b>${esc(money(f.price))}</b> · ${esc(t("downAmt"))} <b>${esc(money(f.down))}</b><br>${esc(f.months)} ${esc(t("monthsU"))}${f.rate>0?" · "+esc(fmt(f.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(money(f.monthly))}</b></div>`:`<div style="color:#b45309;font-weight:700;font-size:14px">${esc(t("payNeed"))}</div>`);
 }
+const ST=[["","stFree"],["res","stRes"],["sold","stSold"]],CST=[["int","csInt"],["visit","csVisit"],["nego","csNego"],["buy","csBuy"],["no","csNo"]];
+function stBadge(st){return st==="res"||st==="sold"?`<span class="stb st-${st}">${esc(t(st==="sold"?"stSold":"stRes"))}</span>`:""}
+function stSeg(kind,key,cur){return`<div class="stseg">${ST.map(([v,k])=>`<button data-st="${kind}" data-key="${esc(key)}" data-v="${v}" class="${(cur||"")===v?"on":""}">${esc(t(k))}</button>`).join("")}</div>`}
+function csLabel(v){const x=CST.find(a=>a[0]===v);return x?t(x[1]):""}
+function dueOf(r){if(!r||!r.next||r.st==="buy"||r.st==="no")return 0;const d=todayISO();return r.next<d?2:r.next===d?1:0}
+function dueLine(r){const d=dueOf(r);if(!r.next||r.st==="buy"||r.st==="no")return"";const p=r.next.split("-");const ds=p.length===3?p[2]+"/"+p[1]+"/"+p[0]:r.next;return`<p class="due${d===2?" late":""}">📅 ${esc(t("custNext"))} ${esc(ds)}${d===1?" · "+esc(t("dueToday")):d===2?" · "+esc(t("dueLate")):""}</p>`}
+function custsFor(r){const code=String(r.code||"").toLowerCase(),nm=String(r.name||"").trim().toLowerCase();return S.custs.filter(c=>{const p=String(c.plot||"").trim().toLowerCase();if(!p)return false;if(p===code||p===nm)return true;if(code&&new RegExp("(^|[^0-9])"+code.replace(/[^0-9a-z]/g,"")+"([^0-9]|$)").test(p))return true;return nm.length>=4&&p.includes(nm)})}
 function custMatch(r,q){if(!q)return true;q=q.toLowerCase();return[r.code,r.name,r.phone,r.plot,r.note].some(v=>String(v||"").toLowerCase().includes(q))}
+function custItemHTML(r){const mo=(r,x)=>{const d=CUR[r.cur]&&CUR[r.cur].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(r.cur)};return `<div class="item"><h4><span class="ktag">${esc(t("tgCust"))}</span><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}<span class="stb cs">${esc(csLabel(r.st||"int"))}</span></h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${dueLine(r)}${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("waBtn"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button><button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`}
 function renderCustList(){
  $("custQ").placeholder=t("custSearch");const q=$("custQ").value.trim();const el=$("custList");
- if(!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("custNone"))}</div>`;$("custCopyAll").classList.add("hide");return}
- $("custCopyAll").classList.remove("hide");
+ if(!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("custNone"))}</div>`;return}
  const mo=(r,x)=>{const d=CUR[r.cur].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(r.cur)};
- el.innerHTML=S.custs.filter(r=>custMatch(r,q)).map(r=>`<div class="item"><h4><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}</h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("waBtn"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button><button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`).join("")||`<div class="empty">—</div>`;
+ el.innerHTML=S.custs.filter(r=>custMatch(r,q)).map(custItemHTML).join("")||`<div class="empty">—</div>`;
 }
-const CUST_COLS=["code","date","name","phone","plot","price","down","months","rate","monthly","total","cur","note"];
-function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custPhone"),t("custPlot"),t("payAmt"),t("downAmt"),t("months"),t("rate"),t("monthly"),t("paidAll"),"Currency",t("custNote")];
+const CUST_COLS=["code","date","name","phone","plot","price","down","months","rate","monthly","total","cur","note","st","next"];
+function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custPhone"),t("custPlot"),t("payAmt"),t("downAmt"),t("months"),t("rate"),t("monthly"),t("paidAll"),"Currency",t("custNote"),t("stL"),t("custNext")];
  const cell=v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ");
- return[H.map(cell).join("\t")].concat(S.custs.slice().reverse().map(r=>CUST_COLS.map(k=>{const v=r[k];return typeof v==="number"?Math.round(v*100)/100:cell(v)}).join("\t"))).join("\n")}
+ return[H.map(cell).join("\t")].concat(S.custs.slice().reverse().map(r=>CUST_COLS.map(k=>{const v=k==="st"?csLabel(r.st||"int"):r[k];return typeof v==="number"?Math.round(v*100)/100:cell(v)}).join("\t"))).join("\n")}
 function saveCust(){const d=draftCust();if(!d.name&&!d.phone){toast(t("custNeedName"));try{$("iCName").focus()}catch(e){}return}
  if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:old.code,date:old.date,at:old.at,updated:Date.now()})}}
  else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=parseInt(String(d.code).replace(/\D/g,""),10)||0;S.custSeq=Math.max(S.custSeq|0,n+1)}
- toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:""};syncInputs();render()}
+ toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};syncInputs();render()}
 function custCall(r){const h=telHref(r.phone,r.cc);if(!h){toast(t("custNoPhone"));return}openUrl(h)}
 function custWa(r){const n=waNumber(r.phone,r.cc);if(!n){toast(t("custNoPhone"));return}openUrl("https://wa.me/"+n+"?text="+encodeURIComponent(waText(r)))}
 
@@ -2416,30 +2445,42 @@ function drawWalk(){
 }
 
 /* ---------- saved ---------- */
-let savedOpen="";const savedF={q:"",y:"",m:"",d:""};
+let savedOpen="";const savedF={q:"",y:"",m:"",d:"",k:""};
 const recLoc=()=>({lo:"lo-LA",th:"th-TH-u-ca-gregory",en:"en-GB"})[S.lang]||"en-GB";
 function fillSavedFilters(){const y=$("sY"),m=$("sM"),d=$("sD");if(!y)return;const loc=recLoc();
  const ys=[...new Set(S.rec.map(r=>new Date(r.at||0).getFullYear()))].sort((a,b)=>b-a);const sig=S.lang+"|"+ys.join(",");
  if(y.dataset.sig!==sig){y.dataset.sig=sig;y.innerHTML=`<option value="">${esc(t("sAllY"))}</option>`+ys.map(v=>`<option value="${v}">${v}</option>`).join("");
   m.innerHTML=`<option value="">${esc(t("sAllM"))}</option>`+Array.from({length:12},(_,i)=>`<option value="${i}">${esc(new Date(2026,i,15).toLocaleDateString(loc,{month:"long"}))}</option>`).join("");
   d.innerHTML=`<option value="">${esc(t("sAllD"))}</option>`+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}
+ {const ks=$("sK");if(ks){const h=SK.map(v=>`<option value="${v}">${esc(t(SKL[v]))}</option>`).join("");if(ks.dataset.h!==h){ks.innerHTML=h;ks.dataset.h=h}ks.value=savedF.k||""}}
  y.value=savedF.y;m.value=savedF.m;d.value=savedF.d;if($("sQ")!==document.activeElement)$("sQ").value=savedF.q}
 const recDate=(r,loc)=>{const d=new Date(r.at||0);return d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"})};
 function recText(r){if(r.msg&&r.msg.trim())return r.msg;const L=r.land||{};return[(r.code?r.code+" ":"")+(r.name||""),[L.vill,L.dist,L.prov].filter(Boolean).join(", "),r.area>0?fmt(r.area,2)+" "+t("m2")+" · "+thaiUnits(r.area):"",r.total&&CUR[r.cur]?fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur):""].filter(Boolean).join("\n")}
-function renderSaved(){
- const el=$("savedList");fillSavedFilters();if(!S.rec.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
- const F=savedF,q=F.q.trim().toLowerCase(),loc=recLoc(),gs=!!gsUrl();
- const rows=S.rec.map((r,i)=>i).sort((a,b)=>(S.rec[b].at||0)-(S.rec[a].at||0)).filter(i=>{const r=S.rec[i],d=new Date(r.at||0);
-  if(F.y!==""&&d.getFullYear()!==+F.y)return false;if(F.m!==""&&d.getMonth()!==+F.m)return false;if(F.d!==""&&d.getDate()!==+F.d)return false;
-  if(q){const p2=x=>String(x).padStart(2,"0"),dd=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear(),L=r.land||{};const hay=[r.code,r.name,r.place,L.vill,L.dist,L.prov,dd,d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),recDate(r,loc),r.msg].join(" ").toLowerCase();if(!hay.includes(q))return false}return true});
- if(!rows.length){el.innerHTML=`<div class="empty">${esc(t("sNone"))}</div>`;return}
- const gk=i=>{const d=new Date(S.rec[i].at||0);return d.getFullYear()+"-"+d.getMonth()};let h="",last="";
- rows.forEach(i=>{const r=S.rec[i],d=new Date(r.at||0),k=gk(i);
-  if(k!==last){last=k;h+=`<div class="sgrp"><b>${esc(d.toLocaleDateString(loc,{month:"long",year:"numeric"}))}</b><span>${esc(fill(t("sCount"),{n:rows.filter(j=>gk(j)===k).length}))}</span></div>`}
+function recItemHTML(i,loc,gs){const r=S.rec[i],cs=custsFor(r);
   const op=savedOpen===r.id,L=r.land||{},tot=r.total&&CUR[r.cur]?fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur):"",loc3=[L.vill,L.dist,L.prov].filter(Boolean).join(", ");
-  h+=`<div class="item"><button class="ihead" data-act="tog" data-i="${i}"><span class="ttl">${r.code?`<span class="rcode">${esc(r.code)}</span>`:""}${esc(r.name)}</span><span class="sub">${esc(recDate(r,loc))} · ${fmt(r.area,2)} ${esc(t("m2"))}${tot?" · "+esc(tot):""}${r.gps||(r.land&&r.land.map)?" · 📍":""}${r.dev?" · 📱"+esc(r.dev):""}${gs?(r.sy===r.u?" · ☁️":" · ⏳"):""}</span><span class="chev">${op?"▲":"▼"}</span></button>`+
-   (op?`<div class="idet"><dl><dt>${esc(t("sWhen"))}</dt><dd>${esc(recDate(r,loc))}</dd>${loc3?`<dt>${esc(t("sWhere"))}</dt><dd>${esc(loc3)}</dd>`:""}<dt>${esc(t("sArea"))}</dt><dd>${fmt(r.area,2)} ${esc(t("m2"))}${r.area>0?" · "+esc(thaiUnits(r.area)):""}</dd>${tot?`<dt>${esc(t("totalPrice"))}</dt><dd>${esc(tot)}</dd>`:""}</dl><pre class="imsg">${esc(recText(r))}</pre>
-   <div class="acts"><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="pdf" data-i="${i}">${esc(t("pdfBtn"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`:"")+`</div>`});
+  return`<div class="item"><button class="ihead" data-act="tog" data-i="${i}"><span class="ttl"><span class="ktag">${esc(t("tgPlot"))}</span>${r.code?`<span class="rcode">${esc(r.code)}</span>`:""}${esc(r.name)}${stBadge(r.st)}</span><span class="sub">${esc(recDate(r,loc))} · ${fmt(r.area,2)} ${esc(t("m2"))}${tot?" · "+esc(tot):""}${r.gps||(r.land&&r.land.map)?" · 📍":""}${r.dev?" · 📱"+esc(r.dev):""}${gs?(r.sy===r.u?" · ☁️":" · ⏳"):""}${cs.length?" · 👥 "+cs.length:""}</span><span class="chev">${op?"▲":"▼"}</span></button>`+
+   (op?`<div class="idet">${stSeg("rec",r.id,r.st)}${cs.length?`<div class="pcust"><b>${esc(t("custOfPlot"))}</b>${cs.map(c=>`<div>${esc(c.code)} ${esc(c.name||"—")} · ${esc(csLabel(c.st||"int"))}${c.phone?" · "+esc(c.phone):""}</div>`).join("")}</div>`:""}<dl><dt>${esc(t("sWhen"))}</dt><dd>${esc(recDate(r,loc))}</dd>${loc3?`<dt>${esc(t("sWhere"))}</dt><dd>${esc(loc3)}</dd>`:""}<dt>${esc(t("sArea"))}</dt><dd>${fmt(r.area,2)} ${esc(t("m2"))}${r.area>0?" · "+esc(thaiUnits(r.area)):""}</dd>${tot?`<dt>${esc(t("totalPrice"))}</dt><dd>${esc(tot)}</dd>`:""}</dl><pre class="imsg">${esc(recText(r))}</pre>
+   <div class="acts"><button data-act="copy" data-i="${i}">${esc(t("copy"))}</button><button data-act="open" data-i="${i}">${esc(t("open"))}</button><button data-act="pdf" data-i="${i}">${esc(t("pdfBtn"))}</button>${r.gps?`<button data-act="nav" data-i="${i}">${esc(t("nav"))}</button>`:""}<button class="del" data-act="del" data-i="${i}">${esc(t("del"))}</button></div></div>`:"")+`</div>`}
+const SK=["","plot","free","res","sold","chk","cust","call"],SKL={"":"kAll",plot:"kPlot",free:"kFree",res:"kRes",sold:"kSold",chk:"kChk",cust:"kCust",call:"kCall"};
+function savedEntries(){const F=savedF,k=F.k||"",q=F.q.trim().toLowerCase(),loc=recLoc(),out=[];
+ const dOk=at=>{const d=new Date(at||0);if(F.y!==""&&d.getFullYear()!==+F.y)return false;if(F.m!==""&&d.getMonth()!==+F.m)return false;if(F.d!==""&&d.getDate()!==+F.d)return false;return true};
+ const dq=at=>{const d=new Date(at||0),p2=x=>String(x).padStart(2,"0");return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
+ if(!k||k==="plot"||k==="free"||k==="res"||k==="sold")S.rec.forEach((r,i)=>{const st=r.st||"";if(k==="free"&&st)return;if(k==="res"&&st!=="res")return;if(k==="sold"&&st!=="sold")return;if(!dOk(r.at))return;
+  if(q){const L=r.land||{};const hay=[r.code,r.name,r.place,L.vill,L.dist,L.prov,dq(r.at),recDate(r,loc),r.msg,st?t(st==="sold"?"stSold":"stRes"):t("stFree")].join(" ").toLowerCase();if(!hay.includes(q))return}
+  out.push({at:r.at||0,k:"rec",i})});
+ if(!k||k==="chk")S.chks.forEach(r=>{if(!dOk(r.at))return;if(q){const hay=[r.owner,r.deedNo,r.phone,r.vill,r.dist,r.prov,r.note,dq(r.at),r.st?t(r.st==="sold"?"stSold":"stRes"):""].join(" ").toLowerCase();if(!hay.includes(q))return}out.push({at:r.at||0,k:"chk",r})});
+ if(!k||k==="cust"||k==="call")S.custs.forEach(r=>{const at=r.at||Date.parse(r.date)||0;if(k==="call"&&!dueOf(r))return;if(!dOk(at))return;if(q&&!custMatch(r,q))return;out.push({at,k:"cust",r})});
+ if(k==="call")out.sort((a,b)=>String(a.r.next).localeCompare(String(b.r.next)));else out.sort((a,b)=>b.at-a.at);return out}
+function renderSaved(){
+ const el=$("savedList");fillSavedFilters();const loc=recLoc(),gs=!!gsUrl(),k=savedF.k||"";
+ {const due=S.custs.filter(dueOf).length,dv=$("sDue");if(dv)dv.innerHTML=due&&k!=="call"?`<button class="btn alt sm" data-sk="call" style="margin-top:8px;color:#b45309">📞 ${esc(fill(t("dueN"),{n:due}))}</button>`:""}
+ {const cb=$("custCopyAll");if(cb)cb.classList.toggle("hide",!(S.custs.length&&(k==="cust"||k==="call")))}
+ if(!S.rec.length&&!S.chks.length&&!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
+ const rows=savedEntries();
+ if(!rows.length){el.innerHTML=`<div class="empty">${esc(t("sNone"))}</div>`;return}
+ const gk=a=>{const d=new Date(a.at||0);return d.getFullYear()+"-"+d.getMonth()};let h="",last="";
+ rows.forEach(a=>{if(k!=="call"){const kk=gk(a);if(kk!==last){last=kk;const d=new Date(a.at||0);h+=`<div class="sgrp"><b>${esc(d.toLocaleDateString(loc,{month:"long",year:"numeric"}))}</b><span>${esc(fill(t("sCount"),{n:rows.filter(j=>gk(j)===kk).length}))}</span></div>`}}
+  h+=a.k==="rec"?recItemHTML(a.i,loc,gs):a.k==="chk"?chkItemHTML(a.r):custItemHTML(a.r)});
  el.innerHTML=h}
 
 
@@ -2655,6 +2696,8 @@ document.addEventListener("click",e=>{
  if(seg==="flyDur"){S.fly.dur=b.dataset.v;render();return}
  if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
  if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
+ if(b.dataset.sk!=null){savedF.k=b.dataset.sk;renderSaved();return}
+ if(b.dataset.st){const v=b.dataset.v||"",key=b.dataset.key;if(b.dataset.st==="rec"){const r=S.rec.find(x=>x.id===key);if(r){r.st=v;r.u=Date.now()}}else{const r=S.chks.find(x=>x.id===key);if(r)r.st=v}save();render();if(b.dataset.st==="rec"&&gsUrl())gsSync(false);return}
  const ka=b.dataset.kact;
  if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
   if(ka==="ctr"){ctrPdf(r,true);return}
@@ -2669,7 +2712,7 @@ document.addEventListener("click",e=>{
   if(ca==="call")custCall(r);
   if(ca==="wa")custWa(r);
   if(ca==="copy")copyText(waText(r));
-  if(ca==="edit"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||""};if(r.cc)S.cfg.cc=r.cc;
+  if(ca==="edit"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
    if(r.price>0){if(r.cur!==S.cur)S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}
    S.view="pay";syncInputs();render();scrollTop()}
   if(ca==="del")ask(fill(t("custAskDel"),{c:r.code}),()=>{S.custs=S.custs.filter(x=>x.code!==r.code);if(S.custEdit===r.code)S.custEdit=null;render()});
@@ -2761,10 +2804,10 @@ document.addEventListener("click",e=>{
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
   case"updGo":doUpdate();break;
   case"updCheck":checkUpdate(true);break;
-  case"custCancel":try{document.activeElement.blur()}catch(e){}S.custEdit=null;S.cust={name:"",phone:"",plot:"",note:""};syncInputs();render();break;
+  case"custCancel":try{document.activeElement.blur()}catch(e){}S.custEdit=null;S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};syncInputs();render();break;
   case"custCall":custCall(draftCust());break;
   case"custWa":custWa(draftCust());break;
-  case"custGo":S.view="saved";syncInputs();render();scrollTop();break;
+  case"custGo":S.view="saved";savedF.k="cust";syncInputs();render();scrollTop();break;
   case"custCopyAll":copyText(custTable());break;
   case"installBtn":if(deferred){deferred.prompt();deferred=null}else{openSheet("helpSheet")}break;
  }
@@ -2782,7 +2825,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.15-2";
+const APP_VER="2026.12.15-3";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -2798,7 +2841,7 @@ document.addEventListener("click",e=>{if(S.editMode)return;const tg=e.target;if(
  if(tg.closest("#placeDef")){S.cfg.place="";save();closeSheets();syncInputs();render();return}
  if(tg.closest(".hero p")){e.preventDefault();openPlace()}});
 applyLang();syncInputs();render();
-;(function(){const q=$("sQ");if(q)q.addEventListener("input",()=>{savedF.q=q.value;renderSaved()});[["sY","y"],["sM","m"],["sD","d"]].forEach(([id,k])=>{const e=$(id);if(e)e.addEventListener("change",()=>{savedF[k]=e.value;renderSaved()})});
+;(function(){const q=$("sQ");if(q)q.addEventListener("input",()=>{savedF.q=q.value;renderSaved()});[["sY","y"],["sM","m"],["sD","d"],["sK","k"]].forEach(([id,k])=>{const e=$(id);if(e)e.addEventListener("change",()=>{savedF[k]=e.value;renderSaved()})});
  function addClr(){qa(".fld input,.fld textarea").forEach(el=>{if(/^(checkbox|radio|file|hidden|range|color)$/.test(el.type)||el.readOnly||el.disabled)return;const nx=el.nextElementSibling;if(nx&&nx.classList.contains("clr"))return;if(!el.getAttribute("placeholder"))el.setAttribute("placeholder"," ");const b=document.createElement("button");b.type="button";b.className="clr";b.tabIndex=-1;b.setAttribute("aria-label",t("clearIn"));b.innerHTML="&times;";el.after(b)})}
  let tm=0;try{new MutationObserver(()=>{if(tm)return;tm=setTimeout(()=>{tm=0;addClr()},0)}).observe(document.body,{childList:true,subtree:true})}catch(e){}addClr();window.__addClr=addClr;
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.clr");if(!b)return;e.preventDefault();e.stopPropagation();const el=b.previousElementSibling;if(!el)return;el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));try{el.focus()}catch(_){}},true)})();
