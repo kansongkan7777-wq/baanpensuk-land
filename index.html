@@ -1629,6 +1629,11 @@ function deedInfo(){const P=S.deed.pts,sd=deedSides(),mode=deedCal(),sc=pScale()
  else{const Ad=num(S.deed.darea);if(Ad>0&&areaPx>0)k=Math.sqrt(Ad/areaPx)}
  return{mode,k,cmpx:k>0&&sc>0?k*100/sc:0,sc,spread,nk,sides:sd,areaPx,area:areaPx*k*k,per:sd.reduce((a,s)=>a+s.px,0)*k}}
 function dScale(){const bw=Math.max(200,($("dBox").clientWidth||340)-2);return deedImg?bw/deedImg.naturalWidth*(S.deed.zoom||1):1}
+function txtO(g,tx,x,y,u){g.save();g.lineJoin="round";g.lineWidth=4*u;g.strokeStyle="rgba(0,0,0,.78)";g.strokeText(tx,x,y);g.fillStyle="#fff";g.fillText(tx,x,y);g.restore()}
+function deedSideLbl(g,P,info,u){if(P.length<2)return;let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;g.font="bold "+Math.round(13*u)+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
+ info.sides.forEach(sd=>{const a=P[sd.i],b=P[(sd.i+1)%P.length];if(!a||!b)return;const L=num(S.deed.len[sd.i]),v=L>0?L:(info.k>0?sd.px*info.k:0);if(!(v>0))return;
+  const tx=fmt(v,v<100?1:0)+" "+t("m");let mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(P.length>=3){const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1;mx+=dx/dl*16*u;my+=dy/dl*16*u}
+  txtO(g,tx,mx,my+.5*u,u)})}
 function drawDeed(){const cv=$("dCan");if(!deedImg||!cv)return;const ds=dScale(),W=Math.round(deedImg.naturalWidth*ds),H=Math.round(deedImg.naturalHeight*ds);
  let dpr=window.devicePixelRatio||1;dpr=Math.max(1,Math.min(dpr,4096/W,4096/H));cv.style.width=W+"px";cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  const g=cv.getContext&&cv.getContext("2d");if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.drawImage(deedImg,0,0,W,H);
@@ -1637,7 +1642,8 @@ function drawDeed(){const cv=$("dCan");if(!deedImg||!cv)return;const ds=dScale()
  if(P.length>=2){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(P.length>=3)g.closePath();g.lineWidth=3;g.strokeStyle="#e11d48";g.stroke()}
  g.font="bold 13px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
 
- if(P.length>=3&&info.k>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold 17px system-ui,sans-serif";const w=g.measureText(l1).width+20;g.fillStyle="rgba(11,94,69,.93)";g.fillRect(cx-w/2,cy-16,w,32);g.fillStyle="#fff";g.fillText(l1,cx,cy+.5)}
+ deedSideLbl(g,P,info,1);
+ if(P.length>=3&&info.k>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold 17px system-ui,sans-serif";txtO(g,l1,cx,cy+.5,1)}
  const R=(S.deed.r||[]).map(p=>[p[0]*ds,p[1]*ds]);if(info.mode==="ruler"&&R.length){g.lineWidth=4;g.strokeStyle="#f59e0b";if(R.length===2){g.beginPath();g.moveTo(R[0][0],R[0][1]);g.lineTo(R[1][0],R[1][1]);g.stroke();const c=num(S.deed.rcm),tx=c>0?fmt(c,2)+" "+t("cm"):"? "+t("cm"),mx=(R[0][0]+R[1][0])/2,my=(R[0][1]+R[1][1])/2-18,w=g.measureText(tx).width+12;g.fillStyle="#f59e0b";g.fillRect(mx-w/2,my-11,w,22);g.fillStyle="#fff";g.fillText(tx,mx,my)}
   R.forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]-14);g.lineTo(p[0],p[1]+14);g.moveTo(p[0]-7,p[1]);g.lineTo(p[0]+7,p[1]);g.lineWidth=3;g.strokeStyle="#f59e0b";g.stroke()})}
  P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],i===dSel?15:12,0,7);g.fillStyle=i===dSel?"#2563eb":i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold 13px system-ui,sans-serif";g.fillText(String(i+1),p[0],p[1]+.5)})}
@@ -1645,8 +1651,8 @@ function deedExport(){if(!deedImg||S.deed.pts.length<3)return;const nw=deedImg.n
  const sc=Math.min(1,2400/Math.max(nw,nh)),W=Math.round(nw*sc),H=Math.round(nh*sc),u=Math.max(1,Math.max(W,H)/900);const cv=document.createElement("canvas");cv.width=W;cv.height=H;
  let g;try{g=cv.getContext("2d")}catch(e){return}if(!g)return;g.drawImage(deedImg,0,0,W,H);const P=S.deed.pts.map(p=>[p[0]*sc,p[1]*sc]),info=deedInfo();
  g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle="rgba(46,160,67,.25)";g.fill();g.lineWidth=3*u;g.strokeStyle="#e11d48";g.stroke();
- g.textAlign="center";g.textBaseline="middle";
- if(info.k>0&&info.area>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold "+Math.round(17*u)+"px system-ui,sans-serif";const w=g.measureText(l1).width+20*u;g.fillStyle="rgba(11,94,69,.93)";g.fillRect(cx-w/2,cy-16*u,w,32*u);g.fillStyle="#fff";g.fillText(l1,cx,cy+.5*u)}
+ deedSideLbl(g,P,info,u);g.textAlign="center";g.textBaseline="middle";
+ if(info.k>0&&info.area>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold "+Math.round(17*u)+"px system-ui,sans-serif";txtO(g,l1,cx,cy+.5*u,u)}
  P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],12*u,0,7);g.fillStyle=i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=2*u;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold "+Math.round(13*u)+"px system-ui,sans-serif";g.fillText(String(i+1),p[0],p[1]+.5*u)});
  let d;try{d=cv.toDataURL("image/jpeg",.9)}catch(e){return}const nm=(S.cfg.brand||"baanpensuk").replace(/[^\w฀-໿-]+/g,"-")+"-"+(info.area>0?fmt(info.area,0).replace(/,/g,"")+"m2-":"")+new Date().toISOString().slice(0,10)+".jpg";
  toGallery(new Blob([b64bytes(d)],{type:"image/jpeg"}),nm)}
@@ -1740,7 +1746,7 @@ const sideTag=(i,n)=>`${i+1}–${(i+1)%n+1}`;
 function renderPlot(){if(!$("plotMSeg"))return;const m=plotM();qa("#plotMSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===m));
  $("walkCard").classList.toggle("hide",m!=="walk");$("pScaleCard").classList.add("hide");$("deedCard").classList.toggle("hide",m!=="photo");$("pSidesCard").classList.toggle("hide",m!=="paper");$("pKindBox").classList.toggle("hide",m!=="paper");
  const r=plotNow(),o=$("pAreaOut");
- o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
+ o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length&&m!=="photo"?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
  if($("pUse"))$("pUse").disabled=!(r.area>0&&r.xy);
  {const sig=r.area>0&&r.xy?r.src+":"+fmt(r.area,2)+":"+r.xy.length:"";if(S.mSig===undefined)S.mSig=sig;else if(sig&&sig!==S.mSig&&S.view==="loc"){S.mSig=sig;try{plotApply(r);syncInputs();if(typeof save==="function")save()}catch(e){}setTimeout(()=>{try{render()}catch(e){}},0)}}
  if(S.view==="loc")(window.requestAnimationFrame||setTimeout)(()=>drawPaper(r))}
@@ -2776,7 +2782,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.15-1";
+const APP_VER="2026.12.15-2";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
