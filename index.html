@@ -188,6 +188,7 @@ label.btn{cursor:pointer}
 .fld textarea{width:100%;border:0;background:none;font:inherit;font-size:17px;min-height:64px;resize:vertical;padding:10px 0;color:inherit;outline:none}
 .wstep{background:#fff7e0;border:1px solid #f0d28a;color:#6b4a00;border-radius:14px;padding:10px 12px;font-weight:700;font-size:16px;line-height:1.4}
 .wstep b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#e2a92b;color:#fff;margin-right:6px}
+.dnudge{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.dnudge canvas{width:132px;height:132px;border-radius:50%;border:2px solid var(--line);background:#222;flex:none}.dpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px}.dpad button{border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;color:inherit}.dpad .ok{font-size:14px;font-weight:700;background:#0e244a;color:#fff}.dnudge p{margin:0 0 6px;font-size:13px;color:var(--mut)}
 .wbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}.wbar .chip.on{background:var(--g);color:#fff;border-color:var(--g)}
 .wmap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#eef3ea;perspective:800px;height:320px}
 .wmap canvas{width:100%;height:100%;display:block;transition:transform .4s;transform-origin:50% 90%}
@@ -432,8 +433,9 @@ body.viewer .own{display:none!important}
       <p class="hint hide" id="dcSideBox"></p>
       <div class="dsn"><b>3</b><span data-t="dTapT"></span></div>
       <div class="wstep" id="dStep"></div>
-      <div class="wbar"><span class="chip" id="dZoomTxt"></span><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button></div>
+      <div class="wbar"><span class="chip" id="dZoomTxt"></span><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button><button class="chip" id="dSnapB"></button></div>
       <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
+      <div class="dnudge hide" id="dNudge"><canvas id="dLoupe" width="264" height="264"></canvas><div><p id="dNudgeT"></p><div class="dpad"><span></span><button data-dn="0,-1">▲</button><span></span><button data-dn="-1,0">◀</button><button class="ok" id="dNdone"></button><button data-dn="1,0">▶</button><span></span><button data-dn="0,1">▼</button><span></span></div></div></div>
       <ul class="dsides hide" id="dSides"></ul>
       <div class="conv" id="dCheck"></div>
       <button class="btn alt sm hide" id="dSave"><span data-t="dSave"></span></button>
@@ -1153,7 +1155,7 @@ deedS0:["ແຕະມຸມທຳອິດຂອງດິນໃນຮູບ (ຊ
 deedSN:["ແຕະມຸມຕໍ່ໄປ (ມີ {n} ມຸມແລ້ວ). ແຕະຈຸດເພື່ອເລືອກ ແລ້ວແຕະບ່ອນໃໝ່ເພື່ອຍ້າຍ.","แตะมุมถัดไป (มี {n} มุมแล้ว) แตะจุดเพื่อเลือก แล้วแตะที่ใหม่เพื่อย้าย","Tap the next corner ({n} so far). Tap a point to select it, then tap elsewhere to move it."],
 deedSLen:["ໃສ່ຄວາມຍາວຈິງຢ່າງໜ້ອຍ 1 ດ້ານ (ຕາມໃບຕາດິນ) ຂ້າງລຸ່ມ","ใส่ความยาวจริงอย่างน้อย 1 ด้าน (ตามโฉนด) ด้านล่าง","Enter the real length of at least one side (from the deed) below"],
 deedSDone:["✓ ໄດ້ເນື້ອທີ່ແລ້ວ. ໃສ່ຄວາມຍາວດ້ານອື່ນຕື່ມເພື່ອກວດຄວາມແມ່ນ.","✓ ได้พื้นที่แล้ว ใส่ความยาวด้านอื่นเพิ่มเพื่อเช็กความแม่น","✓ Area found. Add more side lengths to check accuracy."],
-deedSel:["ເລືອກມຸມ {n} ແລ້ວ: ແຕະບ່ອນໃໝ່ເພື່ອຍ້າຍ ຫຼື ແຕະມຸມເດີມເພື່ອຍົກເລີກ","เลือกมุม {n} แล้ว แตะที่ใหม่เพื่อย้าย หรือแตะมุมเดิมเพื่อยกเลิก","Corner {n} selected: tap a new spot to move it, or tap it again to cancel"],
+deedSel:["ເລືອກມຸມ {n} ແລ້ວ: ແຕະບ່ອນໃໝ່ເພື່ອຍ້າຍ ຫຼື ໃຊ້ລູກສອນຂ້າງລຸ່ມຂະຫຍັບເທື່ອລະໜ້ອຍ","เลือกมุม {n} แล้ว แตะที่ใหม่เพื่อย้าย หรือใช้ลูกศรด้านล่างขยับทีละนิด","Corner {n} selected: tap a new spot to move it, or use the arrows below to nudge it"],
 deedSide:["ດ້ານ {a}–{b}","ด้าน {a}–{b}","Side {a}–{b}"],
 deedReal:["ຄວາມຍາວຈິງ","ความยาวจริง","Real length"],
 deedEst:["ຈາກຮູບ ≈ {l} ມ.","จากรูป ≈ {l} ม.","From photo ≈ {l} m"],
@@ -1198,7 +1200,7 @@ dueN:["ມີລູກຄ້າຕ້ອງໂທຫາ {n} ຄົນ","มี�
 kAll:["ສະແດງທັງໝົດ","แสดงทั้งหมด","Show all"],kPlot:["ທີ່ດິນທີ່ບັນທຶກ","ที่ดินที่บันทึก","Saved plots"],kFree:["ທີ່ດິນທີ່ຍັງຫວ່າງ","ที่ดินที่ยังว่าง","Available plots"],kRes:["ທີ່ດິນທີ່ຈອງແລ້ວ","ที่ดินที่จองแล้ว","Reserved plots"],kSold:["ທີ່ດິນທີ່ຂາຍແລ້ວ","ที่ดินที่ขายแล้ว","Sold plots"],kChk:["ຊັບທີ່ກວດແລ້ວ","ทรัพย์ที่ตรวจแล้ว","Checked properties"],kCust:["ລູກຄ້າ","ลูกค้า","Customers"],kCall:["ລູກຄ້າທີ່ຕ້ອງໂທ","ลูกค้าที่ต้องโทร","Customers to call"],
 tgPlot:["ທີ່ດິນ","ที่ดิน","Plot"],tgChk:["ກວດຊັບ","ตรวจทรัพย์","Check"],tgCust:["ລູກຄ້າ","ลูกค้า","Customer"],
 custOfPlot:["ລູກຄ້າທີ່ສົນໃຈແປງນີ້","ลูกค้าที่สนใจแปลงนี้","Customers for this plot"],custPlotPh:["ລະຫັດ ຫຼື ຊື່ແປງ ເຊັ່ນ 001","รหัสหรือชื่อแปลง เช่น 001","Plot code or name, e.g. 001"],
-more:["ເພີ່ມເຕີມ","เพิ่มเติม","More"],
+more:["ເພີ່ມເຕີມ","เพิ่มเติม","More"],dSnapOn:["🎯 ຈັບມຸມເສັ້ນ: ເປີດ","🎯 จับมุมเส้น: เปิด","🎯 Snap to corner: on"],dSnapOff:["🎯 ຈັບມຸມເສັ້ນ: ປິດ","🎯 จับมุมเส้น: ปิด","🎯 Snap to corner: off"],dNudgeT:["ຂະຫຍັບມຸມ {n} ເທື່ອລະໜ້ອຍ: ກົດລູກສອນ ໃຫ້ກາກະບາດຢູ່ກາງເສັ້ນມຸມ","ขยับมุม {n} ทีละนิด: กดลูกศรให้กากบาทอยู่ตรงมุมเส้นพอดี","Nudge corner {n}: use the arrows until the cross sits on the corner"],dNdone:["✓ ແລ້ວ","✓ เสร็จ","✓ Done"],
 custEditBtn:["ແກ້ໄຂ","แก้ไข","Edit"],
 custAskDel:["ລຶບລູກຄ້າ {c} ບໍ?","ลบลูกค้า {c} ไหม","Delete customer {c}?"],
 call:["ໂທ","โทร","Call"],
@@ -1678,7 +1680,7 @@ function deedExport(){if(!deedImg||S.deed.pts.length<3)return;const nw=deedImg.n
  toGallery(new Blob([b64bytes(d)],{type:"image/jpeg"}),nm)}
 function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList.toggle("hide",!(has&&S.deed.pts.length>=3));$("deedWork").classList.toggle("hide",!has);$("deedPickTxt").textContent=t(has?"deedPick2":"deedPick").replace(/^📷 /,"");
  if(!has)return;const n=S.deed.pts.length,info=deedInfo(),mode=info.mode;
- $("dZoomTxt").textContent=Math.round((S.deed.zoom||1)*100)+"%";
+ $("dZoomTxt").textContent=Math.round((S.deed.zoom||1)*100)+"%";{const sb=$("dSnapB");if(sb){sb.textContent=t(S.deed.snap===false?"dSnapOff":"dSnapOn");sb.classList.toggle("on",S.deed.snap!==false)}}deedLoupe();
  qa("#dCal button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
  const doc=num(S.deed.darea),rOn=(S.deed.r||[]).length===2;$("dcRulerBox").classList.toggle("hide",doc>0&&!rOn&&!dRPick);
  $("dScaleLink").textContent=t(doc>0?"dRulerOpt":"dRulerAlt");$("dRuler").classList.toggle("on",dRPick);$("dRulerTxt").textContent=t(dRPick?"dRulerOn":"dRulerBtn");
@@ -1694,8 +1696,29 @@ function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList
  if(S.view==="loc"&&plotM()==="photo")(window.requestAnimationFrame||setTimeout)(drawDeed)}
 const renderDeed0=renderDeed;renderDeed=function(f){renderDeed0(f);if(S.view==="loc"&&plotM()==="photo"){renderPlot();renderMeasBox()}};
 let dAutoSig="";function deedAuto(){if(plotM()!=="photo")return;const r=plotNow();if(!(r.area>0)||!r.xy)return;const g=JSON.stringify(r.xy.map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]));if(g===dAutoSig)return;dAutoSig=g;plotApply(r);syncInputs();render();save()}
+let dPix=null;
+function deedGray(){if(!deedImg)return null;if(dPix&&dPix.im===deedImg)return dPix;const w=deedImg.naturalWidth||deedImg.width,h=deedImg.naturalHeight||deedImg.height;if(!w||!h)return null;
+ try{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");if(!g)return null;g.drawImage(deedImg,0,0,w,h);const d=g.getImageData(0,0,w,h).data,G=new Float32Array(w*h);for(let i=0,j=0;i<G.length;i++,j+=4)G[i]=.299*d[j]+.587*d[j+1]+.114*d[j+2];dPix={im:deedImg,w,h,G};return dPix}catch(e){return null}}
+/* move a tapped point onto the nearest sharp corner of a drawn line (Shi-Tomasi corner strength) */
+function deedSnap(x,y){if(S.deed.snap===false)return[x,y];const P=deedGray();if(!P)return[x,y];const{w,h,G}=P,R=Math.round(Math.max(6,Math.min(30,10/dScale()))),W=2,M=R+W+1;
+ const x0=Math.round(x)-M,y0=Math.round(y)-M,n=2*M+1;if(x0<1||y0<1||x0+n>=w-1||y0+n>=h-1)return[x,y];
+ const xx=new Float32Array(n*n),yy=new Float32Array(n*n),xy=new Float32Array(n*n);
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=(y0+j)*w+x0+i,gx=G[k+1]-G[k-1],gy=G[k+w]-G[k-w],q=j*n+i;xx[q]=gx*gx;yy[q]=gy*gy;xy[q]=gx*gy}
+ let best=null,bs=0,bl=0;const L=new Float32Array(n*n);
+ for(let j=W;j<n-W;j++)for(let i=W;i<n-W;i++){let a=0,b=0,c=0;
+  for(let v=-W;v<=W;v++)for(let u=-W;u<=W;u++){const q=(j+v)*n+i+u;a+=xx[q];b+=yy[q];c+=xy[q]}
+  const tr=a+b,l=(tr-Math.sqrt(Math.max(0,(a-b)*(a-b)+4*c*c)))/2;L[j*n+i]=l;const dd=Math.hypot(x0+i-x,y0+j-y);if(dd>R)continue;const sc=l*(1-.5*(dd/R)*(dd/R));if(sc>bs){bs=sc;bl=l;best=[i,j]}}
+ /* pixel centre: +0.5 */
+ return best&&bl>=8000?[x0+best[0]+.5,y0+best[1]+.5]:[x,y]}
+function deedLoupe(){const box=$("dNudge");if(!box)return;const on=!!deedImg&&dSel>=0&&!!S.deed.pts[dSel];box.classList.toggle("hide",!on);if(!on)return;
+ $("dNudgeT").textContent=fill(t("dNudgeT"),{n:dSel+1});$("dNdone").textContent=t("dNdone");
+ const cv=$("dLoupe"),g=cv.getContext&&cv.getContext("2d");if(!g)return;const Z=cv.width,m=8,p=S.deed.pts[dSel],r=Z/2/m;g.fillStyle="#222";g.fillRect(0,0,Z,Z);g.imageSmoothingEnabled=false;
+ try{g.drawImage(deedImg,p[0]-r,p[1]-r,2*r,2*r,0,0,Z,Z)}catch(e){}
+ const P=S.deed.pts,T=q=>[(q[0]-p[0])*m+Z/2,(q[1]-p[1])*m+Z/2];if(P.length>=2){g.beginPath();P.forEach((q,i)=>{const z=T(q);i?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])});if(P.length>=3)g.closePath();g.lineWidth=2;g.strokeStyle="rgba(225,29,72,.75)";g.stroke()}
+ g.lineWidth=2;g.strokeStyle="#2563eb";g.beginPath();g.moveTo(Z/2,Z/2-26);g.lineTo(Z/2,Z/2-6);g.moveTo(Z/2,Z/2+6);g.lineTo(Z/2,Z/2+26);g.moveTo(Z/2-26,Z/2);g.lineTo(Z/2-6,Z/2);g.moveTo(Z/2+6,Z/2);g.lineTo(Z/2+26,Z/2);g.stroke()}
+function deedNudge(dx,dy){const p=S.deed.pts[dSel];if(!p)return;S.deed.pts[dSel]=[p[0]+dx,p[1]+dy];renderDeed(true);save();deedAuto()}
 function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();deedAuto();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
- if(best>=0){dSel=dSel===best?-1:best}else if(dSel>=0){P[dSel]=[x,y];dSel=-1}else P.push([x,y]);
+ if(best>=0){dSel=dSel===best?-1:best}else if(dSel>=0){P[dSel]=deedSnap(x,y);dSel=-1}else P.push(deedSnap(x,y));
  renderDeed(true);save();deedAuto()}
 function deedZoom(f){const b=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*f*100)/100));if(z===z0)return;const cx=(b.scrollLeft+b.clientWidth/2)/z0,cy=(b.scrollTop+b.clientHeight/2)/z0;S.deed.zoom=z;renderDeed(false);drawDeed();b.scrollLeft=cx*z-b.clientWidth/2;b.scrollTop=cy*z-b.clientHeight/2;save()}
 $("deedFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];deedFile(f);e.target.value=""});
@@ -2696,7 +2719,7 @@ document.addEventListener("click",e=>{
  if(seg==="flyDur"){S.fly.dur=b.dataset.v;render();return}
  if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
  if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
- if(b.dataset.sk!=null){savedF.k=b.dataset.sk;renderSaved();return}
+ if(b.dataset.dn!=null){const v=b.dataset.dn.split(",").map(Number);deedNudge(v[0],v[1]);return}if(b.dataset.sk!=null){savedF.k=b.dataset.sk;renderSaved();return}
  if(b.dataset.st){const v=b.dataset.v||"",key=b.dataset.key;if(b.dataset.st==="rec"){const r=S.rec.find(x=>x.id===key);if(r){r.st=v;r.u=Date.now()}}else{const r=S.chks.find(x=>x.id===key);if(r)r.st=v}save();render();if(b.dataset.st==="rec"&&gsUrl())gsSync(false);return}
  const ka=b.dataset.kact;
  if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
@@ -2799,6 +2822,8 @@ document.addEventListener("click",e=>{
   case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
+  case"dSnapB":S.deed.snap=S.deed.snap===false;renderDeed(true);save();break;
+  case"dNdone":dSel=-1;renderDeed(true);break;
   case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save();deedAuto()}break;
   case"dClear":ask(t("deedAsk"),()=>{S.deed.pts=[];S.deed.len={};S.deed.r=[];dSel=-1;dRPick=false;renderDeed(true);save()});break;
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
@@ -2825,7 +2850,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.15-3";
+const APP_VER="2026.12.18-1";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
