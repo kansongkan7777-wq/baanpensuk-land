@@ -271,6 +271,13 @@ body.viewer .own{display:none!important}
 .dhcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dhcc{background:#f7faf3;color:#14302a;border-radius:14px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:3px}
 .dhcc svg{width:100%;height:auto}.dhcp{color:#0b5e45;font-size:14px}
+.dhcur{width:100%;border:2.5px solid var(--g);background:#f7faf3;color:#14302a;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:16px}
+.dhcur svg{width:100%;height:170px}.dhcur .btn{margin-top:4px}
+.dhpop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:env(safe-area-inset-top) 0 0}
+.dhpw{background:var(--card);width:100%;max-width:760px;max-height:90vh;border-radius:22px 22px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.dhph{display:flex;align-items:center;gap:8px}.dhph b{font-size:20px}.dhph .hint{flex:1;margin:0!important}
+.dhx{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--soft);font-size:28px;line-height:1;color:var(--ink)}
+.dhpw .dhgal{max-height:none;overflow-y:auto;flex:1;grid-template-columns:repeat(2,minmax(0,1fr))!important}.dhpw .dhch{margin:6px 0}.dhpw .dhic{width:24px;height:24px}
 .dhsel{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font-size:16px;padding:0 10px}
 @media(max-width:420px){.dhtps{grid-template-columns:repeat(3,minmax(0,1fr))}.dhbig b{font-size:20px}}
 </style>
@@ -2898,7 +2905,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.21-1";
+const APP_VER="2026.12.21-2";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -2955,7 +2962,7 @@ dhQuote:["ໃບສະເໜີລາຄາກໍ່ສ້າງ (ປະມາ�
 dhNote:["ຮູບເປັນຮູບແຕ້ມຕົວຢ່າງ ລາຄາເປັນການປະມານ ອາດປ່ຽນຕາມວັດສະດຸ ແລະ ໜ້າງານຕົວຈິງ","ภาพเป็นภาพวาดตัวอย่าง ราคาเป็นการประมาณ อาจเปลี่ยนตามวัสดุและหน้างานจริง","Drawings are samples; prices are estimates and may change with materials and site"],
 dhBeds:["ຫ້ອງນອນ {b} · ຫ້ອງນ້ຳ {w}","ห้องนอน {b} · ห้องน้ำ {w}","{b} bed · {w} bath"],
 dhLand:["ດິນ {a} ຕາແມັດ · ເຮືອນໃຊ້ {c} · ເຫຼືອ {f}","ที่ดิน {a} ตร.ม. · บ้านใช้ที่ {c} · เหลือ {f}","Land {a} m² · house {c} · left {f}"],
-dhMk:["ກຳລັງເຮັດ PDF…","กำลังทำ PDF…","Making PDF…"],dhDesign:["ແບບ","แบบ","Design"]
+dhMk:["ກຳລັງເຮັດ PDF…","กำลังทำ PDF…","Making PDF…"],dhPick:["🏠 ເລືອກແບບເຮືອນ","🏠 เลือกแบบบ้าน","🏠 Choose a design"],dhClose:["ປິດ","ปิด","Close"],dhDesign:["ແບບ","แบบ","Design"]
 };
 Object.assign(K,DK);
 
@@ -3182,7 +3189,7 @@ function html(){const h=H(),A=compute(h,h.des),{dz,pl,st,d,m}=A,c=calc();cache.A
  const lv=h.lvl<0?(d.stilts?1:0):Math.min(h.lvl,d.levels-1);
  const tplB=Object.keys(TPL).map(k=>`<button type="button" class="dhtp${S.shape.tpl===k?" on":""}" data-dht="${k}">${tplIcon(k)}<span>${esc(t(TPLN[k]))}</span></button>`).join("")+(S.shape.tpl==="real"?`<button type="button" class="dhtp on" data-dht="real">${shapeIcon()}<span>${esc(t("dhDeed"))}</span></button>`:"");
  const desF=h.f||"";
- const gal=DES.filter(x=>!desF||x.st===desF).map(x=>{const g=compute(h,x.id);return`<button type="button" class="dhg${h.des===x.id?" on":""}" data-dhd="${x.id}">${view3D(g.pl,1)}<span>${esc(desName(x))}</span></button>`}).join("");
+ const gal=!h.pop?"":DES.filter(x=>!desF||x.st===desF).map(x=>{const g=compute(h,x.id);return`<button type="button" class="dhg${h.des===x.id?" on":""}" data-dhd="${x.id}">${view3D(g.pl,1)}<span>${esc(desName(x))}</span></button>`}).join("");
  const lvT=d.levels>1?`<div class="dhch">${Array.from({length:d.levels},(_,i)=>`<button type="button" class="${i===lv?"on":""}" data-dhl="${i}">${esc(lvName(d,i))}</button>`).join("")}</div>`:"";
  const fits=pl.fits?`<p class="dhok">${esc(fill(t("dhFit"),{a:fmt(st.free,1)}))}</p>`:`<p class="dhwarn">${esc(t("dhNoFit"))}</p>`;
  const edBar=h.edit?`<p class="hint">${esc(t("dhEdHint"))}</p><div class="dhit">${Object.keys(ITEMS).map(k=>`<button type="button" data-dhi="${k}" title="${esc(t("it_"+k))}">${ITEMS[k]}<small>${esc(t("it_"+k))}</small></button>`).join("")}</div>
@@ -3203,9 +3210,12 @@ function html(){const h=H(),A=compute(h,h.des),{dz,pl,st,d,m}=A,c=calc();cache.A
  <div class="card"><h2 class="dhh"><b>3</b>${esc(t("dhS3"))}</h2><div class="dhch big">${[1,2,3].map(n=>`<button type="button" class="${+h.fl===n?"on":""}" data-dhfl="${n}">${flIc(n)}<span>${esc(fill(t("dhFl"),{n}))}</span></button>`).join("")}</div></div>
  <div class="card"><h2 class="dhh"><b>4</b>${esc(t("dhS4"))}</h2><div class="dhch big">${Object.keys(SHK).map(k=>`<button type="button" class="${h.shape===k?"on":""}" data-dhsh="${k}">${shIc(k)}<span>${esc(t(SHK[k]))}</span></button>`).join("")}</div>
   ${h.shape==="row"?`<div class="g2">${fld("dhUN",t("dhUnits"),h.units,"")}</div>`:""}</div>
- <div class="card"><h2 class="dhh"><b>5</b>${esc(t("dhS5"))}</h2><p class="hint">${esc(t("dhS5h"))}</p>
+ <div class="card"><h2 class="dhh"><b>5</b>${esc(t("dhS5"))}</h2>
+  <button type="button" class="dhcur" id="dhPickB">${view3D(pl,1)}<span>${esc(desName(dz))}</span><b class="btn">${esc(t("dhPick"))}</b></button></div>
+ ${h.pop?`<div class="dhpop" id="dhPop"><div class="dhpw"><div class="dhph"><b>${esc(t("dhS5"))}</b><span class="hint">${esc(t("dhS5h"))}</span><button type="button" class="dhx" id="dhPopX" aria-label="${esc(t("dhClose"))}">×</button></div>
   <div class="dhch">${["","modern","minimal","lao","thai"].map(k=>`<button type="button" class="${desF===k?"on":""}" data-dhff="${k}">${esc(t(k?"st"+k[0].toUpperCase()+k.slice(1):"dhAll"))}</button>`).join("")}</div>
-  <div class="dhgal">${gal}</div></div>
+  <div class="dhch">${[1,2,3].map(n=>`<button type="button" class="${+h.fl===n?"on":""}" data-dhfl="${n}">${flIc(n)}${esc(fill(t("dhFl"),{n}))}</button>`).join("")}</div>
+  <div class="dhgal">${gal}</div></div></div>`:""}
  <div class="card"><h2 class="dhh"><b>6</b>${esc(t("dhS6"))}</h2><p class="dhdraw">${esc(t("dhDraw"))} · ${esc(desName(dz))}</p>${pl.fits?"":`<p class="dhwarn">${esc(t("dhNoFit"))}</p>`}
   <div class="dhpic">${view3D(pl,0)}</div>${lvT}<div class="dhplan${h.edit?" ed":""}" id="dhPlan">${planSVG(pl,lv,h.edit)}</div>
   <button type="button" class="btn ${h.edit?"":"alt"}" id="dhEditB">${esc(t(h.edit?"dhEditDone":"dhEdit"))}</button>${edBar}</div>
@@ -3286,13 +3296,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(ds.dhfl){h.fl=+ds.dhfl;h.lvl=-1;h.sel=null;save();draw();return}
  if(ds.dhsh){h.shape=ds.dhsh;if(h.shape==="row"){h.units=h.units||2;h.hw=String(4*num(h.units));if(num(h.hd)<12)h.hd="12";if(+h.fl<2)h.fl=2}h.lvl=-1;h.sel=null;save();draw();return}
  if(ds.dhff!=null){h.f=ds.dhff;save();draw();return}
- if(ds.dhd){h.des=ds.dhd;h.lvl=-1;save();draw();return}
+ if(ds.dhd){h.des=ds.dhd;h.lvl=-1;h.pop=false;save();draw();return}
  if(ds.dhl){h.lvl=+ds.dhl;h.sel=null;save();draw();return}
  if(ds.dhfb){h.flB=+ds.dhfb;save();draw();return}
  if(ds.dhi){const ed=edEnsure(),A=cache.A,mb=A.d.B.find(b=>b.main);ed.it.push({k:ds.dhi,x:mb.W/2,y:mb.D/2,lv:curLv()});h.sel={k:"i",i:ed.it.length-1};save();draw();return}
  if(ds.dhr){const ed=edEnsure(),lv=curLv(),A=cache.A,mb=A.d.B.find(b=>b.main);ed.lv[lv].push({t:ds.dhr,x0:mb.W/2-1.5,x1:mb.W/2+1.5,y0:mb.D/2-1.5,y1:mb.D/2+1.5});h.sel={k:"r",i:ed.lv[lv].length-1};save();draw();return}
  switch(b.id){
   case"dhEdShape":edOpen();break;
+  case"dhPickB":h.pop=true;draw();break;
+  case"dhPopX":h.pop=false;draw();break;
   case"dhEditB":h.edit=!h.edit;h.sel=null;if(h.edit)edEnsure();save();draw();break;
   case"dhDelB":{const ed=h.ed,s=h.sel;if(ed&&s){if(s.k==="r")ed.lv[curLv()].splice(s.i,1);else ed.it.splice(s.i,1);h.sel=null;save();draw()}break}
   case"dhResetB":ask(t("dhReset")+"?",()=>{h.ed=null;h.sel=null;if(h.edit)edEnsure();save();draw()});break;
@@ -3300,6 +3312,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   case"dhCopyB":{const A=cache.A;copyText(summary(h,A.dz,A.st,A.m,A.d));break}
   case"dhPdfB":makeQuote();break;
   case"dhCmpB":h.cmp=!h.cmp;save();draw();if(h.cmp)setTimeout(()=>{const c=document.querySelector(".dhcmp");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:"smooth"})},60);break}});
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="dhPop"){H().pop=false;draw()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H().pop){H().pop=false;draw()}});
+H().pop=false;
 window.__dh={compute,html,design,place,stats,view3D,planSVG,summary,DES,makeQuote,draw};
 try{applyLang()}catch(e){}
 if(S.view==="home")draw();
