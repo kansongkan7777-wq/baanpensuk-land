@@ -1723,13 +1723,33 @@ function drawDeed(){const cv=$("dCan");if(!deedImg||!cv)return;const ds=dScale()
  const R=(S.deed.r||[]).map(p=>[p[0]*ds,p[1]*ds]);if(info.mode==="ruler"&&R.length){g.lineWidth=4;g.strokeStyle="#f59e0b";if(R.length===2){g.beginPath();g.moveTo(R[0][0],R[0][1]);g.lineTo(R[1][0],R[1][1]);g.stroke();const c=num(S.deed.rcm),tx=c>0?fmt(c,2)+" "+t("cm"):"? "+t("cm"),mx=(R[0][0]+R[1][0])/2,my=(R[0][1]+R[1][1])/2-18,w=g.measureText(tx).width+12;g.fillStyle="#f59e0b";g.fillRect(mx-w/2,my-11,w,22);g.fillStyle="#fff";g.fillText(tx,mx,my)}
   R.forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]-14);g.lineTo(p[0],p[1]+14);g.moveTo(p[0]-7,p[1]);g.lineTo(p[0]+7,p[1]);g.lineWidth=3;g.strokeStyle="#f59e0b";g.stroke()})}
  P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],i===dSel?15:12,0,7);g.fillStyle=i===dSel?"#2563eb":i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold 13px system-ui,sans-serif";g.fillText(String(i+1),p[0],p[1]+.5)})}
+/* saved deed picture: each side's length in a solid box beside its side, moved out of the way of pins and other boxes, with a thin line back to the side */
+function deedExpLabels(g,P,info,u,W,H){const n=P.length;if(n<3)return[];let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=n;cy/=n;
+ const used=P.map(p=>({x:p[0]-11*u,y:p[1]-11*u,w:22*u,h:22*u})),hit=r=>r.x<2*u||r.y<2*u||r.x+r.w>W-2*u||r.y+r.h>H-2*u||used.some(q=>r.x<q.x+q.w+3*u&&q.x<r.x+r.w+3*u&&r.y<q.y+q.h+3*u&&q.y<r.y+r.h+3*u);
+ const fs=Math.round(14*u),bh=Math.round(24*u),out=[];g.font="bold "+fs+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
+ const place=(mx,my,nx,ny,tx,bw,L)=>{const D=[14,24,36,50,68,90,120,160,210].map(v=>v*u),T=[0,-.25,.25,-.42,.42];
+  for(const d of D)for(const f of T){const x=mx+nx*(d+bw/2*Math.abs(nx))-ny*f*L,y=my+ny*(d+bh/2*Math.abs(ny))+nx*f*L,r={x:x-bw/2,y:y-bh/2,w:bw,h:bh};if(!hit(r))return r}
+  for(let d=40*u;d<Math.max(W,H);d+=40*u)for(let a=0;a<24;a++){const x=mx+Math.cos(a*Math.PI/12)*d,y=my+Math.sin(a*Math.PI/12)*d,r={x:x-bw/2,y:y-bh/2,w:bw,h:bh};if(!hit(r))return r}
+  return{x:mx-bw/2,y:my-bh/2,w:bw,h:bh}};
+ const box=(r,bg,fg,tx)=>{g.save();g.beginPath();const rr=6*u;g.moveTo(r.x+rr,r.y);g.arcTo(r.x+r.w,r.y,r.x+r.w,r.y+r.h,rr);g.arcTo(r.x+r.w,r.y+r.h,r.x,r.y+r.h,rr);g.arcTo(r.x,r.y+r.h,r.x,r.y,rr);g.arcTo(r.x,r.y,r.x+r.w,r.y,rr);g.closePath();g.fillStyle=bg;g.fill();g.lineWidth=1.5*u;g.strokeStyle="#0e244a";g.stroke();g.fillStyle=fg;g.fillText(tx,r.x+r.w/2,r.y+r.h/2+.5*u);g.restore()};
+ info.sides.forEach(sd=>{const a=P[sd.i],b=P[(sd.i+1)%n];if(!a||!b)return;const Ls=num(S.deed.len[sd.i]),v=Ls>0?Ls:(info.k>0?sd.px*info.k:0);if(!(v>0))return;
+  const tx=sd.a+"–"+sd.b+"  "+fmt(v,v<100?1:0)+" "+t("m"),bw=Math.ceil(g.measureText(tx).width+14*u),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+  let nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}
+  const r=place(mx,my,nx,ny,tx,bw,L);used.push(r);out.push({tx,r,mx,my})});
+ out.forEach(o=>{const ex=Math.max(o.r.x,Math.min(o.mx,o.r.x+o.r.w)),ey=Math.max(o.r.y,Math.min(o.my,o.r.y+o.r.h));if(Math.hypot(ex-o.mx,ey-o.my)>6*u){g.beginPath();g.moveTo(o.mx,o.my);g.lineTo(ex,ey);g.lineWidth=1.5*u;g.strokeStyle="#0e244a";g.stroke()}
+  g.beginPath();g.arc(o.mx,o.my,2.5*u,0,7);g.fillStyle="#0e244a";g.fill();box(o.r,"#fff","#0e244a",o.tx)});
+ if(info.k>0&&info.area>0){/* total area stays plain text with an outline (no box), placed where it covers no pin or side box */
+  const tx=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold "+Math.round(17*u)+"px system-ui,sans-serif";const bw=Math.ceil(g.measureText(tx).width+8*u),bh2=Math.round(24*u),ys=P.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys);
+  const at=(x,y)=>({x:x-bw/2,y:y-bh2/2,w:bw,h:bh2});let r=at(cx,cy);
+  if(hit(r)){r=null;for(let d=0;d<Math.max(W,H)&&!r;d+=20*u)for(const q of [at(cx,y1+bh2/2+12*u+d),at(cx,y0-bh2/2-12*u-d),at(cx-d,y1+bh2/2+12*u),at(cx+d,y1+bh2/2+12*u)])if(!hit(q)){r=q;break}if(!r)r=at(cx,cy)}
+  used.push(r);g.textAlign="center";g.textBaseline="middle";txtO(g,tx,r.x+r.w/2,r.y+r.h/2+.5*u,u)}
+ return out}
 function deedExport(){if(!deedImg||S.deed.pts.length<3)return;const nw=deedImg.naturalWidth||deedImg.width,nh=deedImg.naturalHeight||deedImg.height;if(!nw||!nh)return;
  const sc=Math.min(1,2400/Math.max(nw,nh)),W=Math.round(nw*sc),H=Math.round(nh*sc),u=Math.max(1,Math.max(W,H)/900);const cv=document.createElement("canvas");cv.width=W;cv.height=H;
  let g;try{g=cv.getContext("2d")}catch(e){return}if(!g)return;g.drawImage(deedImg,0,0,W,H);const P=S.deed.pts.map(p=>[p[0]*sc,p[1]*sc]),info=deedInfo();
  g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle="rgba(46,160,67,.25)";g.fill();g.lineWidth=3*u;g.strokeStyle="#e11d48";g.stroke();
- deedSideLbl(g,P,info,u);g.textAlign="center";g.textBaseline="middle";
- if(info.k>0&&info.area>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold "+Math.round(17*u)+"px system-ui,sans-serif";txtO(g,l1,cx,cy+.5*u,u)}
- P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],12*u,0,7);g.fillStyle=i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=2*u;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold "+Math.round(13*u)+"px system-ui,sans-serif";g.fillText(String(i+1),p[0],p[1]+.5*u)});
+ P.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],8*u,0,7);g.fillStyle=i===0?"#e0b04a":"#0e244a";g.fill();g.lineWidth=1.5*u;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold "+Math.round(10*u)+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(String(i+1),p[0],p[1]+.5*u)});
+ deedExpLabels(g,P,info,u,W,H);
  let d;try{d=cv.toDataURL("image/jpeg",.9)}catch(e){return}const nm=(S.cfg.brand||"baanpensuk").replace(/[^\w฀-໿-]+/g,"-")+"-"+(info.area>0?fmt(info.area,0).replace(/,/g,"")+"m2-":"")+new Date().toISOString().slice(0,10)+".jpg";
  toGallery(new Blob([b64bytes(d)],{type:"image/jpeg"}),nm)}
 function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList.toggle("hide",!(has&&S.deed.pts.length>=3));$("deedWork").classList.toggle("hide",!has);$("deedPickTxt").textContent=t(has?"deedPick2":"deedPick").replace(/^📷 /,"");
@@ -2902,7 +2922,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.22-1";
+const APP_VER="2026.12.22-2";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
