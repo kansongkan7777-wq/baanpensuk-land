@@ -1629,7 +1629,6 @@ function message(c,ml){
  const L=S.land,H=S.house,P=S.pay,cur=S.cur,cnm=curName(cur,ml),out=[];
  const m=(x,cr)=>{cr=cr||cur;const d=CUR[cr].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(cr,ml)};
  out.push(fill(t("msgHello",ml),{b:S.cfg.brand||BRAND[LI[ml]]}));
- out.push("📍 "+(S.cfg.place||PLACE[LI[ml]]));
  if(c.area>0){
   out.push(fill(t("msgArea",ml),{a:fmt(c.area,2)})+(c.w>0&&c.d>0?" ("+fill(t("msgDim",ml),{w:fmt(c.w,2),d:fmt(c.d,2)})+")":""));
   if(c.price>0)out.push(fill(t("msgPrice",ml),{p:fmt(c.price)+" "+cnm}));
@@ -1912,7 +1911,6 @@ function flyFrame(ctx,W,H,T,sc){/* T in 0..1 */
  const lines=W>H?[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2"),0.55],[thaiUnits(sc.area),0.45]]:[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2")+"  ·  "+thaiUnits(sc.area),0.5]];
  let pi=-1;if(S.fly.price){const c=calc();if(c.total>0){pi=lines.length;lines.push([money(c.total),0.62])}}
  if(S.fly.phone&&S.cfg.phone)lines.push(["📞 "+S.cfg.phone,0.45]);
- if(S.cfg.place)lines.push(["📍 "+S.cfg.place,0.4]);
  const land=W>H,lh=land?H*0.075:W*0.075,ph=lines.length*lh+pad*1.2;
  const pw=land?W*0.4:W-pad*2,pxl=land?W-pw-pad:pad,py=H-ph-pad*2.6;
  const top=pad*2+ls,bot=land?H-pad*2.6:py-pad,CX=land?(pxl-pad)/2+pad/2:W/2,CY=(top+bot)/2,aw=land?pxl-pad*2:W-pad*2,ah=bot-top;
@@ -1974,7 +1972,6 @@ function flyLayout(W,H,sc){const pad=Math.round(Math.min(W,H)*0.035),ls=Math.rou
  const lines=W>H?[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2"),0.55],[thaiUnits(sc.area),0.45]]:[[fmt(sc.area,sc.area<1000?1:0)+" "+t("m2")+"  ·  "+thaiUnits(sc.area),0.5]];
  let pi=-1;if(S.fly.price){const c=calc();if(c.total>0){pi=lines.length;lines.push([money(c.total),0.62])}}
  if(S.fly.phone&&S.cfg.phone)lines.push(["📞 "+S.cfg.phone,0.45]);
- if(S.cfg.place)lines.push(["📍 "+S.cfg.place,0.4]);
  const land=W>H,lh=land?H*0.075:W*0.075,ph=lines.length*lh+pad*1.2;
  const pw=land?W*0.4:W-pad*2,pxl=land?W-pw-pad:pad,py=H-ph-pad*2.6;
  const top=pad*2+ls,bot=land?H-pad*2.6:py-pad,CX=land?(pxl-pad)/2+pad/2:W/2,CY=(top+bot)/2,aw=land?pxl-pad*2:W-pad*2,ah=bot-top;
@@ -2587,7 +2584,7 @@ function plotCard(r){const W=1080,P=60,cv=document.createElement("canvas");cv.wi
  const headH=170,titleH=120,skH=xy?640:0,rowsH=lines.reduce((a,l)=>a+l.wl.length*42+18,0)+20,mapH=map?130:0,footH=80;
  const H=headH+titleH+skH+rowsH+mapH+footH;cv.height=H;g=cv.getContext("2d");
  g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.fillStyle="#0b5e45";g.fillRect(0,0,W,headH);
- g.textBaseline="middle";g.textAlign="left";g.fillStyle="#fff";g.font=F(52,1);g.fillText(S.cfg.brand||BRAND[LI[S.lang]],P,62);g.font=F(28);g.fillText((r.place||S.cfg.place||PLACE[LI[S.lang]]).slice(0,60),P,122);
+ g.textBaseline="middle";g.textAlign="left";g.fillStyle="#fff";g.font=F(52,1);g.fillText(S.cfg.brand||BRAND[LI[S.lang]],P,62);g.font=F(28);
  let y=headH+40;g.fillStyle="#0e244a";g.font=F(42,1);const tl=(r.code?r.code+"  ":"")+(r.name||"");g.fillText(wrapTxt(g,tl,W-2*P)[0],P,y);y+=50;g.font=F(26);g.fillStyle="#5b6b63";g.fillText(new Date(r.at||Date.now()).toLocaleString()+(r.dev?" · "+r.dev:""),P,y);y=headH+titleH;
  if(xy){const bx=P,by=y+10,bw=W-2*P,bh=skH-40;g.fillStyle="#f2f7ee";g.fillRect(bx,by,bw,bh);g.fillStyle="#5b6b63";g.font=F(24);g.fillText(t("cSketch"),bx+16,by+26);
   let mx=Infinity,Mx=-Infinity,my=Infinity,My=-Infinity;xy.forEach(p=>{mx=Math.min(mx,p[0]);Mx=Math.max(Mx,p[0]);my=Math.min(my,p[1]);My=Math.max(My,p[1])});
@@ -2905,7 +2902,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.21-3";
+const APP_VER="2026.12.22-1";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
