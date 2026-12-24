@@ -251,7 +251,7 @@ body:has(#v-start.on) .hero{padding:4px 16px clamp(44px,7vh,64px)}
 body:has(#v-start.on) .hero .scene{width:46%}
 body:has(#v-start.on) main{margin-top:-34px}
 #v-start .hgrid{gap:8px;margin:6px 0 8px}
-#v-start .hgrid button{min-height:clamp(62px,9.5vh,88px);flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;font-size:16px;border-radius:18px;text-align:left}
+#v-start .hgrid button{min-height:clamp(60px,11vh,96px);flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;font-size:16px;border-radius:18px;text-align:left}
 #v-start .hgrid .hi{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px);font-size:clamp(22px,3.2vh,28px);flex:none}
 #homeCal{padding:8px 12px 10px;margin-bottom:8px}
 #hcalTodayBig{flex-direction:row;justify-content:center;align-items:baseline;gap:6px;margin:0}
@@ -262,7 +262,7 @@ body:has(#v-start.on) main{margin-top:-34px}
 #homeCal .calNav button{width:34px;height:34px;font-size:20px}
 #homeCal .calGrid{gap:1px}
 #homeCal .calGrid .cwh{padding:1px 0}
-#homeCal .calGrid button{min-height:clamp(31px,4.9vh,44px);font-size:15px;border-radius:8px}
+#homeCal .calGrid button{min-height:clamp(30px,5.8vh,50px);font-size:15px;border-radius:8px}
 #homeCal .calGrid button.has::after{bottom:1px;width:5px;height:5px;margin-left:-2.5px}
 #homeToday .subh{margin:8px 0 2px;font-size:15px}
 #homeNone{margin:0}
@@ -3106,7 +3106,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-18";
+const APP_VER="2026.12.24-19";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
