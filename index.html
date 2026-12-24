@@ -886,9 +886,9 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <div class="ticks dtPop dtRow" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick hide" hidden><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
   <button class="btn" data-close style="margin-top:12px"><span data-t="done"></span></button>
 </div></div>
-<div class="sheet" id="placeSheet"><div>
-  <h3><span id="placeT"></span><button class="x" data-close>×</button></h3>
-  <div id="placeL" class="placeL"></div>
+<div class="sheet" id="pkSheet"><div>
+  <h3><span id="pkT"></span><button class="x" data-close>×</button></h3>
+  <div id="pkL" class="placeL"></div>
 </div></div>
 <div class="sheet" id="roadSheet"><div>
   <h3><span id="rdSheetT"></span><button class="x" data-close>×</button></h3>
@@ -3148,7 +3148,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-25";
+const APP_VER="2026.12.24-26";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3158,7 +3158,7 @@ showVer();setTimeout(()=>checkUpdate(false),1500);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate(false)});
 window.addEventListener("online",()=>checkUpdate(false));
 if(/[?&]u=\d/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}}
-function openPlace(){$("iPlaceEdit").value=S.cfg.place||PLACE[LI[S.lang]];openSheet("placeSheet");setTimeout(()=>{try{$("iPlaceEdit").focus()}catch(e){}},50)}
+function openPlace(){$("iPlaceEdit").value=S.cfg.place||PLACE[LI[S.lang]];openSheet("pkSheet");setTimeout(()=>{try{$("iPlaceEdit").focus()}catch(e){}},50)}
 document.addEventListener("click",e=>{if(S.editMode)return;const tg=e.target;if(!tg.closest)return;
  if(tg.closest("#placeOk")){S.cfg.place=$("iPlaceEdit").value.trim();save();closeSheets();syncInputs();render();toast(t("savedOk"));return}
  if(tg.closest("#placeDef")){S.cfg.place="";save();closeSheets();syncInputs();render();return}
@@ -3177,14 +3177,14 @@ const pkName=(x)=>pkEn()?x[1]:x[0];
 function pkProvIdx(v){const n=pkNorm(v);if(!n)return -1;return LAOP.findIndex(p=>pkNorm(p[0])===n||pkNorm(p[1])===n||(n==="ນະຄອນຫຼວງ"&&p[1]==="Vientiane Capital"))}
 function pkDistProvs(v){const n=pkNorm(v);if(!n)return[];const r=[];LAOP.forEach((p,i)=>{if(p[2].some(d=>pkNorm(d[0])===n||pkNorm(d[1])===n))r.push(i)});return r}
 let pkMode="";
-function placeOpen(mode,list){pkMode=mode;const L=S.land,box=$("placeL");let h="";
- if(mode==="prov"){$("placeT").textContent=t("pkProvT");h=LAOP.map((p,i)=>`<button type="button" data-pkp="${i}">${esc(pkName(p))}</button>`).join("")}
- else if(mode==="which"){$("placeT").textContent=t("pkWhichProv");h=list.map(i=>`<button type="button" data-pkp="${i}">${esc(pkName(LAOP[i]))}</button>`).join("")}
- else{$("placeT").textContent=t("pkDistT");const pi=pkProvIdx(L.prov);const ps=pi>=0?[pi]:LAOP.map((_,i)=>i);
+function placeOpen(mode,list){pkMode=mode;const L=S.land,box=$("pkL");let h="";
+ if(mode==="prov"){$("pkT").textContent=t("pkProvT");h=LAOP.map((p,i)=>`<button type="button" data-pkp="${i}">${esc(pkName(p))}</button>`).join("")}
+ else if(mode==="which"){$("pkT").textContent=t("pkWhichProv");h=list.map(i=>`<button type="button" data-pkp="${i}">${esc(pkName(LAOP[i]))}</button>`).join("")}
+ else{$("pkT").textContent=t("pkDistT");const pi=pkProvIdx(L.prov);const ps=pi>=0?[pi]:LAOP.map((_,i)=>i);
   h=ps.map(i=>(pi>=0?"":`<div class="pkH">${esc(pkName(LAOP[i]))}</div>`)+LAOP[i][2].map((d,j)=>`<button type="button" data-pkd="${i}.${j}">${esc(pkEn()?d[1]:d[0])}</button>`).join("")).join("")}
- box.innerHTML=h;box.scrollTop=0;openSheet("placeSheet")}
+ box.innerHTML=h;box.scrollTop=0;openSheet("pkSheet")}
 function pkSetProv(i){S.land.prov=pkName(LAOP[i]);const di=pkDistProvs(S.land.dist);if(S.land.dist&&di.length&&!di.includes(i))S.land.dist=""}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#placeL button");if(!b)return;e.preventDefault();e.stopPropagation();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#pkL button");if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.pkp!=null){const i=+b.dataset.pkp;pkSetProv(i);closeSheets();syncInputs();render();save();if(pkMode==="prov"&&!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
  if(b.dataset.pkd){const [i,j]=b.dataset.pkd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);closeSheets();syncInputs();render();save()}},true);
 document.addEventListener("change",e=>{if(!e.target||e.target.id!=="iDist")return;const L=S.land;if(pkProvIdx(L.prov)>=0)return;const ps=pkDistProvs(L.dist);if(ps.length===1){pkSetProv(ps[0]);syncInputs();render();save()}else if(ps.length>1)placeOpen("which",ps)});
