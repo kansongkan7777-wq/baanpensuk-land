@@ -533,7 +533,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <p class="pwarn" data-t="pWarn"></p>
     <div class="dsn"><b>1</b><span data-t="dS1"></span></div>
     <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
-    <button class="btn alt sm hide" id="dDelImg" style="color:#b91c1c"><span>🗑️</span><span data-t="dDelImg"></span></button>
+    <button class="btn alt sm hide" id="dDelImg" style="color:#ef4444"><span>🗑️</span><span data-t="dDelImg"></span></button>
     <div id="deedWork" class="hide">
       <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
       <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
@@ -1620,7 +1620,7 @@ const CCL=[["856","🇱🇦","ລາວ","ลาว","Laos"],["66","🇹🇭","�
 function ccOpts(){const el=$("iCC");if(!el)return;const i=LI[S.lang]+2,v=S.cfg.cc||"856";el.innerHTML=CCL.map(c=>`<option value="${c[0]}">${c[1]} ${esc(c[i])} +${c[0]}</option>`).join("")+(CCL.some(c=>c[0]===v)?"":`<option value="${esc(v)}">+${esc(v)}</option>`);el.value=v}
 function apKey(a){return(a.d||"")+"T"+(a.t||"00:00")}
 function apToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
-function apRow(a,i){const past=apKey(a)<apToday()+"T00:00";return`<div class="aprow${past?" past":""}"><div><b>${esc(a.d)} ${esc(a.t||"")}</b>${past?` <span class="hint" style="display:inline">${esc(t("calPast"))}</span>`:""}<div>${esc(a.n||"")}${a.p?" · "+esc(a.p):""}</div>${a.note?`<div class="hint" style="margin:2px 0 0">${esc(a.note)}</div>`:""}</div><div class="apb"><button class="btn alt sm" data-apics="${i}">📅 ${esc(t("calPhone"))}</button>${a.p?`<button class="btn alt sm" data-apcall="${i}">📞</button>`:""}<button class="btn alt sm" data-apdel="${i}" style="color:#b91c1c">🗑️</button></div></div>`}
+function apRow(a,i){const past=apKey(a)<apToday()+"T00:00";return`<div class="aprow${past?" past":""}"><div><b>${esc(a.d)} ${esc(a.t||"")}</b>${past?` <span class="hint" style="display:inline">${esc(t("calPast"))}</span>`:""}<div>${esc(a.n||"")}${a.p?" · "+esc(a.p):""}</div>${a.note?`<div class="hint" style="margin:2px 0 0">${esc(a.note)}</div>`:""}</div><div class="apb"><button class="btn alt sm" data-apics="${i}">📅 ${esc(t("calPhone"))}</button>${a.p?`<button class="btn alt sm" data-apcall="${i}">📞</button>`:""}<button class="btn alt sm" data-apdel="${i}" style="color:#ef4444">🗑️</button></div></div>`}
 let rdKind="road",rdSide=-1;
 function renderRoads(){const L=$("roadList");if(!L)return;const pts=shapePts(),nm=sideNames(pts);if(!S.roads)S.roads=[];
  L.innerHTML=S.roads.map((r,i)=>r.side<pts.length?`<span class="rdchip">${esc(t(r.k==="lane"?"rdLaneT":"rdRoadT"))} · ${esc(nm[r.side])}${num(r.w)>0?" · "+esc(fmt(num(r.w),1))+" "+esc(t("m")):""}<button data-rddel="${i}" aria-label="delete">✕</button></span>`:"").join("");
@@ -3061,7 +3061,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-12";
+const APP_VER="2026.12.24-13";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
