@@ -344,7 +344,7 @@ html,body{overscroll-behavior-y:contain}
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div>
       <h2 data-t="secCust"></h2>
       <button class="link" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button>
-      <button class="link hide" id="delDeedBtn" style="color:#ef4444"><span>🗑️</span><span data-t="dDelImg"></span></button>
+      <button class="link hide" id="delDeedBtn" aria-label="delete deed photo" style="font-size:20px">🗑️</button>
     </div>
     <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off" data-tp="ownerPh"></div></div>
     <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
@@ -3170,7 +3170,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-30";
+const APP_VER="2026.12.24-31";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3247,7 +3247,7 @@ window.addEventListener("popstate",e=>{const st=e.state||{};if(st.bpsV){if(S.vie
 window.addEventListener("beforeunload",e=>{if(window.__bpsLeave||!hasDraft())return;e.preventDefault();e.returnValue=""});
 
 /*price mode*/
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pm]");if(!b)return;e.preventDefault();e.stopPropagation();const L=S.land;L.pmode=b.dataset.pm;if(L.pmode==="m2"){delete L.tot}else{const c=calc();if(c.total>0&&!(num(L.tot)>0))L.tot=String(Math.round(c.total*100)/100);L.price=""}syncInputs();render();save()},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pm]");if(!b)return;e.preventDefault();e.stopPropagation();const L=S.land;const c=calc();L.pmode=b.dataset.pm;if(L.pmode==="m2"){if(!(num(L.price)>0)&&c.price>0)L.price=fmtInput(String(Math.round(c.price*100)/100));delete L.tot}else{if(c.total>0&&!(num(L.tot)>0))L.tot=String(Math.round(c.total*100)/100);L.price=""}syncInputs();render();save()},true);
 function pmRender(){const lump=S.land&&S.land.pmode==="lump";qa("[data-pm]").forEach(b=>b.classList.toggle("on",(b.dataset.pm==="lump")===lump));const ip=$("iPrice");if(ip){const f=ip.closest(".fld"),lb=document.querySelector('label[for="iPrice"]');if(f)f.classList.toggle("hide",lump);if(lb)lb.classList.toggle("hide",lump)}}
 
 
