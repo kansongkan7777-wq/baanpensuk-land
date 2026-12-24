@@ -248,7 +248,6 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img src="icons/bps-icon-512-v2.png" alt=""><div class="stx"><div class="sb" id="splashBrand"></div><div class="hslog" id="splashSlogan"></div></div></div>
 <header>
   <div class="brand">
     <img src="icons/logo-mark.png" alt="" width="44" height="44">
@@ -289,7 +288,10 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <button data-go="help" class="hide"><span class="hi">❓</span><span data-t="help"></span></button>
     <button data-go="cal"><span class="hi">📆</span><span data-t="nCal"></span></button>
   </div>
-  <div class="card hide" id="homeToday"><div class="ch"><h2 data-t="calToday"></h2></div><div id="homeTodayL"></div></div>
+  <div class="card" id="homeCal"><div class="calTop" style="border:0;padding:0;margin:0"><div class="calBig" id="hcalTodayBig"></div>
+    <div class="calNav"><button id="hcalPrev" aria-label="previous month">‹</button><b id="hcalMon"></b><button id="hcalNext" aria-label="next month">›</button></div>
+    <div class="calGrid" id="hcalGrid"></div></div>
+    <div id="homeToday"><h3 class="subh" data-t="calToday"></h3><div id="homeTodayL"></div><p class="hint" id="homeNone" data-t="calNoneToday"></p></div></div>
   <div class="card own hide" id="homeRecent" hidden><div class="ch"><h2 data-t="recentC"></h2><button class="link" data-go="saved"><span data-t="seeAll"></span></button></div><div id="homeList"></div></div>
 </section>
 <section class="view" id="v-land">
@@ -1410,7 +1412,7 @@ walkHow:["ຍ່າງໄປຢືນແຕ່ລະມຸມຂອງດິນ 
 addCorner:["ບັນທຶກມຸມນີ້","บันทึกมุมนี้","Record this corner"],
 undo:["ລົບມຸມສຸດທ້າຍ","ลบมุมล่าสุด","Remove last corner"],
 rdAddT:["ເພີ່ມຖະໜົນ / ຮ່ອມ","เพิ่มถนน / ฮ่อม","Add road / lane"],rdKindL:["ປະເພດ","ประเภท","Type"],rdRoadT:["ຖະໜົນ","ถนน","Road"],rdLaneT:["ຮ່ອມ","ฮ่อม","Lane"],rdSideL:["ຢູ່ດ້ານໃດ","อยู่ด้านไหน","Which side"],rdSaveT:["ໃສ່ໃນຮູບ","ใส่ในรูป","Add to drawing"],sdTop:["ດ້ານເທິງ","ด้านบน","Top"],sdRight:["ດ້ານຂວາ","ด้านขวา","Right"],sdBottom:["ດ້ານລຸ່ມ","ด้านล่าง","Bottom"],sdLeft:["ດ້ານຊ້າຍ","ด้านซ้าย","Left"],sdN:["ດ້ານ","ด้าน","Side"],
-nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
+nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
 dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
@@ -1629,14 +1631,14 @@ const CWD=[["ອາທິດ","ຈັນ","ອັງຄານ","ພຸດ","ພ�
 const CWS=[["ອາ","ຈ","ອ","ພ","ພຫ","ສຸ","ສ"],["อา","จ","อ","พ","พฤ","ศ","ส"],["Su","Mo","Tu","We","Th","Fr","Sa"]];
 let calV=null,calSel="";
 function calYmd(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
-function renderMonth(){const g=$("calGrid");if(!g)return;const L=LI[S.lang],n=new Date();if(!calV)calV={y:n.getFullYear(),m:n.getMonth()};
+function renderMonth(){if(!$("calGrid")&&!$("hcalGrid"))return;const L=LI[S.lang],n=new Date();if(!calV)calV={y:n.getFullYear(),m:n.getMonth()};
  const wd=CWD[L][n.getDay()],dd=n.getDate(),mn=CMON[L][n.getMonth()],yy=n.getFullYear();
- $("calTodayBig").innerHTML=`<span class="cbW">${esc(L===2?wd:(L===0?"ວັນ":"วัน")+wd)}</span><span class="cbD">${dd}</span><span class="cbM">${esc(mn)} ${yy}</span>`;
- $("calMon").textContent=CMON[L][calV.m]+" "+calV.y;
+ const big=`<span class="cbW">${esc(L===2?wd:(L===0?"ວັນ":"วัน")+wd)}</span><span class="cbD">${dd}</span><span class="cbM">${esc(mn)} ${yy}</span>`;
+ const mon=CMON[L][calV.m]+" "+calV.y;
  const first=new Date(calV.y,calV.m,1).getDay(),days=new Date(calV.y,calV.m+1,0).getDate(),td=apToday(),has=new Set((S.appts||[]).map(a=>a.d));
  let h=CWS[L].map(w=>`<span class="cwh">${esc(w)}</span>`).join("");for(let i=0;i<first;i++)h+="<span></span>";
  for(let d=1;d<=days;d++){const k=calYmd(calV.y,calV.m,d);h+=`<button data-cday="${k}" class="${k===td?"today ":""}${k===calSel?"sel ":""}${has.has(k)?"has":""}">${d}</button>`}
- g.innerHTML=h}
+ [["calTodayBig","calMon","calGrid"],["hcalTodayBig","hcalMon","hcalGrid"]].forEach(([a,m,gg])=>{const A=$(a),M=$(m),G=$(gg);if(A)A.innerHTML=big;if(M)M.textContent=mon;if(G)G.innerHTML=h})}
 function apKey(a){return(a.d||"")+"T"+(a.t||"00:00")}
 function apToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
 function apRow(a,i){const past=apKey(a)<apToday()+"T00:00";return`<div class="aprow${past?" past":""}"><div><b>${esc(a.d)} ${esc(a.t||"")}</b>${past?` <span class="hint" style="display:inline">${esc(t("calPast"))}</span>`:""}<div>${esc(a.n||"")}${a.p?" · "+esc(a.p):""}</div>${a.note?`<div class="hint" style="margin:2px 0 0">${esc(a.note)}</div>`:""}</div><div class="apb"><button class="btn alt sm" data-apics="${i}">📅 ${esc(t("calPhone"))}</button>${a.p?`<button class="btn alt sm" data-apcall="${i}">📞</button>`:""}<button class="btn alt sm" data-apdel="${i}" style="color:#ef4444">🗑️</button></div></div>`}
@@ -1646,7 +1648,7 @@ function renderRoads(){const L=$("roadList");if(!L)return;const pts=shapePts(),n
  $("rdSideO").innerHTML=nm.map((n,i)=>`<button data-rs="${i}" class="${i===rdSide?"on":""}">${esc(n)}</button>`).join("");
  qa("#rdKindO button").forEach(b=>b.classList.toggle("on",b.dataset.rk===rdKind))}
 function renderCal(){if(!S.appts)S.appts=[];try{renderMonth()}catch(e){}const L=$("apList");if(L){const idx=S.appts.map((a,i)=>i).sort((x,y)=>apKey(S.appts[x])<apKey(S.appts[y])?-1:1);L.innerHTML=idx.length?idx.map(i=>apRow(S.appts[i],i)).join(""):`<p class="hint">${esc(t("calNone"))}</p>`}
- const td=apToday(),H=$("homeToday");if(H){const tl=S.appts.map((a,i)=>[a,i]).filter(x=>x[0].d===td).sort((x,y)=>apKey(x[0])<apKey(y[0])?-1:1);H.classList.toggle("hide",!tl.length);$("homeTodayL").innerHTML=tl.map(x=>apRow(x[0],x[1])).join("")}
+ const td=apToday(),H=$("homeToday");if(H){const tl=S.appts.map((a,i)=>[a,i]).filter(x=>x[0].d===td).sort((x,y)=>apKey(x[0])<apKey(y[0])?-1:1);$("homeTodayL").innerHTML=tl.map(x=>apRow(x[0],x[1])).join("");const hn=$("homeNone");if(hn)hn.classList.toggle("hide",!!tl.length)}
  const dd=$("iApD");if(dd&&!dd.value)dd.value=td}
 function apIcs(a){const d=(a.d||"").replace(/-/g,""),tm=(a.t||"09:00").replace(":","")+"00",pad=n=>String(n).padStart(2,"0");const st=new Date(a.d+"T"+(a.t||"09:00"));const en=new Date(st.getTime()+30*60000);const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+"T"+pad(x.getHours())+pad(x.getMinutes())+"00";const ex=v=>String(v||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
  const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
@@ -2919,7 +2921,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.rk){rdKind=b.dataset.rk;renderRoads();return}
  if(b.dataset.rs!=null){rdSide=+b.dataset.rs;renderRoads();return}
  if(b.dataset.rddel!=null){S.roads.splice(+b.dataset.rddel,1);save();render();return}
- if(b.dataset.cday){calSel=b.dataset.cday;const dI=$("iApD");if(dI)dI.value=calSel;renderMonth();try{$("iApN").focus({preventScroll:false})}catch(e){}return}
+ if(b.dataset.cday){calSel=b.dataset.cday;const dI=$("iApD");if(dI)dI.value=calSel;if(S.view!=="cal"){S.view="cal";syncInputs();render();scrollTop()}renderMonth();try{$("iApN").focus({preventScroll:false})}catch(e){}return}
  if(b.dataset.apics!=null){const a=S.appts[+b.dataset.apics];if(a)apDownload(a);return}
  if(b.dataset.apcall!=null){const a=S.appts[+b.dataset.apcall];if(a){const h=telHref(a.p,S.cfg.cc);if(h)openUrl(h)}return}
  if(b.dataset.apdel!=null){const i=+b.dataset.apdel;ask(t("calDelAsk"),()=>{S.appts.splice(i,1);save();render()});return}
@@ -2979,7 +2981,7 @@ document.addEventListener("click",e=>{
   case"roadAddBtn":rdSide=-1;rdKind="road";$("iRdNewW").value="";$("roadForm").classList.remove("hide");$("roadAddBtn").classList.add("hide");renderRoads();break;
   case"roadCancel":$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");break;
   case"roadSave":{if(rdSide<0){toast(t("rdSideL"));break}if(!S.roads)S.roads=[];S.roads.push({k:rdKind,side:rdSide,w:$("iRdNewW").value.trim()});$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");save();render();break}
-  case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=b.id==="calNext"?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
+  case"hcalPrev":case"hcalNext":case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=/Next$/.test(b.id)?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
   case"helpIn":closeSheets();openSheet("helpSheet");break;
   case"shareIn":closeSheets();shareApp();break;
@@ -3082,7 +3084,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-15";
+const APP_VER="2026.12.24-16";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
