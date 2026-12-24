@@ -164,9 +164,12 @@ nav button.on{color:var(--g);background:var(--soft)}
 .pres b{font-size:22px;color:var(--g)}
 .pwarn{background:#fff4e0;border:1px solid #f0c36d;color:#6b4a00;border-radius:14px;padding:12px;font-size:15px;line-height:1.5;margin:0 0 12px}
 #pCan{width:100%;height:260px;display:block;border-radius:14px;background:var(--soft)}
-.subh{font-size:16px;margin:16px 0 4px}
+.subh{font-size:17px;font-weight:800;margin:18px 0 6px;padding-left:10px;border-left:5px solid #f6c443;line-height:1.3}
+.card>.ch{background:linear-gradient(135deg,#0b6e50,#16875f);color:#fff;border-radius:14px;padding:10px 12px;margin:-2px -2px 16px}.card>.ch h2{color:#fff;font-size:21px}.card>.ch .ic{background:rgba(255,255,255,.18);color:#fff}.card>.ch .link,.card>.ch .chip,.card>.ch button{color:#fff}.card>.ch .chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
 .g1{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.aprow{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.aprow.past{opacity:.6}.aprow .apb{display:flex;gap:6px;flex-wrap:wrap}.aprow .apb .btn{margin:0;width:auto}
+.dwrap{position:relative}.dzoom{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}.dzoom button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#1f2a24;font-size:24px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}.dzoom span{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.dtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.dtools button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}.dtools button b{font-size:20px;line-height:1}.dtools button.on{background:#f6c443;border-color:#e0a91c;color:#1f2a24}.dtools button.red{background:#dc2626;border-color:#b91c1c;color:#fff}
 .dbox{position:relative;overflow:auto;max-height:70vh;border-radius:14px;border:1px solid var(--line);background:#222;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .dbox canvas{display:block}
 .dsides{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -232,7 +235,8 @@ label.btn{cursor:pointer}
 .p3d{border-radius:14px;overflow:hidden;background:#dfe8d8;margin-top:12px;touch-action:none}.p3d canvas{display:block;width:100%;height:auto}
 body.viewer .own{display:none!important}
 body.onhome #nav{display:none}body.onhome{padding-bottom:20px}
-#v-start{background:radial-gradient(120% 60% at 50% 0,#fff6cf 0,#fffdf5 55%,transparent 100%);border-radius:24px;padding:4px 2px 2px}.hhero{text-align:center;padding:14px 0 4px}.hhero img{border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(200,150,20,.28);padding:4px}.hname{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}.hsub{color:#3f514b;font-weight:600}.hslog{display:inline-block;margin:6px 0 2px;padding:4px 14px;border-radius:999px;background:#ffe58a;color:#1d3557;font-weight:800;font-size:16px}
+#v-start{background:radial-gradient(120% 60% at 50% 0,#fff6cf 0,#fffdf5 55%,transparent 100%);border-radius:24px;padding:4px 2px 2px}.hhero{text-align:center;padding:14px 0 4px}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fffaf0,#fff3c4);transition:opacity .5s}#splash.out{opacity:0;pointer-events:none}#splash img{width:128px;height:128px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 6px 24px rgba(200,150,20,.35)}#splash .sb{font-size:30px;font-weight:800;color:#0b3d2e}#splash .hslog{font-size:19px;padding:6px 18px}.hhero img{border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(200,150,20,.28);padding:4px}.hname{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}.hsub{color:#3f514b;font-weight:600}.hslog{display:inline-block;margin:6px 0 2px;padding:4px 14px;border-radius:999px;background:#ffe58a;color:#1d3557;font-weight:800;font-size:16px}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .hgrid button{border:2px solid #f3d777;background:linear-gradient(180deg,#fff 0,#fffaf0 100%);color:#14302a!important;border-radius:22px;min-height:118px;font-size:18px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 10px rgba(10,60,40,.06)}
 body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-direction:row}.hgrid .hi{font-size:34px;line-height:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffe58a;box-shadow:inset 0 -3px 0 #f2c94c}.hname{color:#1d3557!important}
@@ -240,15 +244,16 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="icons/logo-mark.png" alt=""><div class="sb" id="splashBrand"></div><div class="hslog" id="splashSlogan"></div></div>
 <header>
   <div class="brand">
     <img src="icons/logo-mark.png" alt="" width="44" height="44">
     <span id="brandName">บ้านเป็นสุข</span>
   </div>
   <span class="dot" id="netDot" title=""></span>
-  <button class="hbtn" id="shareApp" aria-label="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  <button class="hide hbtn" id="shareApp" aria-label="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
   <button class="hbtn" id="setBtn" aria-label="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="langShort">TH</span></button>
-  <button class="hbtn" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span data-t="help"></span></button>
+  <button class="hbtn hide" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span data-t="help"></span></button>
 </header>
 
 <section class="hero">
@@ -270,15 +275,17 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 <main>
 <!-- LAND VIEW -->
 <section class="view" id="v-start">
-  <div class="hhero"><img src="icons/logo-mark.png" alt="" width="84" height="84"><div class="hname" id="homeBrand"></div><div class="hslog" data-t="slogan"></div><div class="hsub" data-t="homeSub"></div></div>
+  <div class="hhero hide"><img src="icons/logo-mark.png" alt="" width="84" height="84"><div class="hname" id="homeBrand"></div><div class="hslog" data-t="slogan"></div><div class="hsub" data-t="homeSub"></div></div>
   <div class="hgrid">
     <button data-go="land"><span class="hi">📐</span><span data-t="hCalc"></span></button>
     <button data-go="loc"><span class="hi">🗺️</span><span data-t="nLoc"></span></button>
     <button data-go="pay"><span class="hi">📅</span><span data-t="nPay"></span></button>
     <button data-go="saved" class="own"><span class="hi">📒</span><span data-t="nSaved"></span></button>
-    <button data-go="set"><span class="hi">⚙️</span><span data-t="settings"></span></button>
-    <button data-go="help"><span class="hi">❓</span><span data-t="help"></span></button>
+    <button data-go="set" class="hide"><span class="hi">⚙️</span><span data-t="settings"></span></button>
+    <button data-go="help" class="hide"><span class="hi">❓</span><span data-t="help"></span></button>
+    <button data-go="cal"><span class="hi">📆</span><span data-t="nCal"></span></button>
   </div>
+  <div class="card hide" id="homeToday"><div class="ch"><h2 data-t="calToday"></h2></div><div id="homeTodayL"></div></div>
   <div class="card own hide" id="homeRecent" hidden><div class="ch"><h2 data-t="recentC"></h2><button class="link" data-go="saved"><span data-t="seeAll"></span></button></div><div id="homeList"></div></div>
 </section>
 <section class="view" id="v-land">
@@ -525,6 +532,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <p class="pwarn" data-t="pWarn"></p>
     <div class="dsn"><b>1</b><span data-t="dS1"></span></div>
     <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
+    <button class="btn alt sm hide" id="dDelImg" style="color:#b91c1c"><span>🗑️</span><span data-t="dDelImg"></span></button>
     <div id="deedWork" class="hide">
       <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
       <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
@@ -535,8 +543,9 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
       <p class="hint hide" id="dcSideBox"></p>
       <div class="dsn"><b>3</b><span data-t="dTapT"></span></div>
       <div class="wstep" id="dStep"></div>
-      <div class="wbar"><span class="chip" id="dZoomTxt"></span><button class="chip" id="dUndo" data-t="undo"></button><button class="chip" id="dClear" data-t="clear"></button><button class="chip" id="dSnapB"></button></div>
-      <div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
+      <div class="dwrap"><div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
+      <div class="dzoom"><button id="dZin" aria-label="zoom in">＋</button><span id="dZoomTxt"></span><button id="dZout" aria-label="zoom out">－</button></div></div>
+      <div class="dtools"><button id="dUndo"><b>↶</b><span data-t="dUndoT"></span></button><button id="dSnapB"><b>🧲</b><span data-t="dSnapT"></span></button><button id="dClear" class="red"><b>🗑️</b><span data-t="clear"></span></button></div>
       <div class="dnudge hide" id="dNudge"><canvas id="dLoupe" width="264" height="264"></canvas><div><p id="dNudgeT"></p><div class="dpad"><span></span><button data-dn="0,-1">▲</button><span></span><button data-dn="-1,0">◀</button><button class="ok" id="dNdone"></button><button data-dn="1,0">▶</button><span></span><button data-dn="0,1">▼</button><span></span></div></div></div>
       <ul class="dsides hide" id="dSides"></ul>
       <div class="conv" id="dCheck"></div>
@@ -594,7 +603,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
       <div class="fld"><input id="iDown" data-s="pay.down" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="downU"></span></div>
     </div>
     <div class="g2 row">
-      <div><label class="lbl" for="iMon" data-t="months"></label><div class="st"><button data-step="pay.months" data-d="-1" data-int="1">−</button><div class="fld"><input id="iMon" data-s="pay.months" inputmode="numeric" autocomplete="off"></div><button data-step="pay.months" data-d="1" data-int="1">+</button></div></div>
+      <div><label class="lbl" for="iMon" data-t="months"></label><div class="fld"><input id="iMon" data-s="pay.months" inputmode="numeric" autocomplete="off" placeholder="0"><span class="u" data-t="moU"></span></div></div>
       <div><label class="lbl" for="iRate" data-t="rate"></label><div class="fld"><input id="iRate" data-s="pay.rate" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
     </div>
     <div class="res" id="payRes"></div>
@@ -608,17 +617,17 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <div class="row"><label class="lbl" for="iCName" data-t="custName"></label><div class="fld"><input id="iCName" data-s="cust.name" autocomplete="off"></div></div>
     <div class="g2 row">
       <div><label class="lbl" for="iCPhone" data-t="custPhone"></label><div class="fld"><input id="iCPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
-      <div><label class="lbl" for="iCC" data-t="custCC"></label><div class="fld"><span class="u" style="margin-right:2px">+</span><input id="iCC" data-s="cfg.cc" inputmode="numeric" autocomplete="off" placeholder="856"></div></div>
+      <div><label class="lbl" for="iCC" data-t="custCC"></label><div class="fld"><select id="iCC" data-s="cfg.cc"></select></div></div>
     </div>
-    <div class="row"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off" data-tp="custPlotPh"></div></div>
-    <div class="g2 row own"><div><label class="lbl" for="iCSt" data-t="stL"></label><div class="fld"><select id="iCSt" data-s="cust.st"></select></div></div><div><label class="lbl" for="iCNext" data-t="custNext"></label><div class="fld"><input id="iCNext" type="date" data-s="cust.next"></div></div></div>
-    <div class="area-out" id="custFig"></div>
-    <div class="row"><label class="lbl" for="iCNote" data-t="custNote"></label><div class="fld"><textarea id="iCNote" data-s="cust.note" rows="2"></textarea></div></div>
-    <div class="cbtns">
+    <div class="cbtns hide" id="custBtns">
       <button class="btn alt sm" id="custCall"><span>📞</span><span data-t="call"></span></button>
       <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="waBtn"></span></button>
     </div>
-    <p class="hint" data-t="waHint"></p>
+    <div class="row"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off" data-tp="custPlotPh"></div></div>
+    <div class="g2 row own hide" hidden><div><label class="lbl" for="iCSt" data-t="stL"></label><div class="fld"><select id="iCSt" data-s="cust.st"></select></div></div><div><label class="lbl" for="iCNext" data-t="custNext"></label><div class="fld"><input id="iCNext" type="date" data-s="cust.next"></div></div></div>
+    <div class="area-out" id="custFig"></div>
+    <div class="row"><label class="lbl" for="iCNote" data-t="custNote"></label><div class="fld"><textarea id="iCNote" data-s="cust.note" rows="2"></textarea></div></div>
+    <p class="hint hide" hidden data-t="waHint"></p>
     <div class="own"><button class="btn" id="custSave"></button>
     <button class="btn alt sm hide" id="custCancel" data-t="custCancel"></button>
     <button class="btn alt sm" id="custGo"></button></div>
@@ -666,6 +675,18 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
   </div>
 </section>
 <!-- SAVED VIEW -->
+<section class="view" id="v-cal">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h2 data-t="calT"></h2></div>
+    <div class="g2 row"><div><label class="lbl" for="iApD" data-t="calDate"></label><div class="fld"><input id="iApD" type="date"></div></div><div><label class="lbl" for="iApT" data-t="calTime"></label><div class="fld"><input id="iApT" type="time" value="09:00"></div></div></div>
+    <div class="row"><label class="lbl" for="iApN" data-t="custName"></label><div class="fld"><input id="iApN" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iApP" data-t="custPhone"></label><div class="fld"><input id="iApP" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <div class="row"><label class="lbl" for="iApNote" data-t="custNote"></label><div class="fld"><textarea id="iApNote" rows="2"></textarea></div></div>
+    <button class="btn" id="apAdd"><span>＋</span><span data-t="calAdd"></span></button>
+    <p class="hint" data-t="calHint"></p>
+  </div>
+  <div class="card"><div class="ch"><h2 data-t="calList"></h2></div><div id="apList"></div></div>
+</section>
 <section class="view" id="v-saved">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h2 data-t="saved"></h2></div>
@@ -704,6 +725,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 
 <div class="sheet" id="setSheet"><div>
   <h3><span data-t="settings"></span><button class="x" data-close>×</button></h3>
+  <div class="g2" style="margin-bottom:12px"><button class="btn alt sm" id="helpIn"><span>❓</span><span data-t="help"></span></button><button class="btn alt sm" id="shareIn"><span>🔗</span><span data-t="shareAppL"></span></button></div>
   <label class="lbl" data-t="language"></label>
   <div class="seg" style="--n:3" id="langSeg"><button data-v="lo">ລາວ</button><button data-v="th">ไทย</button><button data-v="en">English</button></div>
   <label class="lbl" data-t="currency"></label>
@@ -1247,7 +1269,7 @@ custCode:["ລະຫັດລູກຄ້າ","รหัสลูกค้า","
 custAuto:["ແອັບໃສ່ໃຫ້ເອງ","แอปใส่ให้เอง","set by the app"],
 custName:["ຊື່ລູກຄ້າ","ชื่อลูกค้า","Customer name"],
 custPhone:["ເບີໂທ","เบอร์โทร","Phone"],
-custCC:["ລະຫັດປະເທດ","รหัสประเทศ","Country code"],
+custCC:["ປະເທດ","ประเทศ","Country"],
 custPlot:["ດິນທີ່ຂາຍ (ເລກແປງ ຫຼື ຊື່ດິນ)","ที่ดินที่ขาย (เลขแปลงหรือชื่อที่ดิน)","Plot sold (number or name)"],
 custNote:["ໝາຍເຫດ","หมายเหตุ","Notes"],
 custDate:["ວັນທີ","วันที่","Date"],
@@ -1370,6 +1392,8 @@ walk:["ວັດເນື້ອທີ່ ໂດຍຍ່າງຮອບຕອນ
 walkHow:["ຍ່າງໄປຢືນແຕ່ລະມຸມຂອງດິນ ແລ້ວກົດ 📍 ປັກໝຸດມຸມ ໃຫ້ຄົບທຸກມຸມ. ຜົນເປັນຄ່າປະມານ (GPS ຄາດເຄື່ອນໄດ້ 3-10 ມ.), ໃຊ້ໃບຕາດິນເປັນຫຼັກ.","เดินไปยืนที่แต่ละมุมของแปลง แล้วกด 📍 ปักหมุดมุม ให้ครบทุกมุม ผลเป็นค่าประมาณ (GPS คลาดเคลื่อนได้ 3-10 ม.) ให้ยึดเอกสารเป็นหลัก","Stand at each corner and tap 📍 Pin corner. The result is an estimate (GPS can be off by 3-10 m); the title deed is what counts."],
 addCorner:["ບັນທຶກມຸມນີ້","บันทึกมุมนี้","Record this corner"],
 undo:["ລົບມຸມສຸດທ້າຍ","ลบมุมล่าสุด","Remove last corner"],
+nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
+dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
@@ -1572,7 +1596,7 @@ function payCalc(total){
 function applyLang(){
  const lang=S.lang;document.documentElement.lang=lang;document.body.classList.toggle("lo",lang==="lo");
  qa("[data-t]").forEach(e=>{if(e===document.activeElement)return;const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
- markEd();
+ markEd();try{ccOpts()}catch(e){}
  $("editBar").classList.toggle("hide",!S.editMode);$("iEdit").checked=!!S.editMode;
  qa("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  $("langShort").textContent={lo:"ລາວ",th:"TH",en:"EN"}[lang];
@@ -1580,6 +1604,18 @@ function applyLang(){
  const hb=$("helpBody");const st=K.helpSteps[LI[lang]];
  hb.innerHTML="<ol>"+st.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ol><h3 style='font-size:18px'>"+esc(t("installHow"))+"</h3><p>"+esc(t("andInstall"))+"</p><p>"+esc(t("iosInstall"))+"</p>";
 }
+const CCL=[["856","🇱🇦","ລາວ","ลาว","Laos"],["66","🇹🇭","ໄທ","ไทย","Thailand"],["84","🇻🇳","ຫວຽດນາມ","เวียดนาม","Vietnam"],["855","🇰🇭","ກຳປູເຈຍ","กัมพูชา","Cambodia"],["95","🇲🇲","ມຽນມາ","เมียนมา","Myanmar"],["86","🇨🇳","ຈີນ","จีน","China"],["82","🇰🇷","ເກົາຫຼີ","เกาหลีใต้","South Korea"],["81","🇯🇵","ຍີ່ປຸ່ນ","ญี่ปุ่น","Japan"],["1","🇺🇸","ອາເມລິກາ","สหรัฐอเมริกา","USA"],["33","🇫🇷","ຝຣັ່ງ","ฝรั่งเศส","France"],["61","🇦🇺","ອົດສະຕຣາລີ","ออสเตรเลีย","Australia"]];
+function ccOpts(){const el=$("iCC");if(!el)return;const i=LI[S.lang]+2,v=S.cfg.cc||"856";el.innerHTML=CCL.map(c=>`<option value="${c[0]}">${c[1]} ${esc(c[i])} +${c[0]}</option>`).join("")+(CCL.some(c=>c[0]===v)?"":`<option value="${esc(v)}">+${esc(v)}</option>`);el.value=v}
+function apKey(a){return(a.d||"")+"T"+(a.t||"00:00")}
+function apToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
+function apRow(a,i){const past=apKey(a)<apToday()+"T00:00";return`<div class="aprow${past?" past":""}"><div><b>${esc(a.d)} ${esc(a.t||"")}</b>${past?` <span class="hint" style="display:inline">${esc(t("calPast"))}</span>`:""}<div>${esc(a.n||"")}${a.p?" · "+esc(a.p):""}</div>${a.note?`<div class="hint" style="margin:2px 0 0">${esc(a.note)}</div>`:""}</div><div class="apb"><button class="btn alt sm" data-apics="${i}">📅 ${esc(t("calPhone"))}</button>${a.p?`<button class="btn alt sm" data-apcall="${i}">📞</button>`:""}<button class="btn alt sm" data-apdel="${i}" style="color:#b91c1c">🗑️</button></div></div>`}
+function renderCal(){if(!S.appts)S.appts=[];const L=$("apList");if(L){const idx=S.appts.map((a,i)=>i).sort((x,y)=>apKey(S.appts[x])<apKey(S.appts[y])?-1:1);L.innerHTML=idx.length?idx.map(i=>apRow(S.appts[i],i)).join(""):`<p class="hint">${esc(t("calNone"))}</p>`}
+ const td=apToday(),H=$("homeToday");if(H){const tl=S.appts.map((a,i)=>[a,i]).filter(x=>x[0].d===td).sort((x,y)=>apKey(x[0])<apKey(y[0])?-1:1);H.classList.toggle("hide",!tl.length);$("homeTodayL").innerHTML=tl.map(x=>apRow(x[0],x[1])).join("")}
+ const dd=$("iApD");if(dd&&!dd.value)dd.value=td}
+function apIcs(a){const d=(a.d||"").replace(/-/g,""),tm=(a.t||"09:00").replace(":","")+"00",pad=n=>String(n).padStart(2,"0");const st=new Date(a.d+"T"+(a.t||"09:00"));const en=new Date(st.getTime()+30*60000);const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+"T"+pad(x.getHours())+pad(x.getMinutes())+"00";const ex=v=>String(v||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+ const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
+ return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BaanPenSuk//Land//EN","BEGIN:VEVENT","UID:"+Date.now()+"@baanpensuk","DTSTAMP:"+stamp,"DTSTART:"+d+"T"+tm,"DTEND:"+f(en),"SUMMARY:"+ex(t("calT")+": "+(a.n||"")),"DESCRIPTION:"+ex([a.p,a.note].filter(Boolean).join("\n")),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+ex(a.n||""),"TRIGGER:-PT30M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")}
+function apDownload(a){const blob=new Blob([apIcs(a)],{type:"text/calendar"});const u=URL.createObjectURL(blob);const x=document.createElement("a");x.href=u;x.download="nat-"+(a.d||"")+".ics";document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500)}
 function markEd(){qa("[data-t],#brandName,#placeTxt").forEach(e=>{if(e.closest("#editBar"))return;if(S.editMode){e.setAttribute("contenteditable","true");e.classList.add("ed")}else if(e.classList.contains("ed")){e.removeAttribute("contenteditable");e.classList.remove("ed")}})}
 document.addEventListener("input",e=>{const el=e.target;if(!el)return;if(el.id==="iTotal"){const v=el.value.replace(/[^0-9.,]/g,"");if(num(v)>0)S.land.tot=v;else delete S.land.tot;save();render();return}if(el.dataset&&el.dataset.s==="land.price")delete S.land.tot;if(el.dataset&&/^house\.(w|l|fl)$/.test(el.dataset.s||""))S.house.area=""},true);
 document.addEventListener("focusout",e=>{const el=e.target;if(el&&el.id==="iTotal"&&has(el.value)){el.value=fmtInput(el.value);render()}});
@@ -1620,7 +1656,7 @@ function render(){
  const sp=num(S.cfg.start);
  $("startTag").innerHTML=sp>0?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>${esc(t("startFrom"))} <b>${esc(fmt(sp))} ${esc(pu)}</b></span><span class="pill">${esc(t("nego"))}</span>`:"";
  // house
- $("houseBox").classList.toggle("hide",!S.house.on);
+ $("houseBox").classList.toggle("hide",!S.house.on);try{renderCal()}catch(e){}{const cb=$("custBtns");if(cb)cb.classList.toggle("hide",!(S.cust&&digits(S.cust.phone||"").replace(/\D/g,"").length>=6))}
  
  $("houseRes").innerHTML=S.house.on?[
   [t("floorArea"),fmt(c.hArea,2)+" "+t("m2")],
@@ -1783,7 +1819,7 @@ function deedExport(){if(!deedImg||S.deed.pts.length<3)return;const nw=deedImg.n
  toGallery(new Blob([b64bytes(d)],{type:"image/jpeg"}),nm)}
 function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList.toggle("hide",!(has&&S.deed.pts.length>=3));$("deedWork").classList.toggle("hide",!has);$("deedPickTxt").textContent=t(has?"deedPick2":"deedPick").replace(/^📷 /,"");
  if(!has)return;const n=S.deed.pts.length,info=deedInfo(),mode=info.mode;
- $("dZoomTxt").textContent=Math.round((S.deed.zoom||1)*100)+"%";{const sb=$("dSnapB");if(sb){sb.textContent=t(S.deed.snap===false?"dSnapOff":"dSnapOn");sb.classList.toggle("on",S.deed.snap!==false)}}deedLoupe();
+ $("dZoomTxt").textContent=Math.round((S.deed.zoom||1)*100)+"%";{const sb=$("dSnapB");if(sb)sb.classList.toggle("on",S.deed.snap!==false)}{const dd=$("dDelImg");if(dd)dd.classList.toggle("hide",!deedImg)}deedLoupe();
  qa("#dCal button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
  const doc=num(S.deed.darea),rOn=(S.deed.r||[]).length===2;$("dcRulerBox").classList.toggle("hide",doc>0&&!rOn&&!dRPick);
  $("dScaleLink").textContent=t(doc>0?"dRulerOpt":"dRulerAlt");$("dRuler").classList.toggle("on",dRPick);$("dRulerTxt").textContent=t(dRPick?"dRulerOn":"dRulerBtn");
@@ -2344,6 +2380,7 @@ if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k 
 if(S.view==="chk")S.view="land";
 /*FRESH*/{const d0=def();S.land=Object.assign(d0.land,{step:S.land.step||"1",price:""});S.house=Object.assign(d0.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=false;S.cust=d0.cust;S.shape={tpl:"rect",pts:null};S.walk=[];S.paper=d0.paper;if(S.deed){S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.darea=""}S.pay=Object.assign(S.pay||d0.pay,{base:"",down:""})}
 S.view="start";
+{const sp=$("splash");if(sp){try{$("splashBrand").textContent=S.cfg.brand||BRAND[LI[S.lang]];$("splashSlogan").textContent=t("slogan")}catch(e){}setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)},1800)}}
 const EXK=["exFurn","exAir","exHeater","exTank","exPump","exFridge","exWasher","exTV","exBed","exSofa","exCurtain","exKitchen"];
 /* photos in IndexedDB */
 let phDB=null;function phOpen(){if(phDB)return phDB;phDB=new Promise((ok,no)=>{try{const r=indexedDB.open("baanpensuk-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return phDB}
@@ -2826,6 +2863,9 @@ document.addEventListener("click",e=>{
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
  if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");return}
+ if(b.dataset.apics!=null){const a=S.appts[+b.dataset.apics];if(a)apDownload(a);return}
+ if(b.dataset.apcall!=null){const a=S.appts[+b.dataset.apcall];if(a){const h=telHref(a.p,S.cfg.cc);if(h)openUrl(h)}return}
+ if(b.dataset.apdel!=null){const i=+b.dataset.apdel;ask(t("calDelAsk"),()=>{S.appts.splice(i,1);save();render()});return}
  if(b.dataset.phdel){const f=b.dataset.phdel,id=b.dataset.id;S.chk[f]=S.chk[f].filter(x=>x!==id);if(!inRec(id))phDel(id);render();return}
  if(b.dataset.exdel!=null){S.chk.exC.splice(+b.dataset.exdel,1);render();return}
  if(b.dataset.psc){S.paper.sc=b.dataset.psc;render();if(b.dataset.psc==="c")setTimeout(()=>$("iPCustom").focus(),50);return}
@@ -2879,6 +2919,9 @@ document.addEventListener("click",e=>{
   case"ownExit":ask(t("ownExitAsk"),()=>{try{localStorage.removeItem(OWNK);localStorage.removeItem(TOKK)}catch(e){}OWN=false;S.editMode=false;applyLang();render();toast(t("ownOut"))});break;
   case"pubBtn":pubStart();break;
   case"helpBtn":openSheet("helpSheet");break;
+  case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
+  case"helpIn":closeSheets();openSheet("helpSheet");break;
+  case"shareIn":closeSheets();shareApp();break;
   case"clearBtn":ask(t("askClear"),()=>{const d=def();S.land=Object.assign(d.land,{step:S.land.step,price:""});delete S.land.tot;S.house=Object.assign(d.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.shape={tpl:"rect",pts:null};S.chk=CHK0();S.gps=null;S.msgMap=false;S.cust.name="";S.cust.phone="";syncInputs();render();save()});break;
   case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
   case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
@@ -2948,6 +2991,8 @@ document.addEventListener("click",e=>{
   case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
+  case"dZin":case"dZout":{if(!deedImg)break;const box=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*(b.id==="dZin"?1.5:1/1.5)*100)/100));if(z===z0)break;const cx=(box.scrollLeft+box.clientWidth/2)/z0,cy=(box.scrollTop+box.clientHeight/2)/z0;S.deed.zoom=z;drawDeed();box.scrollLeft=cx*z-box.clientWidth/2;box.scrollTop=cy*z-box.clientHeight/2;$("dZoomTxt").textContent=Math.round(z*100)+"%";save();break}
+  case"dDelImg":ask(t("dDelAsk"),()=>{try{localStorage.removeItem(DKEY)}catch(e){}deedImg=null;S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.zoom=1;dSel=-1;dRPick=false;renderDeed(true);save();render()});break;
   case"dSnapB":S.deed.snap=S.deed.snap===false;renderDeed(true);save();break;
   case"dNdone":dSel=-1;renderDeed(true);break;
   case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save();deedAuto()}break;
@@ -2976,7 +3021,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-9";
+const APP_VER="2026.12.24-10";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
