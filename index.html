@@ -1920,7 +1920,7 @@ function payTotal(c){if(has(S.pay.base)&&num(S.pay.base)>0)return num(S.pay.base
 function renderPay(c){
  const T=payTotal(c),own=has(S.pay.base)&&num(S.pay.base)>0;
  $("iPayBase").placeholder=c.total>0?fmt(c.total,CUR[S.cur].d):"0";$("payBaseU").textContent=curName(S.cur);
- $("payBase").innerHTML=own?`<b>${esc(money(T))}</b>`:(c.total>0?`${esc(t("payBase"))}<br><b>${esc(money(c.total))}</b>`:"")+`<div class="hint" style="font-size:13px;color:var(--mut)">${esc(t("payFromCalc"))}</div>`;
+ $("payBase").innerHTML=own?`<b>${esc(money(T))}</b>`:(T>0?`${esc(t("payBase"))}<br><b>${esc(money(T))}</b>`:"")+`<div class="hint" style="font-size:13px;color:var(--mut)">${esc(t("payFromCalc"))}</div>`;
  if(!(T>0)){$("payRes").innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("payNeed"))}</div>`;return}
  const q=payCalc(T);
  $("payRes").innerHTML=[[t("downAmt"),money(q.down)],[t("loan"),money(q.loan)],[t("monthly")+" ("+q.n+")",money(q.m)],[t("paidAll"),money(q.all)]].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("");
@@ -3207,7 +3207,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-36";
+const APP_VER="2026.12.24-37";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
