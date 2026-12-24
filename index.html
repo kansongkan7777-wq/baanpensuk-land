@@ -122,9 +122,9 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .foot{display:flex;justify-content:center;gap:8px;color:var(--mut);font-size:14px;padding:6px 10px 18px;text-align:center}
 .foot svg{width:18px;height:18px;flex:none;margin-top:2px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
-nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:11.5px;line-height:1.15;text-align:center;font-weight:700;border-radius:12px;line-height:1.2}
-nav button svg{width:24px;height:24px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1 1 0;min-width:0;border:0;background:none;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;line-height:1.15;text-align:center;font-weight:700;border-radius:12px;line-height:1.2}
+nav button svg{width:26px;height:26px}
 nav button.on{color:var(--g);background:var(--soft)}
 .list{display:grid;gap:10px}
 .item{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
@@ -231,6 +231,11 @@ label.btn{cursor:pointer}
 .dsn{display:flex;align-items:center;gap:8px;font-weight:700;margin:14px 0 8px}.dsn b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center}#deedCard>.dsn:first-of-type{margin-top:0}.stb{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}.st-res{background:#fef3c7;color:#92400e}.st-sold{background:#fee2e2;color:#991b1b}.cs{background:var(--soft);color:var(--ink)}.stseg{display:flex;gap:6px;margin:8px 0}.stseg button{flex:1;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:13px}.stseg button.on{background:var(--g);color:#fff;border-color:var(--g)}.ktag{display:inline-block;font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:middle}.due{color:#b45309;font-weight:700}.due.late{color:#dc2626}.pcust{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:14px}.pcust b{display:block;margin-bottom:4px}details.more{margin-top:12px}details.more>summary{cursor:pointer;font-weight:700;color:var(--g);padding:6px 0;list-style-position:inside}details.how{margin-top:10px;font-size:13px;color:var(--mut)}details.how summary{cursor:pointer;font-weight:600;color:var(--g)}details.how p{margin:6px 0}
 .p3d{border-radius:14px;overflow:hidden;background:#dfe8d8;margin-top:12px;touch-action:none}.p3d canvas{display:block;width:100%;height:auto}
 body.viewer .own{display:none!important}
+#v-start{background:radial-gradient(120% 60% at 50% 0,#fff6cf 0,#fffdf5 55%,transparent 100%);border-radius:24px;padding:4px 2px 2px}.hhero{text-align:center;padding:14px 0 4px}.hhero img{border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(200,150,20,.28);padding:4px}.hname{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}.hsub{color:var(--mut)}.hslog{display:inline-block;margin:6px 0 2px;padding:4px 14px;border-radius:999px;background:#ffe58a;color:#1d3557;font-weight:800;font-size:16px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.hgrid button{border:2px solid #f3d777;background:linear-gradient(180deg,#fff 0,#fffaf0 100%);border-radius:22px;min-height:118px;font-size:18px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 10px rgba(10,60,40,.06)}
+.hgrid .hi{font-size:34px;line-height:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffe58a;box-shadow:inset 0 -3px 0 #f2c94c}.hname{color:#1d3557!important}:root[data-theme=dark] #v-start,body.dark #v-start{background:none}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;border-top:1px solid var(--line);padding:10px 0}.hrow span{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
@@ -263,11 +268,23 @@ body.viewer .own{display:none!important}
 
 <main>
 <!-- LAND VIEW -->
-<section class="view on" id="v-land">
+<section class="view" id="v-start">
+  <div class="hhero"><img src="icons/logo-mark.png" alt="" width="84" height="84"><div class="hname" id="homeBrand"></div><div class="hslog" data-t="slogan"></div><div class="hsub" data-t="homeSub"></div></div>
+  <div class="hgrid">
+    <button data-go="land"><span class="hi">📐</span><span data-t="hCalc"></span></button>
+    <button data-go="loc"><span class="hi">🗺️</span><span data-t="nLoc"></span></button>
+    <button data-go="pay"><span class="hi">📅</span><span data-t="nPay"></span></button>
+    <button data-go="saved" class="own"><span class="hi">📒</span><span data-t="nSaved"></span></button>
+    <button data-go="set"><span class="hi">⚙️</span><span data-t="settings"></span></button>
+    <button data-go="help"><span class="hi">❓</span><span data-t="help"></span></button>
+  </div>
+  <div class="card own" id="homeRecent"><div class="ch"><h2 data-t="recentC"></h2><button class="link" data-go="saved"><span data-t="seeAll"></span></button></div><div id="homeList"></div></div>
+</section>
+<section class="view" id="v-land">
   <div class="card">
     <div class="ch">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div>
-      <h2 data-t="plotInfo"></h2>
+      <h2 data-t="secCust"></h2>
       <button class="link" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button>
     </div>
     <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off"></div></div>
@@ -282,12 +299,31 @@ body.viewer .own{display:none!important}
     </div>
     <p class="hint hide" id="gpsOut2"></p>
     <details class="more"><summary data-t="more"></summary>
-    <label class="lbl" style="margin-top:8px" data-t="lDeedT"></label>
-    <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick"><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
-    <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
     <div class="row"><label class="lbl" for="iMapL" data-t="lMap"></label><div class="fld"><input id="iMapL" data-s="land.map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…"></div></div>
     <button class="btn alt sm" id="mapOpen"><span>🗺</span><span data-t="openMap"></span></button>
     </details>
+  </div>
+  <div class="card" id="deedCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2 data-t="secDeed"></h2></div>
+    <div class="own">
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkDeed" data-t="ckDeedNo"></label><div class="fld"><input id="iCkDeed" data-s="chk.deedNo" autocomplete="off"></div></div>
+    <label class="lbl" data-t="ckDeedPh"></label>
+    <div class="phs" id="ckDeedPhs"></div>
+    <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="deedPh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="deedPh" hidden></label></div>
+    </div>
+    <label class="lbl" style="margin-top:12px" data-t="lDeedT"></label>
+    <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick"><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
+    <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
+    <label class="lbl" style="margin-top:12px" data-t="xfT"></label><div class="opts"><button data-chk="xfer" data-v="xfGive" data-t="xfGive"></button><button data-chk="xfer" data-v="xfSelf" data-t="xfSelf"></button></div>
+    <details class="more own" style="margin-top:12px"><summary data-t="secSeller"></summary>
+    <div class="row"><label class="lbl" for="iCkAgent" data-t="ckAgent"></label><div class="fld"><input id="iCkAgent" data-s="chk.agent" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iCkOwner" data-t="ckOwner"></label><div class="fld"><input id="iCkOwner" data-s="chk.owner" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iCkPhone" data-t="ckPhone"></label><div class="fld"><input id="iCkPhone" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <button class="btn alt sm" id="ckCall"><span>📞</span><span data-t="call"></span></button>
+    </details>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></div><h2 data-t="secProp"></h2></div>
     <div class="ticks" id="kindTicks" style="margin-top:14px"><label class="tick"><input type="checkbox" id="iDimOn" data-s="land.dimOn"><span data-t="tickLand"></span></label><label class="tick"><input type="checkbox" id="iHouseOn" data-s="house.on"><span data-t="tickHouse"></span></label></div>
     <div id="docBox">
       <div class="row">
@@ -304,16 +340,25 @@ body.viewer .own{display:none!important}
       <label class="lbl" for="iD" data-t="depth"></label>
       <div class="fld"><input id="iD" data-s="land.d" inputmode="decimal" autocomplete="off"><span class="u" data-t="mFull"></span></div>
     </div>
-    <p class="hint" id="docHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="drawOnly"></span></p>
+    <div class="row own"><label class="lbl" for="iCkAR" data-t="ckAreaReal"></label><div class="fld"><input id="iCkAR" data-s="chk.areaReal" inputmode="decimal" autocomplete="off" ><span class="u" data-t="m2"></span></div></div>
     </div>
     <div class="area-out" id="areaOut"></div>
     <details class="more"><summary data-t="more"></summary>
+    <p class="hint" id="areaThai"></p>
     <div class="steps"><span data-t="stepBy"></span><span id="stepBtns"></span></div>
     <div id="splitBox" class="row" style="margin-top:14px">
       <label class="lbl" for="iSplit" data-t="split"></label>
       <div class="st" style="max-width:260px"><button data-step="land.split" data-d="-1" data-int="1" aria-label="-">−</button><div class="fld"><input id="iSplit" data-s="land.split" inputmode="numeric" autocomplete="off"><span class="u" data-t="plots"></span></div><button data-step="land.split" data-d="1" data-int="1" aria-label="+">+</button></div>
     </div>
     </details>
+    <div id="utilBox">
+      <h3 class="subh" data-t="secUtil"></h3>
+      <label class="lbl" data-t="ckRoad"></label><div class="opts"><button data-chk="acc" data-v="accRoad" data-t="accRoad"></button><button data-chk="acc" data-v="accAlley" data-t="accAlley"></button></div>
+      <button class="btn alt sm hide" id="roadEdit" style="margin:-4px 0 12px"><span>✎</span><span id="accOut"></span></button>
+    <label class="lbl" data-t="ckFlood"></label><div class="opts"><button data-chk="flood" data-v="flNo" data-t="flNo"></button><button data-chk="flood" data-v="flSome" data-t="flSome"></button><button data-chk="flood" data-v="flYes" data-t="flYes"></button></div>
+      <div class="row" style="margin-top:0"><label class="lbl" for="iPark" data-t="park"></label><div class="fld"><input id="iPark" data-s="chk.park" inputmode="numeric" autocomplete="off"><span class="u" data-t="carU"></span></div></div>
+      <button class="btn alt" id="exBtn" style="margin:2px 0 6px"><span>🎁</span><span id="exBtnT"></span></button>
+    </div>
     <div id="houseBox">
       <h3 class="subh" data-t="hSizeT"></h3>
       <div class="row"><label class="lbl" for="iHW" data-t="hWidth"></label><div class="fld"><input id="iHW" data-s="house.w" inputmode="decimal" autocomplete="off"><span class="u" data-t="mFull"></span></div></div>
@@ -326,17 +371,42 @@ body.viewer .own{display:none!important}
       <div class="row"><label class="lbl" for="iDep" data-t="dep"></label><div class="fld"><input id="iDep" data-s="house.dep" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div>
       <div class="row"><label class="lbl" for="iExtra" data-t="extra"></label><div class="fld"><input id="iExtra" data-s="house.extra" data-money="1" inputmode="decimal" autocomplete="off"><span class="u" id="eUnit"></span></div></div>
       </details>
+    <h3 class="subh" data-t="roomsT"></h3>
+    <div class="row"><label class="lbl" for="iCkBd" data-t="ckBed"></label><div class="fld"><input id="iCkBd" data-s="chk.bed" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
+    <div class="row"><label class="lbl" for="iCkBt" data-t="ckBath"></label><div class="fld"><input id="iCkBt" data-s="chk.bath" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
+    <div class="row"><label class="lbl" for="iCkHall" data-t="ckHall"></label><div class="fld"><input id="iCkHall" data-s="chk.hall" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
+    <div class="row"><label class="lbl" for="iCkKit" data-t="ckKitch"></label><div class="fld"><input id="iCkKit" data-s="chk.kitch" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
+    <div class="own">
+      <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
+      <label class="lbl" data-t="ckHousePh"></label>
+      <div class="phs" id="ckHousePhs"></div>
+      <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="housePh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="housePh" hidden></label></div>
+    </div>
       <div class="res" id="houseRes"></div>
     </div>
-    <hr>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg></div><h2 data-t="secPrice"></h2></div>
     <label class="lbl" for="iPrice" data-t="agreed"></label>
     <div class="fld big"><input id="iPrice" data-s="land.price" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="pUnit"></span></div>
     <label class="lbl" for="iTotal" style="margin-top:12px" data-t="totalIn"></label>
     <div class="fld big"><input id="iTotal" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="tUnit"></span></div>
     <div class="tag hide" id="startTag"></div>
+    <details class="more own" style="margin-top:14px"><summary data-t="secOwnPrice"></summary>
+    <div class="row"><label class="lbl" for="iCkAsk" data-t="ckAsk"></label><div class="fld"><input id="iCkAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
+    <div class="row"><label class="lbl" for="iCkEst" data-t="ckEst"></label><div class="fld"><input id="iCkEst" data-s="chk.est" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
+    <button class="btn alt sm" id="ckEstBtn"><span>🧮</span><span data-t="ckEstFrom"></span></button>
+    <label class="lbl" style="margin-top:12px" data-t="ckCom"></label>
+    <div class="seg" id="ckComSeg" style="margin-bottom:8px"><button data-v="%">%</button><button data-v="amt" data-t="amount"></button></div>
+    <div class="fld"><input id="iCkCom" data-s="chk.com" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="ckComU"></span></div>
+    <div class="area-out" id="ckComOut"></div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkNote" data-t="custNote"></label><div class="fld"><textarea id="iCkNote" data-s="chk.note" rows="2"></textarea></div></div>
+    </details>
+    <button class="btn alt own" id="ckSave"></button>
+    <div class="btns own"><button class="btn alt sm" id="ckNew"><span>＋</span><span data-t="ckNew"></span></button></div>
   </div>
 
-  <div class="total">
+  <div class="total hide" hidden>
     <svg class="wave" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#9fe0c1" stroke-width=".6" id="waveG"></g></svg>
     <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg><span data-t="totalPrice"></span></h3>
     <div class="num" id="totNum"></div>
@@ -357,6 +427,54 @@ body.viewer .own{display:none!important}
     <div class="btns">
       <button class="btn alt sm" id="shareBtn"><span data-t="share"></span></button>
       <button class="btn alt sm own" id="saveBtn"><span data-t="save"></span></button>
+    </div>
+  </div>
+  <div class="card own" id="ctrCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2 data-t="ctrT"></h2></div>
+    <p class="hint" data-t="ctrHint"></p>
+    <button class="btn" id="ctrToggle"></button>
+    <div id="ctrBody" class="hide">
+      <p class="hint hide" id="ctMade"></p>
+      <h3 class="sub" data-t="ctrDoc"></h3>
+      <div class="g2 row"><div><label class="lbl" for="iCtNo" data-t="ctrNo"></label><div class="fld"><input id="iCtNo" data-s="chk.ctr.no" autocomplete="off"></div></div><div><label class="lbl" for="iCtDate" data-t="ctrDate"></label><div class="fld"><input id="iCtDate" type="date" data-s="chk.ctr.date"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtPlace" data-t="ctrPlace"></label><div class="fld"><input id="iCtPlace" data-s="chk.ctr.place" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrA"></h3>
+      <div class="row"><label class="lbl" for="iCtOwn" data-t="ctrName"></label><div class="fld"><input id="iCtOwn" data-s="chk.owner" autocomplete="off"></div></div>
+      <div class="row"><label class="lbl" for="iCtOid" data-t="ctrId"></label><div class="fld"><input id="iCtOid" data-s="chk.ctr.oid" autocomplete="off"></div></div>
+      <label class="lbl" data-t="ctrAddr"></label>
+      <div class="g3 row" style="margin-top:0"><div><label class="lbl" for="iCtOv" data-t="lVill"></label><div class="fld"><input id="iCtOv" data-s="chk.ctr.ov" autocomplete="off"></div></div><div><label class="lbl" for="iCtOd" data-t="lDist"></label><div class="fld"><input id="iCtOd" data-s="chk.ctr.od" autocomplete="off"></div></div><div><label class="lbl" for="iCtOp" data-t="lProv"></label><div class="fld"><input id="iCtOp" data-s="chk.ctr.op" autocomplete="off"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtOph" data-t="ctrPhone"></label><div class="fld"><input id="iCtOph" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrB"></h3>
+      <div class="row"><label class="lbl" for="iCtCo" data-t="ctrCo"></label><div class="fld"><input id="iCtCo" data-s="cfg.ag.co" autocomplete="off"></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtRep" data-t="ctrRep"></label><div class="fld"><input id="iCtRep" data-s="cfg.ag.rep" autocomplete="off"></div></div><div><label class="lbl" for="iCtRid" data-t="ctrRepId"></label><div class="fld"><input id="iCtRid" data-s="cfg.ag.id" autocomplete="off"></div></div></div>
+      <label class="lbl" data-t="ctrOffice"></label>
+      <div class="g2 row" style="margin-top:0"><div><label class="lbl" for="iCtAv" data-t="lVill"></label><div class="fld"><input id="iCtAv" data-s="cfg.ag.v" autocomplete="off"></div></div><div><label class="lbl" for="iCtAd" data-t="lDist"></label><div class="fld"><input id="iCtAd" data-s="cfg.ag.d" autocomplete="off"></div></div></div>
+      <div class="row"><label class="lbl" for="iCtAPh" data-t="ctrPhone"></label><div class="fld"><input id="iCtAPh" data-s="cfg.ag.ph" type="tel" inputmode="tel" autocomplete="off"></div></div>
+      <h3 class="sub" data-t="ctrProp"></h3>
+      <label class="lbl" data-t="ctrPType"></label>
+      <div class="ticks"><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.land"><span data-t="pt1"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.house"><span data-t="pt2"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.shop"><span data-t="pt3"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.hotel"><span data-t="pt4"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.proj"><span data-t="pt5"></span></label></div>
+      <p class="hint" data-t="ctrLocNote"></p>
+      <label class="lbl" data-t="ctrDeedT"></label>
+      <div class="seg" id="ctDT"><button data-v="gold" data-t="dGold"></button><button data-v="notice" data-t="dNotice"></button><button data-v="other" data-t="dOther"></button></div>
+      <div class="fld hide" id="ctDtoBox" style="margin-top:8px"><input id="iCtDto" data-s="chk.ctr.dto" data-tp="dOtherPh" autocomplete="off"></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtDno" data-t="ckDeedNo"></label><div class="fld"><input id="iCtDno" data-s="chk.deedNo" autocomplete="off"></div></div><div><label class="lbl" for="iCtDName" data-t="ctrDName"></label><div class="fld"><input id="iCtDName" data-s="chk.ctr.dName" autocomplete="off"></div></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtDDate" data-t="ctrDDate"></label><div class="fld"><input id="iCtDDate" type="date" data-s="chk.ctr.dDate"></div></div><div><label class="lbl" for="iCtArea" data-t="ctrArea"></label><div class="fld"><input id="iCtArea" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off"><span class="u">m²</span></div></div></div>
+      <label class="lbl" data-t="ctrMort"></label>
+      <div class="seg" id="ctMort"><button data-v="no" data-t="mNo"></button><button data-v="bank" data-t="mBank"></button></div>
+      <div class="row"><label class="lbl" for="iCtAsk" data-t="ctrPrice"></label><div class="fld"><input id="iCtAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div>
+      <div class="seg" id="ctCur" style="margin-top:8px"><button data-v="LAK"></button><button data-v="USD"></button><button data-v="THB"></button></div>
+      <div class="row"><label class="lbl" for="iCtWords" data-t="ctrWords"></label><div class="fld"><input id="iCtWords" data-s="chk.ctr.words" autocomplete="off"></div></div>
+      <p class="hint" data-t="ctrWordsHint"></p>
+      <label class="lbl" data-t="ctrFee"></label>
+      <div class="seg" id="ctFee"><button data-v="seller" data-t="fSeller"></button><button data-v="buyer" data-t="fBuyer"></button><button data-v="half" data-t="fHalf"></button></div>
+      <h3 class="sub" data-t="ctrTerm"></h3>
+      <div class="g2 row"><div><label class="lbl" for="iCtMo" data-t="ctrMonths"></label><div class="fld"><input id="iCtMo" data-s="chk.ctr.months" inputmode="numeric" autocomplete="off"></div></div><div><label class="lbl" for="iCtStart" data-t="ctrStart"></label><div class="fld"><input id="iCtStart" type="date" data-s="chk.ctr.start"></div></div></div>
+      <div class="area-out" id="ctEndOut"></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtPct" data-t="ctrPct"></label><div class="fld"><input id="iCtPct" data-s="chk.ctr.pct" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFix" data-t="ctrFix"></label><div class="fld"><input id="iCtFix" data-s="chk.ctr.fix" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
+      <div class="g2 row"><div><label class="lbl" for="iCtPP" data-t="ctrPP"></label><div class="fld"><input id="iCtPP" data-s="chk.ctr.pp" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFine" data-t="ctrFine"></label><div class="fld"><input id="iCtFine" data-s="chk.ctr.fine" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
+      <p class="hint" data-t="ctrSignNote"></p>
+      <div class="btns"><button class="btn alt" id="ctrView"><span data-t="ctrView"></span></button><button class="btn" id="ctrPdf"><span data-t="ctrPdfB"></span></button></div>
+      <div class="ctrPrev" id="ctrPrev"></div>
     </div>
   </div>
 </section>
@@ -508,14 +626,6 @@ body.viewer .own{display:none!important}
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg></div><h2 data-t="chkTitle"></h2></div>
     <p class="cedit hide" id="chkEditing"></p>
-    <div class="row"><label class="lbl" for="iCkAgent" data-t="ckAgent"></label><div class="fld"><input id="iCkAgent" data-s="chk.agent" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="iCkOwner" data-t="ckOwner"></label><div class="fld"><input id="iCkOwner" data-s="chk.owner" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="iCkPhone" data-t="ckPhone"></label><div class="fld"><input id="iCkPhone" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
-    <button class="btn alt sm" id="ckCall"><span>📞</span><span data-t="call"></span></button>
-    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkDeed" data-t="ckDeedNo"></label><div class="fld"><input id="iCkDeed" data-s="chk.deedNo" autocomplete="off"></div></div>
-    <label class="lbl" data-t="ckDeedPh"></label>
-    <div class="phs" id="ckDeedPhs"></div>
-    <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="deedPh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="deedPh" hidden></label></div>
     <div class="g3 row" style="margin-top:12px"><div><label class="lbl" for="iCkVill" data-t="lVill"></label><div class="fld"><input id="iCkVill" data-s="chk.vill" autocomplete="off"></div></div><div><label class="lbl" for="iCkDist" data-t="lDist"></label><div class="fld"><input id="iCkDist" data-s="chk.dist" autocomplete="off"></div></div><div><label class="lbl" for="iCkProv" data-t="lProv"></label><div class="fld"><input id="iCkProv" data-s="chk.prov" autocomplete="off"></div></div></div>
     <label class="lbl" style="margin-top:12px" data-t="ckLoc"></label>
     <div class="area-out" id="ckGps"></div>
@@ -525,97 +635,28 @@ body.viewer .own{display:none!important}
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></div><h2 data-t="ckProp"></h2></div>
     <div class="seg" id="ckTypeSeg"><button data-v="land" data-t="ckLand"></button><button data-v="house" data-t="ckHouse"></button></div>
     <h3 class="sub" data-t="ckLandSec"></h3>
-    <div class="g2 row"><div><label class="lbl" for="iCkAD" data-t="ckAreaDoc"></label><div class="fld"><input id="iCkAD" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m²</span></div></div><div><label class="lbl" for="iCkAR" data-t="ckAreaReal"></label><div class="fld"><input id="iCkAR" data-s="chk.areaReal" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m²</span></div></div></div>
+    <div class="g2 row"><div><label class="lbl" for="iCkAD" data-t="ckAreaDoc"></label><div class="fld"><input id="iCkAD" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m²</span></div></div></div>
     <div class="area-out" id="ckAreaConv"></div>
     <button class="btn alt sm" id="ckUseMeas"><span>📐</span><span data-t="ckUseMeas"></span></button>
     <div class="g2 row" style="margin-top:12px"><div><label class="lbl" for="iCkW" data-t="width"></label><div class="fld"><input id="iCkW" data-s="chk.w" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkD" data-t="depth"></label><div class="fld"><input id="iCkD" data-s="chk.d" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div></div>
-    <label class="lbl" data-t="ckRoad"></label><div class="opts"><button data-chk="road" data-v="rdPaved" data-t="rdPaved"></button><button data-chk="road" data-v="rdGravel" data-t="rdGravel"></button><button data-chk="road" data-v="rdDirt" data-t="rdDirt"></button><button data-chk="road" data-v="rdNone" data-t="rdNone"></button></div>
-    <label class="lbl" data-t="ckPower"></label><div class="opts"><button data-chk="power" data-v="yes" data-t="yes"></button><button data-chk="power" data-v="no" data-t="no"></button></div>
-    <label class="lbl" data-t="ckWater"></label><div class="opts"><button data-chk="water" data-v="wtTap" data-t="wtTap"></button><button data-chk="water" data-v="wtWell" data-t="wtWell"></button><button data-chk="water" data-v="wtNone" data-t="wtNone"></button></div>
-    <label class="lbl" data-t="ckFlood"></label><div class="opts"><button data-chk="flood" data-v="flNo" data-t="flNo"></button><button data-chk="flood" data-v="flSome" data-t="flSome"></button><button data-chk="flood" data-v="flYes" data-t="flYes"></button></div>
     <div id="ckHouseBox">
       <h3 class="sub" data-t="ckHouseSec"></h3>
       <div class="g3 row"><div><label class="lbl" for="iCkHW" data-t="width"></label><div class="fld"><input id="iCkHW" data-s="chk.hw" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkHL" data-t="length"></label><div class="fld"><input id="iCkHL" data-s="chk.hl" inputmode="decimal" autocomplete="off" placeholder=""><span class="u">m</span></div></div><div><label class="lbl" for="iCkFl" data-t="floors"></label><div class="fld"><input id="iCkFl" data-s="chk.fl" inputmode="decimal" autocomplete="off" placeholder="1"></div></div></div>
       <div class="area-out" id="ckHArea"></div>
-      <div class="g3 row"><div><label class="lbl" for="iCkRm" data-t="ckRooms"></label><div class="fld"><input id="iCkRm" data-s="chk.rooms" inputmode="decimal" autocomplete="off" placeholder=""></div></div><div><label class="lbl" for="iCkBd" data-t="ckBed"></label><div class="fld"><input id="iCkBd" data-s="chk.bed" inputmode="decimal" autocomplete="off" placeholder=""></div></div><div><label class="lbl" for="iCkBt" data-t="ckBath"></label><div class="fld"><input id="iCkBt" data-s="chk.bath" inputmode="decimal" autocomplete="off" placeholder=""></div></div></div>
       <div class="row"><label class="lbl" for="iCkAge" data-t="ckAge"></label><div class="fld"><input id="iCkAge" data-s="chk.age" inputmode="decimal" autocomplete="off" placeholder=""></div></div>
-      <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
-      <label class="lbl" data-t="ckHousePh"></label>
-      <div class="phs" id="ckHousePhs"></div>
-      <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="housePh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="housePh" hidden></label></div>
     </div>
   </div>
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></div><h2 data-t="ckExtras"></h2></div>
-    <div class="exl" id="ckExList"></div>
-    <div class="g2 row" style="grid-template-columns:1fr auto"><div class="fld"><input id="iCkExNew" autocomplete="off"></div><button class="btn alt sm" style="margin-top:0;min-width:96px" id="ckExAdd"><span>＋</span><span data-t="ckExAdd"></span></button></div>
   </div>
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg></div><h2 data-t="ckPrice"></h2></div>
-    <div class="row"><label class="lbl" for="iCkAsk" data-t="ckAsk"></label><div class="fld"><input id="iCkAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
-    <div class="row"><label class="lbl" for="iCkEst" data-t="ckEst"></label><div class="fld"><input id="iCkEst" data-s="chk.est" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u cku"></span></div></div>
-    <button class="btn alt sm" id="ckEstBtn"><span>🧮</span><span data-t="ckEstFrom"></span></button>
-    <label class="lbl" style="margin-top:12px" data-t="ckCom"></label>
-    <div class="seg" id="ckComSeg" style="margin-bottom:8px"><button data-v="%">%</button><button data-v="amt" data-t="amount"></button></div>
-    <div class="fld"><input id="iCkCom" data-s="chk.com" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="ckComU"></span></div>
-    <div class="area-out" id="ckComOut"></div>
-    <div class="row" style="margin-top:12px"><label class="lbl" for="iCkNote" data-t="custNote"></label><div class="fld"><textarea id="iCkNote" data-s="chk.note" rows="2"></textarea></div></div>
   </div>
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h2 data-t="ckSummary"></h2><button class="chip" id="ckLangBtn" style="margin-left:auto"></button></div>
     <div class="msg" id="ckMsg"></div>
     <div class="btns"><button class="btn" id="ckCopy"><span data-t="copy"></span></button><button class="btn alt" id="ckShare"><span data-t="ckShare"></span></button></div>
-    <button class="btn" id="ckSave"></button>
-    <div class="btns"><button class="btn alt sm" id="ckToCalc"><span>🧮</span><span data-t="ckToCalc"></span></button><button class="btn alt sm" id="ckNew"><span>＋</span><span data-t="ckNew"></span></button></div>
     <p class="hint" data-t="ckPhNote"></p>
-  </div>
-  <div class="card" id="ctrCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2 data-t="ctrT"></h2></div>
-    <p class="hint" data-t="ctrHint"></p>
-    <button class="btn" id="ctrToggle"></button>
-    <div id="ctrBody" class="hide">
-      <p class="hint hide" id="ctMade"></p>
-      <h3 class="sub" data-t="ctrDoc"></h3>
-      <div class="g2 row"><div><label class="lbl" for="iCtNo" data-t="ctrNo"></label><div class="fld"><input id="iCtNo" data-s="chk.ctr.no" autocomplete="off"></div></div><div><label class="lbl" for="iCtDate" data-t="ctrDate"></label><div class="fld"><input id="iCtDate" type="date" data-s="chk.ctr.date"></div></div></div>
-      <div class="row"><label class="lbl" for="iCtPlace" data-t="ctrPlace"></label><div class="fld"><input id="iCtPlace" data-s="chk.ctr.place" autocomplete="off"></div></div>
-      <h3 class="sub" data-t="ctrA"></h3>
-      <div class="row"><label class="lbl" for="iCtOwn" data-t="ctrName"></label><div class="fld"><input id="iCtOwn" data-s="chk.owner" autocomplete="off"></div></div>
-      <div class="row"><label class="lbl" for="iCtOid" data-t="ctrId"></label><div class="fld"><input id="iCtOid" data-s="chk.ctr.oid" autocomplete="off"></div></div>
-      <label class="lbl" data-t="ctrAddr"></label>
-      <div class="g3 row" style="margin-top:0"><div><label class="lbl" for="iCtOv" data-t="lVill"></label><div class="fld"><input id="iCtOv" data-s="chk.ctr.ov" autocomplete="off"></div></div><div><label class="lbl" for="iCtOd" data-t="lDist"></label><div class="fld"><input id="iCtOd" data-s="chk.ctr.od" autocomplete="off"></div></div><div><label class="lbl" for="iCtOp" data-t="lProv"></label><div class="fld"><input id="iCtOp" data-s="chk.ctr.op" autocomplete="off"></div></div></div>
-      <div class="row"><label class="lbl" for="iCtOph" data-t="ctrPhone"></label><div class="fld"><input id="iCtOph" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
-      <h3 class="sub" data-t="ctrB"></h3>
-      <div class="row"><label class="lbl" for="iCtCo" data-t="ctrCo"></label><div class="fld"><input id="iCtCo" data-s="cfg.ag.co" autocomplete="off"></div></div>
-      <div class="g2 row"><div><label class="lbl" for="iCtRep" data-t="ctrRep"></label><div class="fld"><input id="iCtRep" data-s="cfg.ag.rep" autocomplete="off"></div></div><div><label class="lbl" for="iCtRid" data-t="ctrRepId"></label><div class="fld"><input id="iCtRid" data-s="cfg.ag.id" autocomplete="off"></div></div></div>
-      <label class="lbl" data-t="ctrOffice"></label>
-      <div class="g2 row" style="margin-top:0"><div><label class="lbl" for="iCtAv" data-t="lVill"></label><div class="fld"><input id="iCtAv" data-s="cfg.ag.v" autocomplete="off"></div></div><div><label class="lbl" for="iCtAd" data-t="lDist"></label><div class="fld"><input id="iCtAd" data-s="cfg.ag.d" autocomplete="off"></div></div></div>
-      <div class="row"><label class="lbl" for="iCtAPh" data-t="ctrPhone"></label><div class="fld"><input id="iCtAPh" data-s="cfg.ag.ph" type="tel" inputmode="tel" autocomplete="off"></div></div>
-      <h3 class="sub" data-t="ctrProp"></h3>
-      <label class="lbl" data-t="ctrPType"></label>
-      <div class="ticks"><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.land"><span data-t="pt1"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.house"><span data-t="pt2"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.shop"><span data-t="pt3"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.hotel"><span data-t="pt4"></span></label><label class="tick"><input type="checkbox" data-s="chk.ctr.pt.proj"><span data-t="pt5"></span></label></div>
-      <p class="hint" data-t="ctrLocNote"></p>
-      <label class="lbl" data-t="ctrDeedT"></label>
-      <div class="seg" id="ctDT"><button data-v="gold" data-t="dGold"></button><button data-v="notice" data-t="dNotice"></button><button data-v="other" data-t="dOther"></button></div>
-      <div class="fld hide" id="ctDtoBox" style="margin-top:8px"><input id="iCtDto" data-s="chk.ctr.dto" data-tp="dOtherPh" autocomplete="off"></div>
-      <div class="g2 row"><div><label class="lbl" for="iCtDno" data-t="ckDeedNo"></label><div class="fld"><input id="iCtDno" data-s="chk.deedNo" autocomplete="off"></div></div><div><label class="lbl" for="iCtDName" data-t="ctrDName"></label><div class="fld"><input id="iCtDName" data-s="chk.ctr.dName" autocomplete="off"></div></div></div>
-      <div class="g2 row"><div><label class="lbl" for="iCtDDate" data-t="ctrDDate"></label><div class="fld"><input id="iCtDDate" type="date" data-s="chk.ctr.dDate"></div></div><div><label class="lbl" for="iCtArea" data-t="ctrArea"></label><div class="fld"><input id="iCtArea" data-s="chk.areaDoc" inputmode="decimal" autocomplete="off"><span class="u">m²</span></div></div></div>
-      <label class="lbl" data-t="ctrMort"></label>
-      <div class="seg" id="ctMort"><button data-v="no" data-t="mNo"></button><button data-v="bank" data-t="mBank"></button></div>
-      <div class="row"><label class="lbl" for="iCtAsk" data-t="ctrPrice"></label><div class="fld"><input id="iCtAsk" data-s="chk.ask" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div>
-      <div class="seg" id="ctCur" style="margin-top:8px"><button data-v="LAK"></button><button data-v="USD"></button><button data-v="THB"></button></div>
-      <div class="row"><label class="lbl" for="iCtWords" data-t="ctrWords"></label><div class="fld"><input id="iCtWords" data-s="chk.ctr.words" autocomplete="off"></div></div>
-      <p class="hint" data-t="ctrWordsHint"></p>
-      <label class="lbl" data-t="ctrFee"></label>
-      <div class="seg" id="ctFee"><button data-v="seller" data-t="fSeller"></button><button data-v="buyer" data-t="fBuyer"></button><button data-v="half" data-t="fHalf"></button></div>
-      <h3 class="sub" data-t="ctrTerm"></h3>
-      <div class="g2 row"><div><label class="lbl" for="iCtMo" data-t="ctrMonths"></label><div class="fld"><input id="iCtMo" data-s="chk.ctr.months" inputmode="numeric" autocomplete="off"></div></div><div><label class="lbl" for="iCtStart" data-t="ctrStart"></label><div class="fld"><input id="iCtStart" type="date" data-s="chk.ctr.start"></div></div></div>
-      <div class="area-out" id="ctEndOut"></div>
-      <div class="g2 row"><div><label class="lbl" for="iCtPct" data-t="ctrPct"></label><div class="fld"><input id="iCtPct" data-s="chk.ctr.pct" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFix" data-t="ctrFix"></label><div class="fld"><input id="iCtFix" data-s="chk.ctr.fix" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
-      <div class="g2 row"><div><label class="lbl" for="iCtPP" data-t="ctrPP"></label><div class="fld"><input id="iCtPP" data-s="chk.ctr.pp" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div><div><label class="lbl" for="iCtFine" data-t="ctrFine"></label><div class="fld"><input id="iCtFine" data-s="chk.ctr.fine" data-money="1" inputmode="decimal" autocomplete="off"><span class="u ctcu"></span></div></div></div>
-      <p class="hint" data-t="ctrSignNote"></p>
-      <div class="btns"><button class="btn alt" id="ctrView"><span data-t="ctrView"></span></button><button class="btn" id="ctrPdf"><span data-t="ctrPdfB"></span></button></div>
-      <div class="ctrPrev" id="ctrPrev"></div>
-    </div>
   </div>
 </section>
 <!-- SAVED VIEW -->
@@ -648,9 +689,9 @@ body.viewer .own{display:none!important}
 <div class="updbar hide" id="updBar"><span data-t="updNew"></span><button id="updGo" data-t="updBtn"></button></div>
 
 <nav id="nav">
+  <button data-v="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nHome"></span></button>
   <button data-v="land" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-t="nLand"></span></button>
   <button data-v="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="nLoc"></span></button>
-  <button data-v="chk" class="own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="m8 13 2.5 2.5L16 10"/></svg><span data-t="nChk"></span></button>
   <button data-v="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-t="nPay"></span></button>
   <button data-v="saved" class="own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="nSaved"></span></button>
 </nav>
@@ -745,6 +786,21 @@ body.viewer .own{display:none!important}
   <div class="btns hide" id="edBtns"><button class="btn alt" data-close><span data-t="cancel"></span></button><button class="btn" id="edOk"><span data-t="useShape"></span></button></div>
 </div></div>
 
+<div class="sheet" id="exSheet"><div>
+  <h3><span data-t="ckExtras"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" data-t="ckPower"></label><div class="opts"><button data-chk="power" data-v="yes" data-t="yes"></button><button data-chk="power" data-v="no" data-t="no"></button></div>
+  <label class="lbl" data-t="ckWater"></label><div class="opts"><button data-chk="water" data-v="wtTap" data-t="wtTap"></button><button data-chk="water" data-v="wtWell" data-t="wtWell"></button><button data-chk="water" data-v="wtNone" data-t="wtNone"></button></div>
+    <div class="exl" id="ckExList"></div>
+    <div class="g2 row" style="grid-template-columns:1fr auto"><div class="fld"><input id="iCkExNew" autocomplete="off"></div><button class="btn alt sm" style="margin-top:0;min-width:96px" id="ckExAdd"><span>＋</span><span data-t="ckExAdd"></span></button></div>
+  <button class="btn" data-close><span data-t="done"></span></button>
+</div></div>
+<div class="sheet" id="roadSheet"><div>
+  <h3><span id="rdSheetT"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" data-t="rdKind"></label><div class="opts"><button data-chk="road" data-v="rdConc" data-t="rdConc"></button><button data-chk="road" data-v="rdAsph" data-t="rdAsph"></button><button data-chk="road" data-v="rdGravel" data-t="rdGravel"></button><button data-chk="road" data-v="rdDirt" data-t="rdDirt"></button></div>
+      <div class="row" style="margin-top:0"><label class="lbl" for="iRdW" data-t="rdWidth"></label><div class="fld"><input id="iRdW" data-s="chk.rdW" inputmode="decimal" autocomplete="off"><span class="u" data-t="mFull"></span></div></div>
+  <label class="tick" style="margin:4px 0 12px;width:max-content"><input type="checkbox" id="iDeadEnd" data-s="chk.deadEnd"><span data-t="deadEnd"></span></label>
+  <button class="btn" data-close><span data-t="done"></span></button>
+</div></div>
 <div class="sheet" id="askSheet"><div>
   <h3><span id="askTxt"></span></h3>
   <div class="btns"><button class="btn alt" data-close><span data-t="cancel"></span></button><button class="btn" id="askOk" style="background:var(--red)"><span data-t="ok"></span></button></div>
@@ -863,7 +919,7 @@ pasteRead:["ຄັດແຍກ", "คัดแยก", "Sort it out"],
 pasteClip:["ວາງຈາກຄີບອດ", "วางจากคีย์บอร์ด", "Paste from keyboard"],
 pastePh:["ວາງຂໍ້ຄວາມທີ່ນີ້…", "วางข้อความที่นี่…", "Paste the text here…"],
 pasteHow:["ກັອບຂໍ້ຄວາມຈາກ WhatsApp ມາວາງ, ແອັບຈະແຍກ ທີ່ຕັ້ງ, ເນື້ອທີ່, ລາຄາ, ໃບຕາດິນ ແລະລິ້ງແຜນທີ່ ໄປໃສ່ແຕ່ລະຊ່ອງໃຫ້. ກວດ ແລະແກ້ໄດ້.", "ก๊อปข้อความจาก WhatsApp มาวาง แอปจะแยก ที่ตั้ง เนื้อที่ ราคา โฉนด และลิงก์แผนที่ ไปใส่แต่ละช่องให้ ตรวจและแก้ได้", "Paste a WhatsApp listing. The app splits out location, area, price, deed and map link into each field. Check and fix as needed."],
-pasteT:["ວາງຂໍ້ຄວາມປະກາດຂາຍ", "วางข้อความประกาศขาย", "Paste a listing"], nameT:["ຊື່ ເບີໂທ ແລະ ທີ່ຕັ້ງ", "ชื่อ เบอร์โทร และที่ตั้ง", "Name, phone and location"], lFullName:["ຊື່ ແລະ ນາມສະກຸນ", "ชื่อ นามสกุล", "First and last name"], mFull:["ແມັດ", "เมตร", "m"], totalIn:["ລາຄາລວມ", "ราคารวม", "Total price"], flU:["ຊັ້ນ", "ชั้น", "floor(s)"], tickLand:["ທີ່ດິນ (ໃສ່ໜ້າກວ້າງ ຄວາມເລິກ)", "ที่ดิน (ใส่หน้ากว้าง ความลึก)", "Land (width and depth)"], tickHouse:["ມີເຮືອນ", "มีบ้าน", "House"], hSizeT:["ຂະໜາດເຮືອນ", "ขนาดบ้าน", "House size"], gpsInMsg:["ໃສ່ໃນຂໍ້ຄວາມລູກຄ້າແລ້ວ", "ใส่ในข้อความลูกค้าแล้ว", "added to the customer message"],
+pasteT:["ວາງຂໍ້ຄວາມປະກາດຂາຍ", "วางข้อความประกาศขาย", "Paste a listing"], nameT:["ຊື່ ເບີໂທ ແລະ ທີ່ຕັ້ງ", "ชื่อ เบอร์โทร และที่ตั้ง", "Name, phone and location"], lFullName:["ຊື່ ແລະ ນາມສະກຸນ", "ชื่อ นามสกุล", "First and last name"], mFull:["ແມັດ", "เมตร", "m"], totalIn:["ລາຄາລວມ", "ราคารวม", "Total price"], flU:["ຊັ້ນ", "ชั้น", "floor(s)"], tickLand:["ດິນເປົ່າຫວ່າງ","ที่ดินว่างเปล่า","Vacant land"], tickHouse:["ມີເຮືອນ", "มีบ้าน", "House"], hSizeT:["ຂະໜາດເຮືອນ", "ขนาดบ้าน", "House size"], gpsInMsg:["ໃສ່ໃນຂໍ້ຄວາມລູກຄ້າແລ້ວ", "ใส่ในข้อความลูกค้าแล้ว", "added to the customer message"],
 gsOffOk:["ຍົກເລີກການເຊື່ອມແລ້ວ. ລາຍການໃນເຄື່ອງຍັງຢູ່ຄົບ", "ยกเลิกการเชื่อมแล้ว รายการในเครื่องยังอยู่ครบ", "Unlinked. Records on this phone are all still here"],
 gsOff:["ຍົກເລີກການເຊື່ອມ", "ยกเลิกการเชื่อม", "Unlink"],
 gsCopyUrl:["ສຳເນົາລິ້ງໄປໃສ່ເຄື່ອງອື່ນ", "คัดลอกลิงก์ไปใส่เครื่องอื่น", "Copy link for another phone"],
@@ -1048,6 +1104,29 @@ ckRoad:["ທາງເຂົ້າ","ทางเข้า","Access road"],
 rdPaved:["ທາງປູຢາງ/ຄອນກຣີດ","ถนนลาดยาง/คอนกรีต","Paved"],
 rdGravel:["ທາງລູກຮັງ","ถนนลูกรัง","Gravel"],
 rdDirt:["ທາງດິນ","ทางดิน","Dirt"],
+rdConc:["ທາງຄອນກຣີດ","ถนนคอนกรีต","Concrete"],
+rdAsph:["ທາງປູຢາງ","ถนนลาดยาง","Asphalt"],
+accRoad:["ຕິດທາງ","ติดถนน","On a road"],
+accAlley:["ຕິດທາງຮ່ອມ","ติดทางฮ่อม","On an alley"],
+rdKind:["ຊະນິດທາງ","ชนิดถนน","Road surface"],
+rdWidth:["ທາງກວ້າງ","ถนนกว้าง","Road width"],
+deadEnd:["ທາງຕັນ","ทางตัน","Dead end"],
+exBtnL:["ຂອງແຖມ ນ້ຳ ໄຟ","ของแถม น้ำ ไฟ","Extras, water, power"],
+park:["ຈອດລົດໄດ້","จอดรถได้","Parking"],
+xfT:["ການໂອນໃບຕາດິນ","การโอนใบตาดิน","Title transfer"],
+xfGive:["ໂອນໃບຕາດິນໃຫ້","โอนใบตาดินให้","We transfer the title"],
+xfSelf:["ໂອນເອງ","โอนเอง","Buyer transfers"],
+roomsT:["ຫ້ອງ","ห้อง","Rooms"],
+roomU:["ຫ້ອງ","ห้อง","room(s)"],
+ckHall:["ຫ້ອງໂຖງ","ห้องโถง","Living rooms"],
+ckKitch:["ຫ້ອງຄົວ","ห้องครัว","Kitchens"],
+carU:["ຄັນ","คัน","cars"],
+nHome:["ໜ້າຫຼັກ","หน้าหลัก","Home"],
+slogan:["ບ້ານດີ ຊີວິດດີ ເປັນສຸກທຸກວັນ","บ้านดี ชีวิตดี เป็นสุขทุกวัน","Good home, good life, happy every day"],
+homeSub:["ເລືອກວຽກທີ່ຈະເຮັດ","เลือกงานที่จะทำ","Pick what to do"],
+hCalc:["ຄຳນວນທີ່ດິນ","คำนวณที่ดิน","Land price"],
+recentC:["ລູກຄ້າລ່າສຸດ","ลูกค้าล่าสุด","Recent customers"],
+seeAll:["ເບິ່ງທັງໝົດ","ดูทั้งหมด","See all"],
 rdNone:["ບໍ່ມີທາງ","ไม่มีทางเข้า","No access"],
 ckPower:["ໄຟຟ້າ","ไฟฟ้า","Electricity"],
 yes:["ມີ","มี","Yes"],
@@ -1097,6 +1176,13 @@ ckSaveBtn:["💾 ບັນທຶກການກວດ","💾 บันทึก�
 ckUpdBtn:["💾 ບັນທຶກການແກ້ໄຂ","💾 บันทึกการแก้ไข","💾 Save changes"],
 ckEditing:["ກຳລັງແກ້ໄຂ: {n}","กำลังแก้ไข: {n}","Editing: {n}"],
 ckToCalc:["ສົ່ງໄປໜ້າຄຳນວນ","ส่งไปหน้าคำนวณ","Send to Calculate"],
+secCust:["ລູກຄ້າ ແລະ ທີ່ຕັ້ງ","ลูกค้าและที่ตั้ง","Customer and location"],
+secDeed:["ໃບຕາດິນ","ใบตาดิน","Land title"],
+secSeller:["ຂໍ້ມູນຄົນຂາຍ (ເຈົ້າຂອງທີ່ດິນ)","ข้อมูลคนขาย (เจ้าของที่ดิน)","Seller (land owner)"],
+secProp:["ທີ່ດິນ ແລະ ເຮືອນ","ที่ดินและบ้าน","Land and house"],
+secUtil:["ທາງ ໄຟ ນ້ຳ ແລະ ຂອງແຖມ","ถนน ไฟ น้ำ และของแถม","Road, power, water and extras"],
+secPrice:["ລາຄາ","ราคา","Price"],
+secOwnPrice:["ລາຄາຝັ່ງເຈົ້າຂອງ ແລະ ບັນທຶກການກວດ","ราคาฝั่งเจ้าของ และบันทึกการตรวจ","Owner's price and saving the check"],
 ckNew:["ເລີ່ມໃໝ່","เริ่มใหม่","New check"],
 ckAskNew:["ລ້າງຟອມເພື່ອເລີ່ມໃໝ່ບໍ? (ລາຍການທີ່ບັນທຶກແລ້ວບໍ່ຫາຍ)","ล้างฟอร์มเพื่อเริ่มใหม่ไหม (รายการที่บันทึกแล้วไม่หาย)","Clear the form to start over? (Saved checks stay.)"],
 ckNeed:["ໃສ່ຊື່ເຈົ້າຂອງ ຫຼື ເບີໂທກ່ອນ","ใส่ชื่อหรือเบอร์โทรเจ้าของก่อน","Enter the owner's name or phone first"],
@@ -1210,7 +1296,7 @@ mapInMsg:["ໃສ່ລິ້ງແຜນທີ່ GPS ໃນຂໍ້ຄວາ�
 title:["ຄຳນວນລາຄາຂາຍທີ່ດິນ","คำนวณราคาขายที่ดิน","Land Price Calculator"],
 help:["ວິທີໃຊ້","วิธีใช้งาน","How to use"],
 plotInfo:["ຂໍ້ມູນຕອນດິນ","ข้อมูลแปลงที่ดิน","Plot details"],
-clear:["ລ້າງຂໍ້ມູນ","ล้างข้อมูล","Clear"],
+clear:["ລ້າງຂໍ້ມູນທັງໝົດ","ล้างข้อมูลทั้งหมด","Clear all"],
 byDoc:["ຕາມໃບຕາດິນ","ตามเอกสาร","By title deed"],
 byRect:["ຕອນສີ່ແຈ","แปลงสี่เหลี่ยม","Rectangle"],
 docArea:["ເນື້ອທີ່ຕາມໃບຕາດິນ","พื้นที่ตามเอกสาร","Area on title deed"],
@@ -1319,7 +1405,7 @@ open:["ເປີດ","เปิด","Open"],
 nav:["ນຳທາງ","นำทาง","Directions"],
 del:["ລຶບ","ลบ","Delete"],
 askDel:["ລຶບລາຍການນີ້ບໍ?","ลบรายการนี้ไหม","Delete this record?"],
-askClear:["ລ້າງຂໍ້ມູນຕອນດິນ ແລະ ເຮືອນບໍ?","ล้างข้อมูลแปลงและบ้านไหม","Clear the plot and house details?"],
+askClear:["ລ້າງຂໍ້ມູນທີ່ກຳລັງກອກທັງໝົດບໍ? (ລາຍການທີ່ບັນທຶກແລ້ວບໍ່ຫາຍ)","ล้างข้อมูลที่กำลังกรอกทั้งหมดไหม (รายการที่บันทึกแล้วไม่หาย)","Clear everything you are filling in? (Saved items stay.)"],
 cancel:["ຍົກເລີກ","ยกเลิก","Cancel"],
 ok:["ຕົກລົງ","ตกลง","OK"],
 nameLbl:["ຊື່ລາຍການ (ເຊັ່ນ ຕອນ 3, ລູກຄ້າ...)","ชื่อรายการ (เช่น แปลง 3, ชื่อลูกค้า)","Name (e.g. plot 3, buyer)"],
@@ -1377,7 +1463,7 @@ ha:["ເຮັກຕາ","เฮกตาร์","ha"],
 rai:["ໄຮ່","ไร่","rai"],ngan:["ງານ","งาน","ngan"],wa:["ຕາລາງວາ","ตร.วา","sq wa"],
 thaiUnit:["ຫົວໜ່ວຍໄທ","หน่วยไทย","Thai units"],
 per:["ຕໍ່","ต่อ","per"],
-helpSteps:[["ໜ້າ ຄຳນວນ: ໃສ່ຊື່ ນາມສະກຸນ, ເບີໂທ ແລະ ບ້ານ ເມືອງ ແຂວງ. ກົດ ຫາທີ່ຕັ້ງຂອງຂ້ອຍ ເພື່ອໃສ່ແຜນທີ່ໃນຂໍ້ຄວາມລູກຄ້າ. ໃສ່ເນື້ອທີ່ຕາມໃບຕາດິນ. ຕິກ ທີ່ດິນ ເພື່ອໃສ່ໜ້າກວ້າງ ແລະ ຄວາມເລິກ, ຕິກ ມີເຮືອນ ເພື່ອໃສ່ຂະໜາດເຮືອນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນຢູ່ເທິງທີ່ດິນ ແລ້ວໃສ່ຂະໜາດ ແລະ ຄ່າກໍ່ສ້າງ. ຈາກນັ້ນສຳເນົາ ຫຼື ແບ່ງປັນ ຂໍ້ຄວາມສຳລັບລູກຄ້າ.", "ໜ້າ ວັດແທກ: ເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D (ຍ່າງໄປແຕ່ລະມຸມແລ້ວກົດ 📍 ປັກໝຸດມຸມ) ຫຼື ຮູບໃບຕາດິນ (ໃສ່ຮູບ, ໃສ່ມາດຕາສ່ວນ ແລະ ເນື້ອທີ່ຕາມໃບຕາດິນ, ແລ້ວແຕະມຸມໃນຮູບ). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ໃນໜ້າ ວັດແທກ ກົດ ບັນທຶກລົງຄັງຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງ ຫຼື ຮູບໃບຕາດິນທີ່ປັກໝຸດແລ້ວ ລົງຄັງຮູບ.", "ກົດ ບັນທຶກ ໃນໜ້າ ຄຳນວນ: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໜ້າ ກວດຊັບ: ບັນທຶກຂໍ້ມູນດິນ ຫຼື ເຮືອນກ່ອນຮັບຂາຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ ⚙ ເທິງສຸດ."], ["หน้า คำนวณ: กรอกชื่อ นามสกุล เบอร์โทร และบ้าน เมือง แขวง กด หาตำแหน่งของฉัน เพื่อใส่แผนที่ในข้อความลูกค้า กรอกเนื้อที่ตามเอกสาร ติ๊ก ที่ดิน เพื่อใส่หน้ากว้างและความลึก ติ๊ก มีบ้าน เพื่อใส่ขนาดบ้าน", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้านอยู่บนที่ดิน แล้วกรอกขนาดและค่าก่อสร้าง จากนั้นคัดลอกหรือแชร์ ข้อความสำหรับลูกค้า", "หน้า วัดที่ดิน: เลือกวิธีวัดเนื้อที่: ปักหมุด / 3D (เดินไปแต่ละมุมแล้วกด 📍 ปักหมุดมุม) หรือ รูปโฉนด (ใส่รูป ใส่มาตราส่วนและเนื้อที่ตามโฉนด แล้วแตะมุมบนรูป) ผลเป็น ตร.ม. และ ไร่ งาน วา", "ในหน้า วัดที่ดิน กด บันทึกลงแกลเลอรี เพื่อเก็บภาพจำลองแปลง หรือรูปโฉนดที่ปักหมุดแล้ว ลงแกลเลอรี", "กด บันทึก ที่หน้า คำนวณ: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "หน้า ตรวจทรัพย์: บันทึกข้อมูลดินหรือบ้านก่อนรับขาย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม ⚙ ด้านบน"], ["Calculate: enter the name, phone number, village, district and province. Tap Find my location to put a map link in the customer message. Enter the deed area. Tick Land to add width and depth, tick House to add the house size.", "Enter the agreed price per m². For a house, switch on House on the land and enter its size and building cost. Then copy or share the customer message.", "Measure: pick how to measure: pin corners / 3D (walk to each corner and tap 📍 Pin corner) or deed photo (add the photo, enter the scale and the deed area, then tap the corners on the photo). Results come in m² and rai-ngan-wah.", "On Measure, tap Save to gallery to keep the plot sketch or the pinned deed photo in your gallery.", "Tap Save on Calculate: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "Check: record land or house details before taking a listing. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the ⚙ button at the top."]],
+helpSteps:[["ໜ້າ ຄຳນວນ: ໃສ່ຊື່ ນາມສະກຸນ, ເບີໂທ ແລະ ບ້ານ ເມືອງ ແຂວງ. ກົດ ຫາທີ່ຕັ້ງຂອງຂ້ອຍ ເພື່ອໃສ່ແຜນທີ່ໃນຂໍ້ຄວາມລູກຄ້າ. ໃສ່ເນື້ອທີ່ຕາມໃບຕາດິນ. ຕິກ ດິນເປົ່າຫວ່າງ ຫຼື ມີເຮືອນ (ເລືອກອັນດຽວ): ໃສ່ໜ້າກວ້າງ ຄວາມເລິກ, ທາງເຂົ້າ, ຂອງແຖມ ນ້ຳ ໄຟ, ແລະ ຫ້ອງ ຖ້າມີເຮືອນ.", "ໃສ່ລາຄາທີ່ຕົກລົງຕໍ່ ຕາແມັດ. ຖ້າມີເຮືອນ ເປີດ ມີເຮືອນຢູ່ເທິງທີ່ດິນ ແລ້ວໃສ່ຂະໜາດ ແລະ ຄ່າກໍ່ສ້າງ. ຈາກນັ້ນສຳເນົາ ຫຼື ແບ່ງປັນ ຂໍ້ຄວາມສຳລັບລູກຄ້າ.", "ໜ້າ ວັດແທກ: ເລືອກວິທີວັດເນື້ອທີ່: ປັກໝຸດ / 3D (ຍ່າງໄປແຕ່ລະມຸມແລ້ວກົດ 📍 ປັກໝຸດມຸມ) ຫຼື ຮູບໃບຕາດິນ (ໃສ່ຮູບ, ໃສ່ມາດຕາສ່ວນ ແລະ ເນື້ອທີ່ຕາມໃບຕາດິນ, ແລ້ວແຕະມຸມໃນຮູບ). ຜົນເປັນ ຕາແມັດ ແລະ ໄຮ່ ງານ ວາ.", "ໃນໜ້າ ວັດແທກ ກົດ ບັນທຶກລົງຄັງຮູບ ເພື່ອເກັບຮູບຈຳລອງແປງ ຫຼື ຮູບໃບຕາດິນທີ່ປັກໝຸດແລ້ວ ລົງຄັງຮູບ.", "ກົດ ບັນທຶກ ໃນໜ້າ ຄຳນວນ: ແອັບເກັບໄວ້ໃນໜ້າ ບັນທຶກ, ສ້າງໄຟລ໌ PDF ມີລິ້ງແຜນທີ່, ແລ້ວລ້າງໜ້າໃຫ້.", "ໃບຕາດິນ ແລະ ຂໍ້ມູນຄົນຂາຍ ຢູ່ໃນໜ້າ ຄຳນວນ ເລີຍ. ໜ້າ ຜ່ອນ: ຄິດເງິນດາວ ແລະ ຄ່າງວດ.", "ໜ້າ ບັນທຶກ: ເບິ່ງລາຍການທັງໝົດ. ເຊື່ອມ Google Sheet ເພື່ອລວມລາຍການຈາກຫຼາຍເຄື່ອງ.", "ປ່ຽນພາສາ ແລະ ສະກຸນເງິນ ທີ່ປຸ່ມ ⚙ ເທິງສຸດ."], ["หน้า คำนวณ: กรอกชื่อ นามสกุล เบอร์โทร และบ้าน เมือง แขวง กด หาตำแหน่งของฉัน เพื่อใส่แผนที่ในข้อความลูกค้า กรอกเนื้อที่ตามเอกสาร ติ๊ก ที่ดินว่างเปล่า หรือ มีบ้าน (เลือกอันเดียว) เพื่อใส่หน้ากว้าง ความลึก ทางเข้า ของแถม น้ำ ไฟ และห้องถ้ามีบ้าน", "กรอกราคาที่ตกลงต่อ ตร.ม. ถ้ามีบ้าน เปิด มีบ้านอยู่บนที่ดิน แล้วกรอกขนาดและค่าก่อสร้าง จากนั้นคัดลอกหรือแชร์ ข้อความสำหรับลูกค้า", "หน้า วัดที่ดิน: เลือกวิธีวัดเนื้อที่: ปักหมุด / 3D (เดินไปแต่ละมุมแล้วกด 📍 ปักหมุดมุม) หรือ รูปโฉนด (ใส่รูป ใส่มาตราส่วนและเนื้อที่ตามโฉนด แล้วแตะมุมบนรูป) ผลเป็น ตร.ม. และ ไร่ งาน วา", "ในหน้า วัดที่ดิน กด บันทึกลงแกลเลอรี เพื่อเก็บภาพจำลองแปลง หรือรูปโฉนดที่ปักหมุดแล้ว ลงแกลเลอรี", "กด บันทึก ที่หน้า คำนวณ: แอปเก็บไว้ที่หน้า บันทึก สร้างไฟล์ PDF ที่มีลิงก์แผนที่ แล้วล้างหน้าให้", "ใบตาดินและข้อมูลคนขายอยู่ในหน้า คำนวณ เลย หน้า ผ่อน: คิดเงินดาวน์และค่างวด", "หน้า บันทึก: ดูรายการทั้งหมด เชื่อม Google Sheet เพื่อรวมรายการจากหลายเครื่อง", "เปลี่ยนภาษาและสกุลเงินที่ปุ่ม ⚙ ด้านบน"], ["Calculate: enter the name, phone number, village, district and province. Tap Find my location to put a map link in the customer message. Enter the deed area. Tick Vacant land or House (one at a time) for width, depth, road access, extras, water, power, and rooms for a house.", "Enter the agreed price per m². For a house, switch on House on the land and enter its size and building cost. Then copy or share the customer message.", "Measure: pick how to measure: pin corners / 3D (walk to each corner and tap 📍 Pin corner) or deed photo (add the photo, enter the scale and the deed area, then tap the corners on the photo). Results come in m² and rai-ngan-wah.", "On Measure, tap Save to gallery to keep the plot sketch or the pinned deed photo in your gallery.", "Tap Save on Calculate: the app keeps it on Saved, makes a PDF with a map link, and clears the page.", "The title deed and seller details are on Calculate too. Installments: down payment and monthly amount.", "Saved: every record. Link Google Sheet to combine records from several phones.", "Change language and currency with the ⚙ button at the top."]],
 installHow:["ຕິດຕັ້ງລົງໂທລະສັບ","ติดตั้งลงมือถือ","Install on your phone"],
 msgHello:["ສະບາຍດີ ຂອບໃຈທີ່ສົນໃຈທີ່ດິນຈາກເພຈ {b} 🌿","สวัสดีครับ ขอบคุณที่สนใจที่ดินจากเพจ {b} 🌿","Hello, thank you for your interest in land from {b} 🌿"],
 msgStart:["ລາຄາເລີ່ມຕົ້ນ {p}/ຕາແມັດ (ຕໍ່ລອງໄດ້)","ราคาเริ่มต้น {p}/ตร.ม. (ต่อรองได้)","Starting price {p}/m² (negotiable)"],
@@ -1503,7 +1589,10 @@ function syncInputs(){
 }
 function render(){
  document.body.classList.toggle("viewer",!OWN);if(!OWN){S.editMode=false;if(S.view==="chk"||S.view==="saved")S.view="land"}try{renderOwn()}catch(e){}
+ try{chkSync()}catch(e){}
  const c=calc(),L=S.land,lang=S.lang,cn=curName(S.cur);
+ {const hb=$("homeBrand");if(hb)hb.textContent=S.cfg.brand||BRAND[LI[lang]];const hl=$("homeList");if(hl&&OWN){const rs=S.rec.slice().sort((a,b)=>(b.u||b.at||0)-(a.u||a.at||0)).slice(0,5);hl.innerHTML=rs.length?rs.map(r=>`<div class="hrow"><b>${esc(r.name||"—")}</b>${stBadge(r.st)}<span>${esc([r.land&&r.land.vill,fmt(r.area||0,2)+" "+t("m2")].filter(Boolean).join(" · "))}${r.total&&CUR[r.cur]?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}</span></div>`).join(""):`<div class="empty">${esc(t("noSaved"))}</div>`}}
+ $("utilBox").classList.toggle("hide",!(L.dimOn||S.house.on));$("roadEdit").classList.toggle("hide",!S.chk.acc);$("accOut").textContent=S.chk.acc?accTxt(S.chk):"";$("rdSheetT").textContent=S.chk.acc?t(S.chk.acc):"";{const C=S.chk,n=EXK.filter(k=>C.ex[k]).length+(C.exC||[]).filter(x=>x.on&&x.n).length+(C.power?1:0)+(C.water?1:0);$("exBtnT").textContent=t("exBtnL")+(n?" ("+n+")":"")}
  if(document.activeElement!==$("brandName"))$("brandName").textContent=S.cfg.brand||BRAND[LI[lang]];
  if(document.activeElement!==$("placeTxt"))$("placeTxt").textContent=S.cfg.place||PLACE[LI[lang]];
  $("tpls").innerHTML=Object.keys(TPL).map(k=>`<button data-tpl="${k}" class="${S.shape.tpl===k?"on":""}">${tplIcon(k)}<span data-t="${TPLN[k]}">${esc(t(TPLN[k]))}</span></button>`).join("");markEd();
@@ -1513,13 +1602,13 @@ function render(){
  {const g2=$("gpsOut2");if(g2){const on=!!(S.gps&&S.msgMap);g2.classList.toggle("hide",!on);g2.textContent=on?"✓ "+t("gpsInMsg"):""}}$("pUnit").textContent=pu;if($("tUnit"))$("tUnit").textContent=cn;{const it=$("iTotal");if(it&&it!==document.activeElement){const c2=calc();it.value=num(S.land.tot)>0&&c2.area>0?fmtInput(String(S.land.tot)):(c2.total>0?fmt(c2.total,CUR[S.cur].d):"")}}$("cUnit").textContent=pu;$("sUnit").textContent=pu;$("eUnit").textContent=cn;
  $("downU").textContent=S.pay.dmode==="%"?"%":cn;$("downAmtBtn").textContent=t("amount");
  $("docBox").classList.toggle("hide",L.mode!=="doc");
- $("docHint").classList.toggle("hide",L.mode!=="doc");$("dimBox").classList.toggle("hide",!L.dimOn);
+ $("dimBox").classList.toggle("hide",!(L.dimOn||S.house.on));$("iDimOn").closest(".tick").classList.toggle("hide",!!S.house.on);$("iHouseOn").closest(".tick").classList.toggle("hide",!!L.dimOn&&!S.house.on);
  $("splitBox").classList.remove("hide");
  // step buttons
  $("stepBtns").innerHTML=["0.5","1","5"].map(s=>`<button data-stepv="${s}" class="${L.step===s?"on":""}">${s} ${esc(t("m"))}</button>`).join("");
  // area out
  const ao=$("areaOut");
- if(c.area>0){ao.innerHTML=`<b>${fmt(c.area,2)}</b> ${esc(t("m2"))} · ${fmt(c.area/10000,4)} ${esc(t("ha"))}<div class="conv">${esc(t("thaiUnit"))}: ${esc(thaiUnits(c.area))}${c.n>1?` · ${esc(t("eachPlot"))} ${fmt(c.area/c.n,2)} ${esc(t("m2"))}${L.mode==="rect"&&c.w>0?` (${fmt(c.w/c.n,2)}×${fmt(c.d,2)} ${esc(t("m"))})`:""}`:""}</div>`;ao.classList.remove("hide")}else ao.classList.add("hide");
+ if(c.area>0){ao.innerHTML=`<b>${fmt(c.area,2)}</b> ${esc(t("m2"))} · ${fmt(c.area/10000,4)} ${esc(t("ha"))}`;$("areaThai").innerHTML=`${esc(t("thaiUnit"))}: ${esc(thaiUnits(c.area))}`;ao.innerHTML+=`<div class="conv">${c.n>1?` · ${esc(t("eachPlot"))} ${fmt(c.area/c.n,2)} ${esc(t("m2"))}${L.mode==="rect"&&c.w>0?` (${fmt(c.w/c.n,2)}×${fmt(c.d,2)} ${esc(t("m"))})`:""}`:""}</div>`;ao.classList.remove("hide")}else ao.classList.add("hide");
  // start tag
  const sp=num(S.cfg.start);
  $("startTag").innerHTML=sp>0?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>${esc(t("startFrom"))} <b>${esc(fmt(sp))} ${esc(pu)}</b></span><span class="pill">${esc(t("nego"))}</span>`:"";
@@ -1565,6 +1654,12 @@ function message(c,ml){
   if(c.n>1&&c.total>0)out.push(fill(t("msgSplit",ml),{n:c.n,a:fmt(c.area/c.n,2),p:m(c.total/c.n)}));
   if(P.inMsg&&payTotal(c)>0){const q=payCalc(payTotal(c));out.push(fill(t("msgPay",ml),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(t("msgPayRate",ml),{r:fmt(num(P.rate))}):""))}
  }else{const sp=num(S.cfg.start);if(sp>0)out.push(fill(t("msgStart",ml),{p:fmt(sp)+" "+cnm}))}
+ if(c.area>0){const C=S.chk,T=k=>t(k,ml),i=out.findIndex(x=>x.startsWith("💰"));const add=[];
+  if(L.dimOn||H.on){const ac=accTxt(C,ml);const lf=[["ckPower",C.power],["ckWater",C.water],["ckFlood",C.flood]].filter(x=>x[1]).map(x=>T(x[0])+": "+T(x[1]));if(ac)lf.unshift(ac);if(num(C.park)>0)lf.push(T("park")+" "+fmt(num(C.park),0)+" "+T("carU"));if(lf.length)add.push(lf.join(" · "))}
+  if(H.on){const h=[];const rt=roomsTxt(C,ml);if(rt)h.push(rt);if(OWN&&C.cond)h.push(T("ckCond")+": "+T(C.cond));if(h.length)add.push(h.join(" · "))}
+  if(L.dimOn||H.on){const ex=EXK.filter(k=>C.ex[k]).map(k=>T(k)).concat((C.exC||[]).filter(x=>x.on&&x.n).map(x=>x.n));if(ex.length)add.push(fill(T("sExtras"),{v:ex.join(", ")}))}
+  if(C.xfer)add.push(T(C.xfer));
+  if(add.length)out.splice(i>=0?i:out.length,0,...add)}
  if(S.gps&&S.msgMap)out.push(fill(t("msgMap",ml),{u:mapUrl(S.gps.lat,S.gps.lon)}));
  if(S.cfg.phone)out.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
  return out.join("\n");
@@ -2238,8 +2333,10 @@ async function flyShare(){const f=flyFile();if(!f)return;try{if(navigator.canSha
 function flySave(){const f=flyFile();if(!f)return;toGallery(flyBlob,f.name)}
 
 /* ---------- property check ---------- */
-const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",vill:"",dist:"",prov:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
-if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k]}
+const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",vill:"",dist:"",prov:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",acc:"",rdW:"",deadEnd:false,park:"",xfer:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",hall:"",kitch:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
+if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];try{chkToLand(S.chk,true)}catch(e){}}
+if(S.view==="chk")S.view="land";
+S.view="start";
 const EXK=["exFurn","exAir","exHeater","exTank","exPump","exFridge","exWasher","exTV","exBed","exSofa","exCurtain","exKitchen"];
 /* photos in IndexedDB */
 let phDB=null;function phOpen(){if(phDB)return phDB;phDB=new Promise((ok,no)=>{try{const r=indexedDB.open("baanpensuk-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return phDB}
@@ -2267,10 +2364,10 @@ function ckSummary(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];const a=v=>{co
  if(a(C.areaDoc))o.push(fill(T("sAreaDoc"),{v:a(C.areaDoc)}));
  if(a(C.areaReal))o.push(fill(T("sAreaReal"),{v:a(C.areaReal)}));
  if(num(C.w)>0&&num(C.d)>0)o.push(fill(T("sDim"),{v:fmt(num(C.w),2)+" × "+fmt(num(C.d),2)+" "+T("m")}));
- const lf=[["ckRoad",C.road],["ckPower",C.power],["ckWater",C.water],["ckFlood",C.flood]].filter(x=>x[1]).map(x=>T(x[0])+": "+T(x[1]));if(lf.length)o.push(lf.join(" · "));
+ const lf=[["ckPower",C.power],["ckWater",C.water],["ckFlood",C.flood]].filter(x=>x[1]).map(x=>T(x[0])+": "+T(x[1]));{const ac=accTxt(C,ml);if(ac)lf.unshift(ac)}if(num(C.park)>0)lf.push(T("park")+" "+fmt(num(C.park),0)+" "+T("carU"));if(lf.length)o.push(lf.join(" · "));
  if(C.type==="house"){const h=[];if(num(C.hw)>0&&num(C.hl)>0){const fl=Math.max(1,Math.round(num(C.fl))||1);h.push(fmt(num(C.hw),2)+"×"+fmt(num(C.hl),2)+" "+T("m")+", "+fl+" "+T("flU")+" ("+fmt(num(C.hw)*num(C.hl)*fl,2)+" "+T("m2")+")")}
   if(C.cond)h.push(T("ckCond")+": "+T(C.cond));if(h.length)o.push(fill(T("sHouse"),{v:h.join(" · ")}));
-  if(has(C.rooms)||has(C.bed)||has(C.bath))o.push(fill(T("sRooms"),{r:has(C.rooms)?fmt(num(C.rooms),0):"–",b:has(C.bed)?fmt(num(C.bed),0):"–",t:has(C.bath)?fmt(num(C.bath),0):"–"}));
+  {const rt=roomsTxt(C,ml);if(rt)o.push(rt)}
   if(has(C.age))o.push(fill(T("sAge"),{v:fmt(num(C.age),0)}))}
  const ex=EXK.filter(k=>C.ex[k]).map(k=>T(k)).concat((C.exC||[]).filter(x=>x.on&&x.n).map(x=>x.n));if(ex.length)o.push(fill(T("sExtras"),{v:ex.join(", ")}));
  if(num(C.ask)>0)o.push(fill(T("sAsk"),{v:ckMoney(C.ask,C.cur,ml)}));
@@ -2280,6 +2377,13 @@ function ckSummary(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];const a=v=>{co
  const pa=(C.deedPh||[]).length,pb=(C.housePh||[]).length;if(pa||pb)o.push(fill(T("sPhotos"),{a:pa,b:pb}));
  return o.join("\n")}
 function thaiUnitsL(a,ml){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai",ml)} ${ngan} ${t("ngan",ml)} ${fmt(wa,1)} ${t("wa",ml)}`}
+function roomsTxt(C,ml){const T=k=>t(k,ml);return[["ckBed",C.bed],["ckBath",C.bath],["ckHall",C.hall],["ckKitch",C.kitch]].filter(x=>has(x[1])&&num(x[1])>0).map(x=>T(x[0])+" "+fmt(num(x[1]),0)).join(" · ")}
+function accTxt(C,ml){const T=k=>t(k,ml);if(!C.acc&&!C.road)return"";let a=C.acc?T(C.acc):T("ckRoad");if(C.road)a+=" · "+T(C.road);if(num(C.rdW)>0)a+=" · "+T("rdWidth")+" "+fmt(num(C.rdW),1)+" "+T("m");if(C.deadEnd)a+=" · "+T("deadEnd");return a}
+function chkSync(){const C=S.chk,L=S.land,H=S.house;if(!C)return;C.vill=L.vill||"";C.dist=L.dist||"";C.prov=L.prov||"";C.gps=S.gps||null;C.areaDoc=L.area||"";C.w=L.w||"";C.d=L.d||"";C.hw=H.w||"";C.hl=H.l||"";C.fl=H.fl||"1";C.age=H.age||"";C.type=H.on?"house":"land"}
+function chkToLand(r,onlyEmpty){const L=S.land,H=S.house,e=v=>!onlyEmpty||!String(v==null?"":v).trim();const blank=!has(L.area)&&!H.on;
+ [["vill","vill"],["dist","dist"],["prov","prov"],["area","areaDoc"],["w","w"],["d","d"]].forEach(([a,b])=>{if(e(L[a])&&has(r[b]))L[a]=r[b]});
+ [["w","hw"],["l","hl"],["fl","fl"],["age","age"]].forEach(([a,b])=>{if(e(H[a])&&has(r[b]))H[a]=r[b]});
+ if(!onlyEmpty){H.on=r.type==="house";if(r.gps)S.gps=r.gps;L.dimOn=!!(num(L.w)||num(L.d))}else{if(!S.gps&&r.gps)S.gps=r.gps;if(blank&&r.type==="house")H.on=true}}
 function renderChk(){const C=S.chk;if(!$("v-chk"))return;
  qa("#ckTypeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===C.type));
  qa("#ckComSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===C.comMode));
@@ -2303,7 +2407,7 @@ function renderChkList(){const el=$("chkList");if(!el)return;if(!S.chks.length){
  el.innerHTML=S.chks.map(chkItemHTML).join("")}
 function chkItemHTML(r){const ar=num(r.areaReal)>0?num(r.areaReal):num(r.areaDoc);return`<div class="item"><h4><span class="ktag">${esc(t("tgChk"))}</span>${esc(r.owner||"—")}${r.deedNo?" · "+esc(r.deedNo):""}${stBadge(r.st)}</h4><p>${esc(new Date(r.at).toLocaleDateString())} · ${esc(t(r.type==="house"?"ckHouse":"ckLand"))}${ar>0?" · "+fmt(ar,2)+" "+esc(t("m2")):""}${num(r.ask)>0?" · "+esc(ckMoney(r.ask,r.cur)):""}${r.gps?" · 📍":""}${(r.deedPh||[]).length+(r.housePh||[]).length?" · 📷 "+((r.deedPh||[]).length+(r.housePh||[]).length):""}</p>${stSeg("chk",r.id,r.st)}<div class="acts"><button data-kact="open" data-id="${esc(r.id)}">${esc(t("custEditBtn"))}</button><button data-kact="copy" data-id="${esc(r.id)}">${esc(t("copy"))}</button>${r.phone?`<button data-kact="call" data-id="${esc(r.id)}">📞 ${esc(t("call"))}</button>`:""}${r.gps?`<button data-kact="nav" data-id="${esc(r.id)}">${esc(t("nav"))}</button>`:""}${r.ctr&&r.ctr.made?`<button data-kact="ctr" data-id="${esc(r.id)}">${esc(t("ctrShort"))}</button>`:""}<button class="del" data-kact="del" data-id="${esc(r.id)}">${esc(t("del"))}</button></div></div>`}
 const clone=o=>JSON.parse(JSON.stringify(o));
-function saveChk(){const C=S.chk;if(!C.owner.trim()&&!C.phone.trim()){toast(t("ckNeed"));return}
+function saveChk(){chkSync();const C=S.chk;if(!C.owner.trim()&&!C.phone.trim()){toast(t("ckNeed"));return}
  if(C.agent)S.cfg.agent=C.agent;const now=Date.now();
  if(C.id){const i=S.chks.findIndex(r=>r.id===C.id);const r=clone(C);if(i>=0){r.at=S.chks[i].at;S.chks[i]=r}else S.chks.unshift(r)}
  else{C.id="k"+now.toString(36);C.at=now;S.chks.unshift(clone(C))}
@@ -2694,6 +2798,7 @@ document.addEventListener("click",e=>{
  if(!OWN&&e.target.closest&&e.target.closest(".own")){e.preventDefault();e.stopPropagation();return}
  if(S.editMode&&e.target.closest&&e.target.closest("[contenteditable=true]")&&!e.target.closest("#editBar")){e.preventDefault();return}
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){const g=b.dataset.go;if(g==="set"){openSheet("setSheet");return}if(g==="help"){openSheet("helpSheet");return}S.view=g;render();scrollTop();return}
  if(b.dataset.tpl){S.shape={tpl:b.dataset.tpl,pts:null};render();return}
  if(b.dataset.step){if(/^land\.(area|w|d)$/.test(b.dataset.step)&&S.shape.len)S.shape.len=null;const p=b.dataset.step,isInt=b.dataset.int;let v=num(getP(p));const st=isInt?1:num(S.land.step)||1;v=v+Number(b.dataset.d)*st;v=isInt?Math.max(1,Math.round(v)):Math.max(0,Math.round(v*100)/100);setP(p,String(v));if(p.startsWith("land.")&&S.land.mode==="doc"&&(p==="land.w"||p==="land.d")){}syncInputs();render();return}
  if(b.dataset.stepv){S.land.step=b.dataset.stepv;render();return}
@@ -2707,7 +2812,7 @@ document.addEventListener("click",e=>{
   if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);delete S.land.tot;S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base);if(S.chk.cur===from){S.chk.ask=cv(S.chk.ask);S.chk.est=cv(S.chk.est);if(S.chk.comMode==="amt")S.chk.com=cv(S.chk.com);S.chk.cur=to}}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
- if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();return}
+ if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");return}
  if(b.dataset.phdel){const f=b.dataset.phdel,id=b.dataset.id;S.chk[f]=S.chk[f].filter(x=>x!==id);if(!inRec(id))phDel(id);render();return}
  if(b.dataset.exdel!=null){S.chk.exC.splice(+b.dataset.exdel,1);render();return}
  if(b.dataset.psc){S.paper.sc=b.dataset.psc;render();if(b.dataset.psc==="c")setTimeout(()=>$("iPCustom").focus(),50);return}
@@ -2728,7 +2833,7 @@ document.addEventListener("click",e=>{
  const ka=b.dataset.kact;
  if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
   if(ka==="ctr"){ctrPdf(r,true);return}
-  if(ka==="open"){S.chk=clone(r);const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];S.view="chk";syncInputs();render();scrollTop()}
+  if(ka==="open"){S.chk=clone(r);const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];chkToLand(S.chk,false);S.view="land";syncInputs();render();scrollTop()}
   if(ka==="copy")copyText(ckSummary(r));
   if(ka==="call")custCall({phone:r.phone,cc:S.cfg.cc});
   if(ka==="nav")openUrl(`https://www.google.com/maps/dir/?api=1&destination=${r.gps.lat},${r.gps.lon}`);
@@ -2761,7 +2866,7 @@ document.addEventListener("click",e=>{
   case"ownExit":ask(t("ownExitAsk"),()=>{try{localStorage.removeItem(OWNK);localStorage.removeItem(TOKK)}catch(e){}OWN=false;S.editMode=false;applyLang();render();toast(t("ownOut"))});break;
   case"pubBtn":pubStart();break;
   case"helpBtn":openSheet("helpSheet");break;
-  case"clearBtn":ask(t("askClear"),()=>{const d=def();S.land=Object.assign(d.land,{price:S.land.price,step:S.land.step});S.house=Object.assign(d.house,{cost:S.house.cost,dep:S.house.dep});syncInputs();render()});break;
+  case"clearBtn":ask(t("askClear"),()=>{const d=def();S.land=Object.assign(d.land,{step:S.land.step,price:""});delete S.land.tot;S.house=Object.assign(d.house,{cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=false;S.cust.name="";S.cust.phone="";syncInputs();render();save()});break;
   case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
   case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
   case"copyBtn":copyText($("msgBox").textContent);break;
@@ -2819,6 +2924,9 @@ document.addEventListener("click",e=>{
   case"ckCopy":copyText(ckSummary(S.chk));break;
   case"ckShare":shareChk(S.chk);break;
   case"ckSave":saveChk();break;
+  case"roadEdit":openSheet("roadSheet");break;
+  case"homeDummy":break;
+  case"exBtn":openSheet("exSheet");break;
   case"ctrToggle":ctrOn=!ctrOn;if(ctrOn){ctrOpenInit(S.chk);save();syncInputs()}render();break;
   case"ctrView":ctrPreview(S.chk);break;
   case"ctrPdf":ctrPdf(S.chk);break;
@@ -2854,7 +2962,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-2";
+const APP_VER="2026.12.24-3";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
