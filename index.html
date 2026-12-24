@@ -165,7 +165,7 @@ nav button.on{color:var(--g);background:var(--soft)}
 .pwarn{background:#fff4e0;border:1px solid #f0c36d;color:#6b4a00;border-radius:14px;padding:12px;font-size:15px;line-height:1.5;margin:0 0 12px}
 #pCan{width:100%;height:260px;display:block;border-radius:14px;background:var(--soft)}
 .subh{font-size:17px;font-weight:800;margin:18px 0 6px;padding-left:10px;border-left:5px solid #f6c443;line-height:1.3}
-.card>.ch{background:linear-gradient(135deg,#0b6e50,#16875f);color:#fff;border-radius:14px;padding:10px 12px;margin:-2px -2px 16px}.card>.ch h2{color:#fff;font-size:21px}.card>.ch .ic{background:rgba(255,255,255,.18);color:#fff}.card>.ch .link,.card>.ch .chip,.card>.ch button{color:#fff}.card>.ch .chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+.card>.ch{background:linear-gradient(135deg,#0b6e50,#16875f);color:#fff;border-radius:14px;padding:10px 12px;margin:-2px -2px 16px}.card>.ch h2{color:#fff;font-size:21px}.card>.ch .ic{background:rgba(255,255,255,.18);color:#fff}.card>.ch .link,.card>.ch .chip,.card>.ch button{color:#fff}.card>.ch .chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}.card>.ch .link.pen{background:rgba(255,255,255,.2);color:#fff}
 .g1{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rdchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;margin:4px 6px 4px 0;font-weight:700;font-size:14px}.rdchip button{border:0;background:var(--soft);border-radius:50%;width:30px;height:30px;font-weight:800;color:#b91c1c}#roadBox{margin-top:10px}
@@ -761,7 +761,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
   </div>
   <hr>
   <label class="lbl" data-t="ownT"></label>
-  <button class="btn alt sm" id="shareApp2"><span>🔗</span><span data-t="shareApp"></span></button>
+  <button class="hide btn alt sm" id="shareApp2"><span>🔗</span><span data-t="shareApp"></span></button>
   <p class="hint" id="ownState"></p>
   <div id="ownIn">
     <details class="how"><summary data-t="ownHow"></summary><ol class="gsteps"><li data-t="ownSt1"></li><li data-t="ownSt2"></li><li data-t="ownSt3"></li><li data-t="ownSt4"></li></ol>
@@ -1747,16 +1747,18 @@ function shapeSVG(c,pts,edit,sel){
   const P1=[ax-ex*e2+nx*o,ay-ey*e2+ny*o],P2=[bx+ex*e2+nx*o,by+ey*e2+ny*o],P3=[P2[0]+nx*th,P2[1]+ny*th],P4=[P1[0]+nx*th,P1[1]+ny*th];
   const road=r.k!=="lane";s+=`<polygon points="${[P1,P2,P3,P4].map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}" fill="${road?"#5b6470":"#c9a36b"}" stroke="${road?"#3f4650":"#9c7a45"}" stroke-width="1.5"/>`;
   const cx1=P1[0]+nx*th/2,cy1=P1[1]+ny*th/2,cx2=P2[0]+nx*th/2,cy2=P2[1]+ny*th/2;if(road)s+=`<line x1="${cx1.toFixed(1)}" y1="${cy1.toFixed(1)}" x2="${cx2.toFixed(1)}" y2="${cy2.toFixed(1)}" stroke="#fff" stroke-width="1.6" stroke-dasharray="8 7"/>`;
-  let ang=Math.atan2(ey,ex)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const lx=(cx1+cx2)/2,ly=(cy1+cy2)/2;
+  let ang=Math.atan2(ey,ex)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+  const lblH=((t(road?"rdRoadT":"rdLaneT").length+6)*3.6),cw=ppm*4.5,ch=Math.min(th-4,1.8*ppm),dpos=6+e2+cw/2,carOk=ppm>0&&road&&!off["car"+r.side]&&cw>=8&&cw+18<el-2*lblH;const fr=carOk?Math.min(.75,Math.max(.5,(dpos+cw/2+lblH+8+e2)/(el+2*e2))):.5;
+  const lx=cx1+(cx2-cx1)*fr,ly=cy1+(cy2-cy1)*fr;
   s+=`<text transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${ang.toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#fff" stroke="${road?"#3f4650":"#7a5a2c"}" stroke-width="3" paint-order="stroke">${esc(t(road?"rdRoadT":"rdLaneT"))}${num(r.w)>0?" "+esc(fmt(num(r.w),1))+" "+esc(t("m")):""}</text>`;
-  if(ppm>0&&road&&!off["car"+r.side]){off["car"+r.side]=1;const cw=4.5*ppm,ch=Math.min(th-4,1.8*ppm);if(cw>=10&&cw<el*0.4){const cx=ax+ex*el*0.2+nx*(o+th/2),cy=ay+ey*el*0.2+ny*(o+th/2);s+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(Math.atan2(ey,ex)*180/Math.PI).toFixed(1)})"><rect x="${(-cw/2).toFixed(1)}" y="${(-ch/2).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="${(ch/3).toFixed(1)}" fill="#e9a227" stroke="#7a5200" stroke-width="1"/><rect x="${(-cw/6).toFixed(1)}" y="${(-ch/2+1).toFixed(1)}" width="${(cw/3).toFixed(1)}" height="${Math.max(1,ch-2).toFixed(1)}" rx="1" fill="#fff6d8"/></g>`}}});
+  if(carOk){off["car"+r.side]=1;{const cx=P1[0]+ex*dpos+nx*th/2,cy=P1[1]+ey*dpos+ny*th/2;s+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(Math.atan2(ey,ex)*180/Math.PI).toFixed(1)})"><rect x="${(-cw/2).toFixed(1)}" y="${(-ch/2).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="${(ch/3).toFixed(1)}" fill="#e9a227" stroke="#7a5200" stroke-width="1"/><rect x="${(-cw/6).toFixed(1)}" y="${(-ch/2+1).toFixed(1)}" width="${(cw/3).toFixed(1)}" height="${Math.max(1,ch-2).toFixed(1)}" rx="1" fill="#fff6d8"/></g>`}}});
  const oS=i=>off[i]||0;
  if(plain&&c.n>1)for(let i=1;i<c.n;i++){const x=X(100*i/c.n);s+=`<line x1="${x}" y1="${Y(0)}" x2="${x}" y2="${Y(100)}" stroke="#0b6e50" stroke-width="1.6" stroke-dasharray="6 5"/>`}
  if(plain&&ok&&S.house.on){const hw=num(S.house.w),hl=num(S.house.l);if(hw>0&&hl>0){const pw=Math.min(100,hw/c.w*100),ph=Math.min(100,hl/c.d*100),x0=(100-pw)/2,y0=Math.min(100-ph,100-ph-6>0?100-ph-6:0);s+=`<rect x="${X(x0)}" y="${Y(y0)}" width="${pw/100*g.bw}" height="${ph/100*g.bh}" fill="#e8b27a" stroke="#9a5a26" stroke-width="2"/><text x="${X(50)}" y="${Y(y0+ph/2)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#5a3214">${esc(t("housePart"))} ${fmt(hw,1)}×${fmt(hl,1)}</text>`}}
  if(ok&&plain){const T=(x,y,r,v)=>`<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${r?" rotate("+r+")":""}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="currentColor" stroke="var(--card,#fff)" stroke-width="4" paint-order="stroke">${esc(fmt(v,2))} ${esc(t("m"))}</text>`;s+=T(X(50),Y(0)-16-oS(0),0,c.w)+T(X(50),Y(100)+16+oS(2),0,c.w)+T(X(0)-16-oS(3),Y(50),-90,c.d)+T(X(100)+16+oS(1),Y(50),90,c.d)}
  const RL=!edit&&S.shape.len&&S.shape.len.length===pts.length?S.shape.len:null;
  if(RL){let cx=0,cy=0;pts.forEach(p=>{cx+=X(p[0]);cy+=Y(p[1])});cx/=pts.length;cy/=pts.length;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];let mx=(X(p[0])+X(q[0]))/2,my=(Y(p[1])+Y(q[1]))/2;const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1;mx+=dx/dl*(16+oS(i));my+=dy/dl*(16+oS(i));s+=`<text x="${mx.toFixed(1)}" y="${(my+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" stroke="var(--card,#fff)" stroke-width="4" paint-order="stroke">${esc(fmt(RL[i],2))} ${esc(t("m"))}</text>`})}
- const AR=c.area>0?c.area:(plain&&ok?c.w*c.d:0);if(!edit&&AR>0&&pts.length>=3){const yy=plain&&ok&&S.house.on&&num(S.house.w)>0?Y(14):cyP;s+=`<text x="${cxP.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#0b3d2e" stroke="#ffffffcc" stroke-width="5" paint-order="stroke">${esc(fmt(AR,AR<100?1:0))} ${esc(t("m2"))}</text>`}
+ const AR=c.area>0?c.area:(plain&&ok?c.w*c.d:0);if(!edit&&AR>0&&pts.length>=3){const yy=plain&&ok&&S.house.on&&num(S.house.w)>0?Y(14):cyP;s+=`<text x="${cxP.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${Math.max(13,Math.min(24,Math.round((Math.max(...pts.map(p=>X(p[0])))-Math.min(...pts.map(p=>X(p[0]))))/7)))}" font-weight="800" fill="#0b3d2e" stroke="#ffffffcc" stroke-width="5" paint-order="stroke">${esc(fmt(AR,AR<100?1:0))} ${esc(t("m2"))}</text>`}
  pts.forEach((p,i)=>{s+=`<circle class="h" data-i="${i}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${edit?13:7}" fill="${edit&&i===sel?"#e9a227":"#fff"}" stroke="#0b6e50" stroke-width="3"/>`});
  return s+"</svg>";
 }
@@ -3059,7 +3061,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-11";
+const APP_VER="2026.12.24-12";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
