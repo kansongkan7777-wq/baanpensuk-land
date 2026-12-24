@@ -251,7 +251,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle" data-t="title"></h1>
+  <h1 id="heroTitle" class="hide" data-t="title"></h1>
   <p class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span><button class="pencil own" id="placeEditBtn" aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></p>
   <svg class="scene" viewBox="0 0 420 220" aria-hidden="true">
     <path d="M0 150 60 90l50 30 70-70 80 60 60-40 100 70v80H0z" fill="#b9d8a0" opacity=".8"/>
@@ -2962,7 +2962,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-4";
+const APP_VER="2026.12.24-5";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
