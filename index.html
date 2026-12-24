@@ -245,6 +245,28 @@ body.onhome #nav{display:none}body.onhome{padding-bottom:20px}
 .hgrid button{border:2px solid #f3d777;background:linear-gradient(180deg,#fff 0,#fffaf0 100%);color:#14302a!important;border-radius:22px;min-height:118px;font-size:18px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 10px rgba(10,60,40,.06)}
 body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-direction:row}.hgrid .hi{font-size:34px;line-height:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffe58a;box-shadow:inset 0 -3px 0 #f2c94c}.hname{color:#1d3557!important}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;border-top:1px solid var(--line);padding:10px 0}.hrow span{color:var(--mut);font-size:14px}
+
+/*compact home*/
+body:has(#v-start.on) .hero{padding:4px 16px 30px}
+body:has(#v-start.on) .hero .scene{width:34%}
+body:has(#v-start.on) main{margin-top:-24px}
+#v-start .hgrid{gap:8px;margin:6px 0 8px}
+#v-start .hgrid button{min-height:62px;flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px;font-size:16px;border-radius:18px;text-align:left}
+#v-start .hgrid .hi{width:42px;height:42px;font-size:22px;flex:none}
+#homeCal{padding:8px 12px 10px;margin-bottom:8px}
+#hcalTodayBig{flex-direction:row;justify-content:center;align-items:baseline;gap:6px;margin:0}
+#hcalTodayBig .cbW,#hcalTodayBig .cbM{font-size:15px}
+#hcalTodayBig .cbD{font-size:24px;line-height:1.1}
+#homeCal .calNav{margin:0}
+#homeCal .calNav b{font-size:15px}
+#homeCal .calNav button{width:34px;height:34px;font-size:20px}
+#homeCal .calGrid{gap:1px}
+#homeCal .calGrid .cwh{padding:1px 0}
+#homeCal .calGrid button{min-height:31px;font-size:15px;border-radius:8px}
+#homeCal .calGrid button.has::after{bottom:1px;width:5px;height:5px;margin-left:-2.5px}
+#homeToday .subh{margin:6px 0 2px;font-size:15px}
+#homeNone{margin:0}
+body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
 </style>
 </head>
 <body>
@@ -286,7 +308,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <button data-go="saved" class="own"><span class="hi">📒</span><span data-t="nSaved"></span></button>
     <button data-go="set" class="hide"><span class="hi">⚙️</span><span data-t="settings"></span></button>
     <button data-go="help" class="hide"><span class="hi">❓</span><span data-t="help"></span></button>
-    <button data-go="cal"><span class="hi">📆</span><span data-t="nCal"></span></button>
+    <button data-go="cal" class="hide" hidden><span class="hi">📆</span><span data-t="nCal"></span></button>
   </div>
   <div class="card" id="homeCal"><div class="calTop" style="border:0;padding:0;margin:0"><div class="calBig" id="hcalTodayBig"></div>
     <div class="calNav"><button id="hcalPrev" aria-label="previous month">‹</button><b id="hcalMon"></b><button id="hcalNext" aria-label="next month">›</button></div>
@@ -3084,7 +3106,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-16";
+const APP_VER="2026.12.24-17";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
