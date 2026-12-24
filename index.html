@@ -32,7 +32,9 @@ header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-are
 .dot{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block}
 .dot.on{background:#2fae6f}.dot.off{background:var(--acc)}
 .hero{position:relative;background:linear-gradient(180deg,#eef6e4,#e6f1dc);overflow:hidden;padding:22px 16px 64px}
+:root[data-theme=dark] #v-start{background:none}
 :root[data-theme=dark] .hero{background:linear-gradient(180deg,#183223,#13291d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #v-start{background:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#183223,#13291d)}}
 .hero h1{position:relative;z-index:1;margin:0;font-size:clamp(26px,7.4vw,40px);line-height:1.15;font-weight:800;max-width:15ch}
 .hero p{position:relative;z-index:1;margin:8px 0 0;display:flex;gap:6px;color:var(--mut);max-width:62%;font-size:15px}
@@ -361,7 +363,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     </div>
     </details>
     <h3 class="subh" data-t="lDeedT"></h3>
-    <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick"><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
+    <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick hide" hidden><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
     <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
     <div id="utilBox">
       <h3 class="subh" data-t="ckExtras"></h3>
@@ -375,8 +377,8 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
       <div class="row"><label class="lbl" for="iFl" data-t="floors"></label><div class="fld"><input id="iFl" data-s="house.fl" inputmode="numeric" autocomplete="off"><span class="u" data-t="flU"></span></div></div>
       <div class="row"><label class="lbl" for="iHA" data-t="hArea"></label><div class="fld"><input id="iHA" data-s="house.area" inputmode="decimal" autocomplete="off"><span class="u" data-t="m2"></span></div></div>
       <details class="more"><summary data-t="more"></summary>
-      <div class="row"><label class="lbl" for="iAge" data-t="age"></label><div class="fld"><input id="iAge" data-s="house.age" inputmode="decimal" autocomplete="off"><span class="u" data-t="yr"></span></div></div>
-      <div class="row"><label class="lbl" for="iDep" data-t="dep"></label><div class="fld"><input id="iDep" data-s="house.dep" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div>
+      <div class="row hide" hidden><label class="lbl" for="iAge" data-t="age"></label><div class="fld"><input id="iAge" data-s="house.age" inputmode="decimal" autocomplete="off"><span class="u" data-t="yr"></span></div></div>
+      <div class="row hide" hidden><label class="lbl" for="iDep" data-t="dep"></label><div class="fld"><input id="iDep" data-s="house.dep" inputmode="decimal" autocomplete="off"><span class="u">%</span></div></div>
       <div class="row"><label class="lbl" for="iExtra" data-t="extra"></label><div class="fld"><input id="iExtra" data-s="house.extra" data-money="1" inputmode="decimal" autocomplete="off"><span class="u" id="eUnit"></span></div></div>
       </details>
     <div class="row" style="margin-top:0"><label class="lbl" for="iPark" data-t="park"></label><div class="fld"><input id="iPark" data-s="chk.park" inputmode="numeric" autocomplete="off"><span class="u" data-t="carU"></span></div></div>
@@ -3080,7 +3082,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-14";
+const APP_VER="2026.12.24-15";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
