@@ -393,8 +393,8 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
       <div class="st" style="max-width:260px"><button data-step="land.split" data-d="-1" data-int="1" aria-label="-">−</button><div class="fld"><input id="iSplit" data-s="land.split" inputmode="numeric" autocomplete="off"><span class="u" data-t="plots"></span></div><button data-step="land.split" data-d="1" data-int="1" aria-label="+">+</button></div>
     </div>
     </details>
-    <h3 class="subh" data-t="lDeedT"></h3>
-    <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
+    <h3 class="subh hide" hidden data-t="lDeedT"></h3>
+    <div class="fld hide" hidden style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
     <div id="utilBox">
       <h3 class="subh" data-t="ckExtras"></h3>
       <div class="opts"><button data-chk="water" data-v="wtTap"><span>💧 </span><span data-t="ckWater"></span></button><button data-chk="power" data-v="yes"><span>⚡ </span><span data-t="ckPower"></span></button><button data-chk="xfer" data-v="xfSelf" data-t="xfSelf"></button><button data-chk="xfer" data-v="xfGive" data-t="xfGive"></button></div>
@@ -3136,7 +3136,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-23";
+const APP_VER="2026.12.24-24";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
