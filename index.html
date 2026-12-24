@@ -235,6 +235,7 @@ label.btn{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:430px){#helpBtn span{display:none}#helpBtn{padding:0 10px}header{gap:7px}#shareApp,#setBtn{padding:0 10px}#langShort{display:none}.brand{font-size:19px}.brand svg{width:38px;height:33px}}
 @media (min-width:700px){.hero{padding:30px 24px 70px}.hero h1{max-width:none}}
+.dpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dpair .row{margin:0;min-width:0}.dpair .lbl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dpair .fld input{min-width:0}
 .dsn{display:flex;align-items:center;gap:8px;font-weight:700;margin:14px 0 8px}.dsn b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;display:grid;place-items:center}#deedCard>.dsn:first-of-type{margin-top:0}.stb{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}.st-res{background:#fef3c7;color:#92400e}.st-sold{background:#fee2e2;color:#991b1b}.cs{background:var(--soft);color:var(--ink)}.stseg{display:flex;gap:6px;margin:8px 0}.stseg button{flex:1;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:13px}.stseg button.on{background:var(--g);color:#fff;border-color:var(--g)}.ktag{display:inline-block;font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:middle}.due{color:#b45309;font-weight:700}.due.late{color:#dc2626}.pcust{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:14px}.pcust b{display:block;margin-bottom:4px}details.more{margin-top:12px}details.more>summary{cursor:pointer;font-weight:700;color:var(--g);padding:6px 0;list-style-position:inside}details.how{margin-top:10px;font-size:13px;color:var(--mut)}details.how summary{cursor:pointer;font-weight:600;color:var(--g)}details.how p{margin:6px 0}
 .p3d{border-radius:14px;overflow:hidden;background:#dfe8d8;margin-top:12px;touch-action:none}.p3d canvas{display:block;width:100%;height:auto}
 body.viewer .own{display:none!important}
@@ -277,6 +278,11 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
 .placeL{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .placeL button{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
 .placeL .pkH{font-size:13px;font-weight:800;color:var(--g);margin:8px 2px 0}
+
+html,body{overscroll-behavior-y:contain}
+.sugg{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.sugg button{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
+.sugg button small{color:var(--mut);font-weight:500;margin-left:6px}
 </style>
 </head>
 <body>
@@ -332,10 +338,11 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div>
       <h2 data-t="secCust"></h2>
       <button class="link" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button>
+      <button class="link hide" id="delDeedBtn" style="color:#ef4444"><span>🗑️</span><span data-t="dDelImg"></span></button>
     </div>
     <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off" data-tp="ownerPh"></div></div>
     <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
-    <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"><button type="button" class="pkBtn" id="pkDist" aria-label="pick">▾</button></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"><button type="button" class="pkBtn" id="pkProv" aria-label="pick">▾</button></div></div></div>
+    <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"><button type="button" class="pkBtn" id="pkDist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgDist"></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"><button type="button" class="pkBtn" id="pkProv" aria-label="pick">▾</button></div><div class="sugg hide" id="sgProv"></div></div></div>
     <div style="margin-top:12px"></div>
     <div id="gpsOut" class="empty" data-t="noGps"></div>
     <button class="btn alt" id="gpsBtn"><span data-t="findMe"></span></button>
@@ -422,7 +429,7 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     <div class="row"><label class="lbl" for="iCkBt" data-t="ckBath"></label><div class="fld"><input id="iCkBt" data-s="chk.bath" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
     <div class="row"><label class="lbl" for="iCkHall" data-t="ckHall"></label><div class="fld"><input id="iCkHall" data-s="chk.hall" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
     <div class="row"><label class="lbl" for="iCkKit" data-t="ckKitch"></label><div class="fld"><input id="iCkKit" data-s="chk.kitch" inputmode="numeric" autocomplete="off"><span class="u" data-t="roomU"></span></div></div>
-    <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
+    <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdNew" data-t="cdNew"></button><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
     <label class="lbl" data-t="xfT"></label><div class="opts" id="hXfer"><button data-chk="xfer" data-v="xfSelf" data-t="xfSelf"></button><button data-chk="xfer" data-v="xfGive" data-t="xfGive"></button></div>
       <button class="btn alt" id="exBtn2" style="margin:10px 0"><span>🎁</span><span id="exBtnT2"></span></button>
     <label class="lbl" data-t="hTypeL"></label>
@@ -438,6 +445,7 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h14a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h6"/></svg></div><h2 data-t="secPrice"></h2></div>
     <div class="seg" style="--n:3;margin:0 0 12px" id="curSeg2"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
+    <div class="opts" id="pmOpts"><button data-pm="m2" data-t="pmM2"></button><button data-pm="lump" data-t="pmLump"></button></div>
     <label class="lbl" for="iPrice" data-t="agreed"></label>
     <div class="fld big"><input id="iPrice" data-s="land.price" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="pUnit"></span></div>
     <label class="lbl" for="iTotal" style="margin-top:12px" data-t="totalIn"></label>
@@ -477,6 +485,7 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     </div>
     <div class="msg" id="msgBox" contenteditable="true" spellcheck="false"></div>
     <p class="hint" data-t="msgEditHint"></p>
+    <div class="row" style="margin-top:8px"><label class="lbl" for="iAskPh" data-t="askInfoL"></label><div class="fld"><input id="iAskPh" data-s="cfg.phone" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
     <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-t="copy"></span></button>
     <div class="btns">
       <button class="btn alt sm" id="shareBtn"><span data-t="share"></span></button>
@@ -569,26 +578,27 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     <div class="opts hide" id="pScaleOpts"></div>
   </div>
   <div class="card" id="deedCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l3-2 4 3-1 4-5-1z"/></svg></div><h2 data-t="deedTitle"></h2></div>
     <p class="pwarn" data-t="pWarn"></p>
     <div class="dsn"><b>1</b><span data-t="dS1"></span></div>
+    <p class="hint" style="margin:-4px 0 8px" data-t="dTapT"></p>
     <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
     <button class="btn alt sm hide" id="dDelImg" style="color:#ef4444"><span>🗑️</span><span data-t="dDelImg"></span></button>
     <div id="deedWork" class="hide">
-      <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
-      <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
-      <div class="row"><label class="lbl" for="iDScale" data-t="pScale"></label><div class="fld"><span class="u" style="margin:0 4px 0 12px">1 :</span><input id="iDScale" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="1,000"></div></div>
-      <div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="648"><span class="u" data-t="m2"></span></div></div>
-      <div id="dcAreaBox" class="hide"></div>
-      <div id="dcRulerBox"><p class="hint" id="dScaleLink" style="margin:8px 0 6px"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="hide"><input id="iDRcm" data-s="deed.rcm"></div></div>
-      <p class="hint hide" id="dcSideBox"></p>
-      <div class="dsn"><b>3</b><span data-t="dTapT"></span></div>
       <div class="wstep" id="dStep"></div>
       <div class="dwrap"><div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
       <div class="dzoom"><button id="dZin" aria-label="zoom in">＋</button><span id="dZoomTxt"></span><button id="dZout" aria-label="zoom out">－</button></div></div>
       <div class="dtools"><button id="dUndo"><b>↶</b><span data-t="dUndoT"></span></button><button id="dSnapB"><b>🧲</b><span data-t="dSnapT"></span></button><button id="dClear" class="red"><b>🗑️</b><span data-t="clear"></span></button></div>
       <div class="dnudge hide" id="dNudge"><canvas id="dLoupe" width="264" height="264"></canvas><div><p id="dNudgeT"></p><div class="dpad"><span></span><button data-dn="0,-1">▲</button><span></span><button data-dn="-1,0">◀</button><button class="ok" id="dNdone"></button><button data-dn="1,0">▶</button><span></span><button data-dn="0,1">▼</button><span></span></div></div></div>
       <ul class="dsides hide" id="dSides"></ul>
+      <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
+      <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
+      <div class="dpair">
+      <div class="row"><label class="lbl" for="iDScale" data-t="pScale"></label><div class="fld"><span class="u" style="margin:0 4px 0 12px">1 :</span><input id="iDScale" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="1,000"></div></div>
+      <div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="648"><span class="u" data-t="m2"></span></div></div>
+      </div>
+      <div id="dcAreaBox" class="hide"></div>
+      <div id="dcRulerBox"><p class="hint" id="dScaleLink" style="margin:8px 0 6px"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="hide"><input id="iDRcm" data-s="deed.rcm"></div></div>
+      <p class="hint hide" id="dcSideBox"></p>
       <div class="conv" id="dCheck"></div>
       <button class="btn alt sm hide" id="dSave"><span data-t="dSave"></span></button>
       <details class="how"><summary data-t="howTo"></summary><p data-t="deedHow"></p><p data-t="dcAreaHow"></p><p data-t="dcRulerHow"></p></details>
@@ -1015,7 +1025,7 @@ pasteRead:["ຄັດແຍກ", "คัดแยก", "Sort it out"],
 pasteClip:["ວາງຈາກຄີບອດ", "วางจากคีย์บอร์ด", "Paste from keyboard"],
 pastePh:["ວາງຂໍ້ຄວາມທີ່ນີ້…", "วางข้อความที่นี่…", "Paste the text here…"],
 pasteHow:["ກັອບຂໍ້ຄວາມຈາກ WhatsApp ມາວາງ, ແອັບຈະແຍກ ທີ່ຕັ້ງ, ເນື້ອທີ່, ລາຄາ, ໃບຕາດິນ ແລະລິ້ງແຜນທີ່ ໄປໃສ່ແຕ່ລະຊ່ອງໃຫ້. ກວດ ແລະແກ້ໄດ້.", "ก๊อปข้อความจาก WhatsApp มาวาง แอปจะแยก ที่ตั้ง เนื้อที่ ราคา โฉนด และลิงก์แผนที่ ไปใส่แต่ละช่องให้ ตรวจและแก้ได้", "Paste a WhatsApp listing. The app splits out location, area, price, deed and map link into each field. Check and fix as needed."],
-pasteT:["ວາງຂໍ້ຄວາມປະກາດຂາຍ", "วางข้อความประกาศขาย", "Paste a listing"], nameT:["ຊື່ ເບີໂທ ແລະ ທີ່ຕັ້ງ", "ชื่อ เบอร์โทร และที่ตั้ง", "Name, phone and location"], lFullName:["ຊື່ ແລະ ນາມສະກຸນ", "ชื่อ นามสกุล", "First and last name"], mFull:["ແມັດ", "เมตร", "m"], totalIn:["ລາຄາລວມ", "ราคารวม", "Total price"], flU:["ຊັ້ນ", "ชั้น", "floor(s)"], tickLand:["ດິນເປົ່າຫວ່າງ","ที่ดินว่างเปล่า","Vacant land"], tickHouse:["ມີເຮືອນ", "มีบ้าน", "House"], hSizeT:["ຂະໜາດເຮືອນ", "ขนาดบ้าน", "House size"], gpsInMsg:["ໃສ່ໃນຂໍ້ຄວາມລູກຄ້າແລ້ວ", "ใส่ในข้อความลูกค้าแล้ว", "added to the customer message"],
+pasteT:["ວາງຂໍ້ຄວາມປະກາດຂາຍ", "วางข้อความประกาศขาย", "Paste a listing"], nameT:["ຊື່ ເບີໂທ ແລະ ທີ່ຕັ້ງ", "ชื่อ เบอร์โทร และที่ตั้ง", "Name, phone and location"], lFullName:["ຊື່ ແລະ ນາມສະກຸນ", "ชื่อ นามสกุล", "First and last name"], mFull:["ແມັດ", "เมตร", "m"], totalIn:["ລາຄາຂາຍ", "ราคาขาย", "Sale price"], flU:["ຊັ້ນ", "ชั้น", "floor(s)"], tickLand:["ດິນເປົ່າຫວ່າງ","ที่ดินว่างเปล่า","Vacant land"], tickHouse:["ມີເຮືອນ", "มีบ้าน", "House"], hSizeT:["ຂະໜາດເຮືອນ", "ขนาดบ้าน", "House size"], gpsInMsg:["ໃສ່ໃນຂໍ້ຄວາມລູກຄ້າແລ້ວ", "ใส่ในข้อความลูกค้าแล้ว", "added to the customer message"],
 gsOffOk:["ຍົກເລີກການເຊື່ອມແລ້ວ. ລາຍການໃນເຄື່ອງຍັງຢູ່ຄົບ", "ยกเลิกการเชื่อมแล้ว รายการในเครื่องยังอยู่ครบ", "Unlinked. Records on this phone are all still here"],
 gsOff:["ຍົກເລີກການເຊື່ອມ", "ยกเลิกการเชื่อม", "Unlink"],
 gsCopyUrl:["ສຳເນົາລິ້ງໄປໃສ່ເຄື່ອງອື່ນ", "คัดลอกลิงก์ไปใส่เครื่องอื่น", "Copy link for another phone"],
@@ -1046,7 +1056,7 @@ cSketch:["ຮູບຈຳລອງແປງ (ປະມານ)", "ภาพจำ
 cMap:["🗺 ເປີດແຜນທີ່ Google Maps (ກົດໃນໄຟລ໌ PDF)", "🗺 เปิดแผนที่ Google Maps (กดในไฟล์ PDF)", "🗺 Open in Google Maps (tap in the PDF)"],
 cLoc:["ພິກັດ", "พิกัด", "Location"],
 cHouse:["ເຮືອນ", "บ้าน", "House"],
-cTotal:["ລາຄາລວມ", "ราคารวม", "Total"],
+cTotal:["ລາຄາຂາຍ", "ราคาขาย", "Sale price"],
 cPrice:["ລາຄາ", "ราคา", "Price"],
 cSides:["ຄວາມຍາວດ້ານ", "ความยาวด้าน", "Side lengths"],
 cSize:["ຂະໜາດ", "ขนาด", "Size"],
@@ -1241,7 +1251,7 @@ ckBed:["ຫ້ອງນອນ","ห้องนอน","Bedrooms"],
 ckBath:["ຫ້ອງນ້ຳ","ห้องน้ำ","Bathrooms"],
 ckAge:["ອາຍຸເຮືອນ (ປີ)","อายุบ้าน (ปี)","House age (years)"],
 ckCond:["ສະພາບເຮືອນ","สภาพบ้าน","Condition"],
-cdGood:["ດີ","ดี","Good"],
+cdNew:["ປູກໃໝ່","ปลูกใหม่","Newly built"],cdGood:["ດີ","ดี","Good"],
 cdOk:["ພໍໃຊ້","พอใช้","Fair"],
 cdFix:["ຕ້ອງສ້ອມ","ต้องซ่อม","Needs repair"],
 ckHousePh:["ຮູບເຮືອນ","รูปบ้าน","House photos"],
@@ -1409,7 +1419,7 @@ drawOnly:["ສອງຊ່ອງນີ້ໃຊ້ແຕ້ມຮູບເທົ
 stepBy:["ປັບເທື່ອລະ","ปรับครั้งละ","Step"],
 split:["ແບ່ງຂາຍເປັນ","แบ่งขายเป็น","Split into"],
 plots:["ຕອນ","แปลง","plots"],
-agreed:["ລາຄາທີ່ຕົກລົງກັບລູກຄ້າ","ราคาที่ตกลงกับลูกค้า","Price agreed with buyer"],
+agreed:["ລາຄາທີ່ຕົກລົງກັບລູກຄ້າ","ราคาที่ตกลงกับลูกค้า","Price agreed with buyer"],pmM2:["ລາຄາຕໍ່ຕາແມັດ","ราคาต่อตารางเมตร","Price per m²"],pmLump:["ລາຄາເໝົາ","ราคาเหมา","One price for all"],
 startFrom:["ລາຄາເລີ່ມຕົ້ນ","ราคาเริ่มต้น","Starting price"],
 nego:["ຕໍ່ລອງໄດ້","ต่อรองได้","Negotiable"],
 houseCard:["ທີ່ດິນພ້ອມເຮືອນ","ที่ดินพร้อมบ้าน","Land with house"],
@@ -1429,7 +1439,7 @@ nowVal:["ມູນຄ່າເຮືອນຕອນນີ້","มูลค่�
 cover:["ເຮືອນກິນເນື້ອທີ່ດິນ","บ้านกินพื้นที่ดิน","House covers"],
 floorArea:["ເນື້ອທີ່ໃຊ້ສອຍ","พื้นที่ใช้สอย","Floor area"],
 totalPrice:["ລາຄາຂາຍລວມ","ราคาขายรวม","Total sale price"],
-fillHint:["ໃສ່ເນື້ອທີ່ ແລະ ລາຄາ ເພື່ອເບິ່ງລາຄາລວມ","กรอกพื้นที่และราคาเพื่อดูราคารวม","Enter the area and price to see the total"],
+fillHint:["ໃສ່ເນື້ອທີ່ ແລະ ລາຄາ ເພື່ອເບິ່ງລາຄາຂາຍ","กรอกพื้นที่และราคาเพื่อดูราคาขาย","Enter the area and price to see the sale price"],
 landPart:["ທີ່ດິນ","ที่ดิน","Land"],
 housePart:["ເຮືອນ","บ้าน","House"],
 extraPart:["ຄ່າອື່ນໆ","ค่าอื่นๆ","Other"],
@@ -1581,12 +1591,12 @@ msgPrice:["ລາຄາ {p}/ຕາແມັດ","ราคา {p}/ตร.ม.","
 msgLand:["ລາຄາທີ່ດິນ {p}","ราคาที่ดิน {p}","Land {p}"],
 msgHouse:["ເຮືອນ {w}×{l} ມ. {f} ຊັ້ນ ({a} ຕາແມັດ) ມູນຄ່າ {p}","บ้าน {w}×{l} ม. {f} ชั้น ({a} ตร.ม.) มูลค่า {p}","House {w}×{l} m, {f} floor(s) ({a} m²), value {p}"], msgHouseN:["ເຮືອນ {w}×{l} ມ. {f} ຊັ້ນ ({a} ຕາແມັດ)","บ้าน {w}×{l} ม. {f} ชั้น ({a} ตร.ม.)","House {w}×{l} m, {f} floor(s) ({a} m²)"],
 msgExtra:["ຄ່າອື່ນໆ {p}","ค่าอื่นๆ {p}","Other {p}"],
-msgTotal:["ລາຄາລວມ {p}","ราคารวม {p}","Total {p}"],
+msgTotal:["ລາຄາຂາຍ {p}","ราคาขาย {p}","Sale price {p}"],
 msgSplit:["ແບ່ງເປັນ {n} ຕອນ, ຕອນລະ {a} ຕາແມັດ, ລາຄາຕອນລະ {p}","แบ่งเป็น {n} แปลง แปลงละ {a} ตร.ม. ราคาแปลงละ {p}","Split into {n} plots of {a} m², {p} each"],
 msgPay:["ຜ່ອນໄດ້: ດາວ {d}, ຜ່ອນ {n} ເດືອນ, ເດືອນລະ {m}","ผ่อนได้: ดาวน์ {d} ผ่อน {n} เดือน เดือนละ {m}","Installments: {d} down, {n} months, {m} per month"],
 msgPayRate:["(ດອກເບ້ຍ {r}% ຕໍ່ປີ)","(ดอกเบี้ย {r}% ต่อปี)","({r}% interest per year)"],
 msgMap:["ແຜນທີ່: {u}","แผนที่: {u}","Map: {u}"],
-msgCall:["ຕິດຕໍ່: {t}","ติดต่อ: {t}","Contact: {t}"]
+msgCall:["ສອບຖາມຂໍ້ມູນ: {t}","สอบถามข้อมูล: {t}","Enquiries: {t}"],askInfoL:["ເບີສອບຖາມຂໍ້ມູນ","เบอร์สอบถามข้อมูล","Enquiry phone"],leaveAsk:["ກຳລັງກອກຂໍ້ມູນຢູ່ ອອກຈາກແອັບບໍ? ເປີດໃໝ່ຂໍ້ມູນທີ່ກອກຈະຫາຍ","กำลังกรอกข้อมูลอยู่ จะออกจากแอปไหม? เปิดใหม่ข้อมูลที่กรอกจะหาย","You are filling in details. Leave the app? What you typed is cleared next time it opens"]
 };
 const LI={lo:0,th:1,en:2};
 const CUR={LAK:{s:"₭",d:0},THB:{s:"฿",d:2},USD:{s:"$",d:2}};
@@ -1622,11 +1632,11 @@ const $=id=>document.getElementById(id);
 const qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const t=(k,lang)=>{lang=lang||S.lang;const cu=S.custom&&S.custom[lang];if(cu&&typeof cu[k]==="string"&&cu[k].trim()!=="")return cu[k];const v=K[k];if(!v)return k;return v[LI[lang]]};
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
-const normNum=v=>{let t=String(v==null?"":v).replace(/[\u0ED0-\u0ED9]/g,d=>String(d.charCodeAt(0)-0x0ED0)).replace(/[\u0E50-\u0E59]/g,d=>String(d.charCodeAt(0)-0x0E50)).replace(/[\s\u00a0]/g,"");if(t.indexOf(".")<0&&/^-?\d+,\d{1,2}$/.test(t))t=t.replace(",",".");return t.replace(/,/g,"")};
+const normNum=v=>{let t=String(v==null?"":v).replace(/[\u0ED0-\u0ED9]/g,d=>String(d.charCodeAt(0)-0x0ED0)).replace(/[\u0E50-\u0E59]/g,d=>String(d.charCodeAt(0)-0x0E50)).replace(/[\s\u00a0]/g,"");if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/^-?[\d.]*\d,\d+$/.test(t)&&t.indexOf(".")>=0)return t.replace(/\./g,"").replace(",",".");if(t.indexOf(".")<0&&/^-?\d+,\d{1,2}$/.test(t))t=t.replace(",",".");return t.replace(/,/g,"")};
 const num=v=>{const x=parseFloat(normNum(v));return isFinite(x)?x:0};
 const has=v=>{const t=normNum(v);return t!==""&&isFinite(parseFloat(t))};
-const fmt=(x,d)=>{if(!isFinite(x))return"–";return x.toLocaleString("en-US",{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0})};
-const fmtFix=(x,d)=>x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d)=>{if(!isFinite(x))return"–";return x.toLocaleString("de-DE",{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0})};
+const fmtFix=(x,d)=>x.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=(x,cur)=>{cur=cur||S.cur;const c=CUR[cur];const d=c.d&&Math.abs(x)<1e6&&Math.round(x)!==x?2:0;return fmtFix(x,d)+" "+curName(cur)};
 const curName=(cur,lang)=>t(cur,lang);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1656,9 +1666,9 @@ function calc(){
  }
  let total=landTot+hNow+extra;
  /* a total typed by hand stays exactly as typed; the price per m² follows from it */
- if(num(L.tot)>0&&area>0){total=num(L.tot);landTot=total-hNow-extra;price=landTot/area;const ps=fmtInput(String(Math.round(price*100)/100));if(L.price!==ps){L.price=ps;const ip=$("iPrice");if(ip&&ip!==document.activeElement)ip.value=ps}}
+ let byTot=L.pmode==="lump";if(byTot){total=num(L.tot);landTot=total-hNow-extra;price=area>0&&total>0?landTot/area:0}if(num(L.tot)>0){byTot=true;total=num(L.tot);landTot=total-hNow-extra;price=area>0?landTot/area:0}
  const n=Math.max(1,Math.round(num(L.split))||1);
- return{w,d,area,price,landTot,hArea,hNew,hNow,extra,cover,total,n};
+ return{w,d,area,price,landTot,hArea,hNew,hNow,extra,cover,total,n,byTot};
 }
 function thaiUnits(a){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai")} ${ngan} ${t("ngan")} ${fmt(wa,1)} ${t("wa")}`}
 function payCalc(total){
@@ -1712,7 +1722,15 @@ function apIcs(a){const d=(a.d||"").replace(/-/g,""),tm=(a.t||"09:00").replace("
  return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BaanPenSuk//Land//EN","BEGIN:VEVENT","UID:"+Date.now()+"@baanpensuk","DTSTAMP:"+stamp,"DTSTART:"+d+"T"+tm,"DTEND:"+f(en),"SUMMARY:"+ex(t("calT")+": "+(a.n||"")),"DESCRIPTION:"+ex([a.p,a.note].filter(Boolean).join("\n")),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+ex(a.n||""),"TRIGGER:-PT30M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")}
 function apDownload(a){const blob=new Blob([apIcs(a)],{type:"text/calendar"});const u=URL.createObjectURL(blob);const x=document.createElement("a");x.href=u;x.download="nat-"+(a.d||"")+".ics";document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500)}
 function markEd(){qa("[data-t],#brandName,#placeTxt").forEach(e=>{if(e.closest("#editBar"))return;if(S.editMode){e.setAttribute("contenteditable","true");e.classList.add("ed")}else if(e.classList.contains("ed")){e.removeAttribute("contenteditable");e.classList.remove("ed")}})}
-document.addEventListener("input",e=>{const el=e.target;if(!el)return;if(el.id==="iTotal"){const v=el.value.replace(/[^0-9.,]/g,"");if(num(v)>0)S.land.tot=v;else delete S.land.tot;save();render();return}if(el.dataset&&el.dataset.s==="land.price")delete S.land.tot;if(el.dataset&&/^house\.(w|l|fl)$/.test(el.dataset.s||""))S.house.area=""},true);
+/*money dots while typing*/
+function mnyFmt(el,ev){const v=el.value;let pos=el.selectionStart==null?v.length:el.selectionStart;
+ let raw=v;if(ev&&ev.data==="."&&pos>0&&v[pos-1]==="."&&!/,/.test(v)){raw=v.slice(0,pos-1)+","+v.slice(pos)}
+ const digitsBefore=raw.slice(0,pos).replace(/[^0-9,]/g,"").length;
+ let clean=raw.replace(/[^0-9,]/g,"");const ci=clean.indexOf(",");let ip=ci>=0?clean.slice(0,ci):clean,dp=ci>=0?clean.slice(ci+1).replace(/,/g,""):null;
+ ip=ip.replace(/^0+(?=\d)/,"");const g=ip.replace(/\B(?=(\d{3})+(?!\d))/g,".");const out=g+(dp!=null?","+dp:"");if(out===v)return;el.value=out;
+ let k=0,np=0;while(np<out.length&&k<digitsBefore){if(/[0-9,]/.test(out[np]))k++;np++}try{el.setSelectionRange(np,np)}catch(e){}}
+document.addEventListener("input",e=>{const el=e.target;if(!el||el.tagName!=="INPUT")return;if(el.dataset&&el.dataset.money||el.id==="iTotal")mnyFmt(el,e)},true);
+document.addEventListener("input",e=>{const el=e.target;if(!el)return;if(el.id==="iTotal"){const v=el.value.replace(/[^0-9.,]/g,"");if(num(v)>0){S.land.tot=v;S.land.price="";S.land.pmode="lump";const ip=$("iPrice");if(ip)ip.value=""}else delete S.land.tot;save();render();return}if(el.dataset&&el.dataset.s==="land.price"){delete S.land.tot;S.land.pmode="m2"}if(el.dataset&&/^house\.(w|l|fl)$/.test(el.dataset.s||""))S.house.area=""},true);
 document.addEventListener("focusout",e=>{const el=e.target;if(el&&el.id==="iTotal"&&has(el.value)){el.value=fmtInput(el.value);render()}});
 document.addEventListener("input",e=>{const el=e.target,k=el&&el.dataset&&el.dataset.s;if(!k||el.type==="checkbox")return;qa(`[data-s="${k}"]`).forEach(x=>{if(x!==el)x.value=el.value})});
 function syncInputs(){
@@ -1728,6 +1746,7 @@ function syncInputs(){
 function render(){
  document.body.classList.toggle("viewer",!OWN);document.body.classList.toggle("onhome",S.view==="start");if(!OWN){S.editMode=false;if(S.view==="chk"||S.view==="saved")S.view="land"}try{renderOwn()}catch(e){}
  try{chkSync()}catch(e){}
+ try{pmRender();const db=$("delDeedBtn");if(db)db.classList.toggle("hide",!deedImg)}catch(e){}
  const c=calc(),L=S.land,lang=S.lang,cn=curName(S.cur);
  {const hb=$("homeBrand");if(hb)hb.textContent=S.cfg.brand||BRAND[LI[lang]];const hl=$("homeList");if(hl&&OWN){const rs=S.rec.slice().sort((a,b)=>(b.u||b.at||0)-(a.u||a.at||0)).slice(0,5);hl.innerHTML=rs.length?rs.map(r=>`<div class="hrow"><b>${esc(r.name||"—")}</b>${stBadge(r.st)}<span>${esc([r.land&&r.land.vill,fmt(r.area||0,2)+" "+t("m2")].filter(Boolean).join(" · "))}${r.total&&CUR[r.cur]?" · "+esc(fmt(r.total,CUR[r.cur].d)+" "+curName(r.cur)):""}</span></div>`).join(""):`<div class="empty">${esc(t("noSaved"))}</div>`}}
  $("utilBox").classList.toggle("hide",!(L.dimOn&&!S.house.on));$("roadEdit").classList.toggle("hide",!S.chk.acc);$("accOut").textContent=S.chk.acc?accTxt(S.chk):"";$("rdSheetT").textContent=S.chk.acc?t(S.chk.acc):"";{const C=S.chk,n=EXK.filter(k=>C.ex[k]).length+(C.exC||[]).filter(x=>x.on&&x.n).length;$("exBtnT").textContent=$("exBtnT2").textContent=t("exBtnL")+(n?" ("+n+")":"");$("exBtn").classList.add("hide")}
@@ -1737,7 +1756,7 @@ function render(){
  $("tplLang").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[S.msgLang];
  if(!$("tplList").contains(document.activeElement))$("tplList").innerHTML=MSGK.map(k=>`<div class="row"><div class="fld"><input data-s="custom.${S.msgLang}.${k}" value="${esc((S.custom[S.msgLang]||{})[k]||"")}" placeholder="${esc(K[k][LI[S.msgLang]])}" autocomplete="off"></div></div>`).join("");
  const pu=cn+"/"+t("m2");
- {const g2=$("gpsOut2");if(g2){const on=!!(S.gps&&S.msgMap);g2.classList.toggle("hide",!on);g2.textContent=on?"✓ "+t("gpsInMsg"):""}}$("pUnit").textContent=pu;if($("tUnit"))$("tUnit").textContent=cn;{const it=$("iTotal");if(it&&it!==document.activeElement){const c2=calc();it.value=num(S.land.tot)>0&&c2.area>0?fmtInput(String(S.land.tot)):(c2.total>0?fmt(c2.total,CUR[S.cur].d):"")}}$("sUnit").textContent=pu;$("eUnit").textContent=cn;
+ {const g2=$("gpsOut2");if(g2){const on=!!(S.gps&&S.msgMap);g2.classList.toggle("hide",!on);g2.textContent=on?"✓ "+t("gpsInMsg"):""}}$("pUnit").textContent=pu;if($("tUnit"))$("tUnit").textContent=cn;{const it=$("iTotal");if(it&&it!==document.activeElement){const c2=calc();it.value=num(S.land.tot)>0?fmtInput(String(S.land.tot)):(c2.total>0?fmt(c2.total,CUR[S.cur].d):"")}}$("sUnit").textContent=pu;$("eUnit").textContent=cn;
  $("downU").textContent=S.pay.dmode==="%"?"%":cn;$("downAmtBtn").textContent=t("amount");
  $("docBox").classList.toggle("hide",L.mode!=="doc");
  $("dimBox").classList.toggle("hide",!(L.dimOn||S.house.on));
@@ -1762,9 +1781,9 @@ function render(){
  if(c.total>0){
   $("totNum").innerHTML=esc(fmt(c.total,CUR[S.cur].d))+"<small>"+esc(cn)+"</small>";
   const others=["LAK","THB","USD"].filter(x=>x!==S.cur).map(x=>{const v=conv(c.total,S.cur,x);return v==null?null:money(v,x)}).filter(Boolean);
-  $("totSub").textContent=others.join(" · ")||(c.area>0&&c.price>0?fmt(c.area,2)+" "+t("m2")+" × "+fmt(c.price)+" "+pu:"");
+  $("totSub").textContent=others.join(" · ")||(c.area>0&&c.price>0&&!c.byTot?fmt(c.area,2)+" "+t("m2")+" × "+fmt(c.price)+" "+pu:"");
   const lines=[];
-  if(S.house.on){lines.push([t("landPart"),money(c.landTot)]);if(c.hNow>0)lines.push([t("housePart"),money(c.hNow)]);if(c.extra)lines.push([t("extraPart"),money(c.extra)]);if(c.area>0)lines.push([t("avgPer"),money(c.total/c.area)])}
+  if(S.house.on){lines.push([t("landPart"),money(c.landTot)]);if(c.hNow>0)lines.push([t("housePart"),money(c.hNow)]);if(c.extra)lines.push([t("extraPart"),money(c.extra)]);if(c.area>0&&!c.byTot)lines.push([t("avgPer"),money(c.total/c.area)])}
   if(c.n>1)lines.push([t("eachPlot")+" ("+c.n+")",money(c.total/c.n)]);
   $("totLines").innerHTML=lines.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join("");
  }else{$("totNum").innerHTML="—<small>"+esc(cn)+"</small>";$("totSub").textContent=t("fillHint");$("totLines").innerHTML=""}
@@ -1785,7 +1804,7 @@ function message(c,ml){
  const m=(x,cr)=>{cr=cr||cur;const d=CUR[cr].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(cr,ml)};
  if(c.area>0)out.push("📐 "+fill(T("msgArea"),{a:fmt(c.area,2)})+(c.w>0&&c.d>0?" ("+fill(T("msgDim"),{w:fmt(c.w,2),d:fmt(c.d,2)})+")":""));
  else if(c.w>0&&c.d>0)out.push("📐 "+fill(T("msgDim"),{w:fmt(c.w,2),d:fmt(c.d,2)}));
- if(c.area>0&&c.price>0)out.push("🏷️ "+fill(T("msgPrice"),{p:fmt(c.price)+" "+cnm}));
+ if(c.area>0&&c.price>0&&!c.byTot)out.push("🏷️ "+fill(T("msgPrice"),{p:fmt(c.price)+" "+cnm}));
  if(H.on&&c.hArea>0){if(c.area>0&&c.price>0)out.push("🌳 "+fill(T("msgLand"),{p:m(c.landTot)}));out.push("🏠 "+fill(T(c.hNow>0?"msgHouse":"msgHouseN"),{w:fmt(num(H.w),2),l:fmt(num(H.l),2),f:Math.max(1,Math.round(num(H.fl))||1),a:fmt(c.hArea,2),p:m(c.hNow)}));if(c.extra)out.push("➕ "+fill(T("msgExtra"),{p:m(c.extra)}))}
  if(H.on){const r=[["🛏️","ckBed",C.bed],["🚿","ckBath",C.bath],["🛋️","ckHall",C.hall],["🍳","ckKitch",C.kitch]].filter(x=>num(x[2])>0).map(x=>x[0]+" "+T(x[1])+" "+fmt(num(x[2]),0));if(r.length)out.push(r.join("  "));if(C.cond)out.push("🏚️ "+T("ckCond")+": "+T(C.cond))}
  if(L.dimOn||H.on){const ac=accTxt(C,ml);if(ac)out.push("🛣️ "+ac);
@@ -2493,7 +2512,7 @@ function flySave(){const f=flyFile();if(!f)return;toGallery(flyBlob,f.name)}
 const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",vill:"",dist:"",prov:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",acc:"",rdW:"",deadEnd:false,park:"",xfer:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",hall:"",kitch:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
 if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];try{chkToLand(S.chk,true)}catch(e){}}
 if(S.view==="chk")S.view="land";
-/*FRESH*/{S.roads=[];const d0=def();S.land=Object.assign(d0.land,{step:S.land.step||"1",price:""});S.house=Object.assign(d0.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=false;S.cust=d0.cust;S.shape={tpl:"rect",pts:null};S.walk=[];S.paper=d0.paper;if(S.deed){S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.darea=""}S.pay=Object.assign(S.pay||d0.pay,{base:"",down:""})}
+/*FRESH*/if(!(()=>{try{const n=performance.getEntriesByType("navigation")[0];return n&&n.type==="reload"}catch(e){return false}})()){S.roads=[];const d0=def();S.land=Object.assign(d0.land,{step:S.land.step||"1",price:""});S.house=Object.assign(d0.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=true;S.cust=d0.cust;S.shape={tpl:"rect",pts:null};S.walk=[];S.paper=d0.paper;if(S.deed){S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.darea=""}S.pay=Object.assign(S.pay||d0.pay,{base:"",down:""})}
 S.view="start";
 {const sp=$("splash");if(sp){try{$("splashBrand").textContent=S.cfg.brand||BRAND[LI[S.lang]];$("splashSlogan").textContent=t("slogan")}catch(e){}setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)},1800)}}
 const EXK=["exFurn","exAir","exHeater","exTank","exPump","exFridge","exWasher","exTV","exBed","exSofa","exCurtain","exKitchen"];
@@ -2918,7 +2937,7 @@ let askCb=null;function ask(msg,cb){$("askTxt").textContent=msg;askCb=cb;openShe
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t("copied"));return}catch(e){}
  const ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){}ta.remove()}
 function openUrl(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
-const fmtInput=v=>{if(!has(v))return v;const x=num(v);return x.toLocaleString("en-US",{maximumFractionDigits:6})};
+const fmtInput=v=>{if(!has(v))return v;const x=num(v);return x.toLocaleString("de-DE",{maximumFractionDigits:6})};
 
 /* ---------- owner mode & sharing ---------- */
 const REPO=(()=>{try{const m=/^([^.]+)\.github\.io$/i.exec(location.hostname),p=location.pathname.split("/").filter(Boolean)[0];if(m&&p)return[m[1],p]}catch(e){}return["kansongkan7777-wq","baanpensuk-land"]})();
@@ -3049,7 +3068,7 @@ document.addEventListener("click",e=>{
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
   case"helpIn":closeSheets();openSheet("helpSheet");break;
   case"shareIn":closeSheets();shareApp();break;
-  case"clearBtn":ask(t("askClear"),()=>{S.roads=[];const d=def();S.land=Object.assign(d.land,{step:S.land.step,price:""});delete S.land.tot;S.house=Object.assign(d.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.shape={tpl:"rect",pts:null};S.chk=CHK0();S.gps=null;S.msgMap=false;S.cust.name="";S.cust.phone="";syncInputs();render();save()});break;
+  case"clearBtn":ask(t("askClear"),()=>{S.roads=[];const d=def();S.land=Object.assign(d.land,{step:S.land.step,price:""});delete S.land.tot;S.house=Object.assign(d.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.shape={tpl:"rect",pts:null};S.chk=CHK0();S.gps=null;S.msgMap=true;S.cust.name="";S.cust.phone="";syncInputs();render();save()});break;
   case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
   case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
   case"copyBtn":copyText($("msgBox").textContent);break;
@@ -3119,7 +3138,7 @@ document.addEventListener("click",e=>{
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
   case"dZin":case"dZout":{if(!deedImg)break;const box=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*(b.id==="dZin"?1.5:1/1.5)*100)/100));if(z===z0)break;const cx=(box.scrollLeft+box.clientWidth/2)/z0,cy=(box.scrollTop+box.clientHeight/2)/z0;S.deed.zoom=z;drawDeed();box.scrollLeft=cx*z-box.clientWidth/2;box.scrollTop=cy*z-box.clientHeight/2;$("dZoomTxt").textContent=Math.round(z*100)+"%";save();break}
-  case"dDelImg":ask(t("dDelAsk"),()=>{try{localStorage.removeItem(DKEY)}catch(e){}deedImg=null;S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.zoom=1;dSel=-1;dRPick=false;renderDeed(true);save();render()});break;
+  case"delDeedBtn":case"dDelImg":ask(t("dDelAsk"),()=>{try{localStorage.removeItem(DKEY)}catch(e){}deedImg=null;S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.zoom=1;dSel=-1;dRPick=false;renderDeed(true);save();render()});break;
   case"dSnapB":S.deed.snap=S.deed.snap===false;renderDeed(true);save();break;
   case"dNdone":dSel=-1;renderDeed(true);break;
   case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save();deedAuto()}break;
@@ -3148,7 +3167,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-26";
+const APP_VER="2026.12.24-27";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3187,7 +3206,47 @@ function pkSetProv(i){S.land.prov=pkName(LAOP[i]);const di=pkDistProvs(S.land.di
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#pkL button");if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.pkp!=null){const i=+b.dataset.pkp;pkSetProv(i);closeSheets();syncInputs();render();save();if(pkMode==="prov"&&!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
  if(b.dataset.pkd){const [i,j]=b.dataset.pkd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);closeSheets();syncInputs();render();save()}},true);
-document.addEventListener("change",e=>{if(!e.target||e.target.id!=="iDist")return;const L=S.land;if(pkProvIdx(L.prov)>=0)return;const ps=pkDistProvs(L.dist);if(ps.length===1){pkSetProv(ps[0]);syncInputs();render();save()}else if(ps.length>1)placeOpen("which",ps)});
+
+/*place typing*/
+const PK_MAP=(()=>{const m={},a=(chars,v)=>[...chars].forEach(c=>m[c]=v);
+ a("ກ","k");a("ຂຄ","k");a("ງ","g");a("ຈ","c");a("ສຊ","s");a("ຍຢ","y");a("ດ","d");a("ຕຖທ","t");a("ນໜ","n");a("ບ","b");a("ປຜພ","p");a("ຝຟ","f");a("ມໝ","m");a("ຣລຼ","l");a("ວ","w");a("ຮ","h");
+ a("ก","k");a("ขฃคฅฆ","k");a("ง","g");a("จฉ","c");a("ชซสศษ","s");a("ญย","y");a("ดฎ","d");a("ตฏถฐฑฒทธ","t");a("นณ","n");a("บ","b");a("ปผพภ","p");a("ฝฟ","f");a("ม","m");a("รลฬ","l");a("ว","w");a("ฮ","h");
+ return m})();
+function pkKey(v){let s=String(v||"").toLowerCase().trim().replace(/^(ເມືອງ|ແຂວງ|เมือง|แขวง|จังหวัด)\s*/,"").replace(/^(ນະຄອນ|นคร)/,"");
+ if(/[a-z]/.test(s)){return s.replace(/\b(district|province|muang|meuang|city)\b/g,"").replace(/[^a-z]/g,"").replace(/x/g,"s").replace(/ph/g,"p").replace(/th/g,"t").replace(/kh/g,"k").replace(/ou|oo|u/g,"o").replace(/[aeiouy]/g,"")}
+ s=s.replace(/ท[รน]\u0E4C/g,"").replace(/.\u0E4C/g,"").replace(/ทร/g,"ซ").replace(/\u0E35ย/g,"\u0E35").replace(/\u0EBDີ?/g,"");let k="";for(const c of s){if(PK_MAP[c])k+=PK_MAP[c]}return k}
+function pkDist2(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function pkScore(inp,names){const k=pkKey(inp);if(!k)return 99;let best=99;for(const nm of names){const nk=pkKey(nm);if(!nk)continue;if(nk===k)return 0;if(nk.startsWith(k))best=Math.min(best,0.5);else best=Math.min(best,pkDist2(k,nk.slice(0,Math.max(k.length,1)))+0.8,pkDist2(k,nk)+1)}return best}
+function pkSugg(kind){const L=S.land,box=$(kind==="dist"?"sgDist":"sgProv");if(!box)return;const v=(kind==="dist"?L.dist:L.prov)||"";if(!v.trim()||pkKey(v).length<2){box.classList.add("hide");box.innerHTML="";return}
+ let items=[];if(kind==="prov"){LAOP.forEach((p,i)=>items.push({i,sc:pkScore(v,[p[0],p[1]])}))}
+ else{const pi=pkProvIdx(L.prov);LAOP.forEach((p,i)=>p[2].forEach((d,j)=>items.push({i,j,sc:pkScore(v,[d[0],d[1]])})))}
+ const lim=Math.max(1,Math.ceil(pkKey(v).length/3));items=items.filter(x=>x.sc<=lim);if(kind==="dist"){const pi=pkProvIdx(L.prov);const inP=items.filter(x=>x.i===pi);if(pi>=0&&inP.length)items=inP}items=items.sort((a,b)=>a.sc-b.sc).slice(0,5);
+ const exact=items.filter(x=>x.sc===0);
+ const cur=kind==="dist"?pkNorm(L.dist):pkNorm(L.prov);
+ if(exact.length===1){const x=exact[0];const nm=kind==="dist"?(pkEn()?LAOP[x.i][2][x.j][1]:LAOP[x.i][2][x.j][0]):pkName(LAOP[x.i]);if(pkNorm(nm)===cur){box.classList.add("hide");box.innerHTML="";if(kind==="dist"&&pkProvIdx(L.prov)!==x.i){S.land.prov=pkName(LAOP[x.i]);const pe=$("iProv");if(pe&&document.activeElement!==pe)pe.value=S.land.prov;save()}return}}
+ box.innerHTML=items.map(x=>kind==="dist"?`<button type="button" data-sgd="${x.i}.${x.j}">${esc(pkEn()?LAOP[x.i][2][x.j][1]:LAOP[x.i][2][x.j][0])}<small>${esc(pkName(LAOP[x.i]))}</small></button>`:`<button type="button" data-sgp="${x.i}">${esc(pkName(LAOP[x.i]))}</button>`).join("");
+ box.classList.toggle("hide",!items.length);
+ if(kind==="dist"&&exact.length===1&&!L.prov){S.land.prov=pkName(LAOP[exact[0].i]);const pe=$("iProv");if(pe)pe.value=S.land.prov;save()}}
+document.addEventListener("input",e=>{const id=e.target&&e.target.id;if(id==="iDist")setTimeout(()=>pkSugg("dist"),0);else if(id==="iProv")setTimeout(()=>pkSugg("prov"),0)});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".sugg button");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.sgp!=null){const i=+b.dataset.sgp;pkSetProv(i);$("sgProv").classList.add("hide");syncInputs();render();save();if(!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
+ const [i,j]=b.dataset.sgd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);$("sgDist").classList.add("hide");syncInputs();render();save()},true);
+/*leave guard*/
+function hasDraft(){const L=S.land||{},H=S.house||{},C=S.cust||{};return !!(L.area||L.w||L.d||L.vill||L.dist||L.prov||L.price||L.tot||H.on||H.w||H.l||C.name||C.phone||(S.chk&&(S.chk.htype||S.chk.ltype))||S.gps)}
+let hvLast=S.view,hvPop=false;
+try{history.replaceState({bpsRoot:1},"");history.pushState({bpsV:S.view},"")}catch(e){}
+function hvTrack(){if(hvPop){hvPop=false;hvLast=S.view;return}if(S.view!==hvLast){hvLast=S.view;try{history.pushState({bpsV:S.view},"")}catch(e){}}}
+setInterval(hvTrack,300);
+window.addEventListener("popstate",e=>{const st=e.state||{};if(st.bpsV){if(S.view!==st.bpsV){hvPop=true;S.view=st.bpsV;closeSheets();syncInputs();render();scrollTop()}return}
+ if(qa(".sheet.on").length){closeSheets();try{history.pushState({bpsV:S.view},"")}catch(x){}return}
+ if(S.view!=="start"){hvPop=true;S.view="start";syncInputs();render();scrollTop();try{history.pushState({bpsV:"start"},"")}catch(x){}return}
+ if(hasDraft()){try{history.pushState({bpsV:S.view},"")}catch(x){}ask(t("leaveAsk"),()=>{window.__bpsLeave=1;history.go(-2)})}else{history.back()}});
+window.addEventListener("beforeunload",e=>{if(window.__bpsLeave||!hasDraft())return;e.preventDefault();e.returnValue=""});
+
+/*price mode*/
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pm]");if(!b)return;e.preventDefault();e.stopPropagation();const L=S.land;L.pmode=b.dataset.pm;if(L.pmode==="m2"){delete L.tot}else{const c=calc();if(c.total>0&&!(num(L.tot)>0))L.tot=String(Math.round(c.total*100)/100);L.price=""}syncInputs();render();save()},true);
+function pmRender(){const lump=S.land&&S.land.pmode==="lump";qa("[data-pm]").forEach(b=>b.classList.toggle("on",(b.dataset.pm==="lump")===lump));const ip=$("iPrice");if(ip){const f=ip.closest(".fld"),lb=document.querySelector('label[for="iPrice"]');if(f)f.classList.toggle("hide",lump);if(lb)lb.classList.toggle("hide",lump)}}
+
 
 }
 
