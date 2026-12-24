@@ -270,6 +270,8 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
 
 .htOpts{flex-direction:column}.htOpts button{width:100%;padding:16px 14px;font-size:17px;text-align:left}
 #hTypeBtn.on,#lTypeBtn.on{background:#f6c443;color:#1f2a24;border-color:#e0a91c}
+
+.dtRow{flex-wrap:nowrap;gap:6px}.dtRow .tick{flex:1 1 0;min-width:0;padding:8px 8px;font-size:13px;gap:6px;white-space:nowrap}.dtRow .tick span{overflow:hidden;text-overflow:ellipsis}.dtRow .tick input{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -360,7 +362,8 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></div><h2 data-t="secProp"></h2></div>
     <div class="ticks" id="kindTicks" style="margin-top:14px"><label class="tick"><input type="checkbox" id="iDimOn" data-s="land.dimOn"><span data-t="tickLand"></span></label><label class="tick"><input type="checkbox" id="iHouseOn" data-s="house.on"><span data-t="tickHouse"></span></label></div>
-    <div id="lTypeBox" style="margin-top:12px"><label class="lbl" data-t="lTypeL"></label><button class="btn alt" id="lTypeBtn" style="margin:0;justify-content:space-between"><span id="lTypeT"></span><span aria-hidden="true">▾</span></button></div>
+    <div id="lTypeBox" style="margin-top:12px"><label class="lbl" id="lTypeL" data-t="lTypeL"></label><button class="btn alt" id="lTypeBtn" style="margin:0;justify-content:space-between"><span id="lTypeT"></span><span aria-hidden="true">▾</span></button></div>
+    <div id="dtInline" class="hide" style="margin-top:12px"><label class="lbl" data-t="lDeedT"></label><div class="ticks dtRow"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label></div></div>
     <div id="docBox">
       <div class="row">
         <label class="lbl" for="iArea" data-t="docArea"></label>
@@ -391,7 +394,6 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     </div>
     </details>
     <h3 class="subh" data-t="lDeedT"></h3>
-    <div class="ticks" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick hide" hidden><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
     <div class="fld" style="margin-top:8px"><input id="iDeedT" data-s="land.deedT" autocomplete="off" data-tp="deedTPh"></div>
     <div id="utilBox">
       <h3 class="subh" data-t="ckExtras"></h3>
@@ -873,8 +875,11 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <div class="opts htOpts"><button data-chk="htype" data-v="htNew" data-t="htNew"></button><button data-chk="htype" data-v="htEst" data-t="htEst"></button><button data-chk="htype" data-v="htReno" data-t="htReno"></button><button data-chk="htype" data-v="htAsis" data-t="htAsis"></button></div>
 </div></div>
 <div class="sheet" id="lTypeSheet"><div>
-  <h3><span data-t="lTypeL"></span><button class="x" data-close>×</button></h3>
-  <div class="opts htOpts"><button data-chk="ltype" data-v="ltVac" data-t="ltVac"></button><button data-chk="ltype" data-v="ltSub" data-t="ltSub"></button><button data-chk="ltype" data-v="ltGarden" data-t="ltGarden"></button><button data-chk="ltype" data-v="ltRice" data-t="ltRice"></button><button data-chk="ltype" data-v="ltBuild" data-t="ltBuild"></button></div>
+  <h3><span id="lTypeSheetT" data-t="lTypeL"></span><button class="x" data-close>×</button></h3>
+  <div id="ltGroup"><div class="opts htOpts"><button data-chk="ltype" data-v="ltSub" data-t="ltSub"></button><button data-chk="ltype" data-v="ltGarden" data-t="ltGarden"></button><button data-chk="ltype" data-v="ltRice" data-t="ltRice"></button></div></div>
+  <h3 class="subh" data-t="lDeedT"></h3>
+  <div class="ticks dtPop dtRow" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick hide" hidden><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
+  <button class="btn" data-close style="margin-top:12px"><span data-t="done"></span></button>
 </div></div>
 <div class="sheet" id="roadSheet"><div>
   <h3><span id="rdSheetT"></span><button class="x" data-close>×</button></h3>
@@ -1450,7 +1455,7 @@ undo:["ລົບມຸມສຸດທ້າຍ","ลบมุมล่าสุ�
 rdAddT:["ເພີ່ມຖະໜົນ / ຮ່ອມ","เพิ่มถนน / ฮ่อม","Add road / lane"],rdKindL:["ປະເພດ","ประเภท","Type"],rdRoadT:["ຖະໜົນ","ถนน","Road"],rdLaneT:["ຮ່ອມ","ฮ่อม","Lane"],rdSideL:["ຢູ່ດ້ານໃດ","อยู่ด้านไหน","Which side"],rdSaveT:["ໃສ່ໃນຮູບ","ใส่ในรูป","Add to drawing"],sdTop:["ດ້ານເທິງ","ด้านบน","Top"],sdRight:["ດ້ານຂວາ","ด้านขวา","Right"],sdBottom:["ດ້ານລຸ່ມ","ด้านล่าง","Bottom"],sdLeft:["ດ້ານຊ້າຍ","ด้านซ้าย","Left"],sdN:["ດ້ານ","ด้าน","Side"],
 nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],hTypeL:["ປະເພດເຮືອນ","ประเภทบ้าน","House type"],hTypePick:["ເລືອກປະເພດເຮືອນ","เลือกประเภทบ้าน","Choose house type"],
 htNew:["ເຮືອນປູກໃໝ່","บ้านปลูกใหม่","Newly built house"],htEst:["ເຮືອນຈັດສັນ","บ้านจัดสรร","Housing-estate house"],htReno:["ເຮືອນຣີໂນເວດ","บ้านรีโนเวท","Renovated house"],htAsis:["ເຮືອນຂາຍຕາມສະພາບ","บ้านขายตามสภาพ","House sold as-is"],
-lTypeL:["ປະເພດທີ່ດິນ","ประเภทที่ดิน","Land type"],lTypePick:["ເລືອກປະເພດທີ່ດິນ","เลือกประเภทที่ดิน","Choose land type"],
+lTypeL:["ປະເພດທີ່ດິນ","ประเภทที่ดิน","Land type"],lTypePick:["ເລືອກປະເພດທີ່ດິນ","เลือกประเภทที่ดิน","Choose land type"],dtPick:["ເລືອກປະເພດໃບຕາດິນ","เลือกประเภทใบตาดิน","Choose title type"],
 ltVac:["ດິນເປົ່າຫວ່າງ","ดินเปล่าว่าง","Vacant land"],ltSub:["ດິນຈັດສັນ","ดินจัดสรร","Subdivision land"],ltGarden:["ດິນສວນ","ดินสวน","Garden land"],ltRice:["ດິນນາ","ดินนา","Rice-field land"],ltBuild:["ດິນປູກສ້າງ","ดินปลูกสร้าง","Building land"],houseW:["ເຮືອນ","บ้าน","House"],
 msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL:["🌳 ຂາຍ{l}","🌳 ขาย{l}","🌳 For sale: {l}"],landW:["ທີ່ດິນ","ที่ดิน","Land"],
 msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
@@ -1758,7 +1763,7 @@ function render(){
  // message
  S.msgLang=S.lang;const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
- {const C0=S.chk||{};const lb=$("lTypeBox");if(lb)lb.classList.toggle("hide",!!S.house.on);const lt=$("lTypeT");if(lt){lt.textContent=C0.ltype?t(C0.ltype):t("lTypePick");$("lTypeBtn").classList.toggle("on",!!C0.ltype)}const ht=$("hTypeT");if(ht){ht.textContent=C0.htype?t(C0.htype):t("hTypePick");$("hTypeBtn").classList.toggle("on",!!C0.htype)}}
+ {const C0=S.chk||{};const hOn=!!S.house.on,dts=Object.keys(DT).filter(k=>k!=="dtVacant"&&dtParts(S.land.deedT).some(p=>DT[k].test(p))).map(k=>t(k));const lt=$("lTypeT");if(lt){const pk=(hOn?[]:C0.ltype?[t(C0.ltype)]:[]).concat(dts);lt.textContent=pk.length?pk.join(" · "):t(hOn?"dtPick":"lTypePick");$("lTypeBtn").classList.toggle("on",pk.length>0)}const ll=$("lTypeL");if(ll)ll.textContent=t(hOn?"lDeedT":"lTypeL");const lbx=$("lTypeBox");if(lbx)lbx.classList.toggle("hide",hOn);const dti=$("dtInline");if(dti)dti.classList.toggle("hide",!hOn);const lg=$("ltGroup");if(lg)lg.classList.toggle("hide",hOn);const lst=$("lTypeSheetT");if(lst)lst.textContent=t(hOn?"lDeedT":"lTypeL");const ht=$("hTypeT");if(ht){ht.textContent=C0.htype?t(C0.htype):t("hTypePick");$("hTypeBtn").classList.toggle("on",!!C0.htype)}}
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
  renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderPaper();renderPlot();renderMeasBox();renderFly();renderGs();renderDT();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
  const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
@@ -1783,7 +1788,7 @@ function message(c,ml){
  if(c.area>0&&P.inMsg&&payTotal(c)>0){const q=payCalc(payTotal(c));out.push("📅 "+fill(T("msgPay"),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(T("msgPayRate"),{r:fmt(num(P.rate))}):""))}
  if(S.gps&&S.msgMap)out.push("📍 "+fill(T("msgMap"),{u:mapUrl(S.gps.lat,S.gps.lon)}));
  {const adr=[["adV",L.vill],["adD",L.dist],["adP",L.prov]].filter(x=>(x[1]||"").trim()).map(x=>fill(T(x[0]),{v:x[1].trim()})).join(ml==="en"?", ":" ");
-  const kind=H.on?fill(T("msgOpenH"),{h:C.htype?T(C.htype):T("houseW")}):fill(T("msgOpenL"),{l:C.ltype?T(C.ltype):T("landW")});
+  const kind=H.on?fill(T("msgOpenH"),{h:C.htype?T(C.htype):T("houseW")}):fill(T("msgOpenL"),{l:C.ltype?T(C.ltype):L.dimOn?T("ltVac"):T("landW")});
   if(out.length||adr||(H.on&&C.htype)||(!H.on&&C.ltype)){if(adr)out.unshift("📍 "+adr);out.unshift(kind)}}
  if(!out.length)return"";
  if(S.cfg.phone)out.push("📞 "+fill(T("msgCall"),{t:S.cfg.phone}));
@@ -2864,7 +2869,7 @@ const dtParts=v=>String(v||"").split(/\s*[,，、]\s*/).map(x=>x.trim()).filter(
 function dtToggle(k){const parts=dtParts(S.land.deedT);const has=parts.some(p=>DT[k].test(p));const keep=parts.filter(p=>!DT[k].test(p));if(!has)keep.push(t(k));S.land.deedT=keep.join(", ")}
 document.addEventListener("change",e=>{const x=e.target;if(x&&(x.id==="iMapL"||x.id==="iMapLoc")){const m=String(x.value||"").match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);if(m&&Math.abs(+m[1])<=90&&Math.abs(+m[2])<=180){S.gps={lat:+m[1],lon:+m[2],acc:0,at:Date.now(),src:"link"};render();save()}}});
 document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.dtc;if(k&&DT[k]){dtToggle(k);syncInputs();render();save()}});
-function renderDT(){const el=$("deedTChips");if(!el)return;const parts=dtParts(S.land.deedT);qa("#deedTChips [data-dtc]").forEach(b=>{b.checked=parts.some(p=>DT[b.dataset.dtc].test(p))})}
+function renderDT(){const el=$("deedTChips");if(!el)return;const parts=dtParts(S.land.deedT);qa("[data-dtc]").forEach(b=>{b.checked=parts.some(p=>DT[b.dataset.dtc].test(p))})}
 /* paste a listing (WhatsApp text) */
 function parseListing(txt){const T=String(txt||"").replace(/ /g," ");const o={};const N=v=>num(v);
  const mu={"ລ້ານ":1e6,"ล้าน":1e6,"ແສນ":1e5,"แสน":1e5,"ໝື່ນ":1e4,"หมื่น":1e4,"ພັນ":1e3,"พัน":1e3,"k":1e3,"K":1e3,"m":1e6,"M":1e6};
@@ -2962,7 +2967,7 @@ document.addEventListener("click",e=>{
   if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);delete S.land.tot;S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base);if(S.chk.cur===from){S.chk.ask=cv(S.chk.ask);S.chk.est=cv(S.chk.est);if(S.chk.comMode==="amt")S.chk.com=cv(S.chk.com);S.chk.cur=to}}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
- if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");if(f==="htype"||f==="ltype")closeSheets();return}
+ if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");if(f==="htype")closeSheets();return}
  if(b.dataset.rk){rdKind=b.dataset.rk;renderRoads();return}
  if(b.dataset.rs!=null){rdSide=+b.dataset.rs;renderRoads();return}
  if(b.dataset.rddel!=null){S.roads.splice(+b.dataset.rddel,1);save();render();return}
@@ -3131,7 +3136,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-22";
+const APP_VER="2026.12.24-23";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
