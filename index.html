@@ -54,7 +54,7 @@ main{max-width:720px;margin:-46px auto 0;padding:0 12px;position:relative;z-inde
 .seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin-bottom:16px}
 .seg button{border:0;background:none;border-radius:12px;min-height:48px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;line-height:1.2}
 .seg button svg{width:20px;height:20px;flex:none}
-.seg button.on{background:var(--g);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.seg button.on{background:#f6c443;color:#1f2a24;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .lbl{display:block;font-weight:800;margin:4px 0 8px;font-size:16px}
 .fld{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:var(--field);min-height:56px;padding:0 14px;gap:8px}
 .fld:focus-within{border-color:var(--g)}
@@ -128,7 +128,7 @@ nav button svg{width:26px;height:26px}
 nav button.on{color:var(--g);background:var(--soft)}
 .list{display:grid;gap:10px}
 .item{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px}.tick{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--g);margin:0}.tick:has(input:checked){border-color:var(--g);background:rgba(11,110,80,.08)}
+.ticks{display:flex;flex-wrap:wrap;gap:8px}.tick{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--g);margin:0}.tick:has(input:checked){border-color:#e0a91c;background:#f6c443;color:#1f2a24}.tick:has(input:checked) input{accent-color:#1f2a24}
 .gsteps{padding-left:22px;margin:4px 0 12px;font-size:15px;line-height:1.5}.gsteps li{margin-bottom:6px}
 .rcode{display:inline-block;background:var(--g);color:#fff;border-radius:8px;padding:1px 8px;font-size:14px;margin-right:6px}
 .item h4{margin:0 0 2px;font-size:17px}
@@ -139,7 +139,7 @@ nav button.on{color:var(--g);background:var(--soft)}
 .empty{color:var(--mut);text-align:center;padding:16px}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .opts button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;color:var(--ink);font-size:15px}
-.opts button.on{background:var(--g);border-color:var(--g);color:#fff}
+.opts button.on{background:#f6c443;border-color:#e0a91c;color:#1f2a24}
 .exl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
 .exl label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:46px;font-weight:600;font-size:15px}
 .exl input{width:22px;height:22px;accent-color:var(--g);flex:none}
@@ -404,6 +404,9 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <div class="fld"><input id="iCkCom" data-s="chk.com" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="ckComU"></span></div>
     <div class="area-out" id="ckComOut"></div>
     <div class="row" style="margin-top:12px"><label class="lbl" for="iCkNote" data-t="custNote"></label><div class="fld"><textarea id="iCkNote" data-s="chk.note" rows="2"></textarea></div></div>
+    <label class="lbl" style="margin-top:12px" data-t="ownBoxT"></label>
+    <div class="msg" id="ownBox"></div>
+    <button class="btn alt sm" id="ownCopy"><span data-t="copy"></span></button>
     </details>
     <button class="btn alt own" id="ckSave"></button>
     <div class="btns own"><button class="btn alt sm" id="ckNew"><span>＋</span><span data-t="ckNew"></span></button></div>
@@ -422,7 +425,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
     <div class="ch">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 10h8M8 14h5"/></svg></div>
       <h2 data-t="msgFor"></h2>
-      <button class="chip" id="msgLangBtn"><i id="flag"></i><span id="msgLangName"></span></button>
+      <button class="chip hide" id="msgLangBtn" hidden><i id="flag"></i><span id="msgLangName"></span></button>
     </div>
     <div class="msg" id="msgBox" contenteditable="true" spellcheck="false"></div>
     <p class="hint" data-t="msgEditHint"></p>
@@ -1213,6 +1216,7 @@ sAsk:["💰 ລາຄາເຈົ້າຂອງຕ້ອງການ: {v}","�
 sEst:["ລາຄາປະເມີນ: {v}","ราคาประเมิน: {v}","Estimated price: {v}"],
 sCom:["ຄ່ານາຍໜ້າ: {v}","ค่านายหน้า: {v}","Commission: {v}"],
 sNote:["ໝາຍເຫດ: {v}","หมายเหตุ: {v}","Notes: {v}"],
+ownBoxT:["ຂໍ້ມູນຝັ່ງເຈົ້າຂອງ (ບໍ່ສົ່ງໃຫ້ລູກຄ້າ)","ข้อมูลฝั่งเจ้าของ (ไม่ส่งให้ลูกค้า)","Owner-side info (not for the customer)"],
 sPhotos:["📷 ຮູບໃບຕາດິນ {a} · ຮູບເຮືອນ {b}","📷 รูปโฉนด {a} · รูปบ้าน {b}","📷 Deed photos {a} · House photos {b}"],
 deedTitle:["ວັດຈາກຮູບໃບຕາດິນ","วัดจากรูปโฉนด","Measure from a title deed photo"],
 deedHow:["ຖ່າຍຮູບແຜນທີ່ໃນໃບຕາດິນໃຫ້ຕັ້ງຊື່ ບໍ່ອຽງ, ແຕະມຸມຂອງດິນໃນຮູບ, ແລ້ວເລືອກວິທີທຽບຂະໜາດຂ້າງລຸ່ມ. ແອັບຈະບອກຄວາມຍາວແຕ່ລະດ້ານ ເປັນ ຊມ. ໃນເຈ້ຍ ແລະ ແມັດຈິງ. ຮູບຢູ່ໃນໂທລະສັບເທົ່ານັ້ນ ແລະ ໃຊ້ໄດ້ໂດຍບໍ່ມີເນັດ.","ถ่ายรูปแผนที่ในโฉนดให้ตรง ไม่เอียง แตะมุมแปลงบนรูป แล้วเลือกวิธีเทียบขนาดด้านล่าง แอปจะบอกความยาวแต่ละด้านเป็น ซม. บนกระดาษ และเมตรจริง รูปอยู่ในมือถือเท่านั้นและใช้ได้แม้ไม่มีเน็ต","Take a straight, flat photo of the map on the deed, tap the plot's corners, then choose how to set the scale below. The app gives each side in cm on paper and real metres. The photo stays on your phone and this works offline."],
@@ -1636,7 +1640,7 @@ function render(){
  // plot
  const p=plotSVG(c);$("plotBox").innerHTML=p;if($("bigSheet").classList.contains("on")&&!E)$("bigPlot").innerHTML=p;
  // message
- const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
+ S.msgLang=S.lang;const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
  renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderPaper();renderPlot();renderMeasBox();renderFly();renderGs();renderDT();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
@@ -2373,16 +2377,19 @@ function ckSummary(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];const a=v=>{co
   {const rt=roomsTxt(C,ml);if(rt)o.push(rt)}
   if(has(C.age))o.push(fill(T("sAge"),{v:fmt(num(C.age),0)}))}
  const ex=EXK.filter(k=>C.ex[k]).map(k=>T(k)).concat((C.exC||[]).filter(x=>x.on&&x.n).map(x=>x.n));if(ex.length)o.push(fill(T("sExtras"),{v:ex.join(", ")}));
+ const pa=(C.deedPh||[]).length,pb=(C.housePh||[]).length;if(pa||pb)o.push(fill(T("sPhotos"),{a:pa,b:pb}));
+ return o.join("\n")}
+function ownerTxt(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];
  if(num(C.ask)>0)o.push(fill(T("sAsk"),{v:ckMoney(C.ask,C.cur,ml)}));
  if(num(C.est)>0)o.push(fill(T("sEst"),{v:ckMoney(C.est,C.cur,ml)}));
  const cm=ckCom(C);if(cm>0)o.push(fill(T("sCom"),{v:(C.comMode==="%"?fmt(num(C.com))+"% = ":"")+ckMoney(cm,C.cur,ml)}));
  if(C.note)o.push(fill(T("sNote"),{v:C.note}));
- const pa=(C.deedPh||[]).length,pb=(C.housePh||[]).length;if(pa||pb)o.push(fill(T("sPhotos"),{a:pa,b:pb}));
+ if(!o.length)return"";const nm=(S.cust&&S.cust.name)||"",ph=(S.cust&&S.cust.phone)||"";if(ph)o.unshift(fill(T("sPhone"),{v:ph}));if(nm)o.unshift(fill(T("sOwner"),{v:nm}));
  return o.join("\n")}
 function thaiUnitsL(a,ml){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai",ml)} ${ngan} ${t("ngan",ml)} ${fmt(wa,1)} ${t("wa",ml)}`}
 function roomsTxt(C,ml){const T=k=>t(k,ml);return[["ckBed",C.bed],["ckBath",C.bath],["ckHall",C.hall],["ckKitch",C.kitch]].filter(x=>has(x[1])&&num(x[1])>0).map(x=>T(x[0])+" "+fmt(num(x[1]),0)).join(" · ")}
 function accTxt(C,ml){const T=k=>t(k,ml);if(!C.acc&&!C.road)return"";let a=C.acc?T(C.acc):T("ckRoad");if(C.road)a+=" · "+T(C.road);if(num(C.rdW)>0)a+=" · "+T("rdWidth")+" "+fmt(num(C.rdW),1)+" "+T("m");if(C.deadEnd)a+=" · "+T("deadEnd");return a}
-function chkSync(){const C=S.chk,L=S.land,H=S.house;if(!C)return;C.vill=L.vill||"";C.dist=L.dist||"";C.prov=L.prov||"";C.gps=S.gps||null;C.areaDoc=L.area||"";C.w=L.w||"";C.d=L.d||"";C.hw=H.w||"";C.hl=H.l||"";C.fl=H.fl||"1";C.age=H.age||"";C.type=H.on?"house":"land"}
+function chkSync(){const C=S.chk,L=S.land,H=S.house;if(!C)return;C.vill=L.vill||"";C.dist=L.dist||"";C.prov=L.prov||"";C.gps=S.gps||null;C.areaDoc=L.area||"";C.w=L.w||"";C.d=L.d||"";C.hw=H.w||"";C.hl=H.l||"";C.fl=H.fl||"1";C.age=H.age||"";C.type=H.on?"house":"land";C.cur=S.cur}
 function chkToLand(r,onlyEmpty){const L=S.land,H=S.house,e=v=>!onlyEmpty||!String(v==null?"":v).trim();const blank=!has(L.area)&&!H.on;
  [["vill","vill"],["dist","dist"],["prov","prov"],["area","areaDoc"],["w","w"],["d","d"]].forEach(([a,b])=>{if(e(L[a])&&has(r[b]))L[a]=r[b]});
  [["w","hw"],["l","hl"],["fl","fl"],["age","age"]].forEach(([a,b])=>{if(e(H[a])&&has(r[b]))H[a]=r[b]});
@@ -2401,7 +2408,7 @@ function renderChk(){const C=S.chk;if(!$("v-chk"))return;
  $("iCkExNew").placeholder=t("ckExPh");
  drawPhs($("ckDeedPhs"),"deedPh");drawPhs($("ckHousePhs"),"housePh");
  $("ckLangBtn").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[S.msgLang];
- $("ckMsg").textContent=ckSummary(C);
+ $("ckMsg").textContent=ckSummary(C);{const ob=$("ownBox");if(ob){const ot=ownerTxt(C);ob.textContent=ot;ob.classList.toggle("hide",!ot);$("ownCopy").classList.toggle("hide",!ot)}}
  $("ckSave").textContent=t(C.id?"ckUpdBtn":"ckSaveBtn");
  try{renderCtr()}catch(e){}
  const ce=$("chkEditing");ce.classList.toggle("hide",!C.id);ce.textContent=C.id?fill(t("ckEditing"),{n:C.owner||C.deedNo||""}):"";
@@ -2813,7 +2820,8 @@ document.addEventListener("click",e=>{
  if(seg==="themeSeg"){S.theme=b.dataset.v;syncInputs();render();return}
  if(seg==="downSeg"){S.pay.dmode=b.dataset.v;syncInputs();render();return}
  if(seg==="curSeg2"){S.cur=b.dataset.v;syncInputs();render();return}
- if(seg==="curSeg"){const to=b.dataset.v,from=S.cur;if(to===from)return;const f=conv(1,from,to);
+ if(seg==="curSeg"){S.cur=b.dataset.v;syncInputs();render();return}
+ if(seg==="curSegOld"){const to=b.dataset.v,from=S.cur;if(to===from)return;const f=conv(1,from,to);
   if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);delete S.land.tot;S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base);if(S.chk.cur===from){S.chk.ask=cv(S.chk.ask);S.chk.est=cv(S.chk.est);if(S.chk.comMode==="amt")S.chk.com=cv(S.chk.com);S.chk.cur=to}}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
@@ -2875,6 +2883,7 @@ document.addEventListener("click",e=>{
   case"askOk":closeSheets();if(askCb)askCb();askCb=null;break;
   case"msgLangBtn":{const o=["lo","th","en"];S.msgLang=o[(o.indexOf(S.msgLang)+1)%3];render();break}
   case"copyBtn":copyText($("msgBox").textContent);break;
+  case"ownCopy":copyText($("ownBox").textContent);break;
   case"shareBtn":{const tx=$("msgBox").textContent;if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else copyText(tx);break}
   case"measSave":case"saveBtn":{if(b.id==="measSave"){const r=plotNow();if(r.area>0&&r.xy&&!measUsed(r)){plotApply(r);syncInputs();render()}}const c=calc();$("iName").value=(addrOf(S.land)?addrOf(S.land).slice(0,40)+" ":"")+(c.area>0?fmt(c.area,0)+" "+t("m2"):"")||(S.cfg.brand||BRAND[LI[S.lang]]);$("iAttach").checked=!!S.gps;$("iAttach").disabled=!S.gps;$("iPdf").checked=true;$("iReset").checked=true;openSheet("nameSheet");break}
   case"nameOk":{const r=recNow($("iName").value.trim());if(!$("iAttach").checked)r.gps=null;S.rec.unshift(r);const pdf=$("iPdf").checked,rs=$("iReset").checked;closeSheets();if(pdf)recPdf(r);if(rs){resetPlot();syncInputs();render();scrollTop();toast(t("savedReset"))}else{toast(t("savedOk"));render()}if(gsUrl())setTimeout(()=>gsSync(false),400);break}
@@ -2967,7 +2976,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-8";
+const APP_VER="2026.12.24-9";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
