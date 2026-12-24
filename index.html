@@ -173,7 +173,9 @@ nav button.on{color:var(--g);background:var(--soft)}
 .rdchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;margin:4px 6px 4px 0;font-weight:700;font-size:14px}.rdchip button{border:0;background:var(--soft);border-radius:50%;width:30px;height:30px;font-weight:800;color:#b91c1c}#roadBox{margin-top:10px}
 .calTop{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}.calBig{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}.calBig .cbW{font-size:18px;font-weight:800;color:var(--g)}.calBig .cbD{font-size:52px;font-weight:800;line-height:1.05}.calBig .cbM{font-size:18px;font-weight:700}.calNav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.calNav b{font-size:17px}.calNav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800}.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calGrid .cwh{font-size:12px;font-weight:700;color:var(--mut);padding:4px 0}.calGrid button{position:relative;min-height:42px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);font-weight:700;font-size:16px}.calGrid button.today{border-color:var(--g);color:var(--g)}.calGrid button.sel{background:#f6c443;color:#1f2a24;border-color:#e0a91c}.calGrid button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#dc2626}
 .aprow{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.aprow.past{opacity:.6}.aprow .apb{display:flex;gap:6px;flex-wrap:wrap}.aprow .apb .btn{margin:0;width:auto}
-.dwrap{position:relative}.dzoom{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}.dzoom button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#1f2a24;font-size:24px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}.dzoom span{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.dtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.dtools button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}.dtools button b{font-size:20px;line-height:1}.dtools button.on{background:#f6c443;border-color:#e0a91c;color:#1f2a24}.dtools button.red{background:#dc2626;border-color:#b91c1c;color:#fff}
+.dwrap{position:relative}.dzoom{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}.dzoom button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#1f2a24;font-size:24px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}.dzoom span{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.dtools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}.dtools .dtl{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px;cursor:pointer}.dtools .dtl b{font-size:17px;line-height:1}
+.dempty{display:flex;align-items:center;justify-content:center;gap:8px;min-height:88px;border:2px dashed var(--line);border-radius:16px;color:var(--ink);font-weight:800;font-size:16px;cursor:pointer;background:var(--card)}.dempty.hide{display:none}
+.droadw{margin:0 0 8px;font-size:13px}.droadw .opts{margin-top:6px}#dRoadL{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dtools button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px}.dtools button:disabled{opacity:.4}.dtools button b{font-size:17px;line-height:1}.dtools button.on{background:#f6c443;border-color:#e0a91c;color:#1f2a24}.dtools button.red{background:#dc2626;border-color:#b91c1c;color:#fff}
 .dbox{position:relative;overflow:auto;max-height:70vh;border-radius:14px;border:1px solid var(--line);background:#222;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .dbox canvas{display:block}
 .dsides{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -581,26 +583,26 @@ html,body{overscroll-behavior-y:contain}
     <p class="pwarn" data-t="pWarn"></p>
     <div class="dsn"><b>1</b><span data-t="dS1"></span></div>
     <p class="hint" style="margin:-4px 0 8px" data-t="dTapT"></p>
-    <label class="btn" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
-    <button class="btn alt sm hide" id="dDelImg" style="color:#ef4444"><span>🗑️</span><span data-t="dDelImg"></span></button>
+    <label class="dempty" id="deedPick"><span>📷</span><span id="deedPickTxt"></span><input type="file" id="deedFile" accept="image/*" hidden></label>
     <div id="deedWork" class="hide">
       <div class="wstep" id="dStep"></div>
       <div class="dwrap"><div class="dbox" id="dBox"><canvas id="dCan"></canvas></div>
       <div class="dzoom"><button id="dZin" aria-label="zoom in">＋</button><span id="dZoomTxt"></span><button id="dZout" aria-label="zoom out">－</button></div></div>
-      <div class="dtools"><button id="dUndo"><b>↶</b><span data-t="dUndoT"></span></button><button id="dSnapB"><b>🧲</b><span data-t="dSnapT"></span></button><button id="dClear" class="red"><b>🗑️</b><span data-t="clear"></span></button></div>
+      <div class="dtools"><button id="dUndo"><b>↶</b><span data-t="dUndoT"></span></button><button id="dRedo"><b>↷</b><span data-t="dRedoT"></span></button><button id="dSnapB"><b>🧲</b><span data-t="dSnapT"></span></button><button id="dRoadB"><b>🛣️</b><span data-t="dRoadT"></span></button><label class="dtl" for="deedFile"><b>📷</b><span data-t="dChgT"></span></label><button id="dDelImg" class="red" aria-label="delete photo"><b>🗑️</b></button><button id="dClear" class="hide"></button></div>
+      <div class="droadw hide" id="dRoadW"><span data-t="dRoadHint"></span><div class="opts" id="dRoadWO"></div><div id="dRoadL"></div></div>
       <div class="dnudge hide" id="dNudge"><canvas id="dLoupe" width="264" height="264"></canvas><div><p id="dNudgeT"></p><div class="dpad"><span></span><button data-dn="0,-1">▲</button><span></span><button data-dn="-1,0">◀</button><button class="ok" id="dNdone"></button><button data-dn="1,0">▶</button><span></span><button data-dn="0,1">▼</button><span></span></div></div></div>
       <ul class="dsides hide" id="dSides"></ul>
       <div class="dsn"><b>2</b><span data-t="dcT"></span></div>
       <div class="seg hide" id="dCal" style="--n:3"><button data-v="ruler" data-t="dcRuler"></button><button data-v="area" data-t="dcArea"></button><button data-v="side" data-t="dcSide"></button></div>
       <div class="dpair">
-      <div class="row"><label class="lbl" for="iDScale" data-t="pScale"></label><div class="fld"><span class="u" style="margin:0 4px 0 12px">1 :</span><input id="iDScale" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="1,000"></div></div>
-      <div class="row"><label class="lbl" for="iDArea" data-t="dAreaL"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="648"><span class="u" data-t="m2"></span></div></div>
+      <div class="row"><label class="lbl" for="iDScale" data-t="dScaleS"></label><div class="fld"><span class="u" style="margin:0 4px 0 12px">1 :</span><input id="iDScale" data-s="paper.custom" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+      <div class="row"><label class="lbl" for="iDArea" data-t="dAreaS"></label><div class="fld"><input id="iDArea" data-s="deed.darea" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="m2"></span></div></div>
       </div>
       <div id="dcAreaBox" class="hide"></div>
       <div id="dcRulerBox"><p class="hint" id="dScaleLink" style="margin:8px 0 6px"></p><button class="btn alt sm" id="dRuler"><span id="dRulerTxt"></span></button><div class="hide"><input id="iDRcm" data-s="deed.rcm"></div></div>
       <p class="hint hide" id="dcSideBox"></p>
       <div class="conv" id="dCheck"></div>
-      <button class="btn alt sm hide" id="dSave"><span data-t="dSave"></span></button>
+      <button class="btn alt sm hide" id="dSave" style="width:auto;padding:0 16px;margin:6px auto 0;display:flex">💾 <span data-t="dSave"></span></button>
       <details class="how"><summary data-t="howTo"></summary><p data-t="deedHow"></p><p data-t="dcAreaHow"></p><p data-t="dcRulerHow"></p></details>
     </div>
   </div>
@@ -622,7 +624,7 @@ html,body{overscroll-behavior-y:contain}
     </div>
     <div class="area-out" id="pAreaOut"></div>
     <canvas id="pCan" class="hide"></canvas>
-    <div class="btns"><button class="btn alt sm" id="p3Edit"><span data-t="editShape"></span></button></div>
+    <div class="btns hide"><button class="btn alt sm" id="p3Edit"><span data-t="editShape"></span></button></div>
   </div>
   <div class="card" id="simCard">
     <div class="ch">
@@ -1084,7 +1086,7 @@ resT:["ຜົນເນື້ອທີ່", "ผลเนื้อที่", "Ar
 mPaper:["ຕົວເລກໃບຕາດິນ", "ตัวเลขในโฉนด", "Deed numbers"],
 mPhoto:["ຮູບໃບຕາດິນ", "รูปโฉนด", "Deed photo"],
 mWalk:["ປັກໝຸດ / 3D", "ปักหมุด / 3D", "Pin corners / 3D"],
-measHow:["ເລືອກວິທີວັດ. ວັດແບບໃດກໍໄດ້ຮູບແປງດຽວກັນ ທີ່ໃຊ້ໃນໜ້າ ຄຳນວນ.", "เลือกวิธีวัด วัดแบบไหนก็ได้รูปแปลงเดียวกัน ที่ใช้ในหน้าคำนวณ", "Pick a way to measure. Each one gives the single plot shape used in Calculate."],
+measHow:["ເລືອກວິທີວັດ", "เลือกวิธีวัด", "Pick a way to measure"],
 measT:["ວັດເນື້ອທີ່ໂດຍຮອບ", "วัดเนื้อที่โดยรอบ", "Measure the plot area"],
 realShape:["ຮູບແປງທີ່ວັດໄວ້", "รูปแปลงที่วัดไว้", "Measured plot shape"],
 realShapeW:["ຮູບແປງຈາກການຍ່າງປັກໝຸດ","รูปแปลงจากการเดินปักหมุด","Plot shape from walking the corners"],
@@ -1480,7 +1482,7 @@ msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL
 msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
 pkProvT:["ເລືອກແຂວງ","เลือกแขวง","Choose province"],pkDistT:["ເລືອກເມືອງ","เลือกเมือง","Choose district"],pkWhichProv:["ເມືອງນີ້ມີຢູ່ຫຼາຍແຂວງ ເລືອກແຂວງ","เมืองนี้มีหลายแขวง เลือกแขวง","This district is in more than one province, choose one"],
 calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
-dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
+dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dRedoT:["ກັບຄືນ","กลับมา","Redo"],dRoadT:["ທາງ","ทาง","Road"],dChgT:["ປ່ຽນຮູບ","เปลี่ยนรูป","Photo"],dRoadHint:["ເລືອກຄວາມກວ້າງທາງ ແລ້ວແຕະເສັ້ນຂອບແປງທີ່ຕິດທາງ. ແຕະເສັ້ນເກົ່າອີກເທື່ອເພື່ອລົບ.","เลือกความกว้างทาง แล้วแตะเส้นขอบแปลงที่ติดทาง แตะเส้นเดิมอีกครั้งเพื่อลบ","Pick the road width, then tap the plot edge that touches the road. Tap it again to remove."],dRoadLbl:["ທາງ {w} ມ.","ทาง {w} ม.","Road {w} m"],dRoadNeed:["ແຕະມຸມແປງໃຫ້ຄົບ 3 ມຸມກ່ອນ","แตะมุมแปลงให้ครบ 3 มุมก่อน","Tap at least 3 corners first"],dScaleS:["ມາດຕາສ່ວນ","มาตราส่วน","Scale"],dAreaS:["ເນື້ອທີ່ໃບຕາດິນ","เนื้อที่ใบตาดิน","Deed area"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
@@ -1556,7 +1558,7 @@ pubBusy:["ກຳລັງເຜີຍແຜ່…","กำลังเผยแ�
 pubOk:["ເຜີຍແຜ່ແລ້ວ ຄົນອື່ນຈະເຫັນເມື່ອເປີດແອັບເທື່ອຕໍ່ໄປ","เผยแพร่แล้ว คนอื่นจะเห็นเมื่อเปิดแอปครั้งถัดไป","Published. Others see it next time they open the app."],
 pubErr:["ເຜີຍແຜ່ບໍ່ສຳເລັດ","เผยแพร่ไม่สำเร็จ","Couldn't publish"],
 m2w:["ຕາແມັດ","ตารางเมตร","m²"],
-dSave:["ບັນທຶກຮູບທີ່ແກ້ແລ້ວລົງຄັງຮູບ","บันทึกรูปที่แก้แล้วลงแกลเลอรี","Save the marked photo to gallery"],
+dSave:["ບັນທຶກຮູບພາບ","บันทึกรูปภาพ","Save picture"],
 settings:["ຕັ້ງຄ່າ","ตั้งค่า","Settings"],
 language:["ພາສາ","ภาษา","Language"],
 currency:["ສະກຸນເງິນ","สกุลเงิน","Currency"],
@@ -1910,13 +1912,14 @@ function deedSideLbl(g,P,info,u){if(P.length<2)return;let cx=0,cy=0;P.forEach(p=
   const tx=fmt(v,v<100?1:0)+" "+t("m");let mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(P.length>=3){const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1;mx+=dx/dl*16*u;my+=dy/dl*16*u}
   txtO(g,tx,mx,my+.5*u,u)})}
 function drawDeed(){const cv=$("dCan");if(!deedImg||!cv)return;const ds=dScale(),W=Math.round(deedImg.naturalWidth*ds),H=Math.round(deedImg.naturalHeight*ds);
- let dpr=window.devicePixelRatio||1;dpr=Math.max(1,Math.min(dpr,4096/W,4096/H));cv.style.width=W+"px";cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ let dpr=window.devicePixelRatio||1;dpr=Math.min(dpr,4096/W,4096/H,Math.sqrt(16e6/(W*H)));if(W*H<16e6)dpr=Math.max(1,dpr);cv.style.width=W+"px";cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  const g=cv.getContext&&cv.getContext("2d");if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.drawImage(deedImg,0,0,W,H);
  const P=S.deed.pts.map(p=>[p[0]*ds,p[1]*ds]),info=deedInfo();
  if(P.length>=3){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle="rgba(46,160,67,.25)";g.fill()}
  if(P.length>=2){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(P.length>=3)g.closePath();g.lineWidth=3;g.strokeStyle="#e11d48";g.stroke()}
  g.font="bold 13px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
 
+ try{dDrawRoads(g,P,info,ds)}catch(e){}
  deedSideLbl(g,P,info,1);
  if(P.length>=3&&info.k>0){let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;const l1=fmt(info.area,info.area<100?1:0)+" "+t("m2w");g.font="bold 17px system-ui,sans-serif";txtO(g,l1,cx,cy+.5,1)}
  const R=(S.deed.r||[]).map(p=>[p[0]*ds,p[1]*ds]);if(info.mode==="ruler"&&R.length){g.lineWidth=4;g.strokeStyle="#f59e0b";if(R.length===2){g.beginPath();g.moveTo(R[0][0],R[0][1]);g.lineTo(R[1][0],R[1][1]);g.stroke();const c=num(S.deed.rcm),tx=c>0?fmt(c,2)+" "+t("cm"):"? "+t("cm"),mx=(R[0][0]+R[1][0])/2,my=(R[0][1]+R[1][1])/2-18,w=g.measureText(tx).width+12;g.fillStyle="#f59e0b";g.fillRect(mx-w/2,my-11,w,22);g.fillStyle="#fff";g.fillText(tx,mx,my)}
@@ -1959,7 +1962,7 @@ function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList
  $("dScaleLink").textContent=t(doc>0?"dRulerOpt":"dRulerAlt");$("dRuler").classList.toggle("on",dRPick);$("dRulerTxt").textContent=t(dRPick?"dRulerOn":"dRulerBtn");
  const need=doc>0?"dNeedArea":info.sc>0?"dNeedRuler":"dNeedEither";
  $("dStep").textContent=dRPick?t((S.deed.r||[]).length?"dRulerS2":"dRulerS1"):dSel>=0?fill(t("deedSel"),{n:dSel+1}):n===0?t("deedS0"):n===2&&!info.k&&num(S.deed.darea)>0?t("dWait3"):n<3?fill(t("deedSN"),{n}):!info.k?t(need):t(mode==="side"?"deedSDone":"dDone2");
- {const ck=$("dCheck");if(ck){let h="";if(info.k&&n>=3){if(mode==="ruler"&&doc>0){const df=info.area-doc;h=fill(t("dChk"),{a:fmt(info.area,2),d:fmt(doc,2),x:(df>0?"+":"")+fmt(df,2),p:fmt(Math.abs(df)/doc*100,1)})}else if(mode==="area")h=fill(t("dChkArea"),{d:fmt(doc,2)})+(info.sc>0?" "+fill(t("dChkSc"),{s:fmt(info.sc,0)}):"")}ck.textContent=h;ck.classList.toggle("hide",!h)}}
+ {const ck=$("dCheck");if(ck){let h="";if(info.k&&n>=3){if(mode==="ruler"&&doc>0){const df=info.area-doc;h=fill(t("dChk"),{a:fmt(info.area,2),d:fmt(doc,2),x:(df>0?"+":"")+fmt(df,2),p:fmt(Math.abs(df)/doc*100,1)})}}ck.textContent=h;ck.classList.toggle("hide",!h)}}
  const el=$("dSides"),sig=mode+info.sides.length;
  const res=s=>{if(!info.k)return"";const m=fmt(s.px*info.k,2)+" "+t("m");return`${esc(m)}${info.cmpx?`<small>${esc(fill(t("dHowCm"),{c:fmt(s.px*info.cmpx,2),s:fmt(info.sc,0)}))}</small>`:""}`};
  if(full||el.dataset.sig!==sig){if(!el.contains(document.activeElement)){el.dataset.sig=sig;el.innerHTML=info.sides.map(s=>mode==="side"?`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b><small data-dest="${s.i}"></small></div><div class="fld"><input data-dside="${s.i}" inputmode="decimal" autocomplete="off" placeholder="${esc(t("deedReal"))}" value="${esc(S.deed.len[s.i]||"")}"><span class="u">${esc(t("m"))}</span></div></li>`:`<li><div><b>${esc(fill(t("deedSide"),{a:s.a,b:s.b}))}</b></div><div class="dres" data-dres="${s.i}"></div></li>`).join("")}}
@@ -1968,7 +1971,7 @@ function renderDeed(full){const has=!!deedImg;if($("dSave"))$("dSave").classList
  
  if(S.view==="loc"&&plotM()==="photo")(window.requestAnimationFrame||setTimeout)(drawDeed)}
 const renderDeed0=renderDeed;renderDeed=function(f){renderDeed0(f);if(S.view==="loc"&&plotM()==="photo"){renderPlot();renderMeasBox()}};
-let dAutoSig="";function deedAuto(){if(plotM()!=="photo")return;const r=plotNow();if(!(r.area>0)||!r.xy)return;const g=JSON.stringify(r.xy.map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]));if(g===dAutoSig)return;dAutoSig=g;plotApply(r);syncInputs();render();save()}
+let dAutoSig="";function deedAuto(){return;if(plotM()!=="photo")return;const r=plotNow();if(!(r.area>0)||!r.xy)return;const g=JSON.stringify(r.xy.map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]));if(g===dAutoSig)return;dAutoSig=g;plotApply(r);syncInputs();render();save()}
 let dPix=null;
 function deedGray(){if(!deedImg)return null;if(dPix&&dPix.im===deedImg)return dPix;const w=deedImg.naturalWidth||deedImg.width,h=deedImg.naturalHeight||deedImg.height;if(!w||!h)return null;
  try{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");if(!g)return null;g.drawImage(deedImg,0,0,w,h);const d=g.getImageData(0,0,w,h).data,G=new Float32Array(w*h);for(let i=0,j=0;i<G.length;i++,j+=4)G[i]=.299*d[j]+.587*d[j+1]+.114*d[j+2];dPix={im:deedImg,w,h,G};return dPix}catch(e){return null}}
@@ -1990,7 +1993,7 @@ function deedLoupe(){const box=$("dNudge");if(!box)return;const on=!!deedImg&&dS
  const P=S.deed.pts,T=q=>[(q[0]-p[0])*m+Z/2,(q[1]-p[1])*m+Z/2];if(P.length>=2){g.beginPath();P.forEach((q,i)=>{const z=T(q);i?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])});if(P.length>=3)g.closePath();g.lineWidth=2;g.strokeStyle="rgba(225,29,72,.75)";g.stroke()}
  g.lineWidth=2;g.strokeStyle="#2563eb";g.beginPath();g.moveTo(Z/2,Z/2-26);g.lineTo(Z/2,Z/2-6);g.moveTo(Z/2,Z/2+6);g.lineTo(Z/2,Z/2+26);g.moveTo(Z/2-26,Z/2);g.lineTo(Z/2-6,Z/2);g.moveTo(Z/2+6,Z/2);g.lineTo(Z/2+26,Z/2);g.stroke()}
 function deedNudge(dx,dy){const p=S.deed.pts[dSel];if(!p)return;S.deed.pts[dSel]=[p[0]+dx,p[1]+dy];renderDeed(true);save();deedAuto()}
-function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();deedAuto();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
+function deedTap(cx,cy){const ds=dScale(),x=cx/ds,y=cy/ds,P=S.deed.pts;if(dRoadMode){dRoadTap(x,y,ds);return}if(dRPick){let R=S.deed.r||[];if(R.length>=2)R=[];R.push([x,y]);S.deed.r=R;if(R.length===2)dRPick=false;renderDeed(true);save();deedAuto();return}let best=-1,bd=24/ds;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});
  if(best>=0){dSel=dSel===best?-1:best}else if(dSel>=0){P[dSel]=deedSnap(x,y);dSel=-1}else P.push(deedSnap(x,y));
  renderDeed(true);save();deedAuto()}
 function deedZoom(f){const b=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*f*100)/100));if(z===z0)return;const cx=(b.scrollLeft+b.clientWidth/2)/z0,cy=(b.scrollTop+b.clientHeight/2)/z0;S.deed.zoom=z;renderDeed(false);drawDeed();b.scrollLeft=cx*z-b.clientWidth/2;b.scrollTop=cy*z-b.clientHeight/2;save()}
@@ -2002,7 +2005,7 @@ let dPinch=null,dPinchT=0;
 {const box=$("dBox"),dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
  const mid=(a,b)=>{const r=box.getBoundingClientRect();return[(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]};
  box.addEventListener("touchstart",e=>{if(e.touches.length===2&&deedImg){const[a,b]=e.touches,m=mid(a,b),z=S.deed.zoom||1;dPinch={d0:dist(a,b)||1,z0:z,cx:(box.scrollLeft+m[0])/z,cy:(box.scrollTop+m[1])/z};dDown=null;dPinchT=Date.now();e.preventDefault()}},{passive:false});
- box.addEventListener("touchmove",e=>{if(!dPinch||e.touches.length<2)return;e.preventDefault();const[a,b]=e.touches,m=mid(a,b),z=Math.max(1,Math.min(6,dPinch.z0*dist(a,b)/dPinch.d0));
+ box.addEventListener("touchmove",e=>{if(!dPinch||e.touches.length<2)return;e.preventDefault();const[a,b]=e.touches,m=mid(a,b),z=Math.max(1,Math.min(10,dPinch.z0*dist(a,b)/dPinch.d0));
   if(Math.abs(z-(S.deed.zoom||1))<.01)return;S.deed.zoom=z;drawDeed();box.scrollLeft=dPinch.cx*z-m[0];box.scrollTop=dPinch.cy*z-m[1];const zt=$("dZoomTxt");if(zt)zt.textContent=Math.round(z*100)+"%";dPinchT=Date.now()},{passive:false});
  const end=e=>{if(!dPinch||(e.touches&&e.touches.length>=2))return;dPinch=null;dPinchT=Date.now();S.deed.zoom=Math.round((S.deed.zoom||1)*100)/100;renderDeed(false);drawDeed();save()};
  box.addEventListener("touchend",end);box.addEventListener("touchcancel",end)}
@@ -2064,7 +2067,7 @@ function renderPlot(){if(!$("plotMSeg"))return;const m=plotM();qa("#plotMSeg but
  const r=plotNow(),o=$("pAreaOut");
  o.innerHTML=r.area>0?`<div class="conv" style="margin-top:0">${esc(fill(t("resFrom"),{m:mName(m)}))}</div><div class="res-big">${r.est?esc(t("pEst"))+" ":""}<b>${fmt(r.area,2)}</b> ${esc(t("m2"))}</div><div><b>${esc(thaiUnits(r.area))}</b> · ${fmt(r.area/10000,4)} ${esc(t("pHa"))}</div>${r.sides&&r.sides.length&&m!=="photo"?`<ul class="res-sides">${r.sides.map((L,i)=>`<li>${sideTag(i,r.sides.length)}: <b>${fmt(L,2)}</b> ${esc(t("m"))}</li>`).join("")}</ul>`:""}${r.formula?`<div class="conv">${esc(r.formula)}</div>`:""}${r.est&&m==="paper"?`<div class="conv">${esc(t("pIrrNote"))}</div>`:""}${r.warn?`<div class="dwarn">${esc(r.warn)}</div>`:""}`:esc(r.err||t("pNeedArea"));
  if($("pUse"))$("pUse").disabled=!(r.area>0&&r.xy);
- {const sig=r.area>0&&r.xy?r.src+":"+fmt(r.area,2)+":"+r.xy.length:"";if(S.mSig===undefined)S.mSig=sig;else if(sig&&sig!==S.mSig&&S.view==="loc"){S.mSig=sig;try{plotApply(r);syncInputs();if(typeof save==="function")save()}catch(e){}setTimeout(()=>{try{render()}catch(e){}},0)}}
+ {const sig=r.area>0&&r.xy?r.src+":"+fmt(r.area,2)+":"+r.xy.length:"";if(S.mSig===undefined)S.mSig=sig;else if(sig&&sig!==S.mSig&&S.view==="loc"){S.mSig=sig;if(0)try{plotApply(r);syncInputs();if(typeof save==="function")save()}catch(e){}setTimeout(()=>{try{render()}catch(e){}},0)}}
  if(S.view==="loc")(window.requestAnimationFrame||setTimeout)(()=>drawPaper(r))}
 function plotApply(r){if(r.src==="paper")S.paper.shape={xy:r.xy,area:r.area,sides:r.sides,kind:r.kind};
  if(r.src==="paper"&&r.kind==="rect"){S.land.mode="doc";S.land.w=fmt(r.xy[1][0],2);S.land.d=fmt(r.xy[2][1],2);S.land.area=fmt(r.xy[1][0]*r.xy[2][1],2);S.shape={tpl:"rect",pts:null}}else{S.land.mode="doc";S.land.area=fmt(r.area,2);setRealShape(r.xy,r.sides,r.src==="walk"?"walk":"paper")}}
@@ -3137,11 +3140,11 @@ document.addEventListener("click",e=>{
   case"ckNew":ask(t("ckAskNew"),()=>{S.chk=CHK0();syncInputs();render();scrollTop()});break;
   case"dZoomIn":deedZoom(1.5);break;
   case"dZoomOut":deedZoom(1/1.5);break;
-  case"dZin":case"dZout":{if(!deedImg)break;const box=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(6,Math.round(z0*(b.id==="dZin"?1.5:1/1.5)*100)/100));if(z===z0)break;const cx=(box.scrollLeft+box.clientWidth/2)/z0,cy=(box.scrollTop+box.clientHeight/2)/z0;S.deed.zoom=z;drawDeed();box.scrollLeft=cx*z-box.clientWidth/2;box.scrollTop=cy*z-box.clientHeight/2;$("dZoomTxt").textContent=Math.round(z*100)+"%";save();break}
-  case"delDeedBtn":case"dDelImg":ask(t("dDelAsk"),()=>{try{localStorage.removeItem(DKEY)}catch(e){}deedImg=null;S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.zoom=1;dSel=-1;dRPick=false;renderDeed(true);save();render()});break;
+  case"dZin":case"dZout":{if(!deedImg)break;const box=$("dBox"),z0=S.deed.zoom||1,z=Math.max(1,Math.min(10,Math.round(z0*(b.id==="dZin"?1.5:1/1.5)*100)/100));if(z===z0)break;const cx=(box.scrollLeft+box.clientWidth/2)/z0,cy=(box.scrollTop+box.clientHeight/2)/z0;S.deed.zoom=z;drawDeed();box.scrollLeft=cx*z-box.clientWidth/2;box.scrollTop=cy*z-box.clientHeight/2;$("dZoomTxt").textContent=Math.round(z*100)+"%";save();break}
+  case"delDeedBtn":case"dDelImg":ask(t("dDelAsk"),()=>{try{localStorage.removeItem(DKEY)}catch(e){}deedImg=null;S.deed.roads=[];dRoadMode=false;dU=[];dR=[];dHLast=null;S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.zoom=1;dSel=-1;dRPick=false;renderDeed(true);save();render()});break;
   case"dSnapB":S.deed.snap=S.deed.snap===false;renderDeed(true);save();break;
   case"dNdone":dSel=-1;renderDeed(true);break;
-  case"dUndo":if(S.deed.pts.length){S.deed.pts.pop();dSel=-1;renderDeed(true);save();deedAuto()}break;
+  case"dUndo":dHistGo(-1);break;case"dRedo":dHistGo(1);break;case"dRoadB":dRoadMode=!dRoadMode;dRenderRoadUI();break;
   case"dClear":ask(t("deedAsk"),()=>{S.deed.pts=[];S.deed.len={};S.deed.r=[];dSel=-1;dRPick=false;renderDeed(true);save()});break;
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
   case"updGo":doUpdate();break;
@@ -3167,7 +3170,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-27";
+const APP_VER="2026.12.24-28";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3247,6 +3250,26 @@ window.addEventListener("beforeunload",e=>{if(window.__bpsLeave||!hasDraft())ret
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pm]");if(!b)return;e.preventDefault();e.stopPropagation();const L=S.land;L.pmode=b.dataset.pm;if(L.pmode==="m2"){delete L.tot}else{const c=calc();if(c.total>0&&!(num(L.tot)>0))L.tot=String(Math.round(c.total*100)/100);L.price=""}syncInputs();render();save()},true);
 function pmRender(){const lump=S.land&&S.land.pmode==="lump";qa("[data-pm]").forEach(b=>b.classList.toggle("on",(b.dataset.pm==="lump")===lump));const ip=$("iPrice");if(ip){const f=ip.closest(".fld"),lb=document.querySelector('label[for="iPrice"]');if(f)f.classList.toggle("hide",lump);if(lb)lb.classList.toggle("hide",lump)}}
 
+
+/*deed history, roads, empty box*/
+let dU=[],dR=[],dHLast=null,dHLock=false,dRoadMode=false,dRoadW="6";
+function dSig(){return JSON.stringify([S.deed.pts||[],S.deed.roads||[]])}
+function dHistTrack(){const g=dSig();if(dHLast===null){dHLast=g;return}if(g!==dHLast){if(!dHLock){dU.push(dHLast);if(dU.length>300)dU.shift();dR=[]}dHLast=g}dHistBtns()}
+function dHistBtns(){const u=$("dUndo"),r=$("dRedo");if(u)u.disabled=!dU.length;if(r)r.disabled=!dR.length}
+function dHistGo(dir){const from=dir<0?dU:dR,to=dir<0?dR:dU;if(!from.length)return;to.push(dSig());const v=JSON.parse(from.pop());dHLock=true;S.deed.pts=v[0];S.deed.roads=v[1];dSel=-1;dHLast=dSig();renderDeed(true);dHLock=false;dHistBtns();save()}
+function dEdgeAt(x,y,ds){const P=S.deed.pts;if(P.length<3)return-1;let best=-1,bd=34/ds;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let u=((x-a[0])*dx+(y-a[1])*dy)/L;u=Math.max(0,Math.min(1,u));const d=Math.hypot(a[0]+u*dx-x,a[1]+u*dy-y);if(d<bd){bd=d;best=i}}return best}
+function dRoadTap(x,y,ds){if(S.deed.pts.length<3){toast(t("dRoadNeed"));return}const e=dEdgeAt(x,y,ds);if(e<0)return;if(!S.deed.roads)S.deed.roads=[];const i=S.deed.roads.findIndex(r=>r.e===e);if(i>=0)S.deed.roads.splice(i,1);else S.deed.roads.push({e,w:dRoadW});renderDeed(true);save();dRenderRoadUI()}
+function dRenderRoadUI(){const b=$("dRoadB"),box=$("dRoadW");if(b)b.classList.toggle("on",dRoadMode);if(!box)return;box.classList.toggle("hide",!dRoadMode);
+ const O=$("dRoadWO");if(O)O.innerHTML=["4","5","6","8","10"].map(w=>`<button data-drw="${w}" class="${w===dRoadW?"on":""}">${w} ${esc(t("m"))}</button>`).join("");
+ const L=$("dRoadL");if(L)L.innerHTML=(S.deed.roads||[]).filter(r=>r.e<S.deed.pts.length).map(r=>`<span class="rdchip">${esc(fill(t("dRoadLbl"),{w:r.w}))} · ${r.e+1}–${(r.e+1)%S.deed.pts.length+1}</span>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-drw]");if(!b)return;e.preventDefault();e.stopPropagation();dRoadW=b.dataset.drw;dRenderRoadUI()},true);
+function dDrawRoads(g,P,info,ds){const R=(S.deed.roads||[]).filter(r=>r.e<P.length);if(P.length<3||!R.length)return;let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;
+ R.forEach(r=>{const a=P[r.e],b=P[(r.e+1)%P.length];let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;let nx=dy/L,ny=-dx/L;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}
+  const wm=num(r.w)||6,wpx=info.k>0?Math.max(6,wm/(info.k/ds)):18;
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]+nx*wpx,b[1]+ny*wpx);g.lineTo(a[0]+nx*wpx,a[1]+ny*wpx);g.closePath();g.fillStyle="rgba(90,90,90,.55)";g.fill();g.lineWidth=2;g.strokeStyle="#374151";g.stroke();
+  g.save();g.setLineDash([8,6]);g.beginPath();g.moveTo(a[0]+nx*wpx/2,a[1]+ny*wpx/2);g.lineTo(b[0]+nx*wpx/2,b[1]+ny*wpx/2);g.lineWidth=2;g.strokeStyle="#fff";g.stroke();g.restore();
+  const tx=fill(t("dRoadLbl"),{w:fmt(wm,1)}),lx=mx+nx*(wpx+14),ly=my+ny*(wpx+14);g.font="bold 13px system-ui,sans-serif";const w=g.measureText(tx).width+10;g.fillStyle="#374151";g.fillRect(lx-w/2,ly-10,w,20);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(tx,lx,ly)})}
+{const _rd=renderDeed;renderDeed=function(f){try{dHistTrack()}catch(e){}_rd(f);try{const has=!!deedImg;const dp=$("deedPick");if(dp)dp.classList.toggle("hide",has);dHistBtns();dRenderRoadUI()}catch(e){}}}
 
 }
 
