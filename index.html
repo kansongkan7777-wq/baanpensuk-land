@@ -169,6 +169,7 @@ nav button.on{color:var(--g);background:var(--soft)}
 .g1{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rdchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;margin:4px 6px 4px 0;font-weight:700;font-size:14px}.rdchip button{border:0;background:var(--soft);border-radius:50%;width:30px;height:30px;font-weight:800;color:#b91c1c}#roadBox{margin-top:10px}
+.calTop{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}.calBig{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}.calBig .cbW{font-size:18px;font-weight:800;color:var(--g)}.calBig .cbD{font-size:52px;font-weight:800;line-height:1.05}.calBig .cbM{font-size:18px;font-weight:700}.calNav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.calNav b{font-size:17px}.calNav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800}.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calGrid .cwh{font-size:12px;font-weight:700;color:var(--mut);padding:4px 0}.calGrid button{position:relative;min-height:42px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);font-weight:700;font-size:16px}.calGrid button.today{border-color:var(--g);color:var(--g)}.calGrid button.sel{background:#f6c443;color:#1f2a24;border-color:#e0a91c}.calGrid button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#dc2626}
 .aprow{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.aprow.past{opacity:.6}.aprow .apb{display:flex;gap:6px;flex-wrap:wrap}.aprow .apb .btn{margin:0;width:auto}
 .dwrap{position:relative}.dzoom{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}.dzoom button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#1f2a24;font-size:24px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}.dzoom span{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.dtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.dtools button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}.dtools button b{font-size:20px;line-height:1}.dtools button.on{background:#f6c443;border-color:#e0a91c;color:#1f2a24}.dtools button.red{background:#dc2626;border-color:#b91c1c;color:#fff}
 .dbox{position:relative;overflow:auto;max-height:70vh;border-radius:14px;border:1px solid var(--line);background:#222;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
@@ -237,7 +238,7 @@ label.btn{cursor:pointer}
 body.viewer .own{display:none!important}
 body.onhome #nav{display:none}body.onhome{padding-bottom:20px}
 #v-start{background:radial-gradient(120% 60% at 50% 0,#fff6cf 0,#fffdf5 55%,transparent 100%);border-radius:24px;padding:4px 2px 2px}.hhero{text-align:center;padding:14px 0 4px}
-#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fffaf0,#fff3c4);transition:opacity .5s}#splash.out{opacity:0;pointer-events:none}#splash img{width:128px;height:128px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 6px 24px rgba(200,150,20,.35)}#splash .sb{font-size:30px;font-weight:800;color:#0b3d2e}#splash .hslog{font-size:19px;padding:6px 18px}.hhero img{border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(200,150,20,.28);padding:4px}.hname{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}.hsub{color:#3f514b;font-weight:600}.hslog{display:inline-block;margin:6px 0 2px;padding:4px 14px;border-radius:999px;background:#ffe58a;color:#1d3557;font-weight:800;font-size:16px}
+#splash{position:fixed;inset:0;z-index:9999;background:#f3f6f3;transition:opacity .5s}#splash.out{opacity:0;pointer-events:none}#splash img{position:absolute;left:50%;top:48%;width:min(61vw,300px);height:min(61vw,300px);transform:translate(-50%,-50%);border-radius:30%;background:#fff;object-fit:contain}#splash .stx{position:absolute;left:0;right:0;top:calc(48% + min(30.5vw,150px) + 18px);display:flex;flex-direction:column;align-items:center;gap:12px}#splash .sb{font-size:30px;font-weight:800;color:#0b3d2e}#splash .hslog{font-size:19px;padding:6px 18px}.hhero img{border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(200,150,20,.28);padding:4px}.hname{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}.hsub{color:#3f514b;font-weight:600}.hslog{display:inline-block;margin:6px 0 2px;padding:4px 14px;border-radius:999px;background:#ffe58a;color:#1d3557;font-weight:800;font-size:16px}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .hgrid button{border:2px solid #f3d777;background:linear-gradient(180deg,#fff 0,#fffaf0 100%);color:#14302a!important;border-radius:22px;min-height:118px;font-size:18px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 10px rgba(10,60,40,.06)}
 body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-direction:row}.hgrid .hi{font-size:34px;line-height:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffe58a;box-shadow:inset 0 -3px 0 #f2c94c}.hname{color:#1d3557!important}
@@ -245,7 +246,7 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img src="icons/logo-mark.png" alt=""><div class="sb" id="splashBrand"></div><div class="hslog" id="splashSlogan"></div></div>
+<div id="splash" aria-hidden="true"><img src="icons/bps-icon-512-v2.png" alt=""><div class="stx"><div class="sb" id="splashBrand"></div><div class="hslog" id="splashSlogan"></div></div></div>
 <header>
   <div class="brand">
     <img src="icons/logo-mark.png" alt="" width="44" height="44">
@@ -689,6 +690,9 @@ body.viewer .hgrid [data-go=help]{grid-column:1/-1;min-height:84px;flex-directio
 <section class="view" id="v-cal">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h2 data-t="calT"></h2></div>
+    <div class="calTop"><div class="calBig" id="calTodayBig"></div>
+      <div class="calNav"><button id="calPrev" aria-label="previous month">‹</button><b id="calMon"></b><button id="calNext" aria-label="next month">›</button></div>
+      <div class="calGrid" id="calGrid"></div></div>
     <div class="g2 row"><div><label class="lbl" for="iApD" data-t="calDate"></label><div class="fld"><input id="iApD" type="date"></div></div><div><label class="lbl" for="iApT" data-t="calTime"></label><div class="fld"><input id="iApT" type="time" value="09:00"></div></div></div>
     <div class="row"><label class="lbl" for="iApN" data-t="custName"></label><div class="fld"><input id="iApN" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="iApP" data-t="custPhone"></label><div class="fld"><input id="iApP" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
@@ -1618,6 +1622,19 @@ function applyLang(){
 }
 const CCL=[["856","🇱🇦","ລາວ","ลาว","Laos"],["66","🇹🇭","ໄທ","ไทย","Thailand"],["84","🇻🇳","ຫວຽດນາມ","เวียดนาม","Vietnam"],["855","🇰🇭","ກຳປູເຈຍ","กัมพูชา","Cambodia"],["95","🇲🇲","ມຽນມາ","เมียนมา","Myanmar"],["86","🇨🇳","ຈີນ","จีน","China"],["82","🇰🇷","ເກົາຫຼີ","เกาหลีใต้","South Korea"],["81","🇯🇵","ຍີ່ປຸ່ນ","ญี่ปุ่น","Japan"],["1","🇺🇸","ອາເມລິກາ","สหรัฐอเมริกา","USA"],["33","🇫🇷","ຝຣັ່ງ","ฝรั่งเศส","France"],["61","🇦🇺","ອົດສະຕຣາລີ","ออสเตรเลีย","Australia"]];
 function ccOpts(){const el=$("iCC");if(!el)return;const i=LI[S.lang]+2,v=S.cfg.cc||"856";el.innerHTML=CCL.map(c=>`<option value="${c[0]}">${c[1]} ${esc(c[i])} +${c[0]}</option>`).join("")+(CCL.some(c=>c[0]===v)?"":`<option value="${esc(v)}">+${esc(v)}</option>`);el.value=v}
+const CMON=[["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"],["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],["January","February","March","April","May","June","July","August","September","October","November","December"]];
+const CWD=[["ອາທິດ","ຈັນ","ອັງຄານ","ພຸດ","ພະຫັດ","ສຸກ","ເສົາ"],["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]];
+const CWS=[["ອາ","ຈ","ອ","ພ","ພຫ","ສຸ","ສ"],["อา","จ","อ","พ","พฤ","ศ","ส"],["Su","Mo","Tu","We","Th","Fr","Sa"]];
+let calV=null,calSel="";
+function calYmd(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function renderMonth(){const g=$("calGrid");if(!g)return;const L=LI[S.lang],n=new Date();if(!calV)calV={y:n.getFullYear(),m:n.getMonth()};
+ const wd=CWD[L][n.getDay()],dd=n.getDate(),mn=CMON[L][n.getMonth()],yy=n.getFullYear();
+ $("calTodayBig").innerHTML=`<span class="cbW">${esc(L===2?wd:(L===0?"ວັນ":"วัน")+wd)}</span><span class="cbD">${dd}</span><span class="cbM">${esc(mn)} ${yy}</span>`;
+ $("calMon").textContent=CMON[L][calV.m]+" "+calV.y;
+ const first=new Date(calV.y,calV.m,1).getDay(),days=new Date(calV.y,calV.m+1,0).getDate(),td=apToday(),has=new Set((S.appts||[]).map(a=>a.d));
+ let h=CWS[L].map(w=>`<span class="cwh">${esc(w)}</span>`).join("");for(let i=0;i<first;i++)h+="<span></span>";
+ for(let d=1;d<=days;d++){const k=calYmd(calV.y,calV.m,d);h+=`<button data-cday="${k}" class="${k===td?"today ":""}${k===calSel?"sel ":""}${has.has(k)?"has":""}">${d}</button>`}
+ g.innerHTML=h}
 function apKey(a){return(a.d||"")+"T"+(a.t||"00:00")}
 function apToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
 function apRow(a,i){const past=apKey(a)<apToday()+"T00:00";return`<div class="aprow${past?" past":""}"><div><b>${esc(a.d)} ${esc(a.t||"")}</b>${past?` <span class="hint" style="display:inline">${esc(t("calPast"))}</span>`:""}<div>${esc(a.n||"")}${a.p?" · "+esc(a.p):""}</div>${a.note?`<div class="hint" style="margin:2px 0 0">${esc(a.note)}</div>`:""}</div><div class="apb"><button class="btn alt sm" data-apics="${i}">📅 ${esc(t("calPhone"))}</button>${a.p?`<button class="btn alt sm" data-apcall="${i}">📞</button>`:""}<button class="btn alt sm" data-apdel="${i}" style="color:#ef4444">🗑️</button></div></div>`}
@@ -1626,7 +1643,7 @@ function renderRoads(){const L=$("roadList");if(!L)return;const pts=shapePts(),n
  L.innerHTML=S.roads.map((r,i)=>r.side<pts.length?`<span class="rdchip">${esc(t(r.k==="lane"?"rdLaneT":"rdRoadT"))} · ${esc(nm[r.side])}${num(r.w)>0?" · "+esc(fmt(num(r.w),1))+" "+esc(t("m")):""}<button data-rddel="${i}" aria-label="delete">✕</button></span>`:"").join("");
  $("rdSideO").innerHTML=nm.map((n,i)=>`<button data-rs="${i}" class="${i===rdSide?"on":""}">${esc(n)}</button>`).join("");
  qa("#rdKindO button").forEach(b=>b.classList.toggle("on",b.dataset.rk===rdKind))}
-function renderCal(){if(!S.appts)S.appts=[];const L=$("apList");if(L){const idx=S.appts.map((a,i)=>i).sort((x,y)=>apKey(S.appts[x])<apKey(S.appts[y])?-1:1);L.innerHTML=idx.length?idx.map(i=>apRow(S.appts[i],i)).join(""):`<p class="hint">${esc(t("calNone"))}</p>`}
+function renderCal(){if(!S.appts)S.appts=[];try{renderMonth()}catch(e){}const L=$("apList");if(L){const idx=S.appts.map((a,i)=>i).sort((x,y)=>apKey(S.appts[x])<apKey(S.appts[y])?-1:1);L.innerHTML=idx.length?idx.map(i=>apRow(S.appts[i],i)).join(""):`<p class="hint">${esc(t("calNone"))}</p>`}
  const td=apToday(),H=$("homeToday");if(H){const tl=S.appts.map((a,i)=>[a,i]).filter(x=>x[0].d===td).sort((x,y)=>apKey(x[0])<apKey(y[0])?-1:1);H.classList.toggle("hide",!tl.length);$("homeTodayL").innerHTML=tl.map(x=>apRow(x[0],x[1])).join("")}
  const dd=$("iApD");if(dd&&!dd.value)dd.value=td}
 function apIcs(a){const d=(a.d||"").replace(/-/g,""),tm=(a.t||"09:00").replace(":","")+"00",pad=n=>String(n).padStart(2,"0");const st=new Date(a.d+"T"+(a.t||"09:00"));const en=new Date(st.getTime()+30*60000);const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+"T"+pad(x.getHours())+pad(x.getMinutes())+"00";const ex=v=>String(v||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
@@ -2900,6 +2917,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.rk){rdKind=b.dataset.rk;renderRoads();return}
  if(b.dataset.rs!=null){rdSide=+b.dataset.rs;renderRoads();return}
  if(b.dataset.rddel!=null){S.roads.splice(+b.dataset.rddel,1);save();render();return}
+ if(b.dataset.cday){calSel=b.dataset.cday;const dI=$("iApD");if(dI)dI.value=calSel;renderMonth();try{$("iApN").focus({preventScroll:false})}catch(e){}return}
  if(b.dataset.apics!=null){const a=S.appts[+b.dataset.apics];if(a)apDownload(a);return}
  if(b.dataset.apcall!=null){const a=S.appts[+b.dataset.apcall];if(a){const h=telHref(a.p,S.cfg.cc);if(h)openUrl(h)}return}
  if(b.dataset.apdel!=null){const i=+b.dataset.apdel;ask(t("calDelAsk"),()=>{S.appts.splice(i,1);save();render()});return}
@@ -2959,6 +2977,7 @@ document.addEventListener("click",e=>{
   case"roadAddBtn":rdSide=-1;rdKind="road";$("iRdNewW").value="";$("roadForm").classList.remove("hide");$("roadAddBtn").classList.add("hide");renderRoads();break;
   case"roadCancel":$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");break;
   case"roadSave":{if(rdSide<0){toast(t("rdSideL"));break}if(!S.roads)S.roads=[];S.roads.push({k:rdKind,side:rdSide,w:$("iRdNewW").value.trim()});$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");save();render();break}
+  case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=b.id==="calNext"?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
   case"helpIn":closeSheets();openSheet("helpSheet");break;
   case"shareIn":closeSheets();shareApp();break;
@@ -3061,7 +3080,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-13";
+const APP_VER="2026.12.24-14";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
