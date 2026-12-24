@@ -347,7 +347,7 @@ html,body{overscroll-behavior-y:contain}
       <button class="link hide" id="delDeedBtn" aria-label="delete deed photo" style="font-size:20px">🗑️</button>
     </div>
     <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off" data-tp="ownerPh"></div></div>
-    <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
     <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"><button type="button" class="pkBtn" id="pkDist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgDist"></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"><button type="button" class="pkBtn" id="pkProv" aria-label="pick">▾</button></div><div class="sugg hide" id="sgProv"></div></div></div>
     <div style="margin-top:12px"></div>
     <div id="gpsOut" class="empty" data-t="noGps"></div>
@@ -373,7 +373,7 @@ html,body{overscroll-behavior-y:contain}
     <details class="more own" style="margin-top:12px"><summary data-t="secSeller"></summary>
     <div class="row"><label class="lbl" for="iCkAgent" data-t="ckAgent"></label><div class="fld"><input id="iCkAgent" data-s="chk.agent" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="iCkOwner" data-t="ckOwner"></label><div class="fld"><input id="iCkOwner" data-s="chk.owner" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="iCkPhone" data-t="ckPhone"></label><div class="fld"><input id="iCkPhone" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <div class="row"><label class="lbl" for="iCkPhone" data-t="ckPhone"></label><div class="fld"><input id="iCkPhone" data-s="chk.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
     <button class="btn alt sm" id="ckCall"><span>📞</span><span data-t="call"></span></button>
     </details>
   </div>
@@ -491,7 +491,7 @@ html,body{overscroll-behavior-y:contain}
     </div>
     <div class="msg" id="msgBox" contenteditable="true" spellcheck="false"></div>
     <p class="hint" data-t="msgEditHint"></p>
-    <div class="row" style="margin-top:8px"><label class="lbl" for="iAskPh" data-t="askInfoL"></label><div class="fld"><input id="iAskPh" data-s="cfg.phone" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <div class="row" style="margin-top:8px"><label class="lbl" for="iAskPh" data-t="askInfoL"></label><div class="fld"><input id="iAskPh" data-s="cfg.phone" inputmode="tel" autocomplete="off"></div></div>
     <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-t="copy"></span></button>
     <div class="btns">
       <button class="btn alt sm" id="shareBtn"><span data-t="share"></span></button>
@@ -656,8 +656,35 @@ html,body{overscroll-behavior-y:contain}
 
 <!-- PAY VIEW -->
 <section class="view" id="v-pay">
+  <div class="card" id="custCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h2 data-t="pyS1"></h2></div>
+    <div class="row"><span class="lbl" data-t="custCode"></span><div><span class="ccode" id="custCode"></span> <span class="hint" style="display:inline" data-t="custAuto"></span></div><p class="cedit hide" id="custEditing"></p></div>
+    <div class="row"><label class="lbl" for="iCName" data-t="custName"></label><div class="fld"><input id="iCName" data-s="cust.name" autocomplete="off"></div></div>
+    <div class="row">
+      <div><label class="lbl" for="iCPhone" data-t="custPhone"></label><div class="fld"><input id="iCPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
+      <div class="hide"><label class="lbl" for="iCC" data-t="custCC"></label><div class="fld"><select id="iCC" data-s="cfg.cc"></select></div></div>
+    </div>
+    <div class="cbtns hide" id="custBtns">
+      <button class="btn alt sm" id="custCall"><span>📞</span><span data-t="call"></span></button>
+      <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="waBtn"></span></button>
+    </div>
+    <div class="row hide"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off" data-tp="custPlotPh"></div></div>
+    <div class="g2 row own hide" hidden><div><label class="lbl" for="iCSt" data-t="stL"></label><div class="fld"><select id="iCSt" data-s="cust.st"></select></div></div><div><label class="lbl" for="iCNext" data-t="custNext"></label><div class="fld"><input id="iCNext" type="date" data-s="cust.next"></div></div></div>
+  </div>
+  <div class="card" id="instCard">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h2 data-t="pyS2"></h2></div>
+    <div class="g2 row"><div><label class="lbl" for="inNo" data-t="inNoL"></label><div class="fld"><input id="inNo" data-s="inst.no" inputmode="numeric" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inDate" data-t="inDateL"></label><div class="fld"><input id="inDate" data-s="inst.date" type="date"></div></div></div>
+    <div class="row"><label class="lbl" for="inFirst" data-t="inFirstL"></label><div class="fld"><input id="inFirst" data-s="inst.first" type="date"></div></div>
+    <div class="row"><label class="lbl" for="inProj" data-t="inProjL"></label><div class="fld"><input id="inProj" data-s="inst.proj" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="inLoc" data-t="inLocL"></label><div class="fld"><input id="inLoc" data-s="inst.loc" autocomplete="off"></div></div>
+    <div class="g2 row"><div><label class="lbl" for="inDeed" data-t="inDeedL"></label><div class="fld"><input id="inDeed" data-s="inst.deed" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inPlan" data-t="inPlanL"></label><div class="fld"><input id="inPlan" data-s="inst.plan" autocomplete="off"></div></div></div>
+    <div class="g2 row"><div><label class="lbl" for="inArea" data-t="inAreaL"></label><div class="fld"><input id="inArea" data-s="inst.area" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="m2"></span></div></div>
+     <div><label class="lbl" for="inPpm" data-t="inPpmL"></label><div class="fld"><input id="inPpm" data-s="inst.ppm" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"></div></div></div>
+  </div>
   <div class="card">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h2 data-t="payTitle"></h2></div>
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h2 data-t="pyS3"></h2></div>
     <label class="lbl" data-t="inCurQ"></label>
     <div class="seg" style="--n:3;margin:0 0 12px" id="curSeg3"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
     <div class="row"><label class="lbl" for="iPayBase" data-t="payAmt"></label><div class="fld"><input id="iPayBase" data-s="pay.base" data-money="1" inputmode="decimal" autocomplete="off"><span class="u" id="payBaseU"></span></div></div>
@@ -676,40 +703,11 @@ html,body{overscroll-behavior-y:contain}
     <label class="sw" style="margin-top:8px"><input type="checkbox" data-s="pay.inMsg"><span data-t="payInMsg"></span></label>
     </details>
   </div>
-  <div class="card" id="custCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h2 data-t="custTitle"></h2></div>
-    <div class="row"><span class="lbl" data-t="custCode"></span><div><span class="ccode" id="custCode"></span> <span class="hint" style="display:inline" data-t="custAuto"></span></div><p class="cedit hide" id="custEditing"></p></div>
-    <div class="row"><label class="lbl" for="iCName" data-t="custName"></label><div class="fld"><input id="iCName" data-s="cust.name" autocomplete="off"></div></div>
-    <div class="row">
-      <div><label class="lbl" for="iCPhone" data-t="custPhone"></label><div class="fld"><input id="iCPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
-      <div class="hide"><label class="lbl" for="iCC" data-t="custCC"></label><div class="fld"><select id="iCC" data-s="cfg.cc"></select></div></div>
-    </div>
-    <div class="cbtns hide" id="custBtns">
-      <button class="btn alt sm" id="custCall"><span>📞</span><span data-t="call"></span></button>
-      <button class="btn wa sm" id="custWa"><span>💬</span><span data-t="waBtn"></span></button>
-    </div>
-    <div class="row hide"><label class="lbl" for="iCPlot" data-t="custPlot"></label><div class="fld"><input id="iCPlot" data-s="cust.plot" autocomplete="off" data-tp="custPlotPh"></div></div>
-    <div class="g2 row own hide" hidden><div><label class="lbl" for="iCSt" data-t="stL"></label><div class="fld"><select id="iCSt" data-s="cust.st"></select></div></div><div><label class="lbl" for="iCNext" data-t="custNext"></label><div class="fld"><input id="iCNext" type="date" data-s="cust.next"></div></div></div>
-    <div class="area-out" id="custFig"></div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg></div><h2 data-t="pyS4"></h2></div>
     <div class="row"><label class="lbl" for="iCNote" data-t="custNote"></label><div class="fld"><textarea id="iCNote" data-s="cust.note" rows="2"></textarea></div></div>
-    <p class="hint hide" hidden data-t="waHint"></p>
-    <div class="own"><button class="btn" id="custSave"></button>
-    <button class="btn alt sm hide" id="custCancel" data-t="custCancel"></button>
-    <button class="btn alt sm" id="custGo"></button></div>
-  </div>
-  <div class="card" id="instCard">
-    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h2 data-t="inT"></h2></div>
-    <p class="hint" style="margin-top:0" data-t="inHow"></p>
-    <div class="g2 row"><div><label class="lbl" for="inNo" data-t="inNoL"></label><div class="fld"><input id="inNo" data-s="inst.no" inputmode="numeric" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inDate" data-t="inDateL"></label><div class="fld"><input id="inDate" data-s="inst.date" type="date"></div></div></div>
-    <div class="row"><label class="lbl" for="inFirst" data-t="inFirstL"></label><div class="fld"><input id="inFirst" data-s="inst.first" type="date"></div></div>
-    <div class="row"><label class="lbl" for="inProj" data-t="inProjL"></label><div class="fld"><input id="inProj" data-s="inst.proj" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="inLoc" data-t="inLocL"></label><div class="fld"><input id="inLoc" data-s="inst.loc" autocomplete="off"></div></div>
-    <div class="g2 row"><div><label class="lbl" for="inDeed" data-t="inDeedL"></label><div class="fld"><input id="inDeed" data-s="inst.deed" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inPlan" data-t="inPlanL"></label><div class="fld"><input id="inPlan" data-s="inst.plan" autocomplete="off"></div></div></div>
-    <div class="g2 row"><div><label class="lbl" for="inArea" data-t="inAreaL"></label><div class="fld"><input id="inArea" data-s="inst.area" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="m2"></span></div></div>
-     <div><label class="lbl" for="inPpm" data-t="inPpmL"></label><div class="fld"><input id="inPpm" data-s="inst.ppm" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"></div></div></div>
-    <div class="res" id="inSum"></div>
+    <div class="area-out hide" id="custFig"></div>
+    <div class="res hide" id="inSum"></div>
     <details class="more"><summary data-t="inCoT"></summary>
      <div class="row"><label class="lbl" for="inCoLo" data-t="inCoLoL"></label><div class="fld"><input id="inCoLo" data-s="cfg.coLo" autocomplete="off"></div></div>
      <div class="row"><label class="lbl" for="inCoEn" data-t="inCoEnL"></label><div class="fld"><input id="inCoEn" data-s="cfg.coEn" autocomplete="off"></div></div>
@@ -717,6 +715,10 @@ html,body{overscroll-behavior-y:contain}
     </details>
     <div class="g2" style="margin-top:12px"><button class="btn" id="instPdf"><span>📄</span><span data-t="inPdfB"></span></button><button class="btn alt" id="instPrevB"><span>👁️</span><span data-t="inPrevB"></span></button></div>
     <div id="instPrev" class="ctrprev"></div>
+    <p class="hint hide" hidden data-t="waHint"></p>
+    <div class="own"><button class="btn" id="custSave"></button>
+    <button class="btn alt sm hide" id="custCancel" data-t="custCancel"></button>
+    <button class="btn alt sm" id="custGo"></button></div>
   </div>
 </section>
 
@@ -769,7 +771,7 @@ html,body{overscroll-behavior-y:contain}
       <div class="calGrid" id="calGrid"></div></div>
     <div class="g2 row"><div><label class="lbl" for="iApD" data-t="calDate"></label><div class="fld"><input id="iApD" type="date"></div></div><div><label class="lbl" for="iApT" data-t="calTime"></label><div class="fld"><input id="iApT" type="time" value="09:00"></div></div></div>
     <div class="row"><label class="lbl" for="iApN" data-t="custName"></label><div class="fld"><input id="iApN" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="iApP" data-t="custPhone"></label><div class="fld"><input id="iApP" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
+    <div class="row"><label class="lbl" for="iApP" data-t="custPhone"></label><div class="fld"><input id="iApP" type="tel" inputmode="tel" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="iApNote" data-t="custNote"></label><div class="fld"><textarea id="iApNote" rows="2"></textarea></div></div>
     <button class="btn" id="apAdd"><span>＋</span><span data-t="calAdd"></span></button>
     <p class="hint" data-t="calHint"></p>
@@ -1509,7 +1511,7 @@ msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL
 msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
 pkProvT:["ເລືອກແຂວງ","เลือกแขวง","Choose province"],pkDistT:["ເລືອກເມືອງ","เลือกเมือง","Choose district"],pkWhichProv:["ເມືອງນີ້ມີຢູ່ຫຼາຍແຂວງ ເລືອກແຂວງ","เมืองนี้มีหลายแขวง เลือกแขวง","This district is in more than one province, choose one"],
 calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
-dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dRedoT:["ກັບຄືນ","กลับมา","Redo"],dRoadT:["ທາງ","ทาง","Road"],dChgT:["ເພີ່ມຮູບໃບຕາດິນ","เพิ่มรูปใบตาดิน","Add deed photo"],dRoadHint:["ເລືອກຄວາມກວ້າງທາງ ແລ້ວແຕະເສັ້ນຂອບແປງທີ່ຕິດທາງ. ແຕະເສັ້ນເກົ່າອີກເທື່ອເພື່ອລົບ.","เลือกความกว้างทาง แล้วแตะเส้นขอบแปลงที่ติดทาง แตะเส้นเดิมอีกครั้งเพื่อลบ","Pick the road width, then tap the plot edge that touches the road. Tap it again to remove."],dRoadLbl:["ທາງ {w} ມ.","ทาง {w} ม.","Road {w} m"],dRoadNeed:["ແຕະມຸມແປງໃຫ້ຄົບ 3 ມຸມກ່ອນ","แตะมุมแปลงให้ครบ 3 มุมก่อน","Tap at least 3 corners first"],dScaleS:["ມາດຕາສ່ວນ","มาตราส่วน","Scale"],dAreaS:["ເນື້ອທີ່ໃບຕາດິນ","เนื้อที่ใบตาดิน","Deed area"],inT:["ຕາຕະລາງຜ່ອນ (PDF)","ตารางผ่อน (PDF)","Installment schedule (PDF)"],inHow:["ໃຊ້ຊື່ ແລະ ເບີລູກຄ້າ, ເງິນດາວ, ຈຳນວນເດືອນ ແລະ ດອກເບ້ຍ ຂ້າງເທິງ","ใช้ชื่อและเบอร์ลูกค้า เงินดาวน์ จำนวนเดือน และดอกเบี้ยด้านบน","Uses the customer name and phone, down payment, months and interest above"],inNoL:["ເລກທີສັນຍາ","เลขที่สัญญา","Contract no."],inDateL:["ວັນທີເຮັດສັນຍາ","วันที่ทำสัญญา","Contract date"],inFirstL:["ວັນທີເລີ່ມຈ່າຍ","วันที่เริ่มจ่าย","First payment date"],inProjL:["ຊື່ໂຄງການ","ชื่อโครงการ","Project name"],inLocL:["ດິນຕັ້ງຢູ່","ที่ตั้งที่ดิน","Plot location"],inDeedL:["ໃບຕາດິນເລກທີ","โฉนดเลขที่","Deed no."],inPlanL:["ແຜນທີ່ຕາດິນເລກທີ","แผนที่โฉนดเลขที่","Plan no."],inAreaL:["ເນື້ອທີ່","เนื้อที่","Area"],inPpmL:["ລາຄາ/ຕາແມັດ","ราคา/ตร.ม.","Price per m²"],inCoT:["ຫົວເຈ້ຍ (ຊື່ບໍລິສັດ)","หัวกระดาษ (ชื่อบริษัท)","Letterhead (company)"],inCoLoL:["ຊື່ບໍລິສັດ (ລາວ)","ชื่อบริษัท (ลาว)","Company name (Lao)"],inCoEnL:["ຊື່ບໍລິສັດ (ອັງກິດ)","ชื่อบริษัท (อังกฤษ)","Company name (English)"],inCoAddrL:["ທີ່ຢູ່ບໍລິສັດ","ที่อยู่บริษัท","Company address"],inPdfB:["ສ້າງ PDF","สร้าง PDF","Make PDF"],inPrevB:["ເບິ່ງຕົວຢ່າງ","ดูตัวอย่าง","Preview"],inNeed:["ໃສ່ລາຄາ ແລະ ຈຳນວນເດືອນກ່ອນ","ใส่ราคาและจำนวนเดือนก่อน","Enter the price and number of months first"],inTotal:["ມູນຄ່າລວມ","มูลค่ารวม","Total"],inRest:["ຍອດທີ່ຍັງເຫຼືອ","ยอดที่ยังเหลือ","Remaining"],inMon:["ເດືອນລະ","เดือนละ","Per month"],drAsk:["ມີຂໍ້ມູນທີ່ຍັງເຮັດຄ້າງໄວ້. ຈະເຮັດຕໍ່ອັນເດີມ ຫຼື ເລີ່ມໜ້າໃໝ່?","มีข้อมูลที่ทำค้างไว้ จะทำต่ออันเดิม หรือเริ่มหน้าใหม่?","You have unfinished work. Continue it or start a new page?"],drGo:["ເຮັດຕໍ່ອັນເດີມ","ทำต่ออันเดิม","Continue"],drNew:["ເລີ່ມໜ້າໃໝ່","เริ่มหน้าใหม่","Start new"],inCurQ:["ສະກຸນເງິນ: ກີບ, ບາດ ຫຼື ໂດລາ?","สกุลเงิน: กีบ บาท หรือดอลลาร์?","Currency: kip, baht or dollars?"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
+dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dRedoT:["ກັບຄືນ","กลับมา","Redo"],dRoadT:["ທາງ","ทาง","Road"],dChgT:["ເພີ່ມຮູບໃບຕາດິນ","เพิ่มรูปใบตาดิน","Add deed photo"],dRoadHint:["ເລືອກຄວາມກວ້າງທາງ ແລ້ວແຕະເສັ້ນຂອບແປງທີ່ຕິດທາງ. ແຕະເສັ້ນເກົ່າອີກເທື່ອເພື່ອລົບ.","เลือกความกว้างทาง แล้วแตะเส้นขอบแปลงที่ติดทาง แตะเส้นเดิมอีกครั้งเพื่อลบ","Pick the road width, then tap the plot edge that touches the road. Tap it again to remove."],dRoadLbl:["ທາງ {w} ມ.","ทาง {w} ม.","Road {w} m"],dRoadNeed:["ແຕະມຸມແປງໃຫ້ຄົບ 3 ມຸມກ່ອນ","แตะมุมแปลงให้ครบ 3 มุมก่อน","Tap at least 3 corners first"],dScaleS:["ມາດຕາສ່ວນ","มาตราส่วน","Scale"],dAreaS:["ເນື້ອທີ່ໃບຕາດິນ","เนื้อที่ใบตาดิน","Deed area"],inT:["ຕາຕະລາງຜ່ອນ (PDF)","ตารางผ่อน (PDF)","Installment schedule (PDF)"],inHow:["ໃຊ້ຊື່ ແລະ ເບີລູກຄ້າ, ເງິນດາວ, ຈຳນວນເດືອນ ແລະ ດອກເບ້ຍ ຂ້າງເທິງ","ใช้ชื่อและเบอร์ลูกค้า เงินดาวน์ จำนวนเดือน และดอกเบี้ยด้านบน","Uses the customer name and phone, down payment, months and interest above"],inNoL:["ເລກທີສັນຍາ","เลขที่สัญญา","Contract no."],inDateL:["ວັນທີເຮັດສັນຍາ","วันที่ทำสัญญา","Contract date"],inFirstL:["ວັນທີເລີ່ມຈ່າຍ","วันที่เริ่มจ่าย","First payment date"],inProjL:["ຊື່ໂຄງການ","ชื่อโครงการ","Project name"],inLocL:["ດິນຕັ້ງຢູ່","ที่ตั้งที่ดิน","Plot location"],inDeedL:["ໃບຕາດິນເລກທີ","โฉนดเลขที่","Deed no."],inPlanL:["ແຜນທີ່ຕາດິນເລກທີ","แผนที่โฉนดเลขที่","Plan no."],inAreaL:["ເນື້ອທີ່","เนื้อที่","Area"],inPpmL:["ລາຄາ/ຕາແມັດ","ราคา/ตร.ม.","Price per m²"],inCoT:["ຫົວເຈ້ຍ (ຊື່ບໍລິສັດ)","หัวกระดาษ (ชื่อบริษัท)","Letterhead (company)"],inCoLoL:["ຊື່ບໍລິສັດ (ລາວ)","ชื่อบริษัท (ลาว)","Company name (Lao)"],inCoEnL:["ຊື່ບໍລິສັດ (ອັງກິດ)","ชื่อบริษัท (อังกฤษ)","Company name (English)"],inCoAddrL:["ທີ່ຢູ່ບໍລິສັດ","ที่อยู่บริษัท","Company address"],inPdfB:["ສ້າງ PDF","สร้าง PDF","Make PDF"],inPrevB:["ເບິ່ງຕົວຢ່າງ","ดูตัวอย่าง","Preview"],inNeed:["ໃສ່ລາຄາ ແລະ ຈຳນວນເດືອນກ່ອນ","ใส่ราคาและจำนวนเดือนก่อน","Enter the price and number of months first"],inTotal:["ມູນຄ່າລວມ","มูลค่ารวม","Total"],inRest:["ຍອດທີ່ຍັງເຫຼືອ","ยอดที่ยังเหลือ","Remaining"],inMon:["ເດືອນລະ","เดือนละ","Per month"],drAsk:["ມີຂໍ້ມູນທີ່ຍັງເຮັດຄ້າງໄວ້. ຈະເຮັດຕໍ່ອັນເດີມ ຫຼື ເລີ່ມໜ້າໃໝ່?","มีข้อมูลที่ทำค้างไว้ จะทำต่ออันเดิม หรือเริ่มหน้าใหม่?","You have unfinished work. Continue it or start a new page?"],drGo:["ເຮັດຕໍ່ອັນເດີມ","ทำต่ออันเดิม","Continue"],drNew:["ເລີ່ມໜ້າໃໝ່","เริ่มหน้าใหม่","Start new"],inCurQ:["ສະກຸນເງິນ: ກີບ, ບາດ ຫຼື ໂດລາ?","สกุลเงิน: กีบ บาท หรือดอลลาร์?","Currency: kip, baht or dollars?"],pyS1:["1. ລູກຄ້າ","1. ลูกค้า","1. Customer"],pyS2:["2. ສັນຍາ ແລະ ດິນ","2. สัญญาและที่ดิน","2. Contract and land"],pyS3:["3. ລາຄາ ແລະ ການຜ່ອນ","3. ราคาและการผ่อน","3. Price and installments"],pyS4:["4. ບັນທຶກ ແລະ PDF","4. บันทึกและ PDF","4. Save and PDF"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
@@ -1908,7 +1910,7 @@ window.addEventListener("pointerup",()=>{drag=false});
 (function wave(){let g="";for(let i=0;i<26;i++){const k=i*7;g+=`<path d="M${60+k} 0C${100+k} 60 ${20+k} 120 ${200} ${130+k*.6}"/>`}$("waveG").innerHTML=g})();
 
 /* ---------- pay ---------- */
-function payTotal(c){return has(S.pay.base)&&num(S.pay.base)>0?num(S.pay.base):c.total}
+function payTotal(c){if(has(S.pay.base)&&num(S.pay.base)>0)return num(S.pay.base);const I=S.inst||{},a=num(I.area),pp=num(I.ppm);if(a>0&&pp>0)return a*pp;return c.total}
 function renderPay(c){
  const T=payTotal(c),own=has(S.pay.base)&&num(S.pay.base)>0;
  $("iPayBase").placeholder=c.total>0?fmt(c.total,CUR[S.cur].d):"0";$("payBaseU").textContent=curName(S.cur);
@@ -2661,7 +2663,7 @@ function waText(r,ml){ml=ml||S.msgLang;const m=x=>{const cr=r.cur||S.cur;const d
  if(S.cfg.phone)o.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
  o.push(S.cfg.brand||BRAND[LI[ml]]);return o.join("\n")}
 function draftCust(c){const f=custFigs(c)||{cur:S.cur,price:0,down:0,months:0,rate:0,monthly:0,total:0};const C=S.cust;
- return Object.assign({code:S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim(),st:C.st||"int",next:C.next||""},f)}
+ return Object.assign({inst:JSON.parse(JSON.stringify(Object.assign({},S.inst||{},{no:typeof inNo==="function"?inNo():(S.inst||{}).no}))),code:S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim(),st:C.st||"int",next:C.next||""},f)}
 function renderCust(c){
  {const sel=$("iCSt");if(sel&&sel!==document.activeElement){const h=CST.map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join("");if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}sel.value=S.cust.st||"int"}}
  const ed=S.custEdit&&S.custs.find(r=>r.code===S.custEdit);if(S.custEdit&&!ed)S.custEdit=null;
@@ -2680,7 +2682,7 @@ function dueOf(r){if(!r||!r.next||r.st==="buy"||r.st==="no")return 0;const d=tod
 function dueLine(r){const d=dueOf(r);if(!r.next||r.st==="buy"||r.st==="no")return"";const p=r.next.split("-");const ds=p.length===3?p[2]+"/"+p[1]+"/"+p[0]:r.next;return`<p class="due${d===2?" late":""}">📅 ${esc(t("custNext"))} ${esc(ds)}${d===1?" · "+esc(t("dueToday")):d===2?" · "+esc(t("dueLate")):""}</p>`}
 function custsFor(r){const code=String(r.code||"").toLowerCase(),nm=String(r.name||"").trim().toLowerCase();return S.custs.filter(c=>{const p=String(c.plot||"").trim().toLowerCase();if(!p)return false;if(p===code||p===nm)return true;if(code&&new RegExp("(^|[^0-9])"+code.replace(/[^0-9a-z]/g,"")+"([^0-9]|$)").test(p))return true;return nm.length>=4&&p.includes(nm)})}
 function custMatch(r,q){if(!q)return true;q=q.toLowerCase();return[r.code,r.name,r.phone,r.plot,r.note].some(v=>String(v||"").toLowerCase().includes(q))}
-function custItemHTML(r){const mo=(r,x)=>{const d=CUR[r.cur]&&CUR[r.cur].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(r.cur)};return `<div class="item"><h4><span class="ktag">${esc(t("tgCust"))}</span><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}<span class="stb cs">${esc(csLabel(r.st||"int"))}</span></h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${dueLine(r)}${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("waBtn"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button><button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`}
+function custItemHTML(r){const mo=(r,x)=>{const d=CUR[r.cur]&&CUR[r.cur].d&&Math.round(x)!==x&&Math.abs(x)<1e6?2:0;return fmtFix(x,d)+" "+curName(r.cur)};return `<div class="item"><h4><span class="ktag">${esc(t("tgCust"))}</span><span class="ccode" style="font-size:14px;padding:2px 8px">${esc(r.code)}</span> ${esc(r.name||"—")}<span class="stb cs">${esc(csLabel(r.st||"int"))}</span></h4><p>${esc(r.date)}${r.phone?" · "+esc(r.phone):""}${r.plot?" · "+esc(r.plot):""}</p>${dueLine(r)}${r.price>0?`<p class="cfig">${esc(mo(r,r.price))} · ${esc(t("downAmt"))} ${esc(mo(r,r.down))} · ${esc(r.months)} ${esc(t("monthsU"))}${r.rate>0?" · "+esc(fmt(r.rate))+"%":""} · ${esc(t("monthly"))} <b>${esc(mo(r,r.monthly))}</b></p>`:""}${r.note?`<p>📝 ${esc(r.note)}</p>`:""}<div class="acts">${r.phone?`<button data-cact="call" data-code="${esc(r.code)}">📞 ${esc(t("call"))}</button><button class="wa" data-cact="wa" data-code="${esc(r.code)}">💬 ${esc(t("waBtn"))}</button>`:""}<button data-cact="edit" data-code="${esc(r.code)}">${esc(t("custEditBtn"))}</button>${r.inst&&r.price>0?`<button data-cact="pdf" data-code="${esc(r.code)}">📄 PDF</button>`:""}<button data-cact="copy" data-code="${esc(r.code)}">${esc(t("copy"))}</button><button class="del" data-cact="del" data-code="${esc(r.code)}">${esc(t("del"))}</button></div></div>`}
 function renderCustList(){
  $("custQ").placeholder=t("custSearch");const q=$("custQ").value.trim();const el=$("custList");
  if(!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("custNone"))}</div>`;return}
@@ -2694,7 +2696,7 @@ function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custP
 function saveCust(){const d=draftCust();if(!d.name&&!d.phone){toast(t("custNeedName"));try{$("iCName").focus()}catch(e){}return}
  if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:old.code,date:old.date,at:old.at,updated:Date.now()})}}
  else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=parseInt(String(d.code).replace(/\D/g,""),10)||0;S.custSeq=Math.max(S.custSeq|0,n+1)}
- toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};syncInputs();render()}
+ toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};{const no=d.inst&&d.inst.no;const n=parseInt(String(no||"").replace(/\D/g,""),10)||0;if(n>(S.cfg.instSeq||0))S.cfg.instSeq=n}S.inst={};S.pay.base="";S.pay.down="";syncInputs();render()}
 function custCall(r){const h=telHref(r.phone,r.cc);if(!h){toast(t("custNoPhone"));return}openUrl(h)}
 function custWa(r){const n=waNumber(r.phone,r.cc);if(!n){toast(t("custNoPhone"));return}openUrl("https://wa.me/"+n+"?text="+encodeURIComponent(waText(r)))}
 
@@ -3067,9 +3069,9 @@ document.addEventListener("click",e=>{
   if(ca==="call")custCall(r);
   if(ca==="wa")custWa(r);
   if(ca==="copy")copyText(waText(r));
-  if(ca==="edit"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
-   if(r.price>0){if(r.cur!==S.cur)S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}
-   S.view="pay";syncInputs();render();scrollTop()}
+  if(ca==="edit"||ca==="pdf"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
+   if(r.price>0){if(r.cur!==S.cur)S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}if(r.inst)S.inst=JSON.parse(JSON.stringify(r.inst));
+   S.view="pay";syncInputs();render();scrollTop();if(ca==="pdf")setTimeout(()=>{try{instPdf()}catch(e){}},60)}
   if(ca==="del")ask(fill(t("custAskDel"),{c:r.code}),()=>{S.custs=S.custs.filter(x=>x.code!==r.code);if(S.custEdit===r.code)S.custEdit=null;render()});
   return}
  const act=b.dataset.act;
@@ -3199,7 +3201,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-34";
+const APP_VER="2026.12.24-35";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3306,7 +3308,7 @@ const inPad=n=>String(n).padStart(5,"0");
 function inNo(){const v=String(S.inst.no||"").trim();return v||inPad((S.cfg.instSeq||0)+1)}
 function inDmy(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?`${m[3]} / ${m[2]} / ${m[1]}`:""}
 function inAddM(v,k){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return"";let y=+m[1],mo=+m[2]-1+k,d=+m[3];y+=Math.floor(mo/12);mo=((mo%12)+12)%12;const last=new Date(y,mo+1,0).getDate();return`${Math.min(d,last)}/${mo+1}/${y}`}
-function inPlan(){const I=S.inst,c=calc(),a=num(I.area)||c.area||0,pp=num(I.ppm)||(c.byTot?0:c.price)||0;const T=a>0&&pp>0?a*pp:payTotal(c);if(!(T>0))return null;
+function inPlan(){const I=S.inst,c=calc(),a=num(I.area)||c.area||0,pp=num(I.ppm)||(c.byTot?0:c.price)||0;const T=payTotal(c);if(!(T>0))return null;
  const P=S.pay,dg=CUR[S.cur].d,rd=x=>Math.round(x*Math.pow(10,dg))/Math.pow(10,dg);let down=P.dmode==="%"?T*num(P.down)/100:num(P.down);down=rd(Math.min(Math.max(down,0),T));
  const loan=rd(T-down),n=Math.max(1,Math.round(num(P.months))||1),r=num(P.rate)/100/12,m=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
  const rows=[];let bal=loan,sp=0,si=0;for(let i=1;i<=n;i++){const it=rd(bal*r);let pr=i===n?bal:rd(rd(m)-it);if(pr>bal)pr=bal;bal=rd(bal-pr);sp+=pr;si+=it;rows.push({i,due:inAddM(I.first,i-1),pr,it,pay:rd(pr+it),bal})}
@@ -3343,7 +3345,7 @@ function inSumRender(){const el=$("inSum");if(!el)return;try{const c=calc(),ia=$
 function instPdf(){let cvs;try{cvs=inPages()}catch(e){toast(String(e));return null}if(!cvs){toast(t("inNeed"));return null}
  const imgs=[];for(const cv of cvs){let u;try{u=cv.toDataURL("image/jpeg",0.92)}catch(e){return null}imgs.push({jpg:b64bytes(u),w:cv.width,h:cv.height})}
  const blob=makePdfN(imgs),nm=("ຕາຕະລາງຜ່ອນ-"+inNo()+"-"+String(S.cust.name||"")).replace(/[\\/:*?"<>|\n\r]+/g," ").trim().slice(0,60)+".pdf";shareOrSave(blob,nm);
- if(!String(S.inst.no||"").trim()){S.cfg.instSeq=(S.cfg.instSeq||0)+1;save();render()}return blob}
+ if(!String(S.inst.no||"").trim()){S.inst.no=inNo();S.cfg.instSeq=(S.cfg.instSeq||0)+1;syncInputs();save();render()}return blob}
 function instPrev(){const el=$("instPrev");if(!el)return;let cvs;try{cvs=inPages()}catch(e){el.textContent=String(e);return}if(!cvs){toast(t("inNeed"));el.innerHTML="";return}el.innerHTML="";cvs.forEach(cv=>{const im=document.createElement("img");try{im.src=cv.toDataURL("image/jpeg",0.8)}catch(e){}im.alt="";im.style.width="100%";im.style.border="1px solid var(--line)";im.style.marginTop="8px";el.appendChild(im)})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#instPdf,#instPrevB");if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==="instPdf")instPdf();else instPrev()},true);
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(S.view==="pay")inSumRender()}catch(e){}}}
