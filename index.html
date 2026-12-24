@@ -267,6 +267,9 @@ body:has(#v-start.on) main{margin-top:-34px}
 #homeToday .subh{margin:6px 0 2px;font-size:14px}
 #homeNone{margin:0}
 body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
+
+.htOpts{flex-direction:column}.htOpts button{width:100%;padding:16px 14px;font-size:17px;text-align:left}
+#hTypeBtn.on,#lTypeBtn.on{background:#f6c443;color:#1f2a24;border-color:#e0a91c}
 </style>
 </head>
 <body>
@@ -357,6 +360,7 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></div><h2 data-t="secProp"></h2></div>
     <div class="ticks" id="kindTicks" style="margin-top:14px"><label class="tick"><input type="checkbox" id="iDimOn" data-s="land.dimOn"><span data-t="tickLand"></span></label><label class="tick"><input type="checkbox" id="iHouseOn" data-s="house.on"><span data-t="tickHouse"></span></label></div>
+    <div id="lTypeBox" style="margin-top:12px"><label class="lbl" data-t="lTypeL"></label><button class="btn alt" id="lTypeBtn" style="margin:0;justify-content:space-between"><span id="lTypeT"></span><span aria-hidden="true">▾</span></button></div>
     <div id="docBox">
       <div class="row">
         <label class="lbl" for="iArea" data-t="docArea"></label>
@@ -414,7 +418,9 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     <label class="lbl" data-t="ckCond"></label><div class="opts"><button data-chk="cond" data-v="cdGood" data-t="cdGood"></button><button data-chk="cond" data-v="cdOk" data-t="cdOk"></button><button data-chk="cond" data-v="cdFix" data-t="cdFix"></button></div>
     <label class="lbl" data-t="xfT"></label><div class="opts" id="hXfer"><button data-chk="xfer" data-v="xfSelf" data-t="xfSelf"></button><button data-chk="xfer" data-v="xfGive" data-t="xfGive"></button></div>
       <button class="btn alt" id="exBtn2" style="margin:10px 0"><span>🎁</span><span id="exBtnT2"></span></button>
-    <div class="own">
+    <label class="lbl" data-t="hTypeL"></label>
+    <button class="btn alt" id="hTypeBtn" style="margin:0 0 12px;justify-content:space-between"><span id="hTypeT"></span><span aria-hidden="true">▾</span></button>
+    <div class="own hide" id="housePhBox" hidden style="display:none!important">
       <label class="lbl" data-t="ckHousePh"></label>
       <div class="phs" id="ckHousePhs"></div>
       <div class="btns"><label class="btn alt sm"><span>📷</span><span data-t="ckCam"></span><input type="file" accept="image/*" capture="environment" data-ph="housePh" hidden></label><label class="btn alt sm"><span>🖼️</span><span data-t="ckGal"></span><input type="file" accept="image/*" multiple data-ph="housePh" hidden></label></div>
@@ -861,6 +867,14 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     <div class="exl" id="ckExList"></div>
     <div class="g2 row" style="grid-template-columns:1fr auto"><div class="fld"><input id="iCkExNew" autocomplete="off"></div><button class="btn alt sm" style="margin-top:0;min-width:96px" id="ckExAdd"><span>＋</span><span data-t="ckExAdd"></span></button></div>
   <button class="btn" data-close><span data-t="done"></span></button>
+</div></div>
+<div class="sheet" id="hTypeSheet"><div>
+  <h3><span data-t="hTypeL"></span><button class="x" data-close>×</button></h3>
+  <div class="opts htOpts"><button data-chk="htype" data-v="htNew" data-t="htNew"></button><button data-chk="htype" data-v="htEst" data-t="htEst"></button><button data-chk="htype" data-v="htReno" data-t="htReno"></button><button data-chk="htype" data-v="htAsis" data-t="htAsis"></button></div>
+</div></div>
+<div class="sheet" id="lTypeSheet"><div>
+  <h3><span data-t="lTypeL"></span><button class="x" data-close>×</button></h3>
+  <div class="opts htOpts"><button data-chk="ltype" data-v="ltVac" data-t="ltVac"></button><button data-chk="ltype" data-v="ltSub" data-t="ltSub"></button><button data-chk="ltype" data-v="ltGarden" data-t="ltGarden"></button><button data-chk="ltype" data-v="ltRice" data-t="ltRice"></button><button data-chk="ltype" data-v="ltBuild" data-t="ltBuild"></button></div>
 </div></div>
 <div class="sheet" id="roadSheet"><div>
   <h3><span id="rdSheetT"></span><button class="x" data-close>×</button></h3>
@@ -1434,7 +1448,13 @@ walkHow:["ຍ່າງໄປຢືນແຕ່ລະມຸມຂອງດິນ 
 addCorner:["ບັນທຶກມຸມນີ້","บันทึกมุมนี้","Record this corner"],
 undo:["ລົບມຸມສຸດທ້າຍ","ลบมุมล่าสุด","Remove last corner"],
 rdAddT:["ເພີ່ມຖະໜົນ / ຮ່ອມ","เพิ่มถนน / ฮ่อม","Add road / lane"],rdKindL:["ປະເພດ","ประเภท","Type"],rdRoadT:["ຖະໜົນ","ถนน","Road"],rdLaneT:["ຮ່ອມ","ฮ่อม","Lane"],rdSideL:["ຢູ່ດ້ານໃດ","อยู่ด้านไหน","Which side"],rdSaveT:["ໃສ່ໃນຮູບ","ใส่ในรูป","Add to drawing"],sdTop:["ດ້ານເທິງ","ด้านบน","Top"],sdRight:["ດ້ານຂວາ","ด้านขวา","Right"],sdBottom:["ດ້ານລຸ່ມ","ด้านล่าง","Bottom"],sdLeft:["ດ້ານຊ້າຍ","ด้านซ้าย","Left"],sdN:["ດ້ານ","ด้าน","Side"],
-nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
+nCal:["ປະຕິທິນ","ปฏิทิน","Calendar"],calT:["ນັດຕິດຕາມລູກຄ້າ","นัดติดตามลูกค้า","Customer follow-ups"],calDate:["ວັນທີ","วันที่","Date"],calTime:["ເວລາ","เวลา","Time"],calAdd:["ບັນທຶກນັດ","บันทึกนัด","Save appointment"],calList:["ນັດທີ່ບັນທຶກໄວ້","นัดที่บันทึกไว้","Saved appointments"],calToday:["ນັດມື້ນີ້","นัดวันนี้","Today's appointments"],hTypeL:["ປະເພດເຮືອນ","ประเภทบ้าน","House type"],hTypePick:["ເລືອກປະເພດເຮືອນ","เลือกประเภทบ้าน","Choose house type"],
+htNew:["ເຮືອນປູກໃໝ່","บ้านปลูกใหม่","Newly built house"],htEst:["ເຮືອນຈັດສັນ","บ้านจัดสรร","Housing-estate house"],htReno:["ເຮືອນຣີໂນເວດ","บ้านรีโนเวท","Renovated house"],htAsis:["ເຮືອນຂາຍຕາມສະພາບ","บ้านขายตามสภาพ","House sold as-is"],
+lTypeL:["ປະເພດທີ່ດິນ","ประเภทที่ดิน","Land type"],lTypePick:["ເລືອກປະເພດທີ່ດິນ","เลือกประเภทที่ดิน","Choose land type"],
+ltVac:["ດິນເປົ່າຫວ່າງ","ดินเปล่าว่าง","Vacant land"],ltSub:["ດິນຈັດສັນ","ดินจัดสรร","Subdivision land"],ltGarden:["ດິນສວນ","ดินสวน","Garden land"],ltRice:["ດິນນາ","ดินนา","Rice-field land"],ltBuild:["ດິນປູກສ້າງ","ดินปลูกสร้าง","Building land"],houseW:["ເຮືອນ","บ้าน","House"],
+msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL:["🌳 ຂາຍ{l}","🌳 ขาย{l}","🌳 For sale: {l}"],landW:["ທີ່ດິນ","ที่ดิน","Land"],
+msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
+calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
 dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
@@ -1738,6 +1758,7 @@ function render(){
  // message
  S.msgLang=S.lang;const ml=S.msgLang;$("msgLangName").textContent={lo:"ພາສາລາວ",th:"ภาษาไทย",en:"English"}[ml];
  $("flag").style.background={lo:"linear-gradient(#ce1126 25%,#002868 25% 75%,#ce1126 75%)",th:"linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)",en:"linear-gradient(#1f3a93 0 0)"}[ml];
+ {const C0=S.chk||{};const lb=$("lTypeBox");if(lb)lb.classList.toggle("hide",!!S.house.on);const lt=$("lTypeT");if(lt){lt.textContent=C0.ltype?t(C0.ltype):t("lTypePick");$("lTypeBtn").classList.toggle("on",!!C0.ltype)}const ht=$("hTypeT");if(ht){ht.textContent=C0.htype?t(C0.htype):t("hTypePick");$("hTypeBtn").classList.toggle("on",!!C0.htype)}}
  if(document.activeElement!==$("msgBox"))$("msgBox").textContent=message(c,ml);
  renderPay(c);renderCust(c);renderLoc();renderDeed(true);renderPaper();renderPlot();renderMeasBox();renderFly();renderGs();renderDT();renderChk(c);renderChkList();if(typeof showVer==="function")try{showVer()}catch(e){}renderSaved();renderCustList();
  const on=navigator.onLine;$("netDot").className="dot "+(on?"on":"off");$("netDot").title=t(on?"online":"offline");
@@ -1761,8 +1782,10 @@ function message(c,ml){
  if(c.area>0&&c.n>1&&c.total>0)out.push("🧩 "+fill(T("msgSplit"),{n:c.n,a:fmt(c.area/c.n,2),p:m(c.total/c.n)}));
  if(c.area>0&&P.inMsg&&payTotal(c)>0){const q=payCalc(payTotal(c));out.push("📅 "+fill(T("msgPay"),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(T("msgPayRate"),{r:fmt(num(P.rate))}):""))}
  if(S.gps&&S.msgMap)out.push("📍 "+fill(T("msgMap"),{u:mapUrl(S.gps.lat,S.gps.lon)}));
+ {const adr=[["adV",L.vill],["adD",L.dist],["adP",L.prov]].filter(x=>(x[1]||"").trim()).map(x=>fill(T(x[0]),{v:x[1].trim()})).join(ml==="en"?", ":" ");
+  const kind=H.on?fill(T("msgOpenH"),{h:C.htype?T(C.htype):T("houseW")}):fill(T("msgOpenL"),{l:C.ltype?T(C.ltype):T("landW")});
+  if(out.length||adr||(H.on&&C.htype)||(!H.on&&C.ltype)){if(adr)out.unshift("📍 "+adr);out.unshift(kind)}}
  if(!out.length)return"";
- out.unshift(fill(T("msgHello"),{b:S.cfg.brand||BRAND[LI[ml]]}));
  if(S.cfg.phone)out.push("📞 "+fill(T("msgCall"),{t:S.cfg.phone}));
  return out.join("\n");
 }
@@ -2487,7 +2510,7 @@ function ckSummary(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];const a=v=>{co
  if(num(C.w)>0&&num(C.d)>0)o.push(fill(T("sDim"),{v:fmt(num(C.w),2)+" × "+fmt(num(C.d),2)+" "+T("m")}));
  const lf=[["ckPower",C.power],["ckWater",C.water],["ckFlood",C.flood]].filter(x=>x[1]).map(x=>T(x[0])+": "+T(x[1]));{const ac=accTxt(C,ml);if(ac)lf.unshift(ac)}if(num(C.park)>0)lf.push(T("park")+" "+fmt(num(C.park),0)+" "+T("carU"));if(lf.length)o.push(lf.join(" · "));
  if(C.type==="house"){const h=[];if(num(C.hw)>0&&num(C.hl)>0){const fl=Math.max(1,Math.round(num(C.fl))||1);h.push(fmt(num(C.hw),2)+"×"+fmt(num(C.hl),2)+" "+T("m")+", "+fl+" "+T("flU")+" ("+fmt(num(C.hw)*num(C.hl)*fl,2)+" "+T("m2")+")")}
-  if(C.cond)h.push(T("ckCond")+": "+T(C.cond));if(h.length)o.push(fill(T("sHouse"),{v:h.join(" · ")}));
+  if(C.htype)h.unshift(T(C.htype));if(C.cond)h.push(T("ckCond")+": "+T(C.cond));if(h.length)o.push(fill(T("sHouse"),{v:h.join(" · ")}));
   {const rt=roomsTxt(C,ml);if(rt)o.push(rt)}
   if(has(C.age))o.push(fill(T("sAge"),{v:fmt(num(C.age),0)}))}
  const ex=EXK.filter(k=>C.ex[k]).map(k=>T(k)).concat((C.exC||[]).filter(x=>x.on&&x.n).map(x=>x.n));if(ex.length)o.push(fill(T("sExtras"),{v:ex.join(", ")}));
@@ -2939,7 +2962,7 @@ document.addEventListener("click",e=>{
   if(f!=null){const cv=v=>has(v)?fmtInput(String(Math.round(num(v)*f*100)/100)):v;S.land.price=cv(S.land.price);delete S.land.tot;S.cfg.start=cv(S.cfg.start);S.house.cost=cv(S.house.cost);S.house.extra=cv(S.house.extra);if(S.pay.dmode==="amt")S.pay.down=cv(S.pay.down);S.pay.base=cv(S.pay.base);if(S.chk.cur===from){S.chk.ask=cv(S.chk.ask);S.chk.est=cv(S.chk.est);if(S.chk.comMode==="amt")S.chk.com=cv(S.chk.com);S.chk.cur=to}}else toast(t("noRate"));
   S.cur=to;syncInputs();render();return}
  if(b.parentElement&&b.parentElement.id==="nav"){S.view=b.dataset.v;syncInputs();render();scrollTop();return}
- if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");return}
+ if(b.dataset.chk){const f=b.dataset.chk;S.chk[f]=S.chk[f]===b.dataset.v?"":b.dataset.v;render();if(f==="acc"&&S.chk.acc)openSheet("roadSheet");if(f==="htype"||f==="ltype")closeSheets();return}
  if(b.dataset.rk){rdKind=b.dataset.rk;renderRoads();return}
  if(b.dataset.rs!=null){rdSide=+b.dataset.rs;renderRoads();return}
  if(b.dataset.rddel!=null){S.roads.splice(+b.dataset.rddel,1);save();render();return}
@@ -3003,6 +3026,8 @@ document.addEventListener("click",e=>{
   case"roadAddBtn":rdSide=-1;rdKind="road";$("iRdNewW").value="";$("roadForm").classList.remove("hide");$("roadAddBtn").classList.add("hide");renderRoads();break;
   case"roadCancel":$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");break;
   case"roadSave":{if(rdSide<0){toast(t("rdSideL"));break}if(!S.roads)S.roads=[];S.roads.push({k:rdKind,side:rdSide,w:$("iRdNewW").value.trim()});$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");save();render();break}
+  case"hTypeBtn":openSheet("hTypeSheet");break;
+  case"lTypeBtn":openSheet("lTypeSheet");break;
   case"hcalPrev":case"hcalNext":case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=/Next$/.test(b.id)?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
   case"helpIn":closeSheets();openSheet("helpSheet");break;
@@ -3106,7 +3131,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-21";
+const APP_VER="2026.12.24-22";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
