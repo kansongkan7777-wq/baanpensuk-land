@@ -272,6 +272,11 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
 #hTypeBtn.on,#lTypeBtn.on{background:#f6c443;color:#1f2a24;border-color:#e0a91c}
 
 .dtRow{flex-wrap:nowrap;gap:6px}.dtRow .tick{flex:1 1 0;min-width:0;padding:8px 8px;font-size:13px;gap:6px;white-space:nowrap}.dtRow .tick span{overflow:hidden;text-overflow:ellipsis}.dtRow .tick input{width:18px;height:18px;flex:none}
+
+.pkBtn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--g);font-size:18px;font-weight:800;padding:0}
+.placeL{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.placeL button{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
+.placeL .pkH{font-size:13px;font-weight:800;color:var(--g);margin:8px 2px 0}
 </style>
 </head>
 <body>
@@ -330,7 +335,7 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
     </div>
     <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off" data-tp="ownerPh"></div></div>
     <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="020 xxxx xxxx"></div></div>
-    <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"></div></div></div>
+    <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"><button type="button" class="pkBtn" id="pkDist" aria-label="pick">▾</button></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"><button type="button" class="pkBtn" id="pkProv" aria-label="pick">▾</button></div></div></div>
     <div style="margin-top:12px"></div>
     <div id="gpsOut" class="empty" data-t="noGps"></div>
     <button class="btn alt" id="gpsBtn"><span data-t="findMe"></span></button>
@@ -880,6 +885,10 @@ body:has(#v-start.on) .foot{margin:0;font-size:12px;padding:2px 10px 6px}
   <h3 class="subh" data-t="lDeedT"></h3>
   <div class="ticks dtPop dtRow" id="deedTChips"><label class="tick"><input type="checkbox" data-dtc="dtGold"><span data-t="dtGold"></span></label><label class="tick"><input type="checkbox" data-dtc="dtBuild"><span data-t="dtBuild"></span></label><label class="tick hide" hidden><input type="checkbox" data-dtc="dtVacant"><span data-t="dtVacant"></span></label></div>
   <button class="btn" data-close style="margin-top:12px"><span data-t="done"></span></button>
+</div></div>
+<div class="sheet" id="placeSheet"><div>
+  <h3><span id="placeT"></span><button class="x" data-close>×</button></h3>
+  <div id="placeL" class="placeL"></div>
 </div></div>
 <div class="sheet" id="roadSheet"><div>
   <h3><span id="rdSheetT"></span><button class="x" data-close>×</button></h3>
@@ -1459,6 +1468,7 @@ lTypeL:["ປະເພດທີ່ດິນ","ประเภทที่ดิ�
 ltVac:["ດິນເປົ່າຫວ່າງ","ดินเปล่าว่าง","Vacant land"],ltSub:["ດິນຈັດສັນ","ดินจัดสรร","Subdivision land"],ltGarden:["ດິນສວນ","ดินสวน","Garden land"],ltRice:["ດິນນາ","ดินนา","Rice-field land"],ltBuild:["ດິນປູກສ້າງ","ดินปลูกสร้าง","Building land"],houseW:["ເຮືອນ","บ้าน","House"],
 msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL:["🌳 ຂາຍ{l}","🌳 ขาย{l}","🌳 For sale: {l}"],landW:["ທີ່ດິນ","ที่ดิน","Land"],
 msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
+pkProvT:["ເລືອກແຂວງ","เลือกแขวง","Choose province"],pkDistT:["ເລືອກເມືອງ","เลือกเมือง","Choose district"],pkWhichProv:["ເມືອງນີ້ມີຢູ່ຫຼາຍແຂວງ ເລືອກແຂວງ","เมืองนี้มีหลายแขวง เลือกแขวง","This district is in more than one province, choose one"],
 calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
 dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
@@ -1787,7 +1797,7 @@ function message(c,ml){
  if(c.area>0&&c.n>1&&c.total>0)out.push("🧩 "+fill(T("msgSplit"),{n:c.n,a:fmt(c.area/c.n,2),p:m(c.total/c.n)}));
  if(c.area>0&&P.inMsg&&payTotal(c)>0){const q=payCalc(payTotal(c));out.push("📅 "+fill(T("msgPay"),{d:m(q.down),n:q.n,m:m(q.m)})+(num(P.rate)>0?" "+fill(T("msgPayRate"),{r:fmt(num(P.rate))}):""))}
  if(S.gps&&S.msgMap)out.push("📍 "+fill(T("msgMap"),{u:mapUrl(S.gps.lat,S.gps.lon)}));
- {const adr=[["adV",L.vill],["adD",L.dist],["adP",L.prov]].filter(x=>(x[1]||"").trim()).map(x=>fill(T(x[0]),{v:x[1].trim()})).join(ml==="en"?", ":" ");
+ {const adr=[["adV",L.vill],["adD",L.dist],["adP",L.prov]].filter(x=>(x[1]||"").trim()).map(x=>x[0]==="adP"&&/ນະຄອນຫຼວງ|นครหลวง|Capital/i.test(x[1])?x[1].trim():fill(T(x[0]),{v:x[1].trim()})).join(ml==="en"?", ":" ");
   const kind=H.on?fill(T("msgOpenH"),{h:C.htype?T(C.htype):T("houseW")}):fill(T("msgOpenL"),{l:C.ltype?T(C.ltype):L.dimOn?T("ltVac"):T("landW")});
   if(out.length||adr||(H.on&&C.htype)||(!H.on&&C.ltype)){if(adr)out.unshift("📍 "+adr);out.unshift(kind)}}
  if(!out.length)return"";
@@ -3032,6 +3042,8 @@ document.addEventListener("click",e=>{
   case"roadCancel":$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");break;
   case"roadSave":{if(rdSide<0){toast(t("rdSideL"));break}if(!S.roads)S.roads=[];S.roads.push({k:rdKind,side:rdSide,w:$("iRdNewW").value.trim()});$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");save();render();break}
   case"hTypeBtn":openSheet("hTypeSheet");break;
+  case"pkProv":placeOpen("prov");break;
+  case"pkDist":placeOpen("dist");break;
   case"lTypeBtn":openSheet("lTypeSheet");break;
   case"hcalPrev":case"hcalNext":case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=/Next$/.test(b.id)?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
@@ -3136,7 +3148,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.24-24";
+const APP_VER="2026.12.24-25";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3156,6 +3168,26 @@ applyLang();syncInputs();render();
  function addClr(){qa(".fld input,.fld textarea").forEach(el=>{if(/^(checkbox|radio|file|hidden|range|color)$/.test(el.type)||el.readOnly||el.disabled)return;const nx=el.nextElementSibling;if(nx&&nx.classList.contains("clr"))return;if(!el.getAttribute("placeholder"))el.setAttribute("placeholder"," ");const b=document.createElement("button");b.type="button";b.className="clr";b.tabIndex=-1;b.setAttribute("aria-label",t("clearIn"));b.innerHTML="&times;";el.after(b)})}
  let tm=0;try{new MutationObserver(()=>{if(tm)return;tm=setTimeout(()=>{tm=0;addClr()},0)}).observe(document.body,{childList:true,subtree:true})}catch(e){}addClr();window.__addClr=addClr;
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.clr");if(!b)return;e.preventDefault();e.stopPropagation();const el=b.previousElementSibling;if(!el)return;el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));try{el.focus()}catch(_){}},true)})();
+
+/*places*/
+const LAOP=[["ນະຄອນຫຼວງວຽງຈັນ","Vientiane Capital",[["ຈັນທະບູລີ","Chanthabouly"],["ສີໂຄດຕະບອງ","Sikhottabong"],["ໄຊເສດຖາ","Xaysetha"],["ສີສັດຕະນາກ","Sisattanak"],["ນາຊາຍທອງ","Naxaythong"],["ໄຊທານີ","Xaythany"],["ຫາດຊາຍຟອງ","Hadxayfong"],["ສັງທອງ","Sangthong"],["ປາກງື່ມ","Pak Ngum"]]],["ຜົ້ງສາລີ","Phongsaly",[["ຜົ້ງສາລີ","Phongsaly"],["ໃໝ່","May"],["ຂວາ","Khoua"],["ສຳພັນ","Samphanh"],["ບຸນເໜືອ","Boun Neua"],["ຍອດອູ","Yot Ou"],["ບຸນໃຕ້","Boun Tay"]]],["ຫຼວງນ້ຳທາ","Luang Namtha",[["ຫຼວງນ້ຳທາ","Namtha"],["ສິງ","Sing"],["ລອງ","Long"],["ວຽງພູຄາ","Viengphoukha"],["ນາແລ","Nale"]]],["ອຸດົມໄຊ","Oudomxay",[["ໄຊ","Xay"],["ຫຼາ","La"],["ນາໝໍ້","Namo"],["ງາ","Nga"],["ແບ່ງ","Beng"],["ຮຸນ","Houn"],["ປາກແບ່ງ","Pakbeng"]]],["ບໍ່ແກ້ວ","Bokeo",[["ຫ້ວຍຊາຍ","Houayxay"],["ຕົ້ນເຜິ້ງ","Tonpheung"],["ເມິງ","Meung"],["ຜາອຸດົມ","Pha Oudom"],["ປາກທາ","Paktha"]]],["ຫຼວງພະບາງ","Luang Prabang",[["ຫຼວງພະບາງ","Luang Prabang"],["ຊຽງເງິນ","Xiengngeun"],["ນານ","Nan"],["ປາກອູ","Pak Ou"],["ນ້ຳບາກ","Nambak"],["ງອຍ","Ngoy"],["ປາກແຊງ","Pakxeng"],["ໂພນໄຊ","Phonxay"],["ຈອມເພັດ","Chomphet"],["ວຽງຄຳ","Viengkham"],["ພູຄູນ","Phoukhoun"],["ໂພນທອງ","Phonthong"]]],["ຫົວພັນ","Houaphanh",[["ຊຳເໜືອ","Xamneua"],["ຊຽງຄໍ້","Xiengkhor"],["ວຽງທອງ","Viengthong (Hiam)"],["ວຽງໄຊ","Viengxay"],["ຫົວເມືອງ","Huameuang"],["ຊຳໃຕ້","Xamtay"],["ສົບເບົາ","Sopbao"],["ແອດ","Et"],["ກວັນ","Kuan"],["ຊ່ອນ","Xon"]]],["ໄຊຍະບູລີ","Xayaboury",[["ໄຊຍະບູລີ","Xayaboury"],["ຄອບ","Khop"],["ຫົງສາ","Hongsa"],["ເງິນ","Ngeun"],["ຊຽງຮ່ອນ","Xienghon"],["ພຽງ","Phiang"],["ປາກລາຍ","Paklay"],["ແກ່ນທ້າວ","Kenthao"],["ບໍ່ແຕນ","Botene"],["ທົ່ງມີໄຊ","Thongmyxay"],["ໄຊສະຖານ","Xaysathan"]]],["ຊຽງຂວາງ","Xiengkhouang",[["ແປກ","Pek"],["ຄຳ","Kham"],["ໜອງແຮດ","Nonghet"],["ຄູນ","Khoun"],["ໝອກໃໝ່","Mokmay"],["ພູກູດ","Phoukout"],["ຜາໄຊ","Phaxay"]]],["ວຽງຈັນ","Vientiane Province",[["ໂພນໂຮງ","Phonhong"],["ທຸລະຄົມ","Thoulakhom"],["ແກ້ວອຸດົມ","Keo Oudom"],["ກາສີ","Kasy"],["ວັງວຽງ","Vangvieng"],["ເຟືອງ","Feuang"],["ຊະນະຄາມ","Xanakham"],["ແມດ","Mad"],["ວຽງຄຳ","Viengkham"],["ຫີນເຫີບ","Hinheup"],["ໝື່ນ","Meun"]]],["ບໍລິຄຳໄຊ","Bolikhamxay",[["ປາກຊັນ","Paksan"],["ທ່າພະບາດ","Thaphabat"],["ປາກກະດິງ","Pakkading"],["ບໍລິຄັນ","Bolikhan"],["ຄຳເກີດ","Khamkeut"],["ວຽງທອງ","Viengthong"],["ໄຊຈຳພອນ","Xaychamphon"]]],["ຄຳມ່ວນ","Khammouane",[["ທ່າແຂກ","Thakhek"],["ມະຫາໄຊ","Mahaxay"],["ໜອງບົກ","Nongbok"],["ຫີນບູນ","Hinboun"],["ຍົມມະລາດ","Nhommalath"],["ບົວລະພາ","Boualapha"],["ນາກາຍ","Nakai"],["ເຊບັ້ງໄຟ","Xebangfay"],["ໄຊບົວທອງ","Xaybouathong"],["ຄູນຄຳ","Khounkham"]]],["ສະຫວັນນະເຂດ","Savannakhet",[["ໄກສອນ ພົມວິຫານ","Kaysone Phomvihane"],["ອຸທຸມພອນ","Outhoumphone"],["ອາດສະພັງທອງ","Atsaphangthong"],["ພີນ","Phine"],["ເຊໂປນ","Xepon"],["ນອງ","Nong"],["ທ່າປາງທອງ","Thapangthong"],["ສອງຄອນ","Songkhone"],["ຈຳພອນ","Champhone"],["ຊົນນະບູລີ","Xonnabouly"],["ໄຊບູລີ","Xaybouly"],["ວີລະບູລີ","Vilabouly"],["ອາດສະພອນ","Atsaphone"],["ໄຊພູທອງ","Xayphouthong"],["ພະລານໄຊ","Phalanxay"]]],["ສາລະວັນ","Salavan",[["ສາລະວັນ","Salavan"],["ຕະໂອ້ຍ","Ta Oy"],["ຕຸ້ມລານ","Toumlan"],["ລະຄອນເພັງ","Lakhonepheng"],["ວາປີ","Vapy"],["ຄົງເຊໂດນ","Khongxedon"],["ເລົ່າງາມ","Lao Ngam"],["ສະມ້ວຍ","Samuoy"]]],["ເຊກອງ","Sekong",[["ລະມາມ","Lamam"],["ກະເລິມ","Kaleum"],["ດາກຈຶງ","Dakcheung"],["ທ່າແຕງ","Thateng"]]],["ຈຳປາສັກ","Champasak",[["ປາກເຊ","Pakse"],["ຊະນະສົມບູນ","Sanasomboun"],["ບາຈຽງຈະເລີນສຸກ","Bachiangchaleunsouk"],["ປາກຊ່ອງ","Paksong"],["ປະທຸມພອນ","Pathoumphone"],["ໂພນທອງ","Phonthong"],["ຈຳປາສັກ","Champasak"],["ສຸຂຸມາ","Soukhouma"],["ມູນລະປະໂມກ","Mounlapamok"],["ໂຂງ","Khong"]]],["ອັດຕະປື","Attapeu",[["ໄຊເສດຖາ","Xaysetha"],["ສາມັກຄີໄຊ","Samakkhixay"],["ສະໜາມໄຊ","Sanamxay"],["ສານໄຊ","Sanxay"],["ພູວົງ","Phouvong"]]],["ໄຊສົມບູນ","Xaysomboun",[["ອະນຸວົງ","Anouvong"],["ລ້ອງແຈ້ງ","Longchaeng"],["ລ້ອງຊານ","Longxan"],["ຮົ່ມ","Hom"],["ທ່າໂທມ","Thathom"]]]];
+const pkNorm=v=>String(v||"").trim().replace(/^(ເມືອງ|ແຂວງ|เมือง|แขวง|จังหวัด)\s*/,"").replace(/\s+(District|Province)$/i,"").replace(/ໍາ/g,"ຳ").toLowerCase();
+const pkEn=()=>S.lang==="en";
+const pkName=(x)=>pkEn()?x[1]:x[0];
+function pkProvIdx(v){const n=pkNorm(v);if(!n)return -1;return LAOP.findIndex(p=>pkNorm(p[0])===n||pkNorm(p[1])===n||(n==="ນະຄອນຫຼວງ"&&p[1]==="Vientiane Capital"))}
+function pkDistProvs(v){const n=pkNorm(v);if(!n)return[];const r=[];LAOP.forEach((p,i)=>{if(p[2].some(d=>pkNorm(d[0])===n||pkNorm(d[1])===n))r.push(i)});return r}
+let pkMode="";
+function placeOpen(mode,list){pkMode=mode;const L=S.land,box=$("placeL");let h="";
+ if(mode==="prov"){$("placeT").textContent=t("pkProvT");h=LAOP.map((p,i)=>`<button type="button" data-pkp="${i}">${esc(pkName(p))}</button>`).join("")}
+ else if(mode==="which"){$("placeT").textContent=t("pkWhichProv");h=list.map(i=>`<button type="button" data-pkp="${i}">${esc(pkName(LAOP[i]))}</button>`).join("")}
+ else{$("placeT").textContent=t("pkDistT");const pi=pkProvIdx(L.prov);const ps=pi>=0?[pi]:LAOP.map((_,i)=>i);
+  h=ps.map(i=>(pi>=0?"":`<div class="pkH">${esc(pkName(LAOP[i]))}</div>`)+LAOP[i][2].map((d,j)=>`<button type="button" data-pkd="${i}.${j}">${esc(pkEn()?d[1]:d[0])}</button>`).join("")).join("")}
+ box.innerHTML=h;box.scrollTop=0;openSheet("placeSheet")}
+function pkSetProv(i){S.land.prov=pkName(LAOP[i]);const di=pkDistProvs(S.land.dist);if(S.land.dist&&di.length&&!di.includes(i))S.land.dist=""}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#placeL button");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.pkp!=null){const i=+b.dataset.pkp;pkSetProv(i);closeSheets();syncInputs();render();save();if(pkMode==="prov"&&!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
+ if(b.dataset.pkd){const [i,j]=b.dataset.pkd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);closeSheets();syncInputs();render();save()}},true);
+document.addEventListener("change",e=>{if(!e.target||e.target.id!=="iDist")return;const L=S.land;if(pkProvIdx(L.prov)>=0)return;const ps=pkDistProvs(L.dist);if(ps.length===1){pkSetProv(ps[0]);syncInputs();render();save()}else if(ps.length>1)placeOpen("which",ps)});
 
 }
 
