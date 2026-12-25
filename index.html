@@ -711,10 +711,8 @@ html,body{overscroll-behavior-y:contain}
     <div class="seg" style="--n:3;margin:0 0 12px" id="curSeg3"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
     <div class="row"><label class="lbl" for="iPayBase" data-t="payAmt"></label><div class="fld"><input id="iPayBase" data-s="pay.base" data-money="1" inputmode="decimal" autocomplete="off"><span class="u" id="payBaseU"></span></div></div>
     <div class="area-out" id="payBase"></div>
-    <div class="g2 row" style="margin-top:12px">
-      <div><label class="lbl" for="iDownP" data-t="downP"></label><div class="fld"><input id="iDownP" data-s="pay.downP" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
-      <div><label class="lbl" for="iDownA" data-t="downA"></label><div class="fld"><input id="iDownA" data-s="pay.downA" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" id="downU"></span></div></div>
-    </div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="iDownP" data-t="downP"></label><div class="fld"><input id="iDownP" data-s="pay.downP" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
+    <div class="row"><label class="lbl" for="iDownA" data-t="downA"></label><div class="fld"><input id="iDownA" data-s="pay.downA" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0" style="font-size:20px;letter-spacing:.5px"><span class="u" id="downU"></span></div></div>
     <div class="g2 row">
       <div><label class="lbl" for="iMon" data-t="months"></label><div class="fld"><input id="iMon" data-s="pay.months" inputmode="numeric" autocomplete="off" placeholder="0"><span class="u" data-t="moU"></span></div></div>
       <div><label class="lbl" for="iRate" data-t="rate"></label><div class="fld"><input id="iRate" data-s="pay.rate" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
@@ -1940,7 +1938,7 @@ function renderPay(c){
  if(!(T>0)){$("payRes").innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("payNeed"))}</div>`;return}
  const L=(typeof inPlan==="function"&&inPlan())||null;if(!L)return;const P=S.pay,dg=CUR[S.cur].d,pa=$("iDownP"),aa=$("iDownA");
  if(P.dmode==="%"){const v=L.down>0?fmtInput(String(L.down).replace(".",",")):"";P.downA=v;if(aa&&aa!==document.activeElement)aa.value=v;if(P.downP!==P.down){P.downP=P.down;if(pa&&pa!==document.activeElement)pa.value=P.down==null?"":P.down}}
- else{const pc=L.T>0&&L.down>0?String(Math.round(L.down/L.T*10000)/100).replace(".",","):"";P.downP=pc;if(pa&&pa!==document.activeElement)pa.value=pc;if(P.downA!==P.down){P.downA=P.down;if(aa&&aa!==document.activeElement)aa.value=P.down==null?"":P.down}}
+ else{P.downP="";if(pa&&pa!==document.activeElement)pa.value="";if(P.downA!==P.down){P.downA=P.down;if(aa&&aa!==document.activeElement)aa.value=P.down==null?"":P.down}}
  $("downU").textContent=curName(S.cur);{const u=$("inPpmU");if(u)u.textContent=curName(S.cur)+"/"+t("m2")}
  const last=L.rows.length?L.rows[L.rows.length-1].pay:0,box=(k,v,big)=>`<div class="pbox${big?" big":""}"><span>${esc(t(k))}</span><b>${esc(v)}</b></div>`;
  $("payRes").innerHTML=`<div class="pgrid">${box("payLeft",money(L.loan),1)}${box("payMon",money(L.m)+(L.n>1&&Math.abs(last-L.m)>1e-9?"":""),1)}${box("payInt",L.rate>0?money(L.si):"0")}${box("payIntM",L.rate>0&&L.rows[0]?money(L.rows[0].it):"0")}</div>`+
@@ -3230,7 +3228,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-16";
+const APP_VER="2026.12.25-17";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
