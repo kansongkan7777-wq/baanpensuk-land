@@ -1558,7 +1558,7 @@ needNet:["ຕ້ອງມີເນັດ","ต้องมีเน็ต","Need
 payTitle:["ຄິດເງິນຜ່ອນ","คำนวณผ่อนชำระ","Installment plan"],
 payAmt:["ລາຄາລວມ","ราคารวม","Total price"],downP:["ຈ່າຍກ່ອນ (%)","จ่ายก่อน (%)","Paid first (%)"],downA:["ຈ່າຍກ່ອນ (ຈຳນວນເງິນ)","จ่ายก่อน (จำนวนเงิน)","Paid first (amount)"],payLeft:["ຍັງເຫຼືອ","ยังเหลือ","Still owed"],payMon:["ຜ່ອນເດືອນລະ","ผ่อนเดือนละ","Per month"],payInt:["ດອກເບ້ຍລວມ","ดอกเบี้ยรวม","Total interest"],payIntM:["ດອກເບ້ຍເດືອນທຳອິດ","ดอกเบี้ยเดือนแรก","Interest, first month"],payTicksT:["ຕາຕະລາງງວດ · ຕິກເມື່ອຈ່າຍແລ້ວ","ตารางงวด · ติ๊กเมื่อจ่ายแล้ว","Installments · tick when paid"],payLast:["ງວດສຸດທ້າຍ","งวดสุดท้าย","Last installment"],payAllT:["ລວມຈ່າຍທັງໝົດ","รวมจ่ายทั้งหมด","Total paid"],
 payFromCalc:["ປ່ອຍຫວ່າງ = ໃຊ້ຍອດຈາກໜ້າຄຳນວນ","เว้นว่าง = ใช้ยอดจากหน้าคำนวณ","Leave blank to use the total from Calculate"],
-payNeed:["ໃສ່ລາຄາທີ່ຈະຜ່ອນກ່ອນ ຫຼື ຄິດລາຄາໃນໜ້າຄຳນວນ","ใส่ราคาที่จะผ่อนก่อน หรือคิดราคาในหน้าคำนวณ","Enter the price first, or work out a price on Calculate"],
+payNeed:["ໃສ່ເນື້ອທີ່ ແລະ ລາຄາ ຫຼື ລາຄາລວມກ່ອນ","ใส่เนื้อที่และราคา หรือราคารวมก่อน","Enter the area and price, or the total price, first"],
 payBase:["ຍອດທີ່ຄິດ (ຈາກໜ້າຄຳນວນ)","ยอดที่คิด (จากหน้าคำนวณ)","Amount (from Calculate)"],
 down:["ເງິນດາວ","เงินดาวน์","Down payment"],
 amount:["ຈຳນວນເງິນ","จำนวนเงิน","Amount"],
@@ -1810,7 +1810,7 @@ function render(){
  if(!$("tplList").contains(document.activeElement))$("tplList").innerHTML=MSGK.map(k=>`<div class="row"><div class="fld"><input data-s="custom.${S.msgLang}.${k}" value="${esc((S.custom[S.msgLang]||{})[k]||"")}" placeholder="${esc(K[k][LI[S.msgLang]])}" autocomplete="off"></div></div>`).join("");
  const pu=cn+"/"+t("m2");
  {const g2=$("gpsOut2");if(g2){const on=!!(S.gps&&S.msgMap);g2.classList.toggle("hide",!on);g2.textContent=on?"✓ "+t("gpsInMsg"):""}}$("pUnit").textContent=pu;if($("tUnit"))$("tUnit").textContent=cn;{const it=$("iTotal");if(it&&it!==document.activeElement){const c2=calc();it.value=num(S.land.tot)>0?fmtInput(String(S.land.tot)):(c2.total>0?fmt(c2.total,CUR[S.cur].d):"")}}$("sUnit").textContent=pu;$("eUnit").textContent=cn;
- $("downU").textContent=S.pay.dmode==="%"?"%":cn;{const x=$("downAmtBtn");if(x)x.textContent=t("amount")}
+ $("downU").textContent=cn;{const x=$("downAmtBtn");if(x)x.textContent=t("amount")}
  $("docBox").classList.toggle("hide",L.mode!=="doc");
  $("dimBox").classList.toggle("hide",!(L.dimOn||S.house.on));
  $("splitBox").classList.remove("hide");
@@ -3231,7 +3231,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-21";
+const APP_VER="2026.12.25-22";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
