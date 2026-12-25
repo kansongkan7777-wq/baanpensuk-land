@@ -669,8 +669,8 @@ html,body{overscroll-behavior-y:contain}
     </div>
     <div class="row" style="display:grid;grid-template-columns:1fr;gap:10px">
      <div><label class="lbl" for="inCV" data-t="inLvL"></label><div class="fld"><input id="inCV" data-s="inst.cv" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inCD" data-t="inLdL"></label><div class="fld"><input id="inCD" data-s="inst.cd" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inCP" data-t="inLpL"></label><div class="fld"><input id="inCP" data-s="inst.cp" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inCD" data-t="inLdL"></label><div class="fld"><input id="inCD" data-s="inst.cd" autocomplete="off"><button type="button" class="pkBtn" data-pkt="cust" data-pkm="dist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgCD"></div></div>
+     <div><label class="lbl" for="inCP" data-t="inLpL"></label><div class="fld"><input id="inCP" data-s="inst.cp" autocomplete="off"><button type="button" class="pkBtn" data-pkt="cust" data-pkm="prov" aria-label="pick">▾</button></div><div class="sugg hide" id="sgCP"></div></div>
     </div>
     <div class="cbtns hide" id="custBtns">
       <button class="btn alt sm" id="custCall"><span>📞</span><span data-t="call"></span></button>
@@ -685,10 +685,10 @@ html,body{overscroll-behavior-y:contain}
       <div class="fld"><input id="inCoLo" data-s="cfg.coLo" data-tp="inCoPLo" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inCoEn" data-s="cfg.coEn" data-tp="inCoPEn" autocomplete="off"></div>
       <label class="lbl" for="inCoV" data-t="inLvL" style="margin-top:8px"></label><div class="fld"><input id="inCoV" data-s="cfg.coV" autocomplete="off"></div>
-      <label class="lbl" for="inCoD" data-t="inLdL" style="margin-top:8px"></label><div class="fld"><input id="inCoD" data-s="cfg.coD" autocomplete="off"></div>
-      <label class="lbl" for="inCoP" data-t="inLpL" style="margin-top:8px"></label><div class="fld"><input id="inCoP" data-s="cfg.coP" autocomplete="off"></div>
+      <label class="lbl" for="inCoD" data-t="inLdL" style="margin-top:8px"></label><div class="fld"><input id="inCoD" data-s="cfg.coD" autocomplete="off"><button type="button" class="pkBtn" data-pkt="co" data-pkm="dist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgCoD"></div>
+      <label class="lbl" for="inCoP" data-t="inLpL" style="margin-top:8px"></label><div class="fld"><input id="inCoP" data-s="cfg.coP" autocomplete="off"><button type="button" class="pkBtn" data-pkt="co" data-pkm="prov" aria-label="pick">▾</button></div><div class="sugg hide" id="sgCoP"></div>
       <div class="fld" style="margin-top:8px"><input id="inCoTel" data-s="cfg.coTel" data-tp="inCoTel" inputmode="tel" autocomplete="off"></div>
-      <div class="fld" style="margin-top:8px"><input id="inProj" data-s="inst.proj" data-tp="inProjL" autocomplete="off"></div></div>
+      <div class="fld hide" style="margin-top:8px"><input id="inProj" data-s="inst.proj" data-tp="inProjL" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="inAccBank" data-t="inAccT"></label>
       <div class="fld"><input id="inAccBank" data-s="cfg.accBank" data-tp="inAccBank" list="bankList" autocomplete="off"><datalist id="bankList"><option value="BCEL ທະນາຄານການຄ້າຕ່າງປະເທດລາວ"></option><option value="LDB ທະນາຄານພັດທະນາລາວ"></option><option value="APB ທະນາຄານສົ່ງເສີມກະສິກຳ"></option><option value="JDB ທະນາຄານຮ່ວມພັດທະນາ"></option><option value="LVB ທະນາຄານຮ່ວມທຸລະກິດລາວ-ຫວຽດ"></option><option value="BFL"></option><option value="ST Bank"></option><option value="Indochina Bank"></option><option value="Maruhan Japan Bank"></option><option value="Phongsavanh Bank"></option></datalist></div>
       <div class="fld" style="margin-top:8px"><input id="inAccName" data-s="cfg.accName" data-tp="inAccName" autocomplete="off"></div>
@@ -698,8 +698,8 @@ html,body{overscroll-behavior-y:contain}
     <h3 class="subh" data-t="inLocL"></h3>
     <div class="row" style="display:grid;grid-template-columns:1fr;gap:10px">
      <div><label class="lbl" for="inLV" data-t="inLvL"></label><div class="fld"><input id="inLV" data-s="inst.lv" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inLD" data-t="inLdL"></label><div class="fld"><input id="inLD" data-s="inst.ld" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inLP" data-t="inLpL"></label><div class="fld"><input id="inLP" data-s="inst.lp" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inLD" data-t="inLdL"></label><div class="fld"><input id="inLD" data-s="inst.ld" autocomplete="off"><button type="button" class="pkBtn" data-pkt="lnd" data-pkm="dist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgLD"></div></div>
+     <div><label class="lbl" for="inLP" data-t="inLpL"></label><div class="fld"><input id="inLP" data-s="inst.lp" autocomplete="off"><button type="button" class="pkBtn" data-pkt="lnd" data-pkm="prov" aria-label="pick">▾</button></div><div class="sugg hide" id="sgLP"></div></div>
     </div>
     <div class="g2 row"><div><label class="lbl" for="inDeed" data-t="inDeedL"></label><div class="fld"><input id="inDeed" data-s="inst.deed" autocomplete="off"></div></div>
      <div><label class="lbl" for="inPlan" data-t="inPlanL"></label><div class="fld"><input id="inPlan" data-s="inst.plan" autocomplete="off"></div></div></div>
@@ -708,7 +708,7 @@ html,body{overscroll-behavior-y:contain}
     <div class="row"><label class="lbl" for="inArea" data-t="inAreaL"></label><div class="fld"><input id="inArea" data-s="inst.area" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0" style="font-size:20px;letter-spacing:.5px"><span class="u" data-t="m2"></span></div></div>
     <div id="ppmWrap">
     <div class="row"><label class="lbl" for="inPpm" data-t="inPpmL"></label><div class="fld"><input id="inPpm" data-s="inst.ppm" data-money="1" inputmode="decimal" autocomplete="off" placeholder="0" style="font-size:20px;letter-spacing:.5px"><span class="u" id="inPpmU"></span></div></div>
-    <div class="seg" style="--n:3;margin:6px 0 0" id="curSeg4"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
+    <div class="seg hide" style="--n:3;margin:6px 0 0" id="curSeg4"><button data-v="LAK">₭ <span data-t="LAK"></span></button><button data-v="THB">฿ <span data-t="THB"></span></button><button data-v="USD">$ <span data-t="USD"></span></button></div>
     </div>
   </div>
   <div class="card">
@@ -3131,8 +3131,8 @@ document.addEventListener("click",e=>{
   case"roadCancel":$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");break;
   case"roadSave":{if(rdSide<0){toast(t("rdSideL"));break}if(!S.roads)S.roads=[];S.roads.push({k:rdKind,side:rdSide,w:$("iRdNewW").value.trim()});$("roadForm").classList.add("hide");$("roadAddBtn").classList.remove("hide");save();render();break}
   case"hTypeBtn":openSheet("hTypeSheet");break;
-  case"pkProv":placeOpen("prov");break;
-  case"pkDist":placeOpen("dist");break;
+  case"pkProv":pkT=PK.land;placeOpen("prov");break;
+  case"pkDist":pkT=PK.land;placeOpen("dist");break;
   case"lTypeBtn":openSheet("lTypeSheet");break;
   case"hcalPrev":case"hcalNext":case"calPrev":case"calNext":{if(!calV){const n=new Date();calV={y:n.getFullYear(),m:n.getMonth()}}calV.m+=/Next$/.test(b.id)?1:-1;if(calV.m<0){calV.m=11;calV.y--}if(calV.m>11){calV.m=0;calV.y++}renderMonth();break}
   case"apAdd":{const a={d:$("iApD").value,t:$("iApT").value,n:$("iApN").value.trim(),p:$("iApP").value.trim(),note:$("iApNote").value.trim()};if(!a.d||!a.n){toast(t("calNeed"));break}if(!S.appts)S.appts=[];S.appts.push(a);["iApN","iApP","iApNote"].forEach(i=>$(i).value="");save();render();toast("✓");break}
@@ -3237,7 +3237,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-28";
+const APP_VER="2026.12.25-29";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3265,17 +3265,20 @@ const pkEn=()=>S.lang==="en";
 const pkName=(x)=>pkEn()?x[1]:x[0];
 function pkProvIdx(v){const n=pkNorm(v);if(!n)return -1;return LAOP.findIndex(p=>pkNorm(p[0])===n||pkNorm(p[1])===n||(n==="ນະຄອນຫຼວງ"&&p[1]==="Vientiane Capital"))}
 function pkDistProvs(v){const n=pkNorm(v);if(!n)return[];const r=[];LAOP.forEach((p,i)=>{if(p[2].some(d=>pkNorm(d[0])===n||pkNorm(d[1])===n))r.push(i)});return r}
+const PK={land:{o:()=>S.land,d:"dist",p:"prov",di:"iDist",pi:"iProv",sd:"sgDist",sp:"sgProv"},cust:{o:()=>S.inst,d:"cd",p:"cp",di:"inCD",pi:"inCP",sd:"sgCD",sp:"sgCP"},co:{o:()=>S.cfg,d:"coD",p:"coP",di:"inCoD",pi:"inCoP",sd:"sgCoD",sp:"sgCoP"},lnd:{o:()=>S.inst,d:"ld",p:"lp",di:"inLD",pi:"inLP",sd:"sgLD",sp:"sgLP"}};
+let pkT=PK.land;const PO=()=>{const o=pkT.o();return o||{}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-pkt]");if(!b)return;e.preventDefault();e.stopPropagation();pkT=PK[b.dataset.pkt]||PK.land;placeOpen(b.dataset.pkm)},true);
 let pkMode="";
-function placeOpen(mode,list){pkMode=mode;const L=S.land,box=$("pkL");let h="";
+function placeOpen(mode,list){pkMode=mode;const L=PO(),box=$("pkL");let h="";
  if(mode==="prov"){$("pkT").textContent=t("pkProvT");h=LAOP.map((p,i)=>`<button type="button" data-pkp="${i}">${esc(pkName(p))}</button>`).join("")}
  else if(mode==="which"){$("pkT").textContent=t("pkWhichProv");h=list.map(i=>`<button type="button" data-pkp="${i}">${esc(pkName(LAOP[i]))}</button>`).join("")}
- else{$("pkT").textContent=t("pkDistT");const pi=pkProvIdx(L.prov);const ps=pi>=0?[pi]:LAOP.map((_,i)=>i);
+ else{$("pkT").textContent=t("pkDistT");const pi=pkProvIdx(L[pkT.p]);const ps=pi>=0?[pi]:LAOP.map((_,i)=>i);
   h=ps.map(i=>(pi>=0?"":`<div class="pkH">${esc(pkName(LAOP[i]))}</div>`)+LAOP[i][2].map((d,j)=>`<button type="button" data-pkd="${i}.${j}">${esc(pkEn()?d[1]:d[0])}</button>`).join("")).join("")}
  box.innerHTML=h;box.scrollTop=0;openSheet("pkSheet")}
-function pkSetProv(i){S.land.prov=pkName(LAOP[i]);const di=pkDistProvs(S.land.dist);if(S.land.dist&&di.length&&!di.includes(i))S.land.dist=""}
+function pkSetProv(i){PO()[pkT.p]=pkName(LAOP[i]);const di=pkDistProvs(PO()[pkT.d]);if(PO()[pkT.d]&&di.length&&!di.includes(i))PO()[pkT.d]=""}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#pkL button");if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.dataset.pkp!=null){const i=+b.dataset.pkp;pkSetProv(i);closeSheets();syncInputs();render();save();if(pkMode==="prov"&&!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
- if(b.dataset.pkd){const [i,j]=b.dataset.pkd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);closeSheets();syncInputs();render();save()}},true);
+ if(b.dataset.pkp!=null){const i=+b.dataset.pkp;pkSetProv(i);closeSheets();syncInputs();render();save();if(pkMode==="prov"&&!PO()[pkT.d])setTimeout(()=>placeOpen("dist"),50);return}
+ if(b.dataset.pkd){const [i,j]=b.dataset.pkd.split(".").map(Number);const d=LAOP[i][2][j];PO()[pkT.d]=pkEn()?d[1]:d[0];PO()[pkT.p]=pkName(LAOP[i]);closeSheets();syncInputs();render();save()}},true);
 
 /*place typing*/
 const PK_MAP=(()=>{const m={},a=(chars,v)=>[...chars].forEach(c=>m[c]=v);
@@ -3287,20 +3290,20 @@ function pkKey(v){let s=String(v||"").toLowerCase().trim().replace(/^(ເມື�
  s=s.replace(/ท[รน]\u0E4C/g,"").replace(/.\u0E4C/g,"").replace(/ทร/g,"ซ").replace(/\u0E35ย/g,"\u0E35").replace(/\u0EBDີ?/g,"");let k="";for(const c of s){if(PK_MAP[c])k+=PK_MAP[c]}return k}
 function pkDist2(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
 function pkScore(inp,names){const k=pkKey(inp);if(!k)return 99;let best=99;for(const nm of names){const nk=pkKey(nm);if(!nk)continue;if(nk===k)return 0;if(nk.startsWith(k))best=Math.min(best,0.5);else best=Math.min(best,pkDist2(k,nk.slice(0,Math.max(k.length,1)))+0.8,pkDist2(k,nk)+1)}return best}
-function pkSugg(kind){const L=S.land,box=$(kind==="dist"?"sgDist":"sgProv");if(!box)return;const v=(kind==="dist"?L.dist:L.prov)||"";if(!v.trim()||pkKey(v).length<2){box.classList.add("hide");box.innerHTML="";return}
+function pkSugg(kind){const L=PO(),box=$(kind==="dist"?pkT.sd:pkT.sp);if(!box)return;const v=(kind==="dist"?L[pkT.d]:L[pkT.p])||"";if(!v.trim()||pkKey(v).length<2){box.classList.add("hide");box.innerHTML="";return}
  let items=[];if(kind==="prov"){LAOP.forEach((p,i)=>items.push({i,sc:pkScore(v,[p[0],p[1]])}))}
- else{const pi=pkProvIdx(L.prov);LAOP.forEach((p,i)=>p[2].forEach((d,j)=>items.push({i,j,sc:pkScore(v,[d[0],d[1]])})))}
- const lim=Math.max(1,Math.ceil(pkKey(v).length/3));items=items.filter(x=>x.sc<=lim);if(kind==="dist"){const pi=pkProvIdx(L.prov);const inP=items.filter(x=>x.i===pi);if(pi>=0&&inP.length)items=inP}items=items.sort((a,b)=>a.sc-b.sc).slice(0,5);
+ else{const pi=pkProvIdx(L[pkT.p]);LAOP.forEach((p,i)=>p[2].forEach((d,j)=>items.push({i,j,sc:pkScore(v,[d[0],d[1]])})))}
+ const lim=Math.max(1,Math.ceil(pkKey(v).length/3));items=items.filter(x=>x.sc<=lim);if(kind==="dist"){const pi=pkProvIdx(L[pkT.p]);const inP=items.filter(x=>x.i===pi);if(pi>=0&&inP.length)items=inP}items=items.sort((a,b)=>a.sc-b.sc).slice(0,5);
  const exact=items.filter(x=>x.sc===0);
- const cur=kind==="dist"?pkNorm(L.dist):pkNorm(L.prov);
- if(exact.length===1){const x=exact[0];const nm=kind==="dist"?(pkEn()?LAOP[x.i][2][x.j][1]:LAOP[x.i][2][x.j][0]):pkName(LAOP[x.i]);if(pkNorm(nm)===cur){box.classList.add("hide");box.innerHTML="";if(kind==="dist"&&pkProvIdx(L.prov)!==x.i){S.land.prov=pkName(LAOP[x.i]);const pe=$("iProv");if(pe&&document.activeElement!==pe)pe.value=S.land.prov;save()}return}}
+ const cur=kind==="dist"?pkNorm(L[pkT.d]):pkNorm(L[pkT.p]);
+ if(exact.length===1){const x=exact[0];const nm=kind==="dist"?(pkEn()?LAOP[x.i][2][x.j][1]:LAOP[x.i][2][x.j][0]):pkName(LAOP[x.i]);if(pkNorm(nm)===cur){box.classList.add("hide");box.innerHTML="";if(kind==="dist"&&pkProvIdx(L[pkT.p])!==x.i){PO()[pkT.p]=pkName(LAOP[x.i]);const pe=$(pkT.pi);if(pe&&document.activeElement!==pe)pe.value=PO()[pkT.p];save()}return}}
  box.innerHTML=items.map(x=>kind==="dist"?`<button type="button" data-sgd="${x.i}.${x.j}">${esc(pkEn()?LAOP[x.i][2][x.j][1]:LAOP[x.i][2][x.j][0])}<small>${esc(pkName(LAOP[x.i]))}</small></button>`:`<button type="button" data-sgp="${x.i}">${esc(pkName(LAOP[x.i]))}</button>`).join("");
  box.classList.toggle("hide",!items.length);
- if(kind==="dist"&&exact.length===1&&!L.prov){S.land.prov=pkName(LAOP[exact[0].i]);const pe=$("iProv");if(pe)pe.value=S.land.prov;save()}}
-document.addEventListener("input",e=>{const id=e.target&&e.target.id;if(id==="iDist")setTimeout(()=>pkSugg("dist"),0);else if(id==="iProv")setTimeout(()=>pkSugg("prov"),0)});
+ if(kind==="dist"&&exact.length===1&&!L[pkT.p]){PO()[pkT.p]=pkName(LAOP[exact[0].i]);const pe=$(pkT.pi);if(pe)pe.value=PO()[pkT.p];save()}}
+document.addEventListener("input",e=>{const id=e.target&&e.target.id;for(const k in PK){const T=PK[k];if(id===T.di){pkT=T;setTimeout(()=>pkSugg("dist"),0)}else if(id===T.pi){pkT=T;setTimeout(()=>pkSugg("prov"),0)}}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".sugg button");if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.dataset.sgp!=null){const i=+b.dataset.sgp;pkSetProv(i);$("sgProv").classList.add("hide");syncInputs();render();save();if(!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
- const [i,j]=b.dataset.sgd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);$("sgDist").classList.add("hide");syncInputs();render();save()},true);
+ if(b.dataset.sgp!=null){const i=+b.dataset.sgp;pkSetProv(i);$(pkT.sp).classList.add("hide");syncInputs();render();save();if(!PO()[pkT.d])setTimeout(()=>placeOpen("dist"),50);return}
+ const [i,j]=b.dataset.sgd.split(".").map(Number);const d=LAOP[i][2][j];PO()[pkT.d]=pkEn()?d[1]:d[0];PO()[pkT.p]=pkName(LAOP[i]);$(pkT.sd).classList.add("hide");syncInputs();render();save()},true);
 /*leave guard*/
 function hasDraft(){const L=S.land||{},H=S.house||{},C=S.cust||{};return !!(L.oname||L.ophone||L.area||L.w||L.d||L.vill||L.dist||L.prov||L.price||L.tot||H.on||H.w||H.l||C.name||C.phone||(S.chk&&(S.chk.htype||S.chk.ltype))||S.gps)}
 let hvLast=S.view,hvPop=false;
@@ -3362,49 +3365,50 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  const page1=()=>{
   /* formal heading on a white page, laid out like the user's sample */
   const C=S.cfg,adr=(v,d,p)=>{v=String(v||"").trim();d=String(d||"").trim();p=String(p||"").trim();return [v?"ບ້ານ "+v.replace(/^ບ້ານ\s*/,""):"",d?"ເມືອງ "+d.replace(/^ເມືອງ\s*/,""):"",p?(/^(ນະຄອນ|ແຂວງ)/.test(p)?p:"ແຂວງ "+p):""].filter(Boolean).join(" ")};
-  const pj=String(I.proj||"").trim().replace(/^ໂຄງການ\s*/,""),tel=String(C.coTel||"").trim(),SZ=26,LH=44,dt=v=>v?inDmy(v)+".":"...... / ...... / ..........";
+  const pj="",tel=String(C.coTel||"").trim(),SZ=25,LH=38,dt=v=>v?inDmy(v)+".":"...... / ...... / ..........";
   const row=(l,r)=>{if(l)txt(l,M,y,{sz:SZ,w:r?CW*0.62:CW});if(r)txt(r,PW-M,y,{a:"right",sz:SZ,w:CW*0.36});y+=LH};
-  y=M+44;const co=String(C.coLo||"").trim(),en=String(C.coEn||"").trim(),ca=adr(C.coV,C.coD,C.coP);
-  if(co){txt(co,cx,y,{a:"center",sz:44,c:"#111"});y+=44}
-  if(en){txt(en.toUpperCase(),cx,y,{a:"center",sz:24,c:"#111"});y+=36}
-  if(ca){txt(ca,cx,y,{a:"center",sz:21,c:"#222"});y+=32}
-  if(tel){txt("ຕິດຕໍ່ສອບຖາມ: "+tel,cx,y,{a:"center",sz:21,c:"#222"});y+=32}
-  y+=14;row("ວັນທີເຮັດສັນຍາ : "+dt(I.date),"ວັນທີເລີ່ມຈ່າຍ: "+dt(I.first));
+  y=M+30;const co=String(C.coLo||"").trim(),en=String(C.coEn||"").trim(),ca=adr(C.coV,C.coD,C.coP);
+  if(co){txt(co,cx,y,{a:"center",sz:40,c:"#111"});y+=38}
+  if(en){txt(en.toUpperCase(),cx,y,{a:"center",sz:22,c:"#111"});y+=30}
+  if(ca){txt(ca,cx,y,{a:"center",sz:20,c:"#222"});y+=28}
+  if(tel){txt("ຕິດຕໍ່ສອບຖາມ: "+tel,cx,y,{a:"center",sz:20,c:"#222"});y+=28}
+  y+=8;row("ວັນທີເຮັດສັນຍາ : "+dt(I.date),"ວັນທີເລີ່ມຈ່າຍ: "+dt(I.first));
   row("ເລກທີສັນຍາ : "+inNo(),"");
-  y+=6;txt("ຕາຕະລາງກຳນົດຈ່າຍ"+(pj?"ໃນໂຄງການ "+pj:"")+"ໃນແຕ່ລະງວດ",cx,y,{a:"center",b:1,sz:30,u:1,c:"#111"});y+=LH+6;
   const nm=String(S.cust.name||"").trim(),ph=String(S.cust.phone||"").trim(),caddr=adr(I.cv,I.cd,I.cp),dl=String(I.deed||"").trim(),pl=String(I.plan||"").trim();
   row("ຊື່ລູກຄ້າ : "+(nm||"................................"),"ລວມງວດ: "+L.n+"  ເດືອນ");
   row("ເບີໂທ : "+(ph||"................................"),"ອັດຕາດອກເບ້ຍ:  "+fmt(L.rate,2).replace(/,00$/,"")+" %");
   if(caddr)row("ທີ່ຢູ່ : "+caddr,"");
-  const cl2=(tx)=>{txt(tx,cx,y,{a:"center",sz:23,w:CW});y+=40};
+  const cl2=(tx)=>{txt(tx,cx,y,{a:"center",sz:22,w:CW});y+=34};
   if(loc)cl2("ດິນຕັ້ງຢູ່ : "+loc);
   {const area=L.a>0?fmt(L.a,L.a%1?2:0)+" ຕາແມັດ":"",pr=I.sm==="lump"?"(ຂາຍລາຄາເໝົາ)":(L.pp>0?"(ລາຄາຂາຍແມ່ນ "+mo(L.pp)+" "+cl+"/ ຕາແມັດ)":"");
    const ln=[dl?"ໃບຕາດິນເລກທີ: "+dl:"",area?"ເນື້ອທີ່: "+area:"",pl?"ແຜນທີ່ຕາດິນ ເລກທີ : "+pl:""].filter(Boolean).join(", ");if(ln||pr)cl2((ln+" "+pr).trim())}
   cl2("ມູນຄ່າລວມ: "+mo(L.T)+" "+cl+" (ຈ່າຍກ່ອນ "+mo(L.down)+" "+cl+") ຍອດທີ່ຍັງເຫຼືອ: "+mo(L.loan)+" "+cl+", ເຊິ່ງຜູ້ຊື້ຈະຈ່າຍ ເດືອນລະ: "+mo(L.m)+" "+cl+" / ເດືອນ");
   if(L.rate>0)cl2("ດອກເບ້ຍລວມ "+mo(L.si)+" "+cl+"  ·  ລວມຈ່າຍທັງໝົດ "+mo(L.down+L.sp+L.si)+" "+cl);
-  {const ab=String(S.cfg.accBank||"").trim(),an=String(S.cfg.accName||"").trim(),ac=String(S.cfg.accNo||"").trim();if(ab||an||ac){y+=18;const hh2=40,vh=54,cw3=[CW*0.3,CW*0.38,CW*0.32];
-   g.fillStyle=GD;g.fillRect(M,y,CW,hh2);g.strokeStyle="#7d8799";g.lineWidth=1.6;g.strokeRect(M,y,CW,hh2);txt("ບັນຊີໂຄງການ · ໂອນເງິນຜ່ອນເຂົ້າບັນຊີນີ້",cx,y+hh2-12,{a:"center",b:1,sz:21,c:"#fff"});y+=hh2;
-   let x=M;[["ທະນາຄານ",ab],["ຊື່ບັນຊີ",an],["ເລກບັນຊີ",ac]].forEach((c3,k)=>{g.fillStyle="#fff";g.fillRect(x,y,cw3[k],vh);g.strokeRect(x,y,cw3[k],vh);txt(c3[0],x+12,y+20,{sz:17,c:GR,w:cw3[k]-20});txt(c3[1]||"-",x+12,y+vh-10,{b:1,sz:k===2?25:22,c:NV,w:cw3[k]-20});x+=cw3[k]});y+=vh}}
-  y+=22};
+  {const ab=String(S.cfg.accBank||"").trim(),an=String(S.cfg.accName||"").trim(),ac=String(S.cfg.accNo||"").trim();if(ab||an||ac){y+=14;const hh2=34,vh=46,cw3=[CW*0.3,CW*0.38,CW*0.32];
+   g.fillStyle=GD;g.fillRect(M,y,CW,hh2);g.strokeStyle="#7d8799";g.lineWidth=1.6;g.strokeRect(M,y,CW,hh2);txt("ບັນຊີໂຄງການ · ໂອນເງິນຜ່ອນເຂົ້າບັນຊີນີ້",cx,y+hh2-10,{a:"center",b:1,sz:20,c:"#fff"});y+=hh2;
+   let x=M;[["ທະນາຄານ",ab],["ຊື່ບັນຊີ",an],["ເລກບັນຊີ",ac]].forEach((c3,k)=>{g.fillStyle="#fff";g.fillRect(x,y,cw3[k],vh);g.strokeRect(x,y,cw3[k],vh);txt(c3[0],x+12,y+18,{sz:16,c:GR,w:cw3[k]-20});txt(c3[1]||"-",x+12,y+vh-9,{b:1,sz:k===2?24:21,c:NV,w:cw3[k]-20});x+=cw3[k]});y+=vh}}
+  y+=40;txt("ຕາຕະລາງກຳນົດຈ່າຍ"+(pj?"ໃນໂຄງການ "+pj:"")+"ໃນແຕ່ລະງວດ",cx,y,{a:"center",b:1,sz:28,u:1,c:"#111"});y+=18};
  page1();
  /* table */
  const showI=L.rate>0,COLS=showI?[["ງວດ",80,"center"],["ວັນທີຈ່າຍ",190,"center"],["ເງິນຕົ້ນ",190,"right"],["ດອກເບ້ຍ",160,"right"],["ຈ່າຍງວດນີ້",200,"right"],["ຍອດເຫຼືອ",200,"right"],["ຈ່າຍແລ້ວ",0,"center"]]:[["ງວດ",100,"center"],["ວັນທີຈ່າຍ",250,"center"],["ຈ່າຍງວດນີ້",270,"right"],["ຍອດເຫຼືອ",270,"right"],["ຈ່າຍແລ້ວ",0,"center"]];
- COLS[COLS.length-1][1]=CW-COLS.reduce((a,c)=>a+c[1],0);const rh=40;
- const head=()=>{g.fillStyle=NV;g.fillRect(M,y,CW,rh+4);let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";COLS.forEach(c=>{g.strokeRect(x,y,c[1],rh+4);txt(c[0],x+c[1]/2,y+rh-11,{a:"center",b:1,sz:21,c:"#fff",w:c[1]-10});x+=c[1]});y+=rh+4};
- const cell=(vals,bold,bg)=>{if(bg){g.fillStyle=bg;g.fillRect(M,y,CW,rh)}let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";vals.forEach((v,k)=>{const c=COLS[k],a=c[2],tx=a==="right"?x+c[1]-14:a==="left"?x+12:x+c[1]/2;g.strokeRect(x,y,c[1],rh);if(v!=null&&v!=="")txt(String(v),tx,y+rh-12,{a,b:bold,sz:22,c:bold?NV:"#111",w:c[1]-18});x+=c[1]});y+=rh};
+ COLS[COLS.length-1][1]=CW-COLS.reduce((a,c)=>a+c[1],0);let rh=40;
+ const noteN=(()=>{const lt=String(S.cust.note||"").trim();if(!lt)return 0;g.font=`400 21px ${F}`;let n=0;lt.split(/\n/).forEach(par=>{let cur="";par.split(/(\s+)/).forEach(wd=>{if(g.measureText(cur+wd).width>CW-40&&cur){n++;cur=wd.trimStart()}else cur+=wd});if(cur.trim())n++});return n})();
+ const tailH=30+(noteN?40+noteN*32+10:0)+130;{const nr=L.rows.length,fit=Math.floor((PH-M-y-tailH-4-3)/(nr+2));if(nr>24||fit<30)rh=40;else rh=Math.min(40,fit)}const one=L.rows.length<=24&&y+(rh+4)+L.rows.length*rh+3+rh+tailH<=PH-M;
+ const head=()=>{g.fillStyle=NV;g.fillRect(M,y,CW,rh+4);let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";COLS.forEach(c=>{g.strokeRect(x,y,c[1],rh+4);txt(c[0],x+c[1]/2,y+Math.round(rh/2)+10,{a:"center",b:1,sz:21,c:"#fff",w:c[1]-10});x+=c[1]});y+=rh+4};
+ const cell=(vals,bold,bg)=>{if(bg){g.fillStyle=bg;g.fillRect(M,y,CW,rh)}let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";vals.forEach((v,k)=>{const c=COLS[k],a=c[2],tx=a==="right"?x+c[1]-14:a==="left"?x+12:x+c[1]/2;g.strokeRect(x,y,c[1],rh);if(v!=null&&v!=="")txt(String(v),tx,y+Math.round(rh/2)+8,{a,b:bold,sz:22,c:bold?NV:"#111",w:c[1]-18});x+=c[1]});y+=rh};
  const paidL=paidArr();head();
- L.rows.forEach((r,k)=>{if(y+rh>PH-M-60){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10;head()}const ok=paidL.includes(r.i)?"✓":"☐";
+ L.rows.forEach((r,k)=>{if(!one&&y+rh>PH-M-60){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10;head()}const ok=paidL.includes(r.i)?"✓":"☐";
   cell(showI?[r.i,r.due,mo(r.pr),mo(r.it),mo(r.pay),r.bal>0?mo(r.bal):"0",ok]:[r.i,r.due,mo(r.pay),r.bal>0?mo(r.bal):"0",ok],0,k%2?"#f5f7fb":null)});
- if(y+rh+50>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
+if(!one&&y+rh+50>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
  g.fillStyle=GD;g.fillRect(M,y,CW,3);y+=3;cell(showI?["ລວມ","",mo(L.sp),mo(L.si),mo(L.sp+L.si),"",""]:["ລວມ","",mo(L.sp),"",""],1,"#fbf6ea");
- txt("ຈຳນວນເງິນເປັນ "+cl,M,y+30,{sz:18,c:GR});y+=46;
+ txt("ຈຳນວນເງິນເປັນ "+cl,M,y+24,{sz:18,c:GR});y+=30;
  {const lt=String(S.cust.note||"").trim();if(lt){g.font=`400 21px ${F}`;const lines=[];if(lt)lt.split(/\n/).forEach(par=>{let cur="";par.split(/(\s+)/).forEach(wd=>{if(g.measureText(cur+wd).width>CW-40&&cur){lines.push(cur.trim());cur=wd.trimStart()}else cur+=wd});if(cur.trim())lines.push(cur.trim())});
-  const n=lines.length,bh=44+n*36+14;if(y+bh+20>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
-  g.lineWidth=1.6;g.strokeStyle="#7d8799";g.fillStyle=LT;g.fillRect(M,y,CW,40);g.strokeRect(M,y,CW,40);txt("ໝາຍເຫດ",M+14,y+28,{b:1,sz:21,c:NV});g.strokeRect(M,y+40,CW,bh-40);
-  lines.forEach((ln,k)=>txt(ln,M+20,y+40+34+k*36,{sz:21,w:CW-40}));
+  const n=lines.length,bh=40+n*32+10;if(!one&&y+bh+20>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
+  g.lineWidth=1.6;g.strokeStyle="#7d8799";g.fillStyle=LT;g.fillRect(M,y,CW,40);g.strokeRect(M,y,CW,40);txt("ໝາຍເຫດ",M+14,y+27,{b:1,sz:21,c:NV});g.strokeRect(M,y+40,CW,bh-40);
+  lines.forEach((ln,k)=>txt(ln,M+20,y+40+28+k*32,{sz:21,w:CW-40}));
   y+=bh}}
- if(y+200>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
- y+=110;[["ຜູ້ອຳນວຍການ",M+150],["ຜູ້ຮັບຜິດຊອບ",cx],["ລູກຄ້າ",PW-M-150]].forEach(([s2,x])=>{g.fillStyle="#9aa3b2";g.fillRect(x-130,y,260,2);txt(s2,x,y+34,{a:"center",b:1,sz:22,c:NV});txt("ວັນທີ ...... / ...... / ............",x,y+66,{a:"center",sz:17,c:GR})});
+ if(!one&&y+200>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
+ y+=one?62:110;[["ຜູ້ອຳນວຍການ",M+150],["ຜູ້ຮັບຜິດຊອບ",cx],["ລູກຄ້າ",PW-M-150]].forEach(([s2,x])=>{g.fillStyle="#9aa3b2";g.fillRect(x-130,y,260,2);txt(s2,x,y+34,{a:"center",b:1,sz:22,c:NV});txt("ວັນທີ ...... / ...... / ............",x,y+66,{a:"center",sz:17,c:GR})});
  if(pages.length>1)txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});
  return pages}
 function inSumRender(){const el=$("inSum");if(!el)return;try{const c=calc(),ia=$("inArea"),ip=$("inPpm"),il=$("inLoc");if(ia)ia.placeholder="0";if(ip)ip.placeholder="0"}catch(e){}const L=inPlan();if(!L){el.innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("inNeed"))}</div>`;return}
