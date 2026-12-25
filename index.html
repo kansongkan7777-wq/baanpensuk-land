@@ -680,8 +680,7 @@ html,body{overscroll-behavior-y:contain}
      <div class="row"><label class="lbl" for="inCoLo" data-t="inCoLoL"></label><div class="fld"><input id="inCoLo" data-s="cfg.coLo" autocomplete="off"></div></div>
      <div class="row"><label class="lbl" for="inCoEn" data-t="inCoEnL"></label><div class="fld"><input id="inCoEn" data-s="cfg.coEn" autocomplete="off"></div></div>
      <div class="row"><label class="lbl" for="inCoAddr" data-t="inCoAddrL"></label><div class="fld"><input id="inCoAddr" data-s="cfg.coAddr" autocomplete="off"></div></div>
-    <div class="g2 row"><div><label class="lbl" for="inNo" data-t="inNoL"></label><div class="fld"><input id="inNo" data-s="inst.no" inputmode="numeric" autocomplete="off"></div></div>
-     <div><label class="lbl" for="inDate" data-t="inDateL"></label><div class="fld"><input id="inDate" data-s="inst.date" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" class="pkBtn" data-dp="inDate" aria-label="calendar">📅</button></div></div></div>
+    <div class="row"><div><label class="lbl" for="inDate" data-t="inDateL"></label><div class="fld"><input id="inDate" data-s="inst.date" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" class="pkBtn" data-dp="inDate" aria-label="calendar">📅</button></div></div></div>
     <div class="row"><label class="lbl" for="inFirst" data-t="inFirstL"></label><div class="fld"><input id="inFirst" data-s="inst.first" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" class="pkBtn" data-dp="inFirst" aria-label="calendar">📅</button></div></div>
     <h3 class="subh" data-t="inLocL"></h3>
     <div class="g3 row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
@@ -1925,7 +1924,7 @@ function payTotal(c){if(has(S.pay.base)&&num(S.pay.base)>0)return num(S.pay.base
 function renderPay(c){
  const T=payTotal(c),own=has(S.pay.base)&&num(S.pay.base)>0;
  $("iPayBase").placeholder=c.total>0?fmt(c.total,CUR[S.cur].d):"0";$("payBaseU").textContent=curName(S.cur);
- $("payBase").innerHTML=own?`<b>${esc(money(T))}</b>`:(T>0?`${esc(t("payBase"))}<br><b>${esc(money(T))}</b>`:"")+`<div class="hint" style="font-size:13px;color:var(--mut)">${esc(t("payFromCalc"))}</div>`;
+ $("payBase").innerHTML=own?`<b>${esc(money(T))}</b>`:(T>0?`${esc(t("payBase"))}<br><b>${esc(money(T))}</b>`:"");
  if(!(T>0)){$("payRes").innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("payNeed"))}</div>`;return}
  const L=(typeof inPlan==="function"&&inPlan())||null;if(!L)return;const P=S.pay,dg=CUR[S.cur].d,pa=$("iDownP"),aa=$("iDownA");
  if(P.dmode==="%"){const v=L.down>0?fmtInput(String(L.down).replace(".",",")):"";P.downA=v;if(aa&&aa!==document.activeElement)aa.value=v;if(P.downP!==P.down){P.downP=P.down;if(pa&&pa!==document.activeElement)pa.value=P.down==null?"":P.down}}
@@ -3217,7 +3216,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-6";
+const APP_VER="2026.12.25-7";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
