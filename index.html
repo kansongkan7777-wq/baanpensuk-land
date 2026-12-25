@@ -683,7 +683,7 @@ html,body{overscroll-behavior-y:contain}
       <div class="fld" style="margin-top:8px"><input id="inCoTel" data-s="cfg.coTel" data-tp="inCoTel" inputmode="tel" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inProj" data-s="inst.proj" data-tp="inProjL" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="inAccBank" data-t="inAccT"></label>
-      <div class="fld"><input id="inAccBank" data-s="cfg.accBank" data-tp="inAccBank" autocomplete="off"></div>
+      <div class="fld"><input id="inAccBank" data-s="cfg.accBank" data-tp="inAccBank" list="bankList" autocomplete="off"><datalist id="bankList"><option value="BCEL ທະນາຄານການຄ້າຕ່າງປະເທດລາວ"></option><option value="LDB ທະນາຄານພັດທະນາລາວ"></option><option value="APB ທະນາຄານສົ່ງເສີມກະສິກຳ"></option><option value="JDB ທະນາຄານຮ່ວມພັດທະນາ"></option><option value="LVB ທະນາຄານຮ່ວມທຸລະກິດລາວ-ຫວຽດ"></option><option value="BFL"></option><option value="ST Bank"></option><option value="Indochina Bank"></option><option value="Maruhan Japan Bank"></option><option value="Phongsavanh Bank"></option></datalist></div>
       <div class="fld" style="margin-top:8px"><input id="inAccName" data-s="cfg.accName" data-tp="inAccName" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inAccNo" data-s="cfg.accNo" data-tp="inAccNo" inputmode="numeric" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="inLate" data-t="inLateT"></label><textarea id="inLate" data-s="cfg.late" rows="3" data-tp="inLateP"></textarea></div>
@@ -718,6 +718,7 @@ html,body{overscroll-behavior-y:contain}
       <div><label class="lbl" for="iRate" data-t="rate"></label><div class="fld"><input id="iRate" data-s="pay.rate" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div></div>
     </div>
     <div id="payRes" style="margin-top:12px"></div>
+    <details class="more" id="payTickD"><summary data-t="payTicksT"></summary><div id="payTicks"></div></details>
     <details class="more"><summary data-t="more"></summary>
     <label class="sw" style="margin-top:8px"><input type="checkbox" data-s="pay.inMsg"><span data-t="payInMsg"></span></label>
     </details>
@@ -1554,7 +1555,7 @@ searchPh:["ຊື່ບ້ານ, ເມືອງ ຫຼື ສະຖານທ�
 searchMap:["ຄົ້ນຫາໃນ Google Maps","ค้นหาใน Google Maps","Search in Google Maps"],
 needNet:["ຕ້ອງມີເນັດ","ต้องมีเน็ต","Needs internet"],
 payTitle:["ຄິດເງິນຜ່ອນ","คำนวณผ่อนชำระ","Installment plan"],
-payAmt:["ລາຄາລວມ","ราคารวม","Total price"],downP:["ຈ່າຍກ່ອນ (%)","จ่ายก่อน (%)","Paid first (%)"],downA:["ຈ່າຍກ່ອນ (ຈຳນວນເງິນ)","จ่ายก่อน (จำนวนเงิน)","Paid first (amount)"],payLeft:["ຍັງເຫຼືອ","ยังเหลือ","Still owed"],payMon:["ຜ່ອນເດືອນລະ","ผ่อนเดือนละ","Per month"],payInt:["ດອກເບ້ຍລວມ","ดอกเบี้ยรวม","Total interest"],payIntM:["ດອກເບ້ຍເດືອນທຳອິດ","ดอกเบี้ยเดือนแรก","Interest, first month"],payLast:["ງວດສຸດທ້າຍ","งวดสุดท้าย","Last installment"],payAllT:["ລວມຈ່າຍທັງໝົດ","รวมจ่ายทั้งหมด","Total paid"],
+payAmt:["ລາຄາລວມ","ราคารวม","Total price"],downP:["ຈ່າຍກ່ອນ (%)","จ่ายก่อน (%)","Paid first (%)"],downA:["ຈ່າຍກ່ອນ (ຈຳນວນເງິນ)","จ่ายก่อน (จำนวนเงิน)","Paid first (amount)"],payLeft:["ຍັງເຫຼືອ","ยังเหลือ","Still owed"],payMon:["ຜ່ອນເດືອນລະ","ผ่อนเดือนละ","Per month"],payInt:["ດອກເບ້ຍລວມ","ดอกเบี้ยรวม","Total interest"],payIntM:["ດອກເບ້ຍເດືອນທຳອິດ","ดอกเบี้ยเดือนแรก","Interest, first month"],payTicksT:["ຕາຕະລາງງວດ · ຕິກເມື່ອຈ່າຍແລ້ວ","ตารางงวด · ติ๊กเมื่อจ่ายแล้ว","Installments · tick when paid"],payLast:["ງວດສຸດທ້າຍ","งวดสุดท้าย","Last installment"],payAllT:["ລວມຈ່າຍທັງໝົດ","รวมจ่ายทั้งหมด","Total paid"],
 payFromCalc:["ປ່ອຍຫວ່າງ = ໃຊ້ຍອດຈາກໜ້າຄຳນວນ","เว้นว่าง = ใช้ยอดจากหน้าคำนวณ","Leave blank to use the total from Calculate"],
 payNeed:["ໃສ່ລາຄາທີ່ຈະຜ່ອນກ່ອນ ຫຼື ຄິດລາຄາໃນໜ້າຄຳນວນ","ใส่ราคาที่จะผ่อนก่อน หรือคิดราคาในหน้าคำนวณ","Enter the price first, or work out a price on Calculate"],
 payBase:["ຍອດທີ່ຄິດ (ຈາກໜ້າຄຳນວນ)","ยอดที่คิด (จากหน้าคำนวณ)","Amount (from Calculate)"],
@@ -1943,6 +1944,7 @@ function renderPay(c){
  const last=L.rows.length?L.rows[L.rows.length-1].pay:0,box=(k,v,big)=>`<div class="pbox${big?" big":""}"><span>${esc(t(k))}</span><b>${esc(v)}</b></div>`;
  $("payRes").innerHTML=`<div class="pgrid">${box("payLeft",money(L.loan),1)}${box("payMon",money(L.m)+(L.n>1&&Math.abs(last-L.m)>1e-9?"":""),1)}${box("payInt",L.rate>0?money(L.si):"0")}${box("payIntM",L.rate>0&&L.rows[0]?money(L.rows[0].it):"0")}</div>`+
   (L.n>1&&Math.abs(last-L.m)>1e-9?`<div class="plast">${esc(t("payLast"))} (${L.n}): <b>${esc(money(last))}</b></div>`:"")+`<div class="plast">${esc(t("payAllT"))}: <b>${esc(money(L.down+L.sp+L.si))}</b></div>`;
+ {const pd=paidArr(),pt=$("payTicks");if(pt)pt.innerHTML=L.rows.map(r=>`<label class="sw" style="display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)"><span style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-paytick="${r.i}" ${pd.includes(r.i)?"checked":""}><b style="min-width:26px">${r.i}</b><span>${esc(r.due)}</span></span><b>${esc(money(r.pay))}</b></label>`).join("")}
 }
 
 /* ---------- deed photo ---------- */
@@ -2720,8 +2722,8 @@ function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custP
  return[H.map(cell).join("\t")].concat(S.custs.slice().reverse().map(r=>CUST_COLS.map(k=>{const v=k==="st"?csLabel(r.st||"int"):r[k];return typeof v==="number"?Math.round(v*100)/100:cell(v)}).join("\t"))).join("\n")}
 function saveCust(){const d=draftCust();if(!d.name&&!d.phone){toast(t("custNeedName"));try{$("iCName").focus()}catch(e){}return}
  if(S.custs.some(r=>r.code===d.code&&r.code!==S.custEdit)){toast(fill(t("custDupCode"),{c:d.code}));try{$("iCCode").focus()}catch(e){}return}
- if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:d.code,date:old.date,at:old.at,updated:Date.now()})}}
- else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=/^\d+$/.test(String(d.code))?parseInt(d.code,10):0;S.custSeq=Math.max(S.custSeq|0,n+1)}
+ if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{paid:old.paid||[],code:d.code,date:old.date,at:old.at,updated:Date.now()})}}
+ else{d.paid=((S.inst&&S.inst.paid)||[]).slice();if(d.inst)delete d.inst.paid;d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=/^\d+$/.test(String(d.code))?parseInt(d.code,10):0;S.custSeq=Math.max(S.custSeq|0,n+1)}
  toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};{const no=d.inst&&d.inst.no;const n=parseInt(String(no||"").replace(/\D/g,""),10)||0;if(n>(S.cfg.instSeq||0))S.cfg.instSeq=n}S.inst={};S.pay.base="";S.pay.down="";syncInputs();render()}
 function custCall(r){const h=telHref(r.phone,r.cc);if(!h){toast(t("custNoPhone"));return}openUrl(h)}
 function custWa(r){const n=waNumber(r.phone,r.cc);if(!n){toast(t("custNoPhone"));return}openUrl("https://wa.me/"+n+"?text="+encodeURIComponent(waText(r)))}
@@ -3228,7 +3230,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-17";
+const APP_VER="2026.12.25-18";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3358,13 +3360,17 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
   if(pj){y+=46;txt("ໂຄງການ "+pj,cx,y,{a:"center",b:1,sz:30,c:"#f3cf7a"})}
   y=bh0+78;txt("ຕາຕະລາງຜ່ອນຊຳລະ",cx,y,{a:"center",b:1,sz:40,c:NV});
   y+=40;txt("ເລກທີສັນຍາ  "+inNo(),cx,y,{a:"center",sz:24,c:GR});
-  /* info table: label | value | label | value, all ruled */
-  y+=28;const items=[["ລູກຄ້າ",String(S.cust.name||"")],["ເບີໂທ",String(S.cust.phone||"")],["ວັນທີເຮັດສັນຍາ",inDmy(I.date)],["ວັນທີເລີ່ມຈ່າຍ",inDmy(I.first)],["ໃບຕາດິນເລກທີ",String(I.deed||"")],["ແຜນທີ່ເລກທີ",String(I.plan||"")],["ເນື້ອທີ່",L.a>0?fmt(L.a,L.a%1?2:0)+" ຕາແມັດ":""],I.sm==="lump"?["ການຂາຍ","ລາຄາເໝົາ"]:["ລາຄາ / ຕາແມັດ",L.pp>0?mo(L.pp)+" "+cl:""]];
-  const lw=200,vw=CW/2-lw,ih=50;g.lineWidth=1.6;g.strokeStyle="#7d8799";
-  const tcell=(x,yy,w,h,tx,lab)=>{if(lab){g.fillStyle=LT;g.fillRect(x,yy,w,h)}g.strokeRect(x,yy,w,h);txt(tx||"-",x+14,yy+h-16,{sz:lab?20:23,b:!lab,c:lab?GR:"#111",w:w-24})};
-  for(let r=0;r<items.length/2;r++){const yy=y+r*ih;[0,1].forEach(cc=>{const it=items[r*2+cc];if(!it)return;const x=M+cc*(CW/2);tcell(x,yy,lw,ih,it[0],1);tcell(x+lw,yy,vw,ih,it[1],0)})}
-  y+=Math.ceil(items.length/2)*ih;if(loc){tcell(M,y,lw,ih,"ດິນຕັ້ງຢູ່",1);tcell(M+lw,y,CW-lw,ih,loc,0);y+=ih}
-  y+=24;
+  /* contract details written as a formal paragraph */
+  y+=30;{const nm=String(S.cust.name||"").trim(),ph=String(S.cust.phone||"").trim(),co=String(S.cfg.coLo||"").trim(),dl=String(I.deed||"").trim(),pl=String(I.plan||"").trim();
+   const area=L.a>0?fmt(L.a,L.a%1?2:0)+" ຕາແມັດ":"",price=I.sm==="lump"?"ໃນລາຄາເໝົາ":(L.pp>0?"ໃນລາຄາ "+mo(L.pp)+" "+cl+" ຕໍ່ຕາແມັດ":"");
+   const parts=[];parts.push("ສັນຍາສະບັບນີ້ເຮັດຂຶ້ນ"+(I.date?" ໃນວັນທີ "+inDmy(I.date):"")+(co?" ລະຫວ່າງ "+co:"")+" ກັບ ທ່ານ "+(nm||"......................................")+(ph?" ເບີໂທ "+ph:"")+".");
+   parts.push("ຜູ້ຊື້ໄດ້ຕົກລົງຊື້ດິນ"+(dl?" ໃບຕາດິນເລກທີ "+dl:"")+(pl?" ແຜນທີ່ເລກທີ "+pl:"")+(area?" ເນື້ອທີ່ "+area:"")+(price?" "+price:"")+(loc?" ຕັ້ງຢູ່ "+loc:"")+".");
+   parts.push("ທັງສອງຝ່າຍຕົກລົງໃຫ້ຜ່ອນຊຳລະ "+L.n+" ງວດ"+(I.first?" ເລີ່ມຈ່າຍງວດທຳອິດໃນວັນທີ "+inDmy(I.first):"")+" ຕາມຕາຕະລາງລຸ່ມນີ້.");
+   const SZ=24,LH=40,W0=CW-20;g.font=`400 ${SZ}px ${F}`;const seg=(typeof Intl!=="undefined"&&Intl.Segmenter)?new Intl.Segmenter("lo",{granularity:"word"}):null;
+   const toks=t2=>seg?Array.from(seg.segment(t2),x=>x.segment):t2.split(/(\s+)/);const lines=[];
+   parts.forEach((par,pi)=>{let cur=pi===0||true?"      ":"";toks(par).forEach(tk=>{if(g.measureText(cur+tk).width>W0&&cur.trim()){lines.push(cur);cur=tk.replace(/^\s+/,"")}else cur+=tk});if(cur.trim())lines.push(cur)});
+   g.fillStyle="#111";g.textAlign="left";lines.forEach(ln=>{g.font=`400 ${SZ}px ${F}`;g.fillText(ln,M+10,y+SZ);y+=LH})}
+  y+=16;
   /* money table: header row + value row */
   const cards=[["ລາຄາລວມ",mo(L.T)],["ຈ່າຍກ່ອນ",mo(L.down)],["ຍັງເຫຼືອ",mo(L.loan)],["ເດືອນລະ ("+L.n+" ເດືອນ)",mo(L.m)]],gw=CW/4,hh=44,ch=64;
   cards.forEach((c2,k)=>{const x=M+k*gw;g.fillStyle=NV;g.fillRect(x,y,gw,hh);g.strokeStyle="#7d8799";g.strokeRect(x,y,gw,hh);txt(c2[0],x+gw/2,y+hh-14,{a:"center",b:1,sz:20,c:"#fff",w:gw-16});
@@ -3380,7 +3386,7 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  COLS[COLS.length-1][1]=CW-COLS.reduce((a,c)=>a+c[1],0);const rh=40;
  const head=()=>{g.fillStyle=NV;g.fillRect(M,y,CW,rh+4);let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";COLS.forEach(c=>{g.strokeRect(x,y,c[1],rh+4);txt(c[0],x+c[1]/2,y+rh-11,{a:"center",b:1,sz:21,c:"#fff",w:c[1]-10});x+=c[1]});y+=rh+4};
  const cell=(vals,bold,bg)=>{if(bg){g.fillStyle=bg;g.fillRect(M,y,CW,rh)}let x=M;g.lineWidth=1.4;g.strokeStyle="#7d8799";vals.forEach((v,k)=>{const c=COLS[k],a=c[2],tx=a==="right"?x+c[1]-14:a==="left"?x+12:x+c[1]/2;g.strokeRect(x,y,c[1],rh);if(v!=null&&v!=="")txt(String(v),tx,y+rh-12,{a,b:bold,sz:22,c:bold?NV:"#111",w:c[1]-18});x+=c[1]});y+=rh};
- const paidL=(S.custEdit&&(S.custs.find(x=>x.code===S.custEdit)||{}).paid)||[];head();
+ const paidL=paidArr();head();
  L.rows.forEach((r,k)=>{if(y+rh>PH-M-60){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10;head()}const ok=paidL.includes(r.i)?"✓":"☐";
   cell(showI?[r.i,r.due,mo(r.pr),mo(r.it),mo(r.pay),r.bal>0?mo(r.bal):"0",ok]:[r.i,r.due,mo(r.pay),r.bal>0?mo(r.bal):"0",ok],0,k%2?"#f5f7fb":null)});
  if(y+rh+230>PH-M){txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});mk();y=M+10}
@@ -3442,6 +3448,9 @@ function nxtHints(){qa(".view").forEach(v=>{const L=Array.from(v.querySelectorAl
 nxtHints();
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;const el=e.target;if(!el||el.tagName!=="INPUT"||el.id==="iCkExNew"||!el.closest(".view")||["checkbox","radio","file","button","submit"].includes(el.type))return;
  const L=nxtList(el),i=L.indexOf(el);e.preventDefault();const n=L[i+1];if(n){try{n.focus();if(n.select&&n.tagName==="INPUT")n.select();n.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}}else{try{el.blur()}catch(_){}}},true);
+
+function paidArr(){if(S.custEdit){const r=(S.custs||[]).find(x=>x.code===S.custEdit);if(r){r.paid=r.paid||[];return r.paid}}S.inst=S.inst||{};S.inst.paid=S.inst.paid||[];return S.inst.paid}
+document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.paytick)return;const a=paidArr(),k=+el.dataset.paytick,i=a.indexOf(k);if(el.checked&&i<0)a.push(k);if(!el.checked&&i>=0)a.splice(i,1);save();render()});
 
 }
 
