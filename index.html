@@ -684,7 +684,9 @@ html,body{overscroll-behavior-y:contain}
      <div class="row"><label class="lbl" for="inCoLo" data-t="inCoT"></label>
       <div class="fld"><input id="inCoLo" data-s="cfg.coLo" data-tp="inCoPLo" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inCoEn" data-s="cfg.coEn" data-tp="inCoPEn" autocomplete="off"></div>
-      <div class="fld" style="margin-top:8px"><input id="inCoAddr" data-s="cfg.coAddr" data-tp="inCoPAd" autocomplete="off"></div>
+      <label class="lbl" for="inCoV" data-t="inLvL" style="margin-top:8px"></label><div class="fld"><input id="inCoV" data-s="cfg.coV" autocomplete="off"></div>
+      <label class="lbl" for="inCoD" data-t="inLdL" style="margin-top:8px"></label><div class="fld"><input id="inCoD" data-s="cfg.coD" autocomplete="off"></div>
+      <label class="lbl" for="inCoP" data-t="inLpL" style="margin-top:8px"></label><div class="fld"><input id="inCoP" data-s="cfg.coP" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inCoTel" data-s="cfg.coTel" data-tp="inCoTel" inputmode="tel" autocomplete="off"></div>
       <div class="fld" style="margin-top:8px"><input id="inProj" data-s="inst.proj" data-tp="inProjL" autocomplete="off"></div></div>
     <div class="row"><label class="lbl" for="inAccBank" data-t="inAccT"></label>
@@ -3236,7 +3238,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-23";
+const APP_VER="2026.12.25-24";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3338,7 +3340,7 @@ function dDrawRoads(g,P,info,ds){const R=(S.deed.roads||[]).filter(r=>r.e<P.leng
 {const _rd=renderDeed;renderDeed=function(f){try{dHistTrack()}catch(e){}_rd(f);try{const has=!!deedImg;const dp=$("deedPick");if(dp)dp.classList.toggle("hide",has);const st=$("dStep");if(st)st.classList.toggle("hide",!dRPick);dHistBtns();dRenderRoadUI()}catch(e){}}}
 
 /*installment schedule pdf*/
-(function(){if(!S.inst)S.inst={};const C=S.cfg;if(C.coLo==null)C.coLo="ບໍລິສັດ ກົ້ງກວັນ ຈະເລີນວຽງຈັນ ຈຳກັດຜູ້ດຽວ";if(C.coEn==null)C.coEn="CONGQUAN VIENTIANE PROSPERUS SOLE CO.LTD";if(C.coAddr==null)C.coAddr="ບ້ານ ດົງຄຳຊ້າງ ເມືອງ ຫາດຊາຍຟອງ ນະຄອນຫລວງວຽງຈັນ";try{syncInputs()}catch(e){}})();
+(function(){if(!S.inst)S.inst={};const C=S.cfg;if(C.coV==null&&C.coD==null&&C.coP==null){const a=String(C.coAddr==null?"ບ້ານ ດົງຄຳຊ້າງ ເມືອງ ຫາດຊາຍຟອງ ນະຄອນຫລວງວຽງຈັນ":C.coAddr),m=a.match(/^\s*(?:ບ້ານ\s*)?(.*?)\s+ເມືອງ\s*(.*?)\s+((?:ນະຄອນ|ແຂວງ).*)$/);if(m){C.coV=m[1];C.coD=m[2];C.coP=m[3]}else{C.coV=a;C.coD="";C.coP=""}}if(C.coLo==null)C.coLo="ບໍລິສັດ ກົ້ງກວັນ ຈະເລີນວຽງຈັນ ຈຳກັດຜູ້ດຽວ";if(C.coEn==null)C.coEn="CONGQUAN VIENTIANE PROSPERUS SOLE CO.LTD";if(C.coAddr==null)C.coAddr="ບ້ານ ດົງຄຳຊ້າງ ເມືອງ ຫາດຊາຍຟອງ ນະຄອນຫລວງວຽງຈັນ";try{syncInputs()}catch(e){}})();
 const inPad=n=>String(n).padStart(5,"0");
 function inNo(){const v=String(S.inst.no||"").trim();return v||inPad((S.cfg.instSeq||0)+1)}
 function inYmd(v){v=String(v||"").trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);if(m)return{y:+m[1],m:+m[2],d:+m[3]};m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);if(m&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31)return{y:+m[3],m:+m[2],d:+m[1]};return null}
@@ -3361,7 +3363,7 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  const page1=()=>{
   /* header band */
   const pj=String(I.proj||"").trim().replace(/^ໂຄງການ\s*/,""),tel=String(S.cfg.coTel||"").trim(),bh0=200+(pj?50:0)+(tel?36:0);g.fillStyle=NV;g.fillRect(0,0,PW,bh0);g.fillStyle=GD;g.fillRect(0,bh0,PW,8);
-  y=78;txt(String(S.cfg.coLo||""),cx,y,{a:"center",b:1,sz:42,c:"#fff"});y+=44;txt(String(S.cfg.coEn||""),cx,y,{a:"center",sz:26,c:"#dfe6f2"});y+=38;txt(String(S.cfg.coAddr||""),cx,y,{a:"center",sz:22,c:"#dfe6f2"});
+  y=78;txt(String(S.cfg.coLo||""),cx,y,{a:"center",b:1,sz:42,c:"#fff"});y+=44;txt(String(S.cfg.coEn||""),cx,y,{a:"center",sz:26,c:"#dfe6f2"});y+=38;{const v=String(S.cfg.coV||"").trim(),d=String(S.cfg.coD||"").trim(),p=String(S.cfg.coP||"").trim();txt([v?"ບ້ານ "+v.replace(/^ບ້ານ\s*/,""):"",d?"ເມືອງ "+d.replace(/^ເມືອງ\s*/,""):"",p?(/^(ນະຄອນ|ແຂວງ)/.test(p)?p:"ແຂວງ "+p):""].filter(Boolean).join(" "),cx,y,{a:"center",sz:22,c:"#dfe6f2"})}
   if(tel){y+=36;txt("ຕິດຕໍ່ສອບຖາມ: "+tel,cx,y,{a:"center",b:1,sz:23,c:"#fff"})}
   if(pj){y+=46;txt("ໂຄງການ "+pj,cx,y,{a:"center",b:1,sz:30,c:"#f3cf7a"})}
   y=bh0+78;txt("ຕາຕະລາງຜ່ອນຊຳລະ",cx,y,{a:"center",b:1,sz:40,c:NV});
