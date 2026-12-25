@@ -1,4 +1,4 @@
-const V="bps-land-v66";
+const V="bps-land-v67";
 const FILES=["./","index.html","manifest.webmanifest","manifest.webmanifest?v=2","icons/bps-icon-192-v2.png","icons/bps-icon-512-v2.png","icons/bps-maskable-512-v2.png","icons/bps-apple-touch-icon-v2.png","icons/logo-mark.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

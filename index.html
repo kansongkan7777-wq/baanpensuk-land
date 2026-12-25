@@ -683,7 +683,12 @@ html,body{overscroll-behavior-y:contain}
      <div><label class="lbl" for="inDate" data-t="inDateL"></label><div class="fld"><input id="inDate" data-s="inst.date" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" class="pkBtn" data-dp="inDate" aria-label="calendar">📅</button></div></div></div>
     <div class="row"><label class="lbl" for="inFirst" data-t="inFirstL"></label><div class="fld"><input id="inFirst" data-s="inst.first" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" class="pkBtn" data-dp="inFirst" aria-label="calendar">📅</button></div></div>
     <div class="row"><label class="lbl" for="inProj" data-t="inProjL"></label><div class="fld"><input id="inProj" data-s="inst.proj" autocomplete="off"></div></div>
-    <div class="row"><label class="lbl" for="inLoc" data-t="inLocL"></label><div class="fld"><input id="inLoc" data-s="inst.loc" autocomplete="off"></div></div>
+    <h3 class="subh" data-t="inLocL"></h3>
+    <div class="g3 row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+     <div><label class="lbl" for="inLV" data-t="adV"></label><div class="fld"><input id="inLV" data-s="inst.lv" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inLD" data-t="adD"></label><div class="fld"><input id="inLD" data-s="inst.ld" autocomplete="off"></div></div>
+     <div><label class="lbl" for="inLP" data-t="adP"></label><div class="fld"><input id="inLP" data-s="inst.lp" autocomplete="off"></div></div>
+    </div>
     <div class="g2 row"><div><label class="lbl" for="inDeed" data-t="inDeedL"></label><div class="fld"><input id="inDeed" data-s="inst.deed" autocomplete="off"></div></div>
      <div><label class="lbl" for="inPlan" data-t="inPlanL"></label><div class="fld"><input id="inPlan" data-s="inst.plan" autocomplete="off"></div></div></div>
     <div class="g2 row"><div><label class="lbl" for="inArea" data-t="inAreaL"></label><div class="fld"><input id="inArea" data-s="inst.area" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u" data-t="m2"></span></div></div>
@@ -3206,7 +3211,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-1";
+const APP_VER="2026.12.25-2";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3316,7 +3321,7 @@ const p2=n=>String(n).padStart(2,"0");
 function inDmy(v){const q=inYmd(v);return q?`${p2(q.d)} / ${p2(q.m)} / ${q.y}`:""}
 function inAddM(v,k){const q=inYmd(v);if(!q)return"";let y=q.y,mo=q.m-1+k,d=q.d;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;const last=new Date(y,mo+1,0).getDate();return`${Math.min(d,last)}/${mo+1}/${y}`}
 function inPlan(){const I=S.inst,c=calc(),a=num(I.area)||c.area||0,pp=num(I.ppm)||(c.byTot?0:c.price)||0;const T=payTotal(c);if(!(T>0))return null;
- const P=S.pay,dg=CUR[S.cur].d,rd=x=>Math.round(x*Math.pow(10,dg))/Math.pow(10,dg);let down=P.dmode==="%"?T*num(P.down)/100:num(P.down);down=rd(Math.min(Math.max(down,0),T));
+ const P=S.pay,dg=S.cur==="USD"?2:0,rd=x=>Math.round(x*Math.pow(10,dg))/Math.pow(10,dg);let down=P.dmode==="%"?T*num(P.down)/100:num(P.down);down=rd(Math.min(Math.max(down,0),T));
  const loan=rd(T-down),n=Math.max(1,Math.round(num(P.months))||1),r=num(P.rate)/100/12,m=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
  const rows=[];let bal=loan,sp=0,si=0;for(let i=1;i<=n;i++){const it=rd(bal*r);let pr=i===n?bal:rd(rd(m)-it);if(pr>bal)pr=bal;bal=rd(bal-pr);sp+=pr;si+=it;rows.push({i,due:inAddM(I.first,i-1),pr,it,pay:rd(pr+it),bal})}
  return{T,down,loan,n,rate:num(P.rate),m:rows.length?rows[0].pay:0,rows,sp:rd(sp),si:rd(si),a,pp}}
@@ -3332,7 +3337,7 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  y+=46;txt("ຕາຕະລາງກຳນົດຈ່າຍ"+(String(I.proj||"").trim()?"ໃນ"+String(I.proj).trim():"")+"ໃນແຕ່ລະງວດ",cx,y,{a:"center",b:1,sz:29,u:1});
  y+=44;txt("ຊື່ບັນຊີ : "+String(S.cust.name||""),M+20,y,{sz:25,w:CW*0.6});txt("ລວມງວດ: "+L.n+"  ເດືອນ",PW-M-20,y,{a:"right",sz:25,w:CW*0.35});
  y+=40;txt("ເບີໂທ : "+String(S.cust.phone||""),M+20,y,{sz:25,w:CW*0.6});txt("ອັດຕາດອກເບ້ຍ:   "+fmt(L.rate,2)+" %",PW-M-20,y,{a:"right",sz:25,w:CW*0.35});
- y+=40;const loc=String(I.loc||"").trim()||(typeof addrOf==="function"?addrOf(S.land)||"":"");if(loc){txt("ດິນຕັ້ງຢູ່ : "+loc,cx,y,{a:"center",sz:22});y+=34}
+ y+=40;const lv=String(I.lv||"").trim(),ld=String(I.ld||"").trim(),lp=String(I.lp||"").trim();const loc=(lv||ld||lp)?[lv?"ບ້ານ "+lv.replace(/^ບ້ານ\s*/,""):"",ld?"ເມືອງ "+ld.replace(/^ເມືອງ\s*/,""):"",lp?(/^(ນະຄອນ|ແຂວງ)/.test(lp)?lp:"ແຂວງ "+lp):""].filter(Boolean).join(" "):(String(I.loc||"").trim()||(typeof addrOf==="function"?addrOf(S.land)||"":""));if(loc){txt("ດິນຕັ້ງຢູ່ : "+loc,cx,y,{a:"center",sz:22});y+=34}
  const l1=[[I.deed?"ໃບຕາດິນເລກທີ່: "+I.deed:"",L.a>0?"ໃນເນື້ອທີ່: "+fmt(L.a,2)+" ຕາແມັດ":""].filter(Boolean).join(" "),I.plan?"ແຜນທີ່ຕາດິນ ເລກທີ : "+I.plan:""].filter(Boolean).join(", ")+(L.pp>0?" (ຊື້ລາຄາຂາຍແມ່ນ "+mo(L.pp)+" "+cl+"/ ຕາແມັດ)":"");
  if(l1){txt(l1,cx,y,{a:"center",sz:21});y+=32}
  txt("ມູນຄ່າລວມ: "+mo(L.T)+" "+cl+" (ຈ່າຍກ່ອນ "+mo(L.down)+" "+cl+") ຍອດທີ່ຍັງເຫຼືອ: "+mo(L.loan)+" "+cl+", ເຊິ່ງຜູ້ຊື້ຈະຂໍຈ່າຍ ເດືອນລະ : "+mo(L.m)+" "+cl+" / ເດືອນ",cx,y,{a:"center",sz:21});y+=14;
