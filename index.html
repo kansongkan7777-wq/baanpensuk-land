@@ -1598,7 +1598,7 @@ downAmt:["ເງິນດາວ","เงินดาวน์","Down payment"],
 paidAll:["ລວມຈ່າຍທັງໝົດ","รวมจ่ายทั้งหมด","Total paid"],
 payInMsg:["ໃສ່ການຜ່ອນໃນຂໍ້ຄວາມລູກຄ້າ","ใส่การผ่อนในข้อความลูกค้า","Add installments to the buyer message"],
 saved:["ລາຍການທີ່ບັນທຶກ","รายการที่บันทึก","Saved records"],
-noSaved:["ຍັງບໍ່ມີລາຍການ. ກົດ ບັນທຶກ ຢູ່ໜ້າຄຳນວນ.","ยังไม่มีรายการ กด บันทึก ที่หน้าคำนวณ","Nothing saved yet. Tap Save on the Calculate page."],
+noSaved:["ຍັງບໍ່ມີລາຍການ. ກົດ ບັນທຶກ ຢູ່ໜ້າຄຳນວນ.","ยังไม่มีรายการ กด บันทึก ที่หน้าคำนวณ","Nothing saved yet. Tap Save on the Calculate page."],noSavedI:["ຍັງບໍ່ມີລາຍການ. ກົດ ສ້າງ PDF ແລະ ບັນທຶກລູກຄ້າ ຢູ່ໜ້າ ຜ່ອນ.","ยังไม่มีรายการ กด สร้าง PDF และบันทึกลูกค้า ที่หน้าผ่อน","Nothing saved yet. Tap Make PDF and save customer on the Instalments page."],
 open:["ເປີດ","เปิด","Open"],
 nav:["ນຳທາງ","นำทาง","Directions"],
 del:["ລຶບ","ลบ","Delete"],
@@ -2879,7 +2879,7 @@ function renderSaved(){
  const el=$("savedList");fillSavedFilters();const loc=recLoc(),gs=!!gsUrl(),k=savedF.k||"";
  {const due=S.custs.filter(r=>!r.done&&dueOf(r)).length,dn=S.custs.filter(r=>r.done).length,dv=$("sDue");if(dv)dv.innerHTML=savedF.g!=="inst"?"":((due&&k!=="call"?`<button class="btn alt sm" data-sk="call" style="margin-top:8px;color:#b45309">📞 ${esc(fill(t("dueN"),{n:due}))}</button> `:"")+(dn&&k!=="done"?`<button class="btn alt sm" data-sk="done" style="margin-top:8px;color:#4b5563">✓ ${esc(t("kDone"))} (${dn})</button>`:"")+(k==="done"||k==="call"?`<button class="btn alt sm" data-sk="" style="margin-top:8px">← ${esc(t("kAll"))}</button>`:""))}
  {const cb=$("custCopyAll");if(cb)cb.classList.toggle("hide",!(S.custs.length&&savedF.g==="inst"))}
- if(!S.rec.length&&!S.chks.length&&!S.custs.length){el.innerHTML=`<div class="empty">${esc(t("noSaved"))}</div>`;return}
+ if(!S.rec.length&&!S.chks.length&&!S.custs.length){el.innerHTML=`<div class="empty">${esc(t(savedF.g==="inst"?"noSavedI":"noSaved"))}</div>`;return}
  const rows=savedEntries();
  if(!rows.length){el.innerHTML=`<div class="empty">${esc(t("sNone"))}</div>`;return}
  const gk=a=>{const d=new Date(a.at||0);return d.getFullYear()+"-"+d.getMonth()};let h="",last="";
@@ -3265,7 +3265,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-41";
+const APP_VER="2026.12.25-42";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
