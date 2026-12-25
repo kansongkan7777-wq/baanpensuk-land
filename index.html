@@ -349,8 +349,8 @@ html,body{overscroll-behavior-y:contain}
       <button class="link" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button>
       <button class="link hide" id="delDeedBtn" aria-label="delete deed photo" style="font-size:20px">🗑️</button>
     </div>
-    <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="cust.name" autocomplete="off" data-tp="ownerPh"></div></div>
-    <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
+    <div class="row"><label class="lbl" for="iLName" data-t="lFullName"></label><div class="fld"><input id="iLName" data-s="land.oname" autocomplete="off" data-tp="ownerPh"></div></div>
+    <div class="row"><label class="lbl" for="iLPhone" data-t="custPhone"></label><div class="fld"><input id="iLPhone" data-s="land.ophone" type="tel" inputmode="tel" autocomplete="off"></div></div>
     <div class="g1 row" style="margin-top:12px"><div><label class="lbl" for="iVill" data-t="lVill"></label><div class="fld"><input id="iVill" data-s="land.vill" autocomplete="off"></div></div><div><label class="lbl" for="iDist" data-t="lDist"></label><div class="fld"><input id="iDist" data-s="land.dist" autocomplete="off"><button type="button" class="pkBtn" id="pkDist" aria-label="pick">▾</button></div><div class="sugg hide" id="sgDist"></div></div><div><label class="lbl" for="iProv" data-t="lProv"></label><div class="fld"><input id="iProv" data-s="land.prov" autocomplete="off"><button type="button" class="pkBtn" id="pkProv" aria-label="pick">▾</button></div><div class="sugg hide" id="sgProv"></div></div></div>
     <div style="margin-top:12px"></div>
     <div id="gpsOut" class="empty" data-t="noGps"></div>
@@ -729,6 +729,7 @@ html,body{overscroll-behavior-y:contain}
     <div class="area-out hide" id="custFig"></div>
     <div class="res hide" id="inSum"></div>
     <div class="g2" style="margin-top:12px"><button class="btn" id="instPdf"><span>📄</span><span data-t="inPdfB"></span></button><button class="btn alt" id="instPrevB"><span>👁️</span><span data-t="inPrevB"></span></button></div>
+    <div style="text-align:center;margin-top:10px"><button class="link" id="payClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clear"></span></button></div>
     <div id="instPrev" class="ctrprev"></div>
     <p class="hint hide" hidden data-t="waHint"></p>
     <div class="own"><button class="btn" id="custSave"></button>
@@ -1931,10 +1932,10 @@ window.addEventListener("pointerup",()=>{drag=false});
 (function wave(){let g="";for(let i=0;i<26;i++){const k=i*7;g+=`<path d="M${60+k} 0C${100+k} 60 ${20+k} 120 ${200} ${130+k*.6}"/>`}$("waveG").innerHTML=g})();
 
 /* ---------- pay ---------- */
-function payTotal(c){if(has(S.pay.base)&&num(S.pay.base)>0)return num(S.pay.base);const I=S.inst||{},a=num(I.area),pp=num(I.ppm);if(I.sm!=="lump"&&a>0&&pp>0)return a*pp;return c.total}
+function payTotal(c){if(has(S.pay.base)&&num(S.pay.base)>0)return num(S.pay.base);const I=S.inst||{},a=num(I.area),pp=num(I.ppm);if(I.sm!=="lump"&&a>0&&pp>0)return a*pp;return 0}
 function renderPay(c){
  const T=payTotal(c),own=has(S.pay.base)&&num(S.pay.base)>0;
- $("iPayBase").placeholder=c.total>0?fmt(c.total,CUR[S.cur].d):"0";$("payBaseU").textContent=curName(S.cur);
+ $("iPayBase").placeholder="0";$("payBaseU").textContent=curName(S.cur);
  $("payBase").classList.add("hide");$("payBase").innerHTML="";{const ib=$("iPayBase");if(ib&&ib!==document.activeElement&&!own)ib.value=T>0?fmtInput(String(Math.round(T*100)/100).replace(".",",")):""}
  if(!(T>0)){$("payRes").innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("payNeed"))}</div>`;return}
  const L=(typeof inPlan==="function"&&inPlan())||null;if(!L)return;const P=S.pay,dg=CUR[S.cur].d,pa=$("iDownP"),aa=$("iDownA");
@@ -2616,7 +2617,7 @@ function ownerTxt(C,ml){ml=ml||S.msgLang;const T=k=>t(k,ml),o=[];
  if(num(C.est)>0)o.push(fill(T("sEst"),{v:ckMoney(C.est,C.cur,ml)}));
  const cm=ckCom(C);if(cm>0)o.push(fill(T("sCom"),{v:(C.comMode==="%"?fmt(num(C.com))+"% = ":"")+ckMoney(cm,C.cur,ml)}));
  if(C.note)o.push(fill(T("sNote"),{v:C.note}));
- if(!o.length)return"";const nm=(S.cust&&S.cust.name)||"",ph=(S.cust&&S.cust.phone)||"";if(ph)o.unshift(fill(T("sPhone"),{v:ph}));if(nm)o.unshift(fill(T("sOwner"),{v:nm}));
+ if(!o.length)return"";const nm=(S.land&&S.land.oname)||"",ph=(S.land&&S.land.ophone)||"";if(ph)o.unshift(fill(T("sPhone"),{v:ph}));if(nm)o.unshift(fill(T("sOwner"),{v:nm}));
  return o.join("\n")}
 function thaiUnitsL(a,ml){const rai=Math.floor(a/1600);let r=a-rai*1600;const ngan=Math.floor(r/400);const wa=(r-ngan*400)/4;return`${fmt(rai,0)} ${t("rai",ml)} ${ngan} ${t("ngan",ml)} ${fmt(wa,1)} ${t("wa",ml)}`}
 function roomsTxt(C,ml){const T=k=>t(k,ml);return[["ckBed",C.bed],["ckBath",C.bath],["ckHall",C.hall],["ckKitch",C.kitch]].filter(x=>has(x[1])&&num(x[1])>0).map(x=>T(x[0])+" "+fmt(num(x[1]),0)).join(" · ")}
@@ -3099,7 +3100,7 @@ document.addEventListener("click",e=>{
   if(ca==="wa")custWa(r);
   if(ca==="copy")copyText(waText(r));
   if(ca==="edit"||ca==="pdf"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={code:r.code,name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
-   if(r.price>0){if(r.cur!==S.cur)S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}if(r.inst)S.inst=JSON.parse(JSON.stringify(r.inst));
+   if(r.price>0){S.pcur=r.cur;if(S.view==="pay")S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}if(r.inst)S.inst=JSON.parse(JSON.stringify(r.inst));
    S.view="pay";syncInputs();render();scrollTop();if(ca==="pdf")setTimeout(()=>{try{instPdf()}catch(e){}},60)}
   if(ca==="del")ask(fill(t("custAskDel"),{c:r.code}),()=>{S.custs=S.custs.filter(x=>x.code!==r.code);if(S.custEdit===r.code)S.custEdit=null;render()});
   return}
@@ -3230,7 +3231,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-19";
+const APP_VER="2026.12.25-20";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3247,7 +3248,7 @@ document.addEventListener("click",e=>{if(S.editMode)return;const tg=e.target;if(
  if(tg.closest(".hero p")){e.preventDefault();openPlace()}});
 applyLang();syncInputs();render();
 ;(function(){const q=$("sQ");if(q)q.addEventListener("input",()=>{savedF.q=q.value;renderSaved()});[["sY","y"],["sM","m"],["sD","d"],["sK","k"]].forEach(([id,k])=>{const e=$(id);if(e)e.addEventListener("change",()=>{savedF[k]=e.value;renderSaved()})});
- function addClr(){qa(".fld input,.fld textarea").forEach(el=>{if(/^(checkbox|radio|file|hidden|range|color)$/.test(el.type)||el.readOnly||el.disabled)return;const nx=el.nextElementSibling;if(nx&&nx.classList.contains("clr"))return;if(!el.getAttribute("placeholder"))el.setAttribute("placeholder"," ");const b=document.createElement("button");b.type="button";b.className="clr";b.tabIndex=-1;b.setAttribute("aria-label",t("clearIn"));b.innerHTML="&times;";el.after(b)})}
+ function addClr(){return;qa(".fld input,.fld textarea").forEach(el=>{if(/^(checkbox|radio|file|hidden|range|color)$/.test(el.type)||el.readOnly||el.disabled)return;const nx=el.nextElementSibling;if(nx&&nx.classList.contains("clr"))return;if(!el.getAttribute("placeholder"))el.setAttribute("placeholder"," ");const b=document.createElement("button");b.type="button";b.className="clr";b.tabIndex=-1;b.setAttribute("aria-label",t("clearIn"));b.innerHTML="&times;";el.after(b)})}
  let tm=0;try{new MutationObserver(()=>{if(tm)return;tm=setTimeout(()=>{tm=0;addClr()},0)}).observe(document.body,{childList:true,subtree:true})}catch(e){}addClr();window.__addClr=addClr;
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.clr");if(!b)return;e.preventDefault();e.stopPropagation();const el=b.previousElementSibling;if(!el)return;el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));try{el.focus()}catch(_){}},true)})();
 
@@ -3295,7 +3296,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(b.dataset.sgp!=null){const i=+b.dataset.sgp;pkSetProv(i);$("sgProv").classList.add("hide");syncInputs();render();save();if(!S.land.dist)setTimeout(()=>placeOpen("dist"),50);return}
  const [i,j]=b.dataset.sgd.split(".").map(Number);const d=LAOP[i][2][j];S.land.dist=pkEn()?d[1]:d[0];S.land.prov=pkName(LAOP[i]);$("sgDist").classList.add("hide");syncInputs();render();save()},true);
 /*leave guard*/
-function hasDraft(){const L=S.land||{},H=S.house||{},C=S.cust||{};return !!(L.area||L.w||L.d||L.vill||L.dist||L.prov||L.price||L.tot||H.on||H.w||H.l||C.name||C.phone||(S.chk&&(S.chk.htype||S.chk.ltype))||S.gps)}
+function hasDraft(){const L=S.land||{},H=S.house||{},C=S.cust||{};return !!(L.oname||L.ophone||L.area||L.w||L.d||L.vill||L.dist||L.prov||L.price||L.tot||H.on||H.w||H.l||C.name||C.phone||(S.chk&&(S.chk.htype||S.chk.ltype))||S.gps)}
 let hvLast=S.view,hvPop=false;
 try{history.replaceState({bpsRoot:1},"");history.pushState({bpsV:S.view},"")}catch(e){}
 function hvTrack(){if(hvPop){hvPop=false;hvLast=S.view;return}if(S.view!==hvLast){hvLast=S.view;try{history.pushState({bpsV:S.view},"")}catch(e){}}}
@@ -3339,7 +3340,7 @@ function inYmd(v){v=String(v||"").trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.e
 const p2=n=>String(n).padStart(2,"0");
 function inDmy(v){const q=inYmd(v);return q?`${p2(q.d)} / ${p2(q.m)} / ${q.y}`:""}
 function inAddM(v,k){const q=inYmd(v);if(!q)return"";let y=q.y,mo=q.m-1+k,d=q.d;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;const last=new Date(y,mo+1,0).getDate();return`${Math.min(d,last)}/${mo+1}/${y}`}
-function inPlan(){const I=S.inst,c=calc(),a=num(I.area)||c.area||0,pp=I.sm==="lump"?0:(num(I.ppm)||(c.byTot?0:c.price)||0);const T=payTotal(c);if(!(T>0))return null;
+function inPlan(){const I=S.inst,c=calc(),a=num(I.area)||0,pp=I.sm==="lump"?0:(num(I.ppm)||0);const T=payTotal(c);if(!(T>0))return null;
  const P=S.pay,dg=S.cur==="USD"?2:0,rd=x=>Math.round(x*Math.pow(10,dg))/Math.pow(10,dg);let down=P.dmode==="%"?T*num(P.down)/100:num(P.down);down=rd(Math.min(Math.max(down,0),T));
  const loan=rd(T-down),n=Math.max(1,Math.round(num(P.months))||1),r=num(P.rate)/100/12,m=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
  const rows=[];let bal=loan,sp=0,si=0;for(let i=1;i<=n;i++){const it=rd(bal*r);let pr=i===n?bal:rd(rd(m)-it);if(pr>bal)pr=bal;bal=rd(bal-pr);sp+=pr;si+=it;rows.push({i,due:inAddM(I.first,i-1),pr,it,pay:rd(pr+it),bal})}
@@ -3351,7 +3352,7 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  const txt=(tx,x,yy,o)=>{o=o||{};fit(tx,o.b,o.sz||24,o.w||CW);g.fillStyle=o.c||"#111";g.textAlign=o.a||"left";g.fillText(tx,x,yy);if(o.u){const w=g.measureText(tx).width,x0=o.a==="center"?x-w/2:o.a==="right"?x-w:x;g.fillRect(x0,yy+5,w,2)}g.textAlign="left"};
  mk();const cx=PW/2,NV="#0e244a",GD="#b8892b",LT="#eef2f8",GR="#5b6474";
  const rr=(x,yy,w,h,r,fill,stroke)=>{g.beginPath();g.moveTo(x+r,yy);g.arcTo(x+w,yy,x+w,yy+h,r);g.arcTo(x+w,yy+h,x,yy+h,r);g.arcTo(x,yy+h,x,yy,r);g.arcTo(x,yy,x+w,yy,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=2;g.strokeStyle=stroke;g.stroke()}};
- const lv=String(I.lv||"").trim(),ld=String(I.ld||"").trim(),lp=String(I.lp||"").trim();const loc=(lv||ld||lp)?[lv?"ບ້ານ "+lv.replace(/^ບ້ານ\s*/,""):"",ld?"ເມືອງ "+ld.replace(/^ເມືອງ\s*/,""):"",lp?(/^(ນະຄອນ|ແຂວງ)/.test(lp)?lp:"ແຂວງ "+lp):""].filter(Boolean).join(" "):(String(I.loc||"").trim()||(typeof addrOf==="function"?addrOf(S.land)||"":""));
+ const lv=String(I.lv||"").trim(),ld=String(I.ld||"").trim(),lp=String(I.lp||"").trim();const loc=(lv||ld||lp)?[lv?"ບ້ານ "+lv.replace(/^ບ້ານ\s*/,""):"",ld?"ເມືອງ "+ld.replace(/^ເມືອງ\s*/,""):"",lp?(/^(ນະຄອນ|ແຂວງ)/.test(lp)?lp:"ແຂວງ "+lp):""].filter(Boolean).join(" "):String(I.loc||"").trim();
  const page1=()=>{
   /* header band */
   const pj=String(I.proj||"").trim().replace(/^ໂຄງການ\s*/,""),tel=String(S.cfg.coTel||"").trim(),bh0=200+(pj?50:0)+(tel?36:0);g.fillStyle=NV;g.fillRect(0,0,PW,bh0);g.fillStyle=GD;g.fillRect(0,bh0,PW,8);
@@ -3400,7 +3401,7 @@ function inPages(){const L=inPlan();if(!L)return null;const I=S.inst,PW=1240,PH=
  y+=110;[["ຜູ້ອຳນວຍການ",M+150],["ຜູ້ຮັບຜິດຊອບ",cx],["ລູກຄ້າ",PW-M-150]].forEach(([s2,x])=>{g.fillStyle="#9aa3b2";g.fillRect(x-130,y,260,2);txt(s2,x,y+34,{a:"center",b:1,sz:22,c:NV});txt("ວັນທີ ...... / ...... / ............",x,y+66,{a:"center",sz:17,c:GR})});
  if(pages.length>1)txt("ໜ້າ "+pages.length,PW-M,PH-30,{a:"right",sz:18,c:GR});
  return pages}
-function inSumRender(){const el=$("inSum");if(!el)return;try{const c=calc(),ia=$("inArea"),ip=$("inPpm"),il=$("inLoc");if(ia)ia.placeholder=c.area>0?fmt(c.area,2):"0";if(ip)ip.placeholder=!c.byTot&&c.price>0?fmt(c.price,CUR[S.cur].d):"0";if(il)il.placeholder=(typeof addrOf==="function"&&addrOf(S.land))||""}catch(e){}const L=inPlan();if(!L){el.innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("inNeed"))}</div>`;return}
+function inSumRender(){const el=$("inSum");if(!el)return;try{const c=calc(),ia=$("inArea"),ip=$("inPpm"),il=$("inLoc");if(ia)ia.placeholder="0";if(ip)ip.placeholder="0"}catch(e){}const L=inPlan();if(!L){el.innerHTML=`<div style="color:#b45309;font-weight:700">${esc(t("inNeed"))}</div>`;return}
  el.innerHTML=[[t("inTotal"),money(L.T)],[t("downAmt"),money(L.down)],[t("inRest"),money(L.loan)],[t("inMon")+" ("+L.n+")",money(L.m)]].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("");const no=$("inNo");if(no&&no!==document.activeElement)no.placeholder=inPad((S.cfg.instSeq||0)+1)}
 function instPdf(){let cvs;try{cvs=inPages()}catch(e){toast(String(e));return null}if(!cvs){toast(t("inNeed"));return null}
  const imgs=[];for(const cv of cvs){let u;try{u=cv.toDataURL("image/jpeg",0.92)}catch(e){return null}imgs.push({jpg:b64bytes(u),w:cv.width,h:cv.height})}
@@ -3451,6 +3452,11 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return
 
 function paidArr(){if(S.custEdit){const r=(S.custs||[]).find(x=>x.code===S.custEdit);if(r){r.paid=r.paid||[];return r.paid}}S.inst=S.inst||{};S.inst.paid=S.inst.paid||[];return S.inst.paid}
 document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.paytick)return;const a=paidArr(),k=+el.dataset.paytick,i=a.indexOf(k);if(el.checked&&i<0)a.push(k);if(!el.checked&&i>=0)a.splice(i,1);save();render()});
+
+/* installment page keeps its own currency, apart from the calculation page */
+{let lastV=S.view;const _r4=render;render=function(){if(lastV!==S.view){if(lastV==="pay"){S.pcur=S.cur;if(S.ccur&&CUR[S.ccur])S.cur=S.ccur}if(S.view==="pay"){S.ccur=S.cur;if(S.pcur&&CUR[S.pcur])S.cur=S.pcur}lastV=S.view;try{syncInputs()}catch(e){}}return _r4.apply(this,arguments)}}
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#payClear");if(!b)return;e.preventDefault();e.stopPropagation();ask(t("askClear"),()=>{S.custEdit=null;S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};S.inst={};S.pay=Object.assign({},def().pay,{downP:"",downA:""});syncInputs();save();render();scrollTop()})},true);
 
 }
 
