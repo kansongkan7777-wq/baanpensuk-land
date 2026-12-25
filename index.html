@@ -661,7 +661,7 @@ html,body{overscroll-behavior-y:contain}
 <section class="view" id="v-pay">
   <div class="card" id="custCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h2 data-t="pyS1"></h2></div>
-    <div class="row"><span class="lbl" data-t="custCode"></span><div><span class="ccode" id="custCode"></span> <span class="hint" style="display:inline" data-t="custAuto"></span></div><p class="cedit hide" id="custEditing"></p></div>
+    <div class="row"><label class="lbl" for="iCCode" data-t="custCode"></label><div class="fld"><input id="iCCode" autocomplete="off" style="font-weight:700"></div><div class="hint" data-t="custAuto"></div><p class="cedit hide" id="custEditing"></p></div>
     <div class="row"><label class="lbl" for="iCName" data-t="custName"></label><div class="fld"><input id="iCName" data-s="cust.name" autocomplete="off"></div></div>
     <div class="row">
       <div><label class="lbl" for="iCPhone" data-t="custPhone"></label><div class="fld"><input id="iCPhone" data-s="cust.phone" type="tel" inputmode="tel" autocomplete="off"></div></div>
@@ -676,7 +676,6 @@ html,body{overscroll-behavior-y:contain}
   </div>
   <div class="card" id="instCard">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h2 data-t="pyS2"></h2></div>
-    <h3 class="subh" data-t="inCoT" style="margin-top:0"></h3>
      <div class="row"><label class="lbl" for="inCoLo" data-t="inCoLoL"></label><div class="fld"><input id="inCoLo" data-s="cfg.coLo" autocomplete="off"></div></div>
      <div class="row"><label class="lbl" for="inCoEn" data-t="inCoEnL"></label><div class="fld"><input id="inCoEn" data-s="cfg.coEn" autocomplete="off"></div></div>
      <div class="row"><label class="lbl" for="inCoAddr" data-t="inCoAddrL"></label><div class="fld"><input id="inCoAddr" data-s="cfg.coAddr" autocomplete="off"></div></div>
@@ -1386,7 +1385,7 @@ updLatest:["ເປັນເວີຊັນລ່າສຸດແລ້ວ","เ�
 updOffline:["ຕ້ອງມີເນັດຈຶ່ງກວດໄດ້","ต้องมีเน็ตจึงตรวจได้","Needs internet to check"],
 custTitle:["ຂໍ້ມູນລູກຄ້າ","ข้อมูลลูกค้า","Customer"],
 custCode:["ລະຫັດລູກຄ້າ","รหัสลูกค้า","Customer code"],
-custAuto:["ແອັບໃສ່ໃຫ້ເອງ","แอปใส่ให้เอง","set by the app"],
+custAuto:["ແອັບໃສ່ໃຫ້ເອງ, ລຶບ ຫຼື ແກ້ເອງໄດ້","แอปใส่ให้เอง ลบหรือแก้เองได้","Set by the app; you can clear or change it"],custDupCode:["ລະຫັດ {c} ມີແລ້ວ, ໃຊ້ລະຫັດອື່ນ","รหัส {c} มีแล้ว ใช้รหัสอื่น","Code {c} is already used"],
 custName:["ຊື່ລູກຄ້າ","ชื่อลูกค้า","Customer name"],
 custPhone:["ເບີໂທ","เบอร์โทร","Phone"],
 custCC:["ປະເທດ","ประเทศ","Country"],
@@ -1521,7 +1520,7 @@ msgOpenH:["🏡 ຂາຍ{h}","🏡 ขาย{h}","🏡 For sale: {h}"],msgOpenL
 msgAt:["ທີ່ {a}","ที่ {a}","in {a}"],adV:["ບ້ານ {v}","บ้าน {v}","{v} Village"],adD:["ເມືອງ {v}","เมือง {v}","{v} District"],adP:["ແຂວງ {v}","แขวง {v}","{v} Province"],
 pkProvT:["ເລືອກແຂວງ","เลือกแขวง","Choose province"],pkDistT:["ເລືອກເມືອງ","เลือกเมือง","Choose district"],pkWhichProv:["ເມືອງນີ້ມີຢູ່ຫຼາຍແຂວງ ເລືອກແຂວງ","เมืองนี้มีหลายแขวง เลือกแขวง","This district is in more than one province, choose one"],
 calNoneToday:["ມື້ນີ້ບໍ່ມີນັດ","วันนี้ไม่มีนัด","No appointments today"],calNone:["ຍັງບໍ່ມີນັດ","ยังไม่มีนัด","No appointments yet"],calPhone:["ໃສ່ປະຕິທິນມືຖື","ใส่ปฏิทินมือถือ","Add to phone calendar"],calHint:["ກົດ ໃສ່ປະຕິທິນມືຖື ເພື່ອໃຫ້ມືຖືເຕືອນກ່ອນ 30 ນາທີ. ແອັບເຕືອນເອງບໍ່ໄດ້ຕອນປິດຢູ່.","กด ใส่ปฏิทินมือถือ เพื่อให้มือถือเตือนก่อน 30 นาที แอปเตือนเองไม่ได้ตอนปิดอยู่","Tap Add to phone calendar so your phone reminds you 30 minutes before. The app can't remind you while closed."],calNeed:["ໃສ່ວັນທີ ແລະ ຊື່ກ່ອນ","ใส่วันที่และชื่อก่อน","Enter a date and a name first"],calDelAsk:["ລົບນັດນີ້ບໍ?","ลบนัดนี้ไหม?","Delete this appointment?"],calPast:["ຜ່ານມາແລ້ວ","ผ่านไปแล้ว","Past"],shareAppL:["ແບ່ງປັນແອັບ","แชร์แอป","Share app"],
-dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dRedoT:["ກັບຄືນ","กลับมา","Redo"],dRoadT:["ທາງ","ทาง","Road"],dChgT:["ເພີ່ມຮູບໃບຕາດິນ","เพิ่มรูปใบตาดิน","Add deed photo"],dRoadHint:["ເລືອກຄວາມກວ້າງທາງ ແລ້ວແຕະເສັ້ນຂອບແປງທີ່ຕິດທາງ. ແຕະເສັ້ນເກົ່າອີກເທື່ອເພື່ອລົບ.","เลือกความกว้างทาง แล้วแตะเส้นขอบแปลงที่ติดทาง แตะเส้นเดิมอีกครั้งเพื่อลบ","Pick the road width, then tap the plot edge that touches the road. Tap it again to remove."],dRoadLbl:["ທາງ {w} ມ.","ทาง {w} ม.","Road {w} m"],dRoadNeed:["ແຕະມຸມແປງໃຫ້ຄົບ 3 ມຸມກ່ອນ","แตะมุมแปลงให้ครบ 3 มุมก่อน","Tap at least 3 corners first"],dScaleS:["ມາດຕາສ່ວນ","มาตราส่วน","Scale"],dAreaS:["ເນື້ອທີ່ໃບຕາດິນ","เนื้อที่ใบตาดิน","Deed area"],inT:["ຕາຕະລາງຜ່ອນ (PDF)","ตารางผ่อน (PDF)","Installment schedule (PDF)"],inHow:["ໃຊ້ຊື່ ແລະ ເບີລູກຄ້າ, ເງິນດາວ, ຈຳນວນເດືອນ ແລະ ດອກເບ້ຍ ຂ້າງເທິງ","ใช้ชื่อและเบอร์ลูกค้า เงินดาวน์ จำนวนเดือน และดอกเบี้ยด้านบน","Uses the customer name and phone, down payment, months and interest above"],inNoL:["ເລກທີສັນຍາ","เลขที่สัญญา","Contract no."],inDateL:["ວັນທີເຮັດສັນຍາ","วันที่ทำสัญญา","Contract date"],inFirstL:["ວັນທີເລີ່ມຈ່າຍ","วันที่เริ่มจ่าย","First payment date"],inProjL:["ຊື່ໂຄງການ","ชื่อโครงการ","Project name"],inLocL:["ດິນຕັ້ງຢູ່","ที่ตั้งที่ดิน","Plot location"],inDeedL:["ໃບຕາດິນເລກທີ","โฉนดเลขที่","Deed no."],inPlanL:["ແຜນທີ່ຕາດິນເລກທີ","แผนที่โฉนดเลขที่","Plan no."],inAreaL:["ເນື້ອທີ່","เนื้อที่","Area"],inPpmL:["ລາຄາ/ຕາແມັດ","ราคา/ตร.ม.","Price per m²"],inCoT:["ຊື່ບໍລິສັດ (ຂຶ້ນຫົວ PDF)","ชื่อบริษัท (ขึ้นหัว PDF)","Company name (PDF header)"],inCoLoL:["ຊື່ບໍລິສັດ (ລາວ)","ชื่อบริษัท (ลาว)","Company name (Lao)"],inCoEnL:["ຊື່ບໍລິສັດ (ອັງກິດ)","ชื่อบริษัท (อังกฤษ)","Company name (English)"],inCoAddrL:["ທີ່ຢູ່ບໍລິສັດ","ที่อยู่บริษัท","Company address"],inPdfB:["ສ້າງ PDF","สร้าง PDF","Make PDF"],inPrevB:["ເບິ່ງຕົວຢ່າງ","ดูตัวอย่าง","Preview"],inNeed:["ໃສ່ລາຄາ ແລະ ຈຳນວນເດືອນກ່ອນ","ใส่ราคาและจำนวนเดือนก่อน","Enter the price and number of months first"],inTotal:["ມູນຄ່າລວມ","มูลค่ารวม","Total"],inRest:["ຍອດທີ່ຍັງເຫຼືອ","ยอดที่ยังเหลือ","Remaining"],inMon:["ເດືອນລະ","เดือนละ","Per month"],drAsk:["ມີຂໍ້ມູນທີ່ຍັງເຮັດຄ້າງໄວ້. ຈະເຮັດຕໍ່ອັນເດີມ ຫຼື ເລີ່ມໜ້າໃໝ່?","มีข้อมูลที่ทำค้างไว้ จะทำต่ออันเดิม หรือเริ่มหน้าใหม่?","You have unfinished work. Continue it or start a new page?"],drGo:["ເຮັດຕໍ່ອັນເດີມ","ทำต่ออันเดิม","Continue"],drNew:["ເລີ່ມໜ້າໃໝ່","เริ่มหน้าใหม่","Start new"],inCurQ:["ສະກຸນເງິນ: ກີບ, ບາດ ຫຼື ໂດລາ?","สกุลเงิน: กีบ บาท หรือดอลลาร์?","Currency: kip, baht or dollars?"],pyS1:["1. ລູກຄ້າ","1. ลูกค้า","1. Customer"],pyS2:["2. ສັນຍາ ແລະ ດິນ","2. สัญญาและที่ดิน","2. Contract and land"],pyS3:["3. ລາຄາ ແລະ ການຜ່ອນ","3. ราคาและการผ่อน","3. Price and installments"],pyS4:["4. ບັນທຶກ ແລະ PDF","4. บันทึกและ PDF","4. Save and PDF"],dueT:["ຜ່ອນເດືອນນີ້","ผ่อนเดือนนี้","Installments this month"],dueN:["ງວດ {k}/{n}","งวด {k}/{n}","Payment {k}/{n}"],dueLate:["ຄ້າງ","ค้าง","Overdue"],duePaid:["ຈ່າຍແລ້ວ","จ่ายแล้ว","Paid"],dueMark:["ໝາຍວ່າຈ່າຍແລ້ວ","ทำเครื่องหมายว่าจ่ายแล้ว","Mark as paid"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
+dUndoT:["ຍ້ອນຈຸດ","ย้อนจุด","Undo point"],dSnapT:["ຈັບມຸມ","จับมุม","Snap"],dRedoT:["ກັບຄືນ","กลับมา","Redo"],dRoadT:["ທາງ","ทาง","Road"],dChgT:["ເພີ່ມຮູບໃບຕາດິນ","เพิ่มรูปใบตาดิน","Add deed photo"],dRoadHint:["ເລືອກຄວາມກວ້າງທາງ ແລ້ວແຕະເສັ້ນຂອບແປງທີ່ຕິດທາງ. ແຕະເສັ້ນເກົ່າອີກເທື່ອເພື່ອລົບ.","เลือกความกว้างทาง แล้วแตะเส้นขอบแปลงที่ติดทาง แตะเส้นเดิมอีกครั้งเพื่อลบ","Pick the road width, then tap the plot edge that touches the road. Tap it again to remove."],dRoadLbl:["ທາງ {w} ມ.","ทาง {w} ม.","Road {w} m"],dRoadNeed:["ແຕະມຸມແປງໃຫ້ຄົບ 3 ມຸມກ່ອນ","แตะมุมแปลงให้ครบ 3 มุมก่อน","Tap at least 3 corners first"],dScaleS:["ມາດຕາສ່ວນ","มาตราส่วน","Scale"],dAreaS:["ເນື້ອທີ່ໃບຕາດິນ","เนื้อที่ใบตาดิน","Deed area"],inT:["ຕາຕະລາງຜ່ອນ (PDF)","ตารางผ่อน (PDF)","Installment schedule (PDF)"],inHow:["ໃຊ້ຊື່ ແລະ ເບີລູກຄ້າ, ເງິນດາວ, ຈຳນວນເດືອນ ແລະ ດອກເບ້ຍ ຂ້າງເທິງ","ใช้ชื่อและเบอร์ลูกค้า เงินดาวน์ จำนวนเดือน และดอกเบี้ยด้านบน","Uses the customer name and phone, down payment, months and interest above"],inNoL:["ເລກທີສັນຍາ","เลขที่สัญญา","Contract no."],inDateL:["ວັນທີເຮັດສັນຍາ","วันที่ทำสัญญา","Contract date"],inFirstL:["ວັນທີເລີ່ມຈ່າຍ","วันที่เริ่มจ่าย","First payment date"],inProjL:["ຊື່ໂຄງການ","ชื่อโครงการ","Project name"],inLocL:["ດິນຕັ້ງຢູ່","ที่ตั้งที่ดิน","Plot location"],inDeedL:["ໃບຕາດິນເລກທີ","โฉนดเลขที่","Deed no."],inPlanL:["ແຜນທີ່ຕາດິນເລກທີ","แผนที่โฉนดเลขที่","Plan no."],inAreaL:["ເນື້ອທີ່","เนื้อที่","Area"],inPpmL:["ລາຄາ/ຕາແມັດ","ราคา/ตร.ม.","Price per m²"],inCoT:["ຊື່ບໍລິສັດ (ຂຶ້ນຫົວ PDF)","ชื่อบริษัท (ขึ้นหัว PDF)","Company name (PDF header)"],inCoLoL:["ຂຶ້ນຫົວ PDF (ລາວ)","ขึ้นหัว PDF (ลาว)","PDF header (Lao)"],inCoEnL:["ຂຶ້ນຫົວ PDF (ອັງກິດ)","ขึ้นหัว PDF (อังกฤษ)","PDF header (English)"],inCoAddrL:["ຂຶ້ນຫົວ PDF (ທີ່ຢູ່)","ขึ้นหัว PDF (ที่อยู่)","PDF header (address)"],inPdfB:["ສ້າງ PDF","สร้าง PDF","Make PDF"],inPrevB:["ເບິ່ງຕົວຢ່າງ","ดูตัวอย่าง","Preview"],inNeed:["ໃສ່ລາຄາ ແລະ ຈຳນວນເດືອນກ່ອນ","ใส่ราคาและจำนวนเดือนก่อน","Enter the price and number of months first"],inTotal:["ມູນຄ່າລວມ","มูลค่ารวม","Total"],inRest:["ຍອດທີ່ຍັງເຫຼືອ","ยอดที่ยังเหลือ","Remaining"],inMon:["ເດືອນລະ","เดือนละ","Per month"],drAsk:["ມີຂໍ້ມູນທີ່ຍັງເຮັດຄ້າງໄວ້. ຈະເຮັດຕໍ່ອັນເດີມ ຫຼື ເລີ່ມໜ້າໃໝ່?","มีข้อมูลที่ทำค้างไว้ จะทำต่ออันเดิม หรือเริ่มหน้าใหม่?","You have unfinished work. Continue it or start a new page?"],drGo:["ເຮັດຕໍ່ອັນເດີມ","ทำต่ออันเดิม","Continue"],drNew:["ເລີ່ມໜ້າໃໝ່","เริ่มหน้าใหม่","Start new"],inCurQ:["ສະກຸນເງິນ: ກີບ, ບາດ ຫຼື ໂດລາ?","สกุลเงิน: กีบ บาท หรือดอลลาร์?","Currency: kip, baht or dollars?"],pyS1:["1. ລູກຄ້າ","1. ลูกค้า","1. Customer"],pyS2:["2. ຂໍ້ມູນສັນຍາ ແລະ ດິນ","2. ข้อมูลสัญญาและที่ดิน","2. Contract and land details"],pyS3:["3. ລາຄາ ແລະ ການຜ່ອນ","3. ราคาและการผ่อน","3. Price and installments"],pyS4:["4. ບັນທຶກ ແລະ PDF","4. บันทึกและ PDF","4. Save and PDF"],dueT:["ຜ່ອນເດືອນນີ້","ผ่อนเดือนนี้","Installments this month"],dueN:["ງວດ {k}/{n}","งวด {k}/{n}","Payment {k}/{n}"],dueLate:["ຄ້າງ","ค้าง","Overdue"],duePaid:["ຈ່າຍແລ້ວ","จ่ายแล้ว","Paid"],dueMark:["ໝາຍວ່າຈ່າຍແລ້ວ","ทำเครื่องหมายว่าจ่ายแล้ว","Mark as paid"],dDelImg:["ລົບຮູບໃບຕາດິນ","ลบรูปใบตาดิน","Delete deed photo"],dDelAsk:["ລົບຮູບໃບຕາດິນນີ້ ແລະ ຈຸດທີ່ປັກໄວ້ບໍ?","ลบรูปใบตาดินนี้ และจุดที่ปักไว้ไหม?","Delete this deed photo and its pinned corners?"],moU:["ເດືອນ","เดือน","months"],
 useArea:["ໃຊ້ເນື້ອທີ່ນີ້ໃນໜ້າຄຳນວນ","ใช้พื้นที่นี้ในหน้าคำนวณ","Use this area in the calculator"],
 corner:["ມຸມ","มุม","Corner"],
 wStep1:["ໄປຢືນຢູ່ມຸມທຳອິດຂອງດິນ ແລ້ວກົດປຸ່ມ ປັກໝຸດ ດ້ານລຸ່ມ","ไปยืนที่มุมแรกของแปลง แล้วกดปุ่มปักหมุดด้านล่าง","Stand on the first corner of the plot, then tap the Pin button below"],
@@ -2678,11 +2677,11 @@ function waText(r,ml){ml=ml||S.msgLang;const m=x=>{const cr=r.cur||S.cur;const d
  if(S.cfg.phone)o.push(fill(t("msgCall",ml),{t:S.cfg.phone}));
  o.push(S.cfg.brand||BRAND[LI[ml]]);return o.join("\n")}
 function draftCust(c){const f=custFigs(c)||{cur:S.cur,price:0,down:0,months:0,rate:0,monthly:0,total:0};const C=S.cust;
- return Object.assign({inst:JSON.parse(JSON.stringify(Object.assign({},S.inst||{},{no:typeof inNo==="function"?inNo():(S.inst||{}).no}))),code:S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim(),st:C.st||"int",next:C.next||""},f)}
+ return Object.assign({inst:JSON.parse(JSON.stringify(Object.assign({},S.inst||{},{no:typeof inNo==="function"?inNo():(S.inst||{}).no}))),code:String(C.code||"").trim()||S.custEdit||nextCustCode(),name:(C.name||"").trim(),phone:(C.phone||"").trim(),cc:S.cfg.cc||"856",plot:(C.plot||"").trim(),note:(C.note||"").trim(),st:C.st||"int",next:C.next||""},f)}
 function renderCust(c){
  {const sel=$("iCSt");if(sel&&sel!==document.activeElement){const h=CST.map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join("");if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}sel.value=S.cust.st||"int"}}
  const ed=S.custEdit&&S.custs.find(r=>r.code===S.custEdit);if(S.custEdit&&!ed)S.custEdit=null;
- $("custCode").textContent=S.custEdit||nextCustCode();
+ {const ci=$("iCCode");if(ci&&ci!==document.activeElement){const v=String(S.cust.code||"").trim();ci.value=v||S.custEdit||nextCustCode()}}
  const ce=$("custEditing");ce.classList.toggle("hide",!S.custEdit);ce.textContent=S.custEdit?fill(t("custEditing"),{c:S.custEdit}):"";
  $("custSave").textContent=t(S.custEdit?"custUpdate":"custSave");$("custCancel").classList.toggle("hide",!S.custEdit);
  $("custGo").textContent=fill(t("custGo"),{n:S.custs.length});$("custGo").classList.toggle("hide",!S.custs.length);
@@ -2709,9 +2708,10 @@ function custTable(){const H=[t("custCode"),t("custDate"),t("custName"),t("custP
  const cell=v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ");
  return[H.map(cell).join("\t")].concat(S.custs.slice().reverse().map(r=>CUST_COLS.map(k=>{const v=k==="st"?csLabel(r.st||"int"):r[k];return typeof v==="number"?Math.round(v*100)/100:cell(v)}).join("\t"))).join("\n")}
 function saveCust(){const d=draftCust();if(!d.name&&!d.phone){toast(t("custNeedName"));try{$("iCName").focus()}catch(e){}return}
- if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:old.code,date:old.date,at:old.at,updated:Date.now()})}}
- else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=parseInt(String(d.code).replace(/\D/g,""),10)||0;S.custSeq=Math.max(S.custSeq|0,n+1)}
- toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};{const no=d.inst&&d.inst.no;const n=parseInt(String(no||"").replace(/\D/g,""),10)||0;if(n>(S.cfg.instSeq||0))S.cfg.instSeq=n}S.inst={};S.pay.base="";S.pay.down="";syncInputs();render()}
+ if(S.custs.some(r=>r.code===d.code&&r.code!==S.custEdit)){toast(fill(t("custDupCode"),{c:d.code}));try{$("iCCode").focus()}catch(e){}return}
+ if(S.custEdit){const i=S.custs.findIndex(r=>r.code===S.custEdit);if(i>=0){const old=S.custs[i];S.custs[i]=Object.assign({},d,{code:d.code,date:old.date,at:old.at,updated:Date.now()})}}
+ else{d.date=todayISO();d.at=Date.now();S.custs.unshift(d);const n=/^\d+$/.test(String(d.code))?parseInt(d.code,10):0;S.custSeq=Math.max(S.custSeq|0,n+1)}
+ toast(fill(t("custSaved"),{c:d.code}));S.custEdit=null;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};{const no=d.inst&&d.inst.no;const n=parseInt(String(no||"").replace(/\D/g,""),10)||0;if(n>(S.cfg.instSeq||0))S.cfg.instSeq=n}S.inst={};S.pay.base="";S.pay.down="";syncInputs();render()}
 function custCall(r){const h=telHref(r.phone,r.cc);if(!h){toast(t("custNoPhone"));return}openUrl(h)}
 function custWa(r){const n=waNumber(r.phone,r.cc);if(!n){toast(t("custNoPhone"));return}openUrl("https://wa.me/"+n+"?text="+encodeURIComponent(waText(r)))}
 
@@ -3084,7 +3084,7 @@ document.addEventListener("click",e=>{
   if(ca==="call")custCall(r);
   if(ca==="wa")custWa(r);
   if(ca==="copy")copyText(waText(r));
-  if(ca==="edit"||ca==="pdf"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
+  if(ca==="edit"||ca==="pdf"){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}S.custEdit=r.code;S.cust={code:r.code,name:r.name||"",phone:r.phone||"",plot:r.plot||"",note:r.note||"",st:r.st||"int",next:r.next||""};if(r.cc)S.cfg.cc=r.cc;
    if(r.price>0){if(r.cur!==S.cur)S.cur=r.cur;S.pay.base=fmtInput(String(r.price));S.pay.dmode="amt";S.pay.down=fmtInput(String(Math.round(r.down*100)/100));S.pay.months=String(r.months);S.pay.rate=String(r.rate)}if(r.inst)S.inst=JSON.parse(JSON.stringify(r.inst));
    S.view="pay";syncInputs();render();scrollTop();if(ca==="pdf")setTimeout(()=>{try{instPdf()}catch(e){}},60)}
   if(ca==="del")ask(fill(t("custAskDel"),{c:r.code}),()=>{S.custs=S.custs.filter(x=>x.code!==r.code);if(S.custEdit===r.code)S.custEdit=null;render()});
@@ -3195,7 +3195,7 @@ document.addEventListener("click",e=>{
   case"dRuler":dRPick=!dRPick;if(dRPick){S.deed.r=[];dSel=-1}renderDeed(true);save();break;
   case"updGo":doUpdate();break;
   case"updCheck":checkUpdate(true);break;
-  case"custCancel":try{document.activeElement.blur()}catch(e){}S.custEdit=null;S.cust={name:"",phone:"",plot:"",note:"",st:"int",next:""};syncInputs();render();break;
+  case"custCancel":try{document.activeElement.blur()}catch(e){}S.custEdit=null;S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};syncInputs();render();break;
   case"custCall":custCall(draftCust());break;
   case"custWa":custWa(draftCust());break;
   case"custGo":S.view="saved";savedF.k="cust";syncInputs();render();scrollTop();break;
@@ -3216,7 +3216,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-7";
+const APP_VER="2026.12.25-8";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3407,6 +3407,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 {const _r2=render;render=function(){_r2.apply(this,arguments);try{if(S.view==="start")renderDue()}catch(e){}}}
 
 window.addEventListener("input",e=>{const el=e.target;if(!el||(el.id!=="iDownP"&&el.id!=="iDownA"))return;S.pay.dmode=el.id==="iDownP"?"%":"amt";S.pay.down=el.value},true);document.addEventListener("input",e=>{const el=e.target;if(!el||(el.id!=="iDownP"&&el.id!=="iDownA"))return;S.pay.down=el.value;save();render()});
+
+document.addEventListener("input",e=>{const el=e.target;if(!el||el.id!=="iCCode")return;S.cust.code=el.value.trim();save()});
+document.addEventListener("focusout",e=>{const el=e.target;if(el&&el.id==="iCCode")render()});
 
 }
 
