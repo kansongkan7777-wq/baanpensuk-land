@@ -1553,7 +1553,7 @@ payBase:["ຍອດທີ່ຄິດ (ຈາກໜ້າຄຳນວນ)","ย�
 down:["ເງິນດາວ","เงินดาวน์","Down payment"],
 amount:["ຈຳນວນເງິນ","จำนวนเงิน","Amount"],
 months:["ຈຳນວນເດືອນ","จำนวนเดือน","Months"],
-rate:["ດອກເບ້ຍຕໍ່ປີ","ดอกเบี้ยต่อปี","Interest per year"],
+rate:["ດອກເບ້ຍ","ดอกเบี้ย","Interest"],
 monthly:["ຜ່ອນເດືອນລະ","ผ่อนเดือนละ","Per month"],
 loan:["ຍອດຜ່ອນ","ยอดผ่อน","Amount to pay off"],
 downAmt:["ເງິນດາວ","เงินดาวน์","Down payment"],
@@ -3217,7 +3217,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-5";
+const APP_VER="2026.12.25-6";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
