@@ -2572,7 +2572,7 @@ function flySave(){const f=flyFile();if(!f)return;toGallery(flyBlob,f.name)}
 const CHK0=()=>({id:null,agent:S.cfg.agent||"",owner:"",phone:"",deedNo:"",vill:"",dist:"",prov:"",gps:null,type:"land",areaDoc:"",areaReal:"",w:"",d:"",acc:"",rdW:"",deadEnd:false,park:"",xfer:"",road:"",power:"",water:"",flood:"",hw:"",hl:"",fl:"1",rooms:"",bed:"",bath:"",hall:"",kitch:"",age:"",cond:"",ex:{},exC:[],ask:"",est:"",com:"3",comMode:"%",note:"",deedPh:[],housePh:[],cur:S.cur,at:0});
 if(!S.chk||typeof S.chk!=="object")S.chk=CHK0();else{const z=CHK0();for(const k in z)if(S.chk[k]===undefined)S.chk[k]=z[k];try{chkToLand(S.chk,true)}catch(e){}}
 if(S.view==="chk")S.view="land";
-function freshReset(){S.roads=[];const d0=def();S.land=Object.assign(d0.land,{step:S.land.step||"1",price:""});S.house=Object.assign(d0.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=true;S.cust=d0.cust;S.shape={tpl:"rect",pts:null};S.walk=[];S.paper=d0.paper;if(S.deed){S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.darea=""}S.pay=Object.assign(S.pay||d0.pay,{base:"",down:""});S.inst={};if(S.deed)S.deed.roads=[]}
+function freshReset(){S.roads=[];const d0=def();S.land=Object.assign(d0.land,{step:S.land.step||"1",price:""});S.house=Object.assign(d0.house,{w:"",l:"",cost:S.house.cost,dep:S.house.dep});S.chk=CHK0();S.gps=null;S.msgMap=true;S.cust=d0.cust;S.shape={tpl:"rect",pts:null};S.walk=[];S.paper=d0.paper;if(S.deed){S.deed.pts=[];S.deed.len={};S.deed.r=[];S.deed.darea=""}S.pay=Object.assign(S.pay||d0.pay,{base:"",down:"",downP:"",downA:""});S.inst={};S.custEdit=null;if(S.deed)S.deed.roads=[]}
 const draftAny=()=>{const d0=def(),L=S.land||{},H=S.house||{},C=S.cust||{},I=S.inst||{},P=S.pay||{},ch=(o,z,ks)=>ks.some(k=>o[k]&&String(o[k])!==String((z||{})[k]||""));return ch(L,d0.land,["area","w","d","vill","dist","prov","price","tot"])||!!H.on||ch(C,d0.cust,["name","phone"])||!!(S.chk&&(S.chk.htype||S.chk.ltype||S.chk.owner))||!!S.gps||ch(P,{},["base"])||ch(I,{},["proj","loc","deed","plan","area","ppm"])||!!(S.deed&&S.deed.pts&&S.deed.pts.length)};
 let draftAsk=false;/*FRESH*/if(!(()=>{try{const n=performance.getEntriesByType("navigation")[0];return n&&n.type==="reload"}catch(e){return false}})()){if(draftAny())draftAsk=true;else freshReset()}
 S.view="start";
@@ -3231,7 +3231,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-20";
+const APP_VER="2026.12.25-21";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
