@@ -3265,7 +3265,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.25-40";
+const APP_VER="2026.12.25-41";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3443,9 +3443,9 @@ function inSumRender(){const el=$("inSum");if(!el)return;try{const c=calc(),ia=$
  el.innerHTML=[[t("inTotal"),money(L.T)],[t("downAmt"),money(L.down)],[t("inRest"),money(L.loan)],[t("inMon")+" ("+L.n+")",money(L.m)]].map(r=>`<div>${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("");const no=$("inNo");if(no&&no!==document.activeElement)no.placeholder=inPad((S.cfg.instSeq||0)+1)}
 function instPdf(wa){let cvs;try{cvs=inPages()}catch(e){toast(String(e));return null}if(!cvs){toast(t("inNeed"));return null}
  const imgs=[];for(const cv of cvs){let u;try{u=cv.toDataURL("image/jpeg",0.92)}catch(e){return null}imgs.push({jpg:b64bytes(u),w:cv.width,h:cv.height})}
- const blob=makePdfN(imgs),nm=("ຕາຕະລາງຜ່ອນ-"+inNo()+"-"+String(S.cust.name||"")).replace(/[\\/:*?"<>|\n\r]+/g," ").trim().slice(0,60)+".pdf";if(wa){const f=new File([blob],nm,{type:"application/pdf"});let done=false;try{if(navigator.canShare&&navigator.canShare({files:[f]})){done=true;navigator.share({files:[f],title:nm}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,nm)})}}catch(e){}if(!done){dlBlob(blob,nm);toast(t("inWaFall"))}}else shareOrSave(blob,nm);
+ const blob=makePdfN(imgs),nm=("ຕາຕະລາງຜ່ອນ-"+inNo()+"-"+String(S.cust.name||"")).replace(/[\\/:*?"<>|\n\r]+/g," ").trim().slice(0,60)+".pdf";if(wa){const f=new File([blob],nm,{type:"application/pdf"});let done=false;try{if(navigator.canShare&&navigator.canShare({files:[f]})){done=true;navigator.share({files:[f],title:nm}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,nm)})}}catch(e){}if(!done){dlBlob(blob,nm);toast(t("inWaFall"));window.__waFb=1}}else shareOrSave(blob,nm);
  if(!String(S.inst.no||"").trim()){S.inst.no=inNo();S.cfg.instSeq=(S.cfg.instSeq||0)+1;syncInputs();save();render()}
- try{if(String(S.cust.name||"").trim()||String(S.cust.phone||"").trim())saveCust()}catch(e){}return blob}
+ try{if(String(S.cust.name||"").trim()||String(S.cust.phone||"").trim())saveCust()}catch(e){}if(window.__waFb){window.__waFb=0;setTimeout(()=>toast(t("inWaFall")),1900)}return blob}
 function instPrev(){const el=$("instPrev");if(!el)return;let cvs;try{cvs=inPages()}catch(e){el.textContent=String(e);return}if(!cvs){toast(t("inNeed"));el.innerHTML="";return}el.innerHTML="";cvs.forEach(cv=>{const im=document.createElement("img");try{im.src=cv.toDataURL("image/jpeg",0.8)}catch(e){}im.alt="";im.style.width="100%";im.style.border="1px solid var(--line)";im.style.marginTop="8px";el.appendChild(im)})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#instPdf,#instPrevB,#instWa");if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==="instPdf")instPdf();else if(b.id==="instWa")instPdf(1);else instPrev()},true);
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(S.view==="pay")inSumRender()}catch(e){}}}
