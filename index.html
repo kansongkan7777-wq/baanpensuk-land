@@ -3280,7 +3280,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.27-2";
+const APP_VER="2026.12.28-1";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3581,6 +3581,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 }
 
+
+/* iPad/iPhone: after turning the screen the bottom bar could stay at the old screen height; keep it at the real bottom */
+(function(){const nav=document.getElementById("nav");if(!nav)return;const vv=window.visualViewport;
+ const fit=()=>{try{if(vv&&vv.scale>1.01){nav.style.transform="";return}const h=vv?vv.height+vv.offsetTop:window.innerHeight,lh=document.documentElement.clientHeight,d=Math.round(h-lh);nav.style.transform=d>2?`translateY(${d}px)`:""}catch(e){}};
+ const nudge=()=>{try{const y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}catch(e){}fit()};
+ window.addEventListener("orientationchange",()=>{setTimeout(nudge,250);setTimeout(nudge,700)});window.addEventListener("resize",fit);if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}window.addEventListener("pageshow",fit);setTimeout(fit,300)})();
 </script>
 </body>
 </html>
