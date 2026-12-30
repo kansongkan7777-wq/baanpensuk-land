@@ -296,7 +296,8 @@ html,body{overscroll-behavior-y:contain}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card,transparent)}.pbox span{display:block;font-size:13px;color:var(--mut)}.pbox b{display:block;font-size:17px;margin-top:2px}.pbox.big b{font-size:20px}.plast{margin-top:8px;font-size:14px;color:var(--mut)}.plast b{color:var(--ink,inherit)}
 #v-start .hgrid #hStockBtn{grid-column:1/-1;min-height:64px;padding:8px 12px}#v-start .hgrid #hStockBtn .hi{width:48px;height:48px;font-size:26px}.hsk{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.hsk small{font-size:13px;font-weight:600;color:#5d6b66}
 .skCounts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.skCounts div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--soft)}.skCounts b{display:block;font-size:26px;line-height:1.2}.skCounts span{display:block;font-size:13px;font-weight:700}.skCounts small{color:var(--mut);font-size:12px}
-.stb.st-free{background:#d8f3e3;color:#11603a}.skDate{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}.skDate .fld{padding:0 6px}.skDate select,#stkCur,#stkYear{width:100%;border:0;background:none;font:inherit;font-size:16px;color:inherit;min-height:44px;outline:none}
+.stkTw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.stkT{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}.stkT small{display:block;font-size:11px;font-weight:600;color:var(--mut)}.stkT th,.stkT td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.stkT th{background:var(--soft);font-size:12px}.stkT .l{text-align:left}.stkT tfoot td{font-weight:800;background:var(--soft);border-bottom:0}.stkT tbody tr[data-stkrow]{cursor:pointer}.stkT td.nm{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}.stkT td.nm small{overflow:hidden;text-overflow:ellipsis}
+.skSrc{font-size:12px;color:var(--mut);margin:2px 0}.stb.st-free{background:#d8f3e3;color:#11603a}.skDate{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}.skDate .fld{padding:0 6px}.skDate select,#stkCur,#stkYear{width:100%;border:0;background:none;font:inherit;font-size:16px;color:inherit;min-height:44px;outline:none}
 #stkNote{width:100%;border:0;background:none;font:inherit;color:inherit;outline:none;resize:vertical}
 .skP{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}.skP.tot{background:var(--soft);border-width:2px}.skP h4{margin:0 0 6px;font-size:18px}.skP dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}.skP dt{color:var(--mut)}.skP dd{margin:0;text-align:right;font-weight:800}.skP ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}.skP p{margin:8px 0 0;color:var(--mut);font-size:13px}
 </style>
@@ -829,7 +830,8 @@ html,body{overscroll-behavior-y:contain}
 <section class="view" id="v-stock">
   <div class="card">
     <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h2 data-t="hStock"></h2></div>
-    <div class="seg" id="stkTabSeg" style="--n:2;margin-bottom:10px"><button data-v="list" data-t="skList"></button><button data-v="sum" data-t="skSum"></button></div>
+    <div class="seg" id="stkTabSeg" style="--n:2;margin-bottom:10px"><button data-v="list" data-t="skData"></button><button data-v="sum" data-t="skSum"></button></div>
+    <div class="seg" id="stkViewSeg" style="--n:2;margin-bottom:10px"><button data-v="list" data-t="skViewL"></button><button data-v="table" data-t="skViewT"></button></div>
     <div id="stkListTab">
       <button class="btn" id="stkAddBtn" data-t="skAdd"></button>
       <div class="skCounts" id="stkCounts"></div>
@@ -837,6 +839,7 @@ html,body{overscroll-behavior-y:contain}
       <div class="seg" id="stkTySeg" style="--n:3;margin-bottom:8px"><button data-v="" data-t="skAll"></button><button data-v="house" data-t="skHouse"></button><button data-v="land" data-t="skLand"></button></div>
       <div class="fld"><input id="stkQ" data-tp="skFind" autocomplete="off" inputmode="search"></div>
       <div class="list" id="stkList" style="margin-top:10px"></div>
+      <button class="btn alt sm hide" id="stkShowHid"></button>
     </div>
     <div id="stkSumTab" class="hide">
       <div class="seg" id="stkPerSeg" style="--n:2;margin-bottom:10px"><button data-v="m" data-t="skMonthly"></button><button data-v="y" data-t="skYearly"></button></div>
@@ -1024,6 +1027,9 @@ html,body{overscroll-behavior-y:contain}
   <label class="lbl" for="stkNote" style="margin-top:10px" data-t="skNote"></label><div class="fld"><textarea id="stkNote" rows="2"></textarea></div>
   <button class="btn" id="stkSave" style="margin-top:12px" data-t="save"></button>
 </div></div>
+<div class="sheet" id="stkOneSheet"><div>
+  <h3><span data-t="skData"></span><button class="x" data-close>×</button></h3><div class="list" id="stkOne"></div>
+</div></div>
 <div class="sheet" id="stkSellSheet"><div>
   <h3><span id="stkSellT"></span><button class="x" data-close>×</button></h3>
   <label class="lbl" style="margin-top:10px" data-t="skSoldD"></label><div class="skDate"><div class="fld"><select id="stkSlD" aria-label="day"></select></div><div class="fld"><select id="stkSlM" aria-label="month"></select></div><div class="fld"><select id="stkSlY" aria-label="year"></select></div></div>
@@ -1063,7 +1069,17 @@ skYearT:["ລວມປີ {y}","รวมปี {y}","Year {y}"],skSoldN:["ຂ�
 skValue:["ຍອດຂາຍ","ยอดขาย","Sales value"],skNow:["ຕອນນີ້ຍັງບໍ່ທັນຂາຍ","ตอนนี้ยังไม่ขาย","Unsold now"],
 skNoData:["ຍັງບໍ່ມີຂໍ້ມູນ","ยังไม่มีข้อมูล","No data"],
 skNoPrice:["ຂາຍແລ້ວແຕ່ບໍ່ໄດ້ໃສ່ລາຄາ {n} ລາຍການ","ขายแล้วแต่ไม่ได้ใส่ราคา {n} รายการ","{n} sold without a price"],
-skDay:["ວັນ","วัน","Day"],skMon:["ເດືອນ","เดือน","Month"],skYear:["ປີ","ปี","Year"],skNum:["{n} ລາຍການ","{n} รายการ","{n} items"],
+skDay:["ວັນ","วัน","Day"],skMon:["ເດືອນ","เดือน","Month"],skYear:["ປີ","ปี","Year"],skData:["ຂໍ້ມູນ","ข้อมูล","Data"],skViewL:["☰ ລາຍການ","☰ รายการ","☰ List"],skViewT:["▦ ຕາຕະລາງ","▦ ตาราง","▦ Table"],
+skSrcRec:["ຈາກໜ້າຄຳນວນ","จากหน้าคำนวณ","From Calculate"],skSrcChk:["ຈາກກວດຊັບ","จากตรวจทรัพย์","From Check"],skSrcCust:["ສັນຍາຜ່ອນ","สัญญาผ่อน","Instalment contract"],
+skHasCtr:["ມີສັນຍາຜ່ອນ","มีสัญญาผ่อน","Has contract"],skRes:["ຈອງແລ້ວ","จองแล้ว","Reserved"],
+skEst:["ວັນທີຂາຍແມ່ນປະມານ. ກົດ ແກ້ວັນທີຂາຍ ເພື່ອໃສ່ວັນທີຖືກຕ້ອງ.","วันที่ขายเป็นค่าประมาณ กด แก้วันที่ขาย เพื่อใส่วันที่ถูกต้อง","Sold date is estimated. Tap Edit sold date to correct it."],
+skFixD:["ແກ້ວັນທີຂາຍ","แก้วันที่ขาย","Edit sold date"],
+skHide:["ເອົາອອກຈາກລາຍການ","เอาออกจากรายการ","Remove from list"],
+skHideAsk:["ເອົາ {n} ອອກຈາກລາຍການນີ້ບໍ? ຂໍ້ມູນທີ່ບັນທຶກໄວ້ບໍ່ຖືກລຶບ.","เอา {n} ออกจากรายการนี้ไหม ข้อมูลที่บันทึกไว้ไม่ถูกลบ","Remove {n} from this list? The saved record is kept."],
+skShowHid:["ເອົາກັບຄືນ {n} ລາຍການທີ່ເອົາອອກ","เอากลับมา {n} รายการที่เอาออก","Put back {n} removed"],
+skNameH:["ຊື່","ชื่อ","Name"],skSum2:["ລວມ","รวม","Total"],skTap:["ກົດແຖວເພື່ອເບິ່ງ ຫຼື ແກ້ໄຂ","กดแถวเพื่อดูหรือแก้","Tap a row to view or edit"],
+skValFree:["ມູນຄ່າ","มูลค่า","Value"],skCtrS:["ຜ່ອນ","ผ่อน","Instal."],
+skNum:["{n} ລາຍການ","{n} รายการ","{n} items"],
 ctrMade:["ເຮັດ PDF ສັນຍາແລ້ວ {d}", "ทำ PDF สัญญาแล้ว {d}", "Contract PDF made {d}"],
 ctrShort:["📄 ສັນຍາ", "📄 สัญญา", "📄 Contract"],
 ctrPdfB:["📄 ບັນທຶກ / ສົ່ງ PDF", "📄 บันทึก / ส่ง PDF", "📄 Save / share PDF"],
@@ -1755,7 +1771,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  land:{mode:"doc",area:"",w:"",d:"",split:"",price:"1,700",step:"1",addr:"",vill:"",dist:"",prov:"",deedT:"",map:""},
  house:{on:false,w:"8",l:"10",fl:"",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"",rate:"",inMsg:false},
- gps:null,walk:[],plotM:"",stock:[],gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:"",st:"int",next:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],plotM:"",stock:[],stockHide:[],gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:"",st:"int",next:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 const OWNK="baanpensuk.owner",TOKK="baanpensuk.ghkey";
 try{if(!localStorage.getItem("baanpensuk.ownerInit")){localStorage.setItem("baanpensuk.ownerInit","1");if(localStorage.getItem(KEY))localStorage.setItem(OWNK,"1")}}catch(e){}
 let OWN=false;try{OWN=localStorage.getItem(OWNK)==="1"}catch(e){}
@@ -3185,7 +3201,7 @@ document.addEventListener("click",e=>{
  if(seg==="ckTypeSeg"){S.chk.type=b.dataset.v;render();return}
  if(seg==="ckComSeg"){S.chk.comMode=b.dataset.v;render();return}
  if(b.dataset.dn!=null){const v=b.dataset.dn.split(",").map(Number);deedNudge(v[0],v[1]);return}if(b.dataset.sk!=null){savedF.k=b.dataset.sk;renderSaved();return}
- if(b.dataset.st){const v=b.dataset.v||"",key=b.dataset.key;if(b.dataset.st==="rec"){const r=S.rec.find(x=>x.id===key);if(r){r.st=v;r.u=Date.now()}}else{const r=S.chks.find(x=>x.id===key);if(r)r.st=v}save();render();if(b.dataset.st==="rec"&&gsUrl())gsSync(false);return}
+ if(b.dataset.st){const v=b.dataset.v||"",key=b.dataset.key;if(b.dataset.st==="rec"){const r=S.rec.find(x=>x.id===key);if(r){if(v!==(r.st||""))r.soldAt=v==="sold"?Date.now():0;r.st=v;r.u=Date.now()}}else{const r=S.chks.find(x=>x.id===key);if(r){if(v!==(r.st||""))r.soldAt=v==="sold"?Date.now():0;r.st=v}}save();render();if(b.dataset.st==="rec"&&gsUrl())gsSync(false);return}
  const ka=b.dataset.kact;
  if(ka){const r=S.chks.find(x=>x.id===b.dataset.id);if(!r)return;
   if(ka==="ctr"){ctrPdf(r,true);return}
@@ -3334,7 +3350,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.30-1";
+const APP_VER="2026.12.30-2";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3633,60 +3649,102 @@ document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||!e
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#payClear");if(!b)return;e.preventDefault();e.stopPropagation();ask(t("askClear"),()=>{S.custEdit=null;S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};S.inst={};S.pay=Object.assign({},def().pay,{downP:"",downA:""});(OWN?["coLo","coEn","coV","coD","coP","coTel","accBank","accName","accNo","wm"]:["coTel","accBank","accName","accNo","wm"]).forEach(k=>{S.cfg[k]=""});syncInputs();save();render();scrollTop()})},true);
 
-/* ---------- houses & land list: sold / not sold, monthly and yearly summary ---------- */
+/* ---------- houses & land: list/table of what is saved in the app, sold / not sold, monthly and yearly summary ---------- */
 if(!Array.isArray(S.stock))S.stock=[];
-const skF={tab:"list",st:"",ty:"",q:"",per:"m",y:""};
-let skEd=null,skSellId=null;
+if(!Array.isArray(S.stockHide))S.stockHide=[];
+const skF={tab:"list",view:"list",st:"",ty:"",q:"",per:"m",y:""};
+let skEd=null,skSellKey=null;
 const skYmd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+const skIso=ms=>{const d=new Date(ms||Date.now()),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 const skDateLab=v=>{const q=skYmd(v);return q?q.d+" "+CMON[LI[S.lang]||0][q.m-1]+" "+q.y:""};
+const skShort=v=>{const q=skYmd(v),p=n=>String(n).padStart(2,"0");return q?p(q.d)+"/"+p(q.m)+"/"+q.y:""};
 const skMoney=(x,cur)=>fmt(x,CUR[cur]?CUR[cur].d:0)+" "+curName(cur);
 const skTitle=r=>r.name||r.loc||"—";
-const skKind=r=>t(r.type==="land"?"skLand":"skHouse");
+const skKind=r=>t(r.type==="land"?"skLand":r.type==="house"?"skHouse":"skSrcCust");
 const skNamed=r=>skTitle(r).startsWith(skKind(r))?skTitle(r):skKind(r)+" "+skTitle(r);
+const skPlace=o=>[o.vill,o.dist,o.prov].filter(Boolean).join(", ");
+/* everything in one shape: typed here, saved on the Calculate page, property checks, instalment contracts.
+   Saved records are only read; they change when the user marks or edits them here. */
+function skItems(){const hid=new Set(S.stockHide),out=[],linked=new Set();
+ S.stock.forEach(r=>out.push({key:"own:"+r.id,src:"own",ref:r,type:r.type,name:r.name,loc:r.loc,area:num(r.area),price:num(r.price),cur:r.cur,added:r.added,st:r.sold?"sold":"",sold:r.sold||"",soldPrice:num(r.soldPrice),buyer:r.buyer||"",note:r.note||""}));
+ const ctr=(S.custs||[]).filter(c=>num(c.price)>0&&Math.round(num(c.months))>0);
+ const ctrDay=c=>skYmd(c.date)?c.date:skIso(c.at);
+ const saved=(key,src,r,o)=>{const st=r.st==="sold"||r.st==="res"?r.st:"";const sm=r.soldAt||(src==="rec"&&r.u>r.at?r.u:r.at);
+  out.push(Object.assign({key,src,ref:r,added:skIso(r.at),st,sold:st==="sold"?skIso(sm):"",soldPrice:st==="sold"?(num(r.soldPrice)||o.price):0,buyer:r.buyer||"",est:st==="sold"&&!r.soldAt},o))};
+ (S.rec||[]).forEach(r=>{const key="rec:"+r.id;if(hid.has(key))return;const L=r.land||{},price=num(r.total);
+  saved(key,"rec",r,{type:r.house&&r.house.on?"house":"land",name:r.name&&r.name!=="—"?r.name:(r.code||""),loc:skPlace(L),area:num(r.area),price,cur:r.cur,note:""});
+  const c=ctr.find(c=>!linked.has(c.code)&&custsFor(r).includes(c));
+  if(c){linked.add(c.code);const x=out[out.length-1];x.ctr=true;if(x.st!=="sold")Object.assign(x,{st:"sold",sold:ctrDay(c),soldPrice:num(c.price),cur:c.cur,buyer:c.name||"",est:false,fromCtr:true})}});
+ if(OWN)(S.chks||[]).forEach(r=>{const key="chk:"+r.id;if(hid.has(key))return;
+  saved(key,"chk",r,{type:r.type==="house"?"house":"land",name:[r.owner,r.deedNo].filter(Boolean).join(" · "),loc:skPlace(r),area:num(r.areaReal)||num(r.areaDoc),price:num(r.ask),cur:r.cur,note:""})});
+ ctr.forEach(c=>{const key="cust:"+c.code;if(linked.has(c.code)||hid.has(key))return;const I=c.inst||{},d=ctrDay(c);
+  out.push({key,src:"cust",ref:c,type:"",name:c.name||c.code,loc:[I.lv,I.ld,I.lp].filter(Boolean).join(", ")||I.loc||"",area:num(I.area),price:num(c.price),cur:c.cur,added:d,st:"sold",sold:d,soldPrice:num(c.price),buyer:c.name||"",note:""})});
+ return out}
 function skDateSet(pre,v){const q=skYmd(v)||skYmd(todayISO()),now=new Date().getFullYear(),y0=Math.min(now-10,q.y),y1=Math.max(now+1,q.y),o=(n,l,sel)=>`<option value="${n}"${n===sel?" selected":""}>${esc(l)}</option>`;
  $(pre+"D").innerHTML=Array.from({length:31},(_,i)=>o(i+1,String(i+1),q.d)).join("");
  $(pre+"M").innerHTML=CMON[LI[S.lang]||0].map((n,i)=>o(i+1,n,q.m)).join("");
  $(pre+"Y").innerHTML=Array.from({length:y1-y0+1},(_,i)=>o(y1-i,String(y1-i),q.y)).join("")}
 function skDateGet(pre){const y=+$(pre+"Y").value,m=+$(pre+"M").value,last=new Date(y,m,0).getDate(),d=Math.min(+$(pre+"D").value,last),p=n=>String(n).padStart(2,"0");return y+"-"+p(m)+"-"+p(d)}
 function skSegs(){const on=(id,v)=>qa("#"+id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
- on("stkTabSeg",skF.tab);on("stkStSeg",skF.st);on("stkTySeg",skF.ty);on("stkPerSeg",skF.per);
+ on("stkTabSeg",skF.tab);on("stkViewSeg",skF.view);on("stkStSeg",skF.st);on("stkTySeg",skF.ty);on("stkPerSeg",skF.per);
  if(skEd){on("stkEdType",skEd.type);on("stkEdSt",skEd.st);$("stkSoldBox").classList.toggle("hide",skEd.st!=="sold")}}
-function skItemHTML(r){const sold=!!r.sold,id=esc(r.id),area=num(r.area),price=num(r.price),sp=num(r.soldPrice);
- return`<div class="item"><h4><span class="ktag">${esc(skKind(r))}</span>${esc(skTitle(r))} <span class="stb st-${sold?"sold":"free"}">${esc(t(sold?"skSold":"skFree"))}</span></h4>`
+function skCount(list){return{n:list.length,h:list.filter(r=>r.type==="house").length,l:list.filter(r=>r.type==="land").length,c:list.filter(r=>!r.type).length}}
+const skSplit=c=>`${t("skHouse")} ${c.h} · ${t("skLand")} ${c.l}`+(c.c?` · ${t("skSrcCust")} ${c.c}`:"");
+function skSums(list,field){const sum={};list.forEach(r=>{const v=r[field];if(v>0)sum[r.cur]=(sum[r.cur]||0)+v});return Object.keys(sum).map(k=>esc(skMoney(sum[k],k))).join("<br>")||"—"}
+function skItemHTML(r){const sold=r.st==="sold",k=esc(r.key),btn=(a,l,c)=>`<button data-stk="${a}" data-key="${k}"${c?` class="${c}"`:""}>${l}</button>`;
+ const badge=sold?["sold","skSold"]:r.st==="res"?["res","skRes"]:["free","skFree"];
+ let acts="";
+ if(r.src!=="cust"){if(!sold)acts+=btn("sell","✓ "+esc(t("skSold")));else if(!r.fromCtr)acts+=btn("back","↺ "+esc(t("skFree")));}
+ if(r.src!=="own"&&r.src!=="cust"&&sold&&!r.fromCtr)acts+=btn("sell",esc(t("skFixD")));
+ acts+=r.src==="own"?btn("edit",esc(t("skEdit")))+btn("del",esc(t("del")),"del"):btn("hide",esc(t("skHide")),"del");
+ return`<div class="item"><h4><span class="ktag">${esc(skKind(r))}</span>${esc(skTitle(r))} <span class="stb st-${badge[0]}">${esc(t(badge[1]))}</span></h4>`
+ +(r.src!=="own"?`<p class="skSrc">${esc(t(r.src==="rec"?"skSrcRec":r.src==="chk"?"skSrcChk":"skSrcCust"))}${r.ctr?" · "+esc(t("skHasCtr")):""}</p>`:"")
  +(r.name&&r.loc?`<p>📍 ${esc(r.loc)}</p>`:"")
- +(area>0||price>0?`<p>${[area>0?fmt(area,2)+" "+t("m2"):"",price>0?t("skPrice")+" "+skMoney(price,r.cur):""].filter(Boolean).map(esc).join(" · ")}</p>`:"")
- +(sold?`<p><b>${esc(t("skSoldD")+" "+skDateLab(r.sold))}</b>${sp>0?" · "+esc(skMoney(sp,r.cur)):""}</p>`:`<p>${esc(t("skAdded")+" "+skDateLab(r.added))}</p>`)
+ +(r.area>0||r.price>0?`<p>${[r.area>0?fmt(r.area,2)+" "+t("m2"):"",r.price>0?t("skPrice")+" "+skMoney(r.price,r.cur):""].filter(Boolean).map(esc).join(" · ")}</p>`:"")
+ +(sold?`<p><b>${esc(t("skSoldD")+" "+skDateLab(r.sold))}${r.est?" *":""}</b>${r.soldPrice>0?" · "+esc(skMoney(r.soldPrice,r.cur)):""}</p>`:`<p>${esc(t("skAdded")+" "+skDateLab(r.added))}</p>`)
  +(sold&&r.buyer?`<p>👤 ${esc(r.buyer)}</p>`:"")
  +(r.note?`<p>📝 ${esc(r.note)}</p>`:"")
- +`<div class="acts">${sold?`<button data-stk="back" data-id="${id}">↺ ${esc(t("skFree"))}</button>`:`<button data-stk="sell" data-id="${id}">✓ ${esc(t("skSold"))}</button>`}<button data-stk="edit" data-id="${id}">${esc(t("skEdit"))}</button><button class="del" data-stk="del" data-id="${id}">${esc(t("del"))}</button></div></div>`}
-function skCount(list){return{n:list.length,h:list.filter(r=>r.type!=="land").length,l:list.filter(r=>r.type==="land").length}}
-const skSplit=c=>`${t("skHouse")} ${c.h} · ${t("skLand")} ${c.l}`;
-function skRenderList(){const free=S.stock.filter(r=>!r.sold),sold=S.stock.filter(r=>r.sold);
- $("stkCounts").innerHTML=[["skFree",skCount(free)],["skSold",skCount(sold)]].map(([k,c])=>`<div><span>${esc(t(k))}</span><b>${c.n}</b><small>${esc(skSplit(c))}</small></div>`).join("");
+ +(r.est?`<p class="skSrc">* ${esc(t("skEst"))}</p>`:"")
+ +`<div class="acts">${acts}</div></div>`}
+function skTableHTML(rows){
+ return`<div class="stkTw"><table class="stkT"><thead><tr><th class="l">${esc(t("skNameH"))}</th><th>${esc(t("skPrice"))}</th><th>${esc(t("skStat"))}</th></tr></thead><tbody>`
+ +rows.map((r,i)=>{const sold=r.st==="sold",pr=sold&&r.soldPrice>0?r.soldPrice:r.price;return`<tr data-stkrow="${esc(r.key)}"><td class="l nm"><b>${i+1}. ${esc(skTitle(r))}</b><small>${esc([skKind(r),r.area>0?fmt(r.area,2)+" "+t("m2"):""].filter(Boolean).join(" · "))}</small></td><td>${pr>0?esc(skMoney(pr,r.cur)):"—"}</td><td><span class="stb st-${r.st||"free"}">${esc(t(sold?"skSold":r.st==="res"?"skRes":"skFree"))}</span>${r.sold?`<small>${esc(skShort(r.sold))}${r.est?" *":""}</small>`:""}</td></tr>`}).join("")
+ +`</tbody><tfoot><tr><td class="l">${esc(t("skSum2")+" "+fill(t("skNum"),{n:rows.length}))}<small>${esc(fmt(rows.reduce((a,r)=>a+r.area,0),2)+" "+t("m2"))}</small></td><td colspan="2"><small>${esc(t("skFree"))}</small>${skSums(rows.filter(r=>r.st!=="sold"),"price")}<small>${esc(t("skSold"))}</small>${skSums(rows.filter(r=>r.st==="sold"),"soldPrice")}</td></tr></tfoot></table></div>`
+ +`<p class="hint">${esc(t("skTap"))}${rows.some(r=>r.est)?"<br>* "+esc(t("skEst")):""}</p>`}
+function skRenderList(all){const free=all.filter(r=>r.st!=="sold"),sold=all.filter(r=>r.st==="sold"),res=free.filter(r=>r.st==="res").length;
+ $("stkCounts").innerHTML=[["skFree",free,"price"],["skSold",sold,"soldPrice"]].map(([k,l,f])=>{const c=skCount(l);return`<div><span>${esc(t(k))}</span><b>${c.n}</b><small>${esc(skSplit(c))}${k==="skFree"&&res?"<br>"+esc(t("skRes")+" "+res):""}<br>${esc(t(k==="skFree"?"skValFree":"skValue"))}: ${skSums(l,f)}</small></div>`}).join("");
  const q=skF.q.trim().toLowerCase();
- const rows=S.stock.filter(r=>(!skF.st||(skF.st==="sold")===!!r.sold)&&(!skF.ty||r.type===skF.ty)&&(!q||[r.name,r.loc,r.note,r.buyer].join(" ").toLowerCase().includes(q)))
-  .sort((a,b)=>String(b.sold||b.added).localeCompare(String(a.sold||a.added))||(b.u||0)-(a.u||0));
- $("stkList").innerHTML=rows.length?rows.map(skItemHTML).join(""):`<div class="empty">${esc(t(S.stock.length?"skNoHit":"skNone"))}</div>`}
-function skPeriod(title,sold,added,cls,names){const c=skCount(sold),a=skCount(added),sum={};let noP=0;
- sold.forEach(r=>{const v=num(r.soldPrice);if(v>0)sum[r.cur]=(sum[r.cur]||0)+v;else noP++});
- const val=Object.keys(sum).map(k=>esc(skMoney(sum[k],k))).join("<br>")||"—";
- return`<div class="skP ${cls||""}"><h4>${esc(title)}</h4><dl><dt>${esc(t("skSoldN"))}</dt><dd>${esc(fill(t("skNum"),{n:c.n}))}${c.n?`<br><small>${esc(skSplit(c))}</small>`:""}</dd><dt>${esc(t("skValue"))}</dt><dd>${val}</dd><dt>${esc(t("skAddN"))}</dt><dd>${esc(fill(t("skNum"),{n:a.n}))}${a.n?`<br><small>${esc(skSplit(a))}</small>`:""}</dd></dl>`
- +(names&&sold.length?`<ul>${sold.slice().sort((x,y)=>String(x.sold).localeCompare(String(y.sold))).map(r=>`<li>${esc(skDateLab(r.sold)+" · "+skNamed(r)+(num(r.soldPrice)>0?" · "+skMoney(num(r.soldPrice),r.cur):""))}</li>`).join("")}</ul>`:"")
+ const rows=all.filter(r=>(!skF.st||(skF.st==="sold")===(r.st==="sold"))&&(!skF.ty||r.type===skF.ty)&&(!q||[r.name,r.loc,r.note,r.buyer].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>String(b.sold||b.added).localeCompare(String(a.sold||a.added)));
+ $("stkList").innerHTML=!rows.length?`<div class="empty">${esc(t(all.length?"skNoHit":"skNone"))}</div>`:skF.view==="table"?skTableHTML(rows):rows.map(skItemHTML).join("");
+ const hb=$("stkShowHid");hb.classList.toggle("hide",!S.stockHide.length);hb.textContent=fill(t("skShowHid"),{n:S.stockHide.length})}
+function skPeriod(title,sold,added,cls,names){const c=skCount(sold),a=skCount(added),noP=sold.filter(r=>!(r.soldPrice>0)).length;
+ return`<div class="skP ${cls||""}"><h4>${esc(title)}</h4><dl><dt>${esc(t("skSoldN"))}</dt><dd>${esc(fill(t("skNum"),{n:c.n}))}${c.n?`<br><small>${esc(skSplit(c))}</small>`:""}</dd><dt>${esc(t("skValue"))}</dt><dd>${skSums(sold,"soldPrice")}</dd><dt>${esc(t("skAddN"))}</dt><dd>${esc(fill(t("skNum"),{n:a.n}))}${a.n?`<br><small>${esc(skSplit(a))}</small>`:""}</dd></dl>`
+ +(names&&sold.length?`<ul>${sold.slice().sort((x,y)=>String(x.sold).localeCompare(String(y.sold))).map(r=>`<li>${esc(skDateLab(r.sold)+" · "+skNamed(r)+(r.soldPrice>0?" · "+skMoney(r.soldPrice,r.cur):""))}</li>`).join("")}</ul>`:"")
  +(noP?`<p>${esc(fill(t("skNoPrice"),{n:noP}))}</p>`:"")+`</div>`}
-function skRenderSum(){const yOf=v=>String(v||"").slice(0,4),mOf=v=>+String(v||"").slice(5,7);
- const years=[...new Set(S.stock.flatMap(r=>[yOf(r.added),yOf(r.sold)]).filter(Boolean).concat(String(new Date().getFullYear())))].sort().reverse();
+function skSumTable(first,groups){const all=groups.flatMap(g=>g.s),hasC=all.some(r=>!r.type),tc=skCount(all);
+ const cells=(c,s,a)=>`<td>${c.n}</td><td>${c.h}</td><td>${c.l}</td>${hasC?`<td>${c.c}</td>`:""}<td>${skSums(s,"soldPrice")}</td><td>${a}</td>`;
+ return`<div class="stkTw" style="margin-top:10px"><table class="stkT"><thead><tr><th class="l">${esc(t(first))}</th><th>${esc(t("skSoldN"))}</th><th>${esc(t("skHouse"))}</th><th>${esc(t("skLand"))}</th>${hasC?`<th>${esc(t("skCtrS"))}</th>`:""}<th>${esc(t("skValue"))}</th><th>${esc(t("skAddN"))}</th></tr></thead><tbody>`
+ +groups.map(g=>`<tr><td class="l">${esc(g.label)}</td>${cells(skCount(g.s),g.s,g.a.length)}</tr>`).join("")
+ +`</tbody><tfoot><tr><td class="l">${esc(t("skSum2"))}</td>${cells(tc,all,groups.reduce((n,g)=>n+g.a.length,0))}</tr></tfoot></table></div>`}
+function skRenderSum(all){const yOf=v=>String(v||"").slice(0,4),mOf=v=>+String(v||"").slice(5,7),table=skF.view==="table";
+ const years=[...new Set(all.flatMap(r=>[yOf(r.added),yOf(r.sold)]).filter(Boolean).concat(String(new Date().getFullYear())))].sort().reverse();
  if(!years.includes(skF.y))skF.y=String(new Date().getFullYear());
  $("stkYear").innerHTML=years.map(y=>`<option value="${y}"${y===skF.y?" selected":""}>${esc(t("skYear"))} ${y}</option>`).join("");
  $("stkYearFld").classList.toggle("hide",skF.per!=="m");
- let h=`<div class="skP"><dl><dt>${esc(t("skNow"))}</dt><dd>${esc(fill(t("skNum"),{n:S.stock.filter(r=>!r.sold).length}))}<br><small>${esc(skSplit(skCount(S.stock.filter(r=>!r.sold))))}</small></dd></dl></div>`;
- if(!S.stock.length)h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
- else if(skF.per==="y")years.forEach(y=>{const s=S.stock.filter(r=>yOf(r.sold)===y),a=S.stock.filter(r=>yOf(r.added)===y);if(s.length||a.length)h+=skPeriod(t("skYear")+" "+y,s,a,"tot",false)});
- else{const y=skF.y,s=S.stock.filter(r=>yOf(r.sold)===y),a=S.stock.filter(r=>yOf(r.added)===y);
-  if(!s.length&&!a.length)h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
-  else{h+=skPeriod(fill(t("skYearT"),{y}),s,a,"tot",false);
-   for(let m=12;m>=1;m--){const ms=s.filter(r=>mOf(r.sold)===m),ma=a.filter(r=>mOf(r.added)===m);if(ms.length||ma.length)h+=skPeriod(CMON[LI[S.lang]||0][m-1]+" "+y,ms,ma,"",true)}}}
+ const now=all.filter(r=>r.st!=="sold");
+ let h=`<div class="skP"><dl><dt>${esc(t("skNow"))}</dt><dd>${esc(fill(t("skNum"),{n:now.length}))}<br><small>${esc(skSplit(skCount(now)))}</small></dd></dl></div>`;
+ const pick=(y,m)=>({s:all.filter(r=>r.sold&&yOf(r.sold)===y&&(!m||mOf(r.sold)===m)),a:all.filter(r=>yOf(r.added)===y&&(!m||mOf(r.added)===m))});
+ const has=g=>g.s.length||g.a.length;
+ if(!all.length)h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
+ else if(skF.per==="y"){const gs=years.map(y=>Object.assign({label:y},pick(y))).filter(has);h+=table?skSumTable("skYear",gs):gs.map(g=>skPeriod(t("skYear")+" "+g.label,g.s,g.a,"tot",false)).join("")}
+ else{const y=skF.y,tot=pick(y);
+  if(!has(tot))h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
+  else{const gs=[];for(let m=12;m>=1;m--){const g=pick(y,m);if(has(g))gs.push(Object.assign({label:CMON[LI[S.lang]||0][m-1]},g))}
+   h+=table?skSumTable("skMon",gs):skPeriod(fill(t("skYearT"),{y}),tot.s,tot.a,"tot",false)+gs.map(g=>skPeriod(g.label+" "+y,g.s,g.a,"",true)).join("")}}
+ if(all.some(r=>r.est))h+=`<p class="hint">* ${esc(t("skEst"))}</p>`;
  $("stkSum").innerHTML=h}
-function renderStock(){skSegs();$("stkListTab").classList.toggle("hide",skF.tab!=="list");$("stkSumTab").classList.toggle("hide",skF.tab!=="sum");if($("stkQ")!==document.activeElement)$("stkQ").value=skF.q;if(skF.tab==="list")skRenderList();else skRenderSum()}
+function renderStock(){skSegs();$("stkListTab").classList.toggle("hide",skF.tab!=="list");$("stkSumTab").classList.toggle("hide",skF.tab!=="sum");if($("stkQ")!==document.activeElement)$("stkQ").value=skF.q;const all=skItems();if(skF.tab==="list")skRenderList(all);else skRenderSum(all)}
 function skOpen(r){skEd={id:r?r.id:null,type:r?r.type:"house",st:r&&r.sold?"sold":"free"};
  $("stkSheetT").textContent=t(r?"skEdit":"skNewT");
  $("stkName").value=r?r.name:"";$("stkLoc").value=r?r.loc:"";$("stkArea").value=r&&r.area?fmtInput(r.area):"";$("stkPrice").value=r&&r.price?fmtInput(r.price):"";$("stkSoldP").value=r&&r.soldPrice?fmtInput(r.soldPrice):"";$("stkNote").value=r?r.note:"";$("stkBuyer").value=r&&r.buyer||"";
@@ -3697,12 +3755,20 @@ function skSave(){const name=$("stkName").value.trim(),loc=$("stkLoc").value.tri
  const sold=skEd.st==="sold",r={id:skEd.id||"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:skEd.type,name,loc,area:skNumStr($("stkArea").value),price:skNumStr($("stkPrice").value),cur:$("stkCur").value,added:skDateGet("stkAd"),sold:sold?skDateGet("stkSd"):"",soldPrice:sold?(skNumStr($("stkSoldP").value)||skNumStr($("stkPrice").value)):"",buyer:sold?$("stkBuyer").value.trim():"",note:$("stkNote").value.trim(),u:Date.now()};
  const i=S.stock.findIndex(x=>x.id===r.id);if(i>=0)S.stock[i]=r;else{S.stock.unshift(r);skF.st="";skF.ty="";skF.q=""}
  closeSheets();save();render();toast(t("savedOk"))}
+const skFind=key=>skItems().find(r=>r.key===key);
+function skDone(){save();render();if(gsUrl()&&OWN)setTimeout(()=>gsSync(false),400)}
+function skSellSave(){const it=skFind(skSellKey);if(!it){closeSheets();return}const d=skDateGet("stkSl"),pr=skNumStr($("stkSellP").value),buyer=$("stkSellB").value.trim(),r=it.ref;
+ if(it.src==="own"){r.sold=d;r.soldPrice=pr;r.buyer=buyer;r.u=Date.now()}
+ else{const q=skYmd(d);r.st="sold";r.soldAt=new Date(q.y,q.m-1,q.d,12).getTime();r.soldPrice=pr;r.buyer=buyer;if(it.src==="rec")r.u=Date.now()}
+ closeSheets();skDone();toast(t("savedOk"))}
 document.addEventListener("input",e=>{const id=e.target&&e.target.id;
  if(id==="stkArea"||id==="stkPrice"||id==="stkSoldP"||id==="stkSellP"){mnyFmt(e.target,e);return}
- if(id==="stkQ"){skF.q=e.target.value;skRenderList()}});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="stkYear"){skF.y=e.target.value;skRenderSum()}});
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;const seg=b.parentElement&&b.parentElement.id,v=b.dataset.v;
+ if(id==="stkQ"){skF.q=e.target.value;skRenderList(skItems())}});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="stkYear"){skF.y=e.target.value;skRenderSum(skItems())}});
+document.addEventListener("click",e=>{const row=e.target.closest&&e.target.closest("[data-stkrow]");if(row){const it=skFind(row.dataset.stkrow);if(it){$("stkOne").innerHTML=skItemHTML(it);openSheet("stkOneSheet")}return}
+ const b=e.target.closest&&e.target.closest("button");if(!b)return;const seg=b.parentElement&&b.parentElement.id,v=b.dataset.v;
  if(seg==="stkTabSeg"){skF.tab=v;renderStock();return}
+ if(seg==="stkViewSeg"){skF.view=v;renderStock();return}
  if(seg==="stkStSeg"){skF.st=v;renderStock();return}
  if(seg==="stkTySeg"){skF.ty=v;renderStock();return}
  if(seg==="stkPerSeg"){skF.per=v;renderStock();return}
@@ -3710,13 +3776,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(seg==="stkEdSt"){skEd.st=v;if(v==="sold"&&!$("stkSoldP").value)$("stkSoldP").value=$("stkPrice").value;skSegs();return}
  if(b.id==="stkAddBtn"){skOpen(null);return}
  if(b.id==="stkSave"){skSave();return}
- if(b.id==="stkSellOk"){const r=S.stock.find(x=>x.id===skSellId);if(r){r.sold=skDateGet("stkSl");r.soldPrice=skNumStr($("stkSellP").value);r.buyer=$("stkSellB").value.trim();r.u=Date.now()}closeSheets();save();render();toast(t("savedOk"));return}
- const a=b.dataset.stk;if(!a)return;const r=S.stock.find(x=>x.id===b.dataset.id);if(!r)return;
+ if(b.id==="stkSellOk"){skSellSave();return}
+ if(b.id==="stkShowHid"){S.stockHide=[];save();render();return}
+ const a=b.dataset.stk;if(!a)return;const it=skFind(b.dataset.key);if(!it)return;const r=it.ref;closeSheets();
  if(a==="edit")skOpen(r);
- else if(a==="sell"){skSellId=r.id;$("stkSellT").textContent=skNamed(r);$("stkSellP").value=r.price?fmtInput(r.price):"";$("stkSellC").textContent=curName(r.cur);$("stkSellB").value="";skDateSet("stkSl",todayISO());openSheet("stkSellSheet")}
- else if(a==="back")ask(fill(t("skBackAsk"),{n:skTitle(r)}),()=>{r.sold="";r.soldPrice="";r.buyer="";r.u=Date.now();save();render()});
- else if(a==="del")ask(fill(t("skDelAsk"),{n:skTitle(r)}),()=>{S.stock=S.stock.filter(x=>x.id!==r.id);save();render()})});
-{const _r5=render;render=function(){_r5.apply(this,arguments);try{if(S.view==="stock")renderStock();const n=$("hStockN");if(n){const s=S.stock.filter(r=>r.sold).length;n.textContent=fill(t("hStockN"),{a:S.stock.length-s,s})}}catch(e){console.error(e)}}}
+ else if(a==="sell"){skSellKey=it.key;$("stkSellT").textContent=skNamed(it);const pr=it.st==="sold"?it.soldPrice:it.price;$("stkSellP").value=pr?fmtInput(pr):"";$("stkSellC").textContent=curName(it.cur);$("stkSellB").value=it.buyer||"";skDateSet("stkSl",it.sold||todayISO());openSheet("stkSellSheet")}
+ else if(a==="back")ask(fill(t("skBackAsk"),{n:skTitle(it)}),()=>{if(it.src==="own"){r.sold="";r.u=Date.now()}else{r.st="";r.soldAt=0;if(it.src==="rec")r.u=Date.now()}r.soldPrice="";r.buyer="";skDone()});
+ else if(a==="hide")ask(fill(t("skHideAsk"),{n:skTitle(it)}),()=>{S.stockHide.push(it.key);save();render()});
+ else if(a==="del")ask(fill(t("skDelAsk"),{n:skTitle(it)}),()=>{S.stock=S.stock.filter(x=>x.id!==r.id);save();render()})});
+{const _r5=render;render=function(){_r5.apply(this,arguments);try{if(S.view==="stock")renderStock();const n=$("hStockN");if(n){const all=skItems(),s=all.filter(r=>r.st==="sold").length;n.textContent=fill(t("hStockN"),{a:all.length-s,s})}}catch(e){console.error(e)}}}
 render();
 }
 
