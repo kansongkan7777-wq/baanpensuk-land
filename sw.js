@@ -1,4 +1,4 @@
-const V="bps-land-v117";
+const V="bps-land-v118";
 const FILES=["./","index.html","manifest.webmanifest","manifest.webmanifest?v=2","icons/bps-icon-192-v2.png","icons/bps-icon-512-v2.png","icons/bps-maskable-512-v2.png","icons/bps-apple-touch-icon-v2.png","icons/logo-mark.png","docs/broker-exclusive.pdf","docs/broker-open.pdf","docs/deposit-short.pdf","docs/form-land-transfer.pdf","docs/form-sale.pdf","docs/form-land-sale-nonwai.pdf","docs/form-family.pdf","docs/form-title-handover-legal.pdf","docs/form-balance-receipt.pdf","docs/form-receipt.pdf","docs/form-balance-bank.pdf","lib/pdfjs/pdf.min.js","lib/pdfjs/pdf.worker.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

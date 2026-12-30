@@ -294,6 +294,11 @@ html,body{overscroll-behavior-y:contain}
 .sugg button{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
 .sugg button small{color:var(--mut);font-weight:500;margin-left:6px}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card,transparent)}.pbox span{display:block;font-size:13px;color:var(--mut)}.pbox b{display:block;font-size:17px;margin-top:2px}.pbox.big b{font-size:20px}.plast{margin-top:8px;font-size:14px;color:var(--mut)}.plast b{color:var(--ink,inherit)}
+#v-start .hgrid #hStockBtn{grid-column:1/-1;min-height:64px;padding:8px 12px}#v-start .hgrid #hStockBtn .hi{width:48px;height:48px;font-size:26px}.hsk{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.hsk small{font-size:13px;font-weight:600;color:#5d6b66}
+.skCounts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.skCounts div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--soft)}.skCounts b{display:block;font-size:26px;line-height:1.2}.skCounts span{display:block;font-size:13px;font-weight:700}.skCounts small{color:var(--mut);font-size:12px}
+.stb.st-free{background:#d8f3e3;color:#11603a}.skDate{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}.skDate .fld{padding:0 6px}.skDate select,#stkCur,#stkYear{width:100%;border:0;background:none;font:inherit;font-size:16px;color:inherit;min-height:44px;outline:none}
+#stkNote{width:100%;border:0;background:none;font:inherit;color:inherit;outline:none;resize:vertical}
+.skP{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}.skP.tot{background:var(--soft);border-width:2px}.skP h4{margin:0 0 6px;font-size:18px}.skP dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}.skP dt{color:var(--mut)}.skP dd{margin:0;text-align:right;font-weight:800}.skP ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}.skP p{margin:8px 0 0;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -335,6 +340,7 @@ html,body{overscroll-behavior-y:contain}
     <button data-go="saved" id="hInfoBtn"><span class="hi">📋</span><span data-t="hInfo"></span></button>
     <button data-go="saved" id="hCtrBtn"><span class="hi">💳</span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span data-t="hCtr"></span><small id="hCtrN" style="font-size:12px;font-weight:600;color:var(--mut)"></small></span></button>
     <button data-go="docs" id="hDocBtn"><span class="hi">📁</span><span data-t="hDoc"></span></button>
+    <button data-go="stock" id="hStockBtn"><span class="hi">🏘️</span><span class="hsk"><span data-t="hStock"></span><small id="hStockN"></small></span></button>
     <button data-go="set" class="hide"><span class="hi">⚙️</span><span data-t="settings"></span></button>
     <button data-go="help" class="hide"><span class="hi">❓</span><span data-t="help"></span></button>
     <button data-go="cal" class="hide" hidden><span class="hi">📆</span><span data-t="nCal"></span></button>
@@ -820,6 +826,26 @@ html,body{overscroll-behavior-y:contain}
   </div>
 </section>
 
+<section class="view" id="v-stock">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h2 data-t="hStock"></h2></div>
+    <div class="seg" id="stkTabSeg" style="--n:2;margin-bottom:10px"><button data-v="list" data-t="skList"></button><button data-v="sum" data-t="skSum"></button></div>
+    <div id="stkListTab">
+      <button class="btn" id="stkAddBtn" data-t="skAdd"></button>
+      <div class="skCounts" id="stkCounts"></div>
+      <div class="seg" id="stkStSeg" style="--n:3;margin:10px 0 8px"><button data-v="" data-t="skAll"></button><button data-v="free" data-t="skFree"></button><button data-v="sold" data-t="skSold"></button></div>
+      <div class="seg" id="stkTySeg" style="--n:3;margin-bottom:8px"><button data-v="" data-t="skAll"></button><button data-v="house" data-t="skHouse"></button><button data-v="land" data-t="skLand"></button></div>
+      <div class="fld"><input id="stkQ" data-tp="skFind" autocomplete="off" inputmode="search"></div>
+      <div class="list" id="stkList" style="margin-top:10px"></div>
+    </div>
+    <div id="stkSumTab" class="hide">
+      <div class="seg" id="stkPerSeg" style="--n:2;margin-bottom:10px"><button data-v="m" data-t="skMonthly"></button><button data-v="y" data-t="skYearly"></button></div>
+      <div class="fld" id="stkYearFld"><select id="stkYear" aria-label="year"></select></div>
+      <div id="stkSum"></div>
+    </div>
+  </div>
+</section>
+
 <p class="foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="foot"></span></p>
 <p class="foot ver" id="verTxt"></p>
 </main>
@@ -984,6 +1010,28 @@ html,body{overscroll-behavior-y:contain}
   <div class="btns"><button class="btn alt" data-close><span data-t="cancel"></span></button><button class="btn" id="askOk" style="background:var(--red)"><span data-t="ok"></span></button></div>
 </div></div>
 
+<div class="sheet" id="stkSheet"><div>
+  <h3><span id="stkSheetT"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" data-t="skType"></label><div class="seg" id="stkEdType" style="--n:2"><button data-v="house" data-t="skHouse"></button><button data-v="land" data-t="skLand"></button></div>
+  <label class="lbl" for="stkName" data-t="skName"></label><div class="fld"><input id="stkName" autocomplete="off"></div>
+  <label class="lbl" for="stkLoc" style="margin-top:10px" data-t="skLoc"></label><div class="fld"><input id="stkLoc" autocomplete="off"></div>
+  <label class="lbl" for="stkArea" style="margin-top:10px" data-t="skArea"></label><div class="fld"><input id="stkArea" inputmode="decimal" autocomplete="off"><span class="u" data-t="m2"></span></div>
+  <label class="lbl" for="stkPrice" style="margin-top:10px" data-t="skPrice"></label><div class="fld"><input id="stkPrice" inputmode="decimal" autocomplete="off"></div>
+  <label class="lbl" for="stkCur" style="margin-top:10px" data-t="skCur"></label><div class="fld"><select id="stkCur"></select></div>
+  <label class="lbl" style="margin-top:10px" data-t="skAdded"></label><div class="skDate"><div class="fld"><select id="stkAdD" aria-label="day"></select></div><div class="fld"><select id="stkAdM" aria-label="month"></select></div><div class="fld"><select id="stkAdY" aria-label="year"></select></div></div>
+  <label class="lbl" style="margin-top:10px" data-t="skStat"></label><div class="seg" id="stkEdSt" style="--n:2"><button data-v="free" data-t="skFree"></button><button data-v="sold" data-t="skSold"></button></div>
+  <div id="stkSoldBox" class="hide"><label class="lbl" style="margin-top:10px" data-t="skSoldD"></label><div class="skDate"><div class="fld"><select id="stkSdD" aria-label="day"></select></div><div class="fld"><select id="stkSdM" aria-label="month"></select></div><div class="fld"><select id="stkSdY" aria-label="year"></select></div></div><label class="lbl" for="stkSoldP" style="margin-top:10px" data-t="skSoldP"></label><div class="fld"><input id="stkSoldP" inputmode="decimal" autocomplete="off"></div><label class="lbl" for="stkBuyer" style="margin-top:10px" data-t="skBuyer"></label><div class="fld"><input id="stkBuyer" autocomplete="off"></div></div>
+  <label class="lbl" for="stkNote" style="margin-top:10px" data-t="skNote"></label><div class="fld"><textarea id="stkNote" rows="2"></textarea></div>
+  <button class="btn" id="stkSave" style="margin-top:12px" data-t="save"></button>
+</div></div>
+<div class="sheet" id="stkSellSheet"><div>
+  <h3><span id="stkSellT"></span><button class="x" data-close>×</button></h3>
+  <label class="lbl" style="margin-top:10px" data-t="skSoldD"></label><div class="skDate"><div class="fld"><select id="stkSlD" aria-label="day"></select></div><div class="fld"><select id="stkSlM" aria-label="month"></select></div><div class="fld"><select id="stkSlY" aria-label="year"></select></div></div>
+  <label class="lbl" for="stkSellP" style="margin-top:10px" data-t="skSoldP"></label><div class="fld"><input id="stkSellP" inputmode="decimal" autocomplete="off"><span class="u" id="stkSellC"></span></div>
+  <label class="lbl" for="stkSellB" style="margin-top:10px" data-t="skBuyer"></label><div class="fld"><input id="stkSellB" autocomplete="off"></div>
+  <button class="btn" id="stkSellOk" style="margin-top:12px">✓ <span data-t="skSold"></span></button>
+</div></div>
+
 <div class="editbar hide" id="editBar"><span data-t="editOnHint"></span><button id="editDone" data-t="done"></button></div>
 <div class="toast" id="toast"></div>
 
@@ -991,6 +1039,31 @@ html,body{overscroll-behavior-y:contain}
 {
 /* ---------- text: [lao, thai, english] ---------- */
 const K={
+hStock:["ລາຍການເຮືອນ ແລະ ດິນ","รายการบ้านและที่ดิน","Houses & land"],
+hStockN:["ຍັງບໍ່ທັນຂາຍ {a} · ຂາຍແລ້ວ {s}","ยังไม่ขาย {a} · ขายแล้ว {s}","Unsold {a} · Sold {s}"],
+skList:["ລາຍການ","รายการ","List"],skSum:["ສະຫຼຸບ","สรุป","Summary"],
+skAdd:["＋ ເພີ່ມເຮືອນ ຫຼື ດິນ","＋ เพิ่มบ้านหรือที่ดิน","＋ Add house or land"],
+skEdit:["ແກ້ໄຂຂໍ້ມູນ","แก้ไขข้อมูล","Edit"],skNewT:["ເພີ່ມເຮືອນ ຫຼື ດິນ","เพิ่มบ้านหรือที่ดิน","Add house or land"],
+skType:["ປະເພດ","ประเภท","Type"],skHouse:["ເຮືອນ","บ้าน","House"],skLand:["ດິນ","ที่ดิน","Land"],
+skName:["ຊື່ ຫຼື ລະຫັດ","ชื่อหรือรหัส","Name or code"],skLoc:["ທີ່ຕັ້ງ (ບ້ານ, ເມືອງ)","ที่ตั้ง (บ้าน, เมือง)","Location"],
+skArea:["ເນື້ອທີ່","เนื้อที่","Area"],skPrice:["ລາຄາຂາຍ","ราคาขาย","Asking price"],skCur:["ສະກຸນເງິນ","สกุลเงิน","Currency"],
+skAdded:["ວັນທີບັນທຶກ","วันที่บันทึก","Date added"],skStat:["ສະຖານະ","สถานะ","Status"],
+skFree:["ຍັງບໍ່ທັນຂາຍ","ยังไม่ขาย","Not sold"],skSold:["ຂາຍແລ້ວ","ขายแล้ว","Sold"],
+skSoldD:["ວັນທີຂາຍ","วันที่ขาย","Date sold"],skSoldP:["ລາຄາທີ່ຂາຍໄດ້","ราคาที่ขายได้","Sold price"],
+skBuyer:["ຜູ້ຊື້ (ຊື່, ເບີໂທ)","ผู้ซื้อ (ชื่อ, เบอร์โทร)","Buyer (name, phone)"],
+skNote:["ໝາຍເຫດ","หมายเหตุ","Note"],skAll:["ທັງໝົດ","ทั้งหมด","All"],
+skFind:["ຄົ້ນຫາຊື່ ຫຼື ທີ່ຕັ້ງ","ค้นหาชื่อหรือที่ตั้ง","Search name or place"],
+skNone:["ຍັງບໍ່ມີລາຍການ. ກົດ ເພີ່ມເຮືອນ ຫຼື ດິນ.","ยังไม่มีรายการ กด เพิ่มบ้านหรือที่ดิน","Nothing yet. Tap Add."],
+skNoHit:["ບໍ່ພົບລາຍການ","ไม่พบรายการ","No match"],
+skNeed:["ກະລຸນາໃສ່ຊື່ ຫຼື ທີ່ຕັ້ງ","กรุณาใส่ชื่อหรือที่ตั้ง","Enter a name or location"],
+skDelAsk:["ຕ້ອງການລຶບ {n} ບໍ?","ต้องการลบ {n} ไหม","Delete {n}?"],
+skBackAsk:["ປ່ຽນ {n} ກັບເປັນ ຍັງບໍ່ທັນຂາຍ ບໍ? ວັນທີຂາຍ, ລາຄາທີ່ຂາຍ ແລະ ຜູ້ຊື້ຈະຖືກລຶບ.","เปลี่ยน {n} กลับเป็นยังไม่ขายไหม วันที่ขาย ราคาที่ขาย และผู้ซื้อจะถูกลบ","Mark {n} unsold again? Sold date, price and buyer are removed."],
+skMonthly:["ລາຍເດືອນ","รายเดือน","Monthly"],skYearly:["ລາຍປີ","รายปี","Yearly"],
+skYearT:["ລວມປີ {y}","รวมปี {y}","Year {y}"],skSoldN:["ຂາຍໄດ້","ขายได้","Sold"],skAddN:["ເພີ່ມໃໝ່","เพิ่มใหม่","Added"],
+skValue:["ຍອດຂາຍ","ยอดขาย","Sales value"],skNow:["ຕອນນີ້ຍັງບໍ່ທັນຂາຍ","ตอนนี้ยังไม่ขาย","Unsold now"],
+skNoData:["ຍັງບໍ່ມີຂໍ້ມູນ","ยังไม่มีข้อมูล","No data"],
+skNoPrice:["ຂາຍແລ້ວແຕ່ບໍ່ໄດ້ໃສ່ລາຄາ {n} ລາຍການ","ขายแล้วแต่ไม่ได้ใส่ราคา {n} รายการ","{n} sold without a price"],
+skDay:["ວັນ","วัน","Day"],skMon:["ເດືອນ","เดือน","Month"],skYear:["ປີ","ปี","Year"],skNum:["{n} ລາຍການ","{n} รายการ","{n} items"],
 ctrMade:["ເຮັດ PDF ສັນຍາແລ້ວ {d}", "ทำ PDF สัญญาแล้ว {d}", "Contract PDF made {d}"],
 ctrShort:["📄 ສັນຍາ", "📄 สัญญา", "📄 Contract"],
 ctrPdfB:["📄 ບັນທຶກ / ສົ່ງ PDF", "📄 บันทึก / ส่ง PDF", "📄 Save / share PDF"],
@@ -1682,7 +1755,7 @@ const def=()=>({lang:"th",msgLang:"lo",cur:"THB",view:"land",theme:"auto",
  land:{mode:"doc",area:"",w:"",d:"",split:"",price:"1,700",step:"1",addr:"",vill:"",dist:"",prov:"",deedT:"",map:""},
  house:{on:false,w:"8",l:"10",fl:"",area:"",cost:"",age:"",dep:"",extra:""},
  pay:{dmode:"%",base:"",down:"",months:"",rate:"",inMsg:false},
- gps:null,walk:[],plotM:"",gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:"",st:"int",next:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
+ gps:null,walk:[],plotM:"",stock:[],gsDel:[],rec:[],chk:null,chks:[],fly:{asp:"916",dur:"15",price:true,phone:true,src:"auto",kind:"land"},paper:{sc:"c",custom:"",sides:[{n:"",cm:""},{n:"",cm:""},{n:"",cm:""},{n:"",cm:""}],kind:"rect",rw:0,rl:1,tf:0,tb:2,dcm:"",shape:null},deed:{pts:[],len:{},zoom:1,cal:"",r:[],rcm:"1",darea:""},cust:{name:"",phone:"",plot:"",note:"",st:"int",next:""},custs:[],custSeq:1,custEdit:null,msgMap:false,wLayer:"map",w3d:false,shape:{tpl:"rect",pts:null},custom:{lo:{},th:{},en:{}},editMode:false});
 const OWNK="baanpensuk.owner",TOKK="baanpensuk.ghkey";
 try{if(!localStorage.getItem("baanpensuk.ownerInit")){localStorage.setItem("baanpensuk.ownerInit","1");if(localStorage.getItem(KEY))localStorage.setItem(OWNK,"1")}}catch(e){}
 let OWN=false;try{OWN=localStorage.getItem(OWNK)==="1"}catch(e){}
@@ -3261,7 +3334,7 @@ else if("serviceWorker" in navigator){
  try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>offState("✓ "+t("offReady"))).catch(()=>{})}catch(e){}
 }
 
-const APP_VER="2026.12.29-2";
+const APP_VER="2026.12.30-1";
 function showVer(){const v=t("verLbl")+" "+APP_VER;$("verTxt").textContent=v;$("verTxt2").textContent=v}
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol))return;if(navigator.onLine===false){if(manual)toast(t("updOffline"));return}
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j&&j.v&&j.v!==APP_VER){$("updBar").classList.remove("hide")}else{$("updBar").classList.add("hide");if(manual)toast(t("updLatest"))}}catch(e){if(manual)toast(t("updOffline"))}}
@@ -3560,6 +3633,91 @@ document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||!e
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#payClear");if(!b)return;e.preventDefault();e.stopPropagation();ask(t("askClear"),()=>{S.custEdit=null;S.cust={code:"",name:"",phone:"",plot:"",note:"",st:"int",next:""};S.inst={};S.pay=Object.assign({},def().pay,{downP:"",downA:""});(OWN?["coLo","coEn","coV","coD","coP","coTel","accBank","accName","accNo","wm"]:["coTel","accBank","accName","accNo","wm"]).forEach(k=>{S.cfg[k]=""});syncInputs();save();render();scrollTop()})},true);
 
+/* ---------- houses & land list: sold / not sold, monthly and yearly summary ---------- */
+if(!Array.isArray(S.stock))S.stock=[];
+const skF={tab:"list",st:"",ty:"",q:"",per:"m",y:""};
+let skEd=null,skSellId=null;
+const skYmd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+const skDateLab=v=>{const q=skYmd(v);return q?q.d+" "+CMON[LI[S.lang]||0][q.m-1]+" "+q.y:""};
+const skMoney=(x,cur)=>fmt(x,CUR[cur]?CUR[cur].d:0)+" "+curName(cur);
+const skTitle=r=>r.name||r.loc||"—";
+const skKind=r=>t(r.type==="land"?"skLand":"skHouse");
+const skNamed=r=>skTitle(r).startsWith(skKind(r))?skTitle(r):skKind(r)+" "+skTitle(r);
+function skDateSet(pre,v){const q=skYmd(v)||skYmd(todayISO()),now=new Date().getFullYear(),y0=Math.min(now-10,q.y),y1=Math.max(now+1,q.y),o=(n,l,sel)=>`<option value="${n}"${n===sel?" selected":""}>${esc(l)}</option>`;
+ $(pre+"D").innerHTML=Array.from({length:31},(_,i)=>o(i+1,String(i+1),q.d)).join("");
+ $(pre+"M").innerHTML=CMON[LI[S.lang]||0].map((n,i)=>o(i+1,n,q.m)).join("");
+ $(pre+"Y").innerHTML=Array.from({length:y1-y0+1},(_,i)=>o(y1-i,String(y1-i),q.y)).join("")}
+function skDateGet(pre){const y=+$(pre+"Y").value,m=+$(pre+"M").value,last=new Date(y,m,0).getDate(),d=Math.min(+$(pre+"D").value,last),p=n=>String(n).padStart(2,"0");return y+"-"+p(m)+"-"+p(d)}
+function skSegs(){const on=(id,v)=>qa("#"+id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ on("stkTabSeg",skF.tab);on("stkStSeg",skF.st);on("stkTySeg",skF.ty);on("stkPerSeg",skF.per);
+ if(skEd){on("stkEdType",skEd.type);on("stkEdSt",skEd.st);$("stkSoldBox").classList.toggle("hide",skEd.st!=="sold")}}
+function skItemHTML(r){const sold=!!r.sold,id=esc(r.id),area=num(r.area),price=num(r.price),sp=num(r.soldPrice);
+ return`<div class="item"><h4><span class="ktag">${esc(skKind(r))}</span>${esc(skTitle(r))} <span class="stb st-${sold?"sold":"free"}">${esc(t(sold?"skSold":"skFree"))}</span></h4>`
+ +(r.name&&r.loc?`<p>📍 ${esc(r.loc)}</p>`:"")
+ +(area>0||price>0?`<p>${[area>0?fmt(area,2)+" "+t("m2"):"",price>0?t("skPrice")+" "+skMoney(price,r.cur):""].filter(Boolean).map(esc).join(" · ")}</p>`:"")
+ +(sold?`<p><b>${esc(t("skSoldD")+" "+skDateLab(r.sold))}</b>${sp>0?" · "+esc(skMoney(sp,r.cur)):""}</p>`:`<p>${esc(t("skAdded")+" "+skDateLab(r.added))}</p>`)
+ +(sold&&r.buyer?`<p>👤 ${esc(r.buyer)}</p>`:"")
+ +(r.note?`<p>📝 ${esc(r.note)}</p>`:"")
+ +`<div class="acts">${sold?`<button data-stk="back" data-id="${id}">↺ ${esc(t("skFree"))}</button>`:`<button data-stk="sell" data-id="${id}">✓ ${esc(t("skSold"))}</button>`}<button data-stk="edit" data-id="${id}">${esc(t("skEdit"))}</button><button class="del" data-stk="del" data-id="${id}">${esc(t("del"))}</button></div></div>`}
+function skCount(list){return{n:list.length,h:list.filter(r=>r.type!=="land").length,l:list.filter(r=>r.type==="land").length}}
+const skSplit=c=>`${t("skHouse")} ${c.h} · ${t("skLand")} ${c.l}`;
+function skRenderList(){const free=S.stock.filter(r=>!r.sold),sold=S.stock.filter(r=>r.sold);
+ $("stkCounts").innerHTML=[["skFree",skCount(free)],["skSold",skCount(sold)]].map(([k,c])=>`<div><span>${esc(t(k))}</span><b>${c.n}</b><small>${esc(skSplit(c))}</small></div>`).join("");
+ const q=skF.q.trim().toLowerCase();
+ const rows=S.stock.filter(r=>(!skF.st||(skF.st==="sold")===!!r.sold)&&(!skF.ty||r.type===skF.ty)&&(!q||[r.name,r.loc,r.note,r.buyer].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>String(b.sold||b.added).localeCompare(String(a.sold||a.added))||(b.u||0)-(a.u||0));
+ $("stkList").innerHTML=rows.length?rows.map(skItemHTML).join(""):`<div class="empty">${esc(t(S.stock.length?"skNoHit":"skNone"))}</div>`}
+function skPeriod(title,sold,added,cls,names){const c=skCount(sold),a=skCount(added),sum={};let noP=0;
+ sold.forEach(r=>{const v=num(r.soldPrice);if(v>0)sum[r.cur]=(sum[r.cur]||0)+v;else noP++});
+ const val=Object.keys(sum).map(k=>esc(skMoney(sum[k],k))).join("<br>")||"—";
+ return`<div class="skP ${cls||""}"><h4>${esc(title)}</h4><dl><dt>${esc(t("skSoldN"))}</dt><dd>${esc(fill(t("skNum"),{n:c.n}))}${c.n?`<br><small>${esc(skSplit(c))}</small>`:""}</dd><dt>${esc(t("skValue"))}</dt><dd>${val}</dd><dt>${esc(t("skAddN"))}</dt><dd>${esc(fill(t("skNum"),{n:a.n}))}${a.n?`<br><small>${esc(skSplit(a))}</small>`:""}</dd></dl>`
+ +(names&&sold.length?`<ul>${sold.slice().sort((x,y)=>String(x.sold).localeCompare(String(y.sold))).map(r=>`<li>${esc(skDateLab(r.sold)+" · "+skNamed(r)+(num(r.soldPrice)>0?" · "+skMoney(num(r.soldPrice),r.cur):""))}</li>`).join("")}</ul>`:"")
+ +(noP?`<p>${esc(fill(t("skNoPrice"),{n:noP}))}</p>`:"")+`</div>`}
+function skRenderSum(){const yOf=v=>String(v||"").slice(0,4),mOf=v=>+String(v||"").slice(5,7);
+ const years=[...new Set(S.stock.flatMap(r=>[yOf(r.added),yOf(r.sold)]).filter(Boolean).concat(String(new Date().getFullYear())))].sort().reverse();
+ if(!years.includes(skF.y))skF.y=String(new Date().getFullYear());
+ $("stkYear").innerHTML=years.map(y=>`<option value="${y}"${y===skF.y?" selected":""}>${esc(t("skYear"))} ${y}</option>`).join("");
+ $("stkYearFld").classList.toggle("hide",skF.per!=="m");
+ let h=`<div class="skP"><dl><dt>${esc(t("skNow"))}</dt><dd>${esc(fill(t("skNum"),{n:S.stock.filter(r=>!r.sold).length}))}<br><small>${esc(skSplit(skCount(S.stock.filter(r=>!r.sold))))}</small></dd></dl></div>`;
+ if(!S.stock.length)h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
+ else if(skF.per==="y")years.forEach(y=>{const s=S.stock.filter(r=>yOf(r.sold)===y),a=S.stock.filter(r=>yOf(r.added)===y);if(s.length||a.length)h+=skPeriod(t("skYear")+" "+y,s,a,"tot",false)});
+ else{const y=skF.y,s=S.stock.filter(r=>yOf(r.sold)===y),a=S.stock.filter(r=>yOf(r.added)===y);
+  if(!s.length&&!a.length)h+=`<div class="empty">${esc(t("skNoData"))}</div>`;
+  else{h+=skPeriod(fill(t("skYearT"),{y}),s,a,"tot",false);
+   for(let m=12;m>=1;m--){const ms=s.filter(r=>mOf(r.sold)===m),ma=a.filter(r=>mOf(r.added)===m);if(ms.length||ma.length)h+=skPeriod(CMON[LI[S.lang]||0][m-1]+" "+y,ms,ma,"",true)}}}
+ $("stkSum").innerHTML=h}
+function renderStock(){skSegs();$("stkListTab").classList.toggle("hide",skF.tab!=="list");$("stkSumTab").classList.toggle("hide",skF.tab!=="sum");if($("stkQ")!==document.activeElement)$("stkQ").value=skF.q;if(skF.tab==="list")skRenderList();else skRenderSum()}
+function skOpen(r){skEd={id:r?r.id:null,type:r?r.type:"house",st:r&&r.sold?"sold":"free"};
+ $("stkSheetT").textContent=t(r?"skEdit":"skNewT");
+ $("stkName").value=r?r.name:"";$("stkLoc").value=r?r.loc:"";$("stkArea").value=r&&r.area?fmtInput(r.area):"";$("stkPrice").value=r&&r.price?fmtInput(r.price):"";$("stkSoldP").value=r&&r.soldPrice?fmtInput(r.soldPrice):"";$("stkNote").value=r?r.note:"";$("stkBuyer").value=r&&r.buyer||"";
+ const cur=r&&r.cur||S.cur;$("stkCur").innerHTML=Object.keys(CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(curName(k))}</option>`).join("");
+ skDateSet("stkAd",r?r.added:todayISO());skDateSet("stkSd",r&&r.sold?r.sold:todayISO());skSegs();openSheet("stkSheet");$("stkSheet").firstElementChild.scrollTop=0}
+const skNumStr=v=>has(v)?String(num(v)):"";
+function skSave(){const name=$("stkName").value.trim(),loc=$("stkLoc").value.trim();if(!name&&!loc){toast(t("skNeed"));return}
+ const sold=skEd.st==="sold",r={id:skEd.id||"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:skEd.type,name,loc,area:skNumStr($("stkArea").value),price:skNumStr($("stkPrice").value),cur:$("stkCur").value,added:skDateGet("stkAd"),sold:sold?skDateGet("stkSd"):"",soldPrice:sold?(skNumStr($("stkSoldP").value)||skNumStr($("stkPrice").value)):"",buyer:sold?$("stkBuyer").value.trim():"",note:$("stkNote").value.trim(),u:Date.now()};
+ const i=S.stock.findIndex(x=>x.id===r.id);if(i>=0)S.stock[i]=r;else{S.stock.unshift(r);skF.st="";skF.ty="";skF.q=""}
+ closeSheets();save();render();toast(t("savedOk"))}
+document.addEventListener("input",e=>{const id=e.target&&e.target.id;
+ if(id==="stkArea"||id==="stkPrice"||id==="stkSoldP"||id==="stkSellP"){mnyFmt(e.target,e);return}
+ if(id==="stkQ"){skF.q=e.target.value;skRenderList()}});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="stkYear"){skF.y=e.target.value;skRenderSum()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;const seg=b.parentElement&&b.parentElement.id,v=b.dataset.v;
+ if(seg==="stkTabSeg"){skF.tab=v;renderStock();return}
+ if(seg==="stkStSeg"){skF.st=v;renderStock();return}
+ if(seg==="stkTySeg"){skF.ty=v;renderStock();return}
+ if(seg==="stkPerSeg"){skF.per=v;renderStock();return}
+ if(seg==="stkEdType"){skEd.type=v;skSegs();return}
+ if(seg==="stkEdSt"){skEd.st=v;if(v==="sold"&&!$("stkSoldP").value)$("stkSoldP").value=$("stkPrice").value;skSegs();return}
+ if(b.id==="stkAddBtn"){skOpen(null);return}
+ if(b.id==="stkSave"){skSave();return}
+ if(b.id==="stkSellOk"){const r=S.stock.find(x=>x.id===skSellId);if(r){r.sold=skDateGet("stkSl");r.soldPrice=skNumStr($("stkSellP").value);r.buyer=$("stkSellB").value.trim();r.u=Date.now()}closeSheets();save();render();toast(t("savedOk"));return}
+ const a=b.dataset.stk;if(!a)return;const r=S.stock.find(x=>x.id===b.dataset.id);if(!r)return;
+ if(a==="edit")skOpen(r);
+ else if(a==="sell"){skSellId=r.id;$("stkSellT").textContent=skNamed(r);$("stkSellP").value=r.price?fmtInput(r.price):"";$("stkSellC").textContent=curName(r.cur);$("stkSellB").value="";skDateSet("stkSl",todayISO());openSheet("stkSellSheet")}
+ else if(a==="back")ask(fill(t("skBackAsk"),{n:skTitle(r)}),()=>{r.sold="";r.soldPrice="";r.buyer="";r.u=Date.now();save();render()});
+ else if(a==="del")ask(fill(t("skDelAsk"),{n:skTitle(r)}),()=>{S.stock=S.stock.filter(x=>x.id!==r.id);save();render()})});
+{const _r5=render;render=function(){_r5.apply(this,arguments);try{if(S.view==="stock")renderStock();const n=$("hStockN");if(n){const s=S.stock.filter(r=>r.sold).length;n.textContent=fill(t("hStockN"),{a:S.stock.length-s,s})}}catch(e){console.error(e)}}}
+render();
 }
 
 
